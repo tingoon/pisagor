@@ -97,21 +97,27 @@ function ItemLink({
 
   if (typeof page === "number") {
     return (
-      <Button {...rest} asChild variant="outline">
-        <a
-          aria-current={page === pagination.page ? "page" : undefined}
-          href={getHref(pageValue() ?? 1)}
-        >
-          {children}
-        </a>
-      </Button>
+      <Button
+        {...rest}
+        variant="outline"
+        render={
+          <a
+            aria-current={page === pagination.page ? "page" : undefined}
+            href={getHref(pageValue() ?? 1)}
+          >
+            {children}
+          </a>
+        }
+      />
     );
   }
 
   return (
-    <Button {...rest} asChild variant="ghost">
-      <a href={getHref(pageValue() ?? 1)}>{children}</a>
-    </Button>
+    <Button
+      {...rest}
+      variant="ghost"
+      render={<a href={getHref(pageValue() ?? 1)}>{children}</a>}
+    />
   );
 }
 
@@ -123,12 +129,15 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
 
   return (
     <Root {...rest}>
-      <PrevTrigger asChild className={classNames?.prevTrigger}>
-        <Button variant="ghost">
-          <CaretLeftIcon />
-          {m("pagination.previous")}
-        </Button>
-      </PrevTrigger>
+      <PrevTrigger
+        className={classNames?.prevTrigger}
+        render={
+          <Button variant="ghost">
+            <CaretLeftIcon />
+            {m("pagination.previous")}
+          </Button>
+        }
+      />
 
       <PaginationPrimitive.Context>
         {({ pages }) =>
@@ -136,16 +145,16 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
             if (page.type === "page") {
               return (
                 <Item
-                  asChild
                   className={classNames?.item}
                   key={page.value}
                   type="page"
                   value={page.value}
-                >
-                  <Button size="icon-md" variant="ghost">
-                    {page.value}
-                  </Button>
-                </Item>
+                  render={
+                    <Button size="icon-md" variant="ghost">
+                      {page.value}
+                    </Button>
+                  }
+                />
               );
             }
 
@@ -170,12 +179,15 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
         }
       </PaginationPrimitive.Context>
 
-      <NextTrigger asChild className={classNames?.nextTrigger}>
-        <Button variant="ghost">
-          {m("pagination.next")}
-          <CaretRightIcon />
-        </Button>
-      </NextTrigger>
+      <NextTrigger
+        className={classNames?.nextTrigger}
+        render={
+          <Button variant="ghost">
+            {m("pagination.next")}
+            <CaretRightIcon />
+          </Button>
+        }
+      />
     </Root>
   );
 }

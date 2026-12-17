@@ -15,7 +15,7 @@ import { XIcon } from "@phosphor-icons/react";
 import type { PopoverContract, PopoverRootContract } from "@pisagor/contracts";
 import { popoverRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
@@ -146,9 +146,10 @@ export function PopoverShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -187,15 +188,18 @@ export function PopoverShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.close}>
-                <Button
-                  aria-label={m("popover.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.close}
+                render={
+                  <Button
+                    aria-label={m("popover.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>

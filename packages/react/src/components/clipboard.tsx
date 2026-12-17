@@ -136,18 +136,20 @@ function ClipboardShorthand({
         <ValueText className={classNames?.valueText} />
       )}
 
-      <ClipboardPrimitive.Trigger asChild>
-        <Button
-          aria-label={buttonAriaLabel}
-          size={buttonSize}
-          type="button"
-          variant={buttonVariant}
-        >
-          <Indicator className={classNames?.indicator} copied={copiedIcon}>
-            {copyIcon}
-          </Indicator>
-        </Button>
-      </ClipboardPrimitive.Trigger>
+      <ClipboardPrimitive.Trigger
+        render={
+          <Button
+            aria-label={buttonAriaLabel}
+            size={buttonSize}
+            type="button"
+            variant={buttonVariant}
+          >
+            <Indicator className={classNames?.indicator} copied={copiedIcon}>
+              {copyIcon}
+            </Indicator>
+          </Button>
+        }
+      />
     </Control>
   );
 

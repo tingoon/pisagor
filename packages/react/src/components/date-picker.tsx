@@ -225,18 +225,22 @@ function DefaultCalendar() {
   return (
     <>
       <Calendar.ViewControl>
-        <Calendar.PrevTrigger asChild>
-          <Button size="icon-md" variant="ghost">
-            <CaretLeftIcon aria-hidden className="rtl:rotate-180" />
-          </Button>
-        </Calendar.PrevTrigger>
+        <Calendar.PrevTrigger
+          render={
+            <Button size="icon-md" variant="ghost">
+              <CaretLeftIcon aria-hidden className="rtl:rotate-180" />
+            </Button>
+          }
+        />
         <Calendar.MonthSelect />
         <Calendar.YearSelect />
-        <Calendar.NextTrigger asChild>
-          <Button size="icon-md" variant="ghost">
-            <CaretRightIcon aria-hidden className="rtl:rotate-180" />
-          </Button>
-        </Calendar.NextTrigger>
+        <Calendar.NextTrigger
+          render={
+            <Button size="icon-md" variant="ghost">
+              <CaretRightIcon aria-hidden className="rtl:rotate-180" />
+            </Button>
+          }
+        />
       </Calendar.ViewControl>
       <Calendar.Table>
         <Calendar.WeekDays />
@@ -256,16 +260,18 @@ function ShorthandClearTrigger() {
   }
 
   return (
-    <ClearTrigger asChild>
-      <InputGroup.Button
-        aria-label={m("datePicker.clear")}
-        size="icon-xs"
-        type="button"
-        variant="ghost"
-      >
-        <XIcon />
-      </InputGroup.Button>
-    </ClearTrigger>
+    <ClearTrigger
+      render={
+        <InputGroup.Button
+          aria-label={m("datePicker.clear")}
+          size="icon-xs"
+          type="button"
+          variant="ghost"
+        >
+          <XIcon />
+        </InputGroup.Button>
+      }
+    />
   );
 }
 
@@ -321,26 +327,30 @@ function ShorthandField({
   return (
     <Control className={classNames?.control}>
       <InputGroup size={size} variant={variant}>
-        <Input asChild>
-          <InputGroup.Input {...inputProps} placeholder={placeholder} />
-        </Input>
+        <Input
+          render={
+            <InputGroup.Input {...inputProps} placeholder={placeholder} />
+          }
+        />
 
         <InputGroup.Addon align="inline-end">
           {clearable && <ShorthandClearTrigger />}
 
-          <Trigger asChild>
-            <InputGroup.Button
-              aria-label={openLabel}
-              size="icon-xs"
-              type="button"
-              variant="ghost"
-            >
-              <CalendarIcon
-                aria-hidden
-                className={slots.icon({ className: classNames?.icon })}
-              />
-            </InputGroup.Button>
-          </Trigger>
+          <Trigger
+            render={
+              <InputGroup.Button
+                aria-label={openLabel}
+                size="icon-xs"
+                type="button"
+                variant="ghost"
+              >
+                <CalendarIcon
+                  aria-hidden
+                  className={slots.icon({ className: classNames?.icon })}
+                />
+              </InputGroup.Button>
+            }
+          />
         </InputGroup.Addon>
       </InputGroup>
     </Control>

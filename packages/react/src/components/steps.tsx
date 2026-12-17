@@ -166,18 +166,24 @@ function ShorthandControl({ classNames }: Pick<StepsProps, "classNames">) {
 
   return (
     <div className={slots.control({ className: classNames?.control })}>
-      <NextTrigger asChild className={classNames?.nextTrigger}>
-        <Button>
-          {m("steps.next")}
-          <CaretRightIcon />
-        </Button>
-      </NextTrigger>
-      <PrevTrigger asChild className={classNames?.prevTrigger}>
-        <Button variant="outline">
-          <CaretLeftIcon />
-          {m("steps.previous")}
-        </Button>
-      </PrevTrigger>
+      <NextTrigger
+        className={classNames?.nextTrigger}
+        render={
+          <Button>
+            {m("steps.next")}
+            <CaretRightIcon />
+          </Button>
+        }
+      />
+      <PrevTrigger
+        className={classNames?.prevTrigger}
+        render={
+          <Button variant="outline">
+            <CaretLeftIcon />
+            {m("steps.previous")}
+          </Button>
+        }
+      />
     </div>
   );
 }

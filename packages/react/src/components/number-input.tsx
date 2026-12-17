@@ -184,11 +184,10 @@ export function NumberInputShorthand({
   return (
     <Root {...rest}>
       {label !== undefined && (
-        <Scrubber asChild className={classNames?.scrubber}>
-          <Label asChild>
-            <Field.Label>{label}</Field.Label>
-          </Label>
-        </Scrubber>
+        <Scrubber
+          className={classNames?.scrubber}
+          render={<Label render={<Field.Label>{label}</Field.Label>} />}
+        />
       )}
 
       <Control
@@ -196,25 +195,32 @@ export function NumberInputShorthand({
         data-clearable={clearable || undefined}
       >
         {showTriggers && (
-          <DecrementTrigger asChild className={classNames?.decrementTrigger}>
-            <Button variant="ghost">
-              <MinusIcon aria-hidden />
-            </Button>
-          </DecrementTrigger>
+          <DecrementTrigger
+            className={classNames?.decrementTrigger}
+            render={
+              <Button variant="ghost">
+                <MinusIcon aria-hidden />
+              </Button>
+            }
+          />
         )}
 
-        <Input asChild className={classNames?.input}>
-          <TextInput {...inputProps} placeholder={placeholder} />
-        </Input>
+        <Input
+          className={classNames?.input}
+          render={<TextInput {...inputProps} placeholder={placeholder} />}
+        />
 
         {clearable && <ClearTrigger className={classNames?.clearTrigger} />}
 
         {showTriggers && (
-          <IncrementTrigger asChild className={classNames?.incrementTrigger}>
-            <Button variant="ghost">
-              <PlusIcon aria-hidden />
-            </Button>
-          </IncrementTrigger>
+          <IncrementTrigger
+            className={classNames?.incrementTrigger}
+            render={
+              <Button variant="ghost">
+                <PlusIcon aria-hidden />
+              </Button>
+            }
+          />
         )}
       </Control>
     </Root>

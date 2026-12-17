@@ -172,68 +172,69 @@ export function PasswordInputShorthand({
       recipe={recipe}
       visible={visible}
     >
-      <Control asChild className={classNames?.control}>
-        <InputGroup
-          data-clearable={clearable || undefined}
-          size={size}
-          variant={variant}
-        >
-          <Input
-            {...inputProps}
-            asChild
-            className={classNames?.input}
-            defaultValue={defaultValue}
-            disabled={disabled}
-            onChange={handleChange}
-            readOnly={readOnly}
-            ref={mergedRef}
-            value={value}
+      <Control
+        className={classNames?.control}
+        render={
+          <InputGroup
+            data-clearable={clearable || undefined}
+            size={size}
+            variant={variant}
           >
-            <InputGroup.Input clearable={false} />
-          </Input>
-          {canClear ? (
-            <InputGroup.Addon
-              align="inline-end"
-              className={slots.clearAddon({
-                className: classNames?.clearAddon,
-              })}
-            >
-              <InputGroup.Button
-                {...restClearButtonProps}
-                aria-label={m("passwordInput.clear")}
-                data-part="clear-trigger"
-                data-scope="password-input"
-                onClick={(event) => {
-                  handleClear();
-                  onClearClick?.(event);
-                }}
-                size="icon-xs"
-                type="button"
-                variant="ghost"
+            <Input
+              {...inputProps}
+              className={classNames?.input}
+              defaultValue={defaultValue}
+              disabled={disabled}
+              onChange={handleChange}
+              readOnly={readOnly}
+              ref={mergedRef}
+              value={value}
+              render={<InputGroup.Input clearable={false} />}
+            />
+            {canClear ? (
+              <InputGroup.Addon
+                align="inline-end"
+                className={slots.clearAddon({
+                  className: classNames?.clearAddon,
+                })}
               >
-                {clearButtonChildren ?? <XIcon />}
-              </InputGroup.Button>
-            </InputGroup.Addon>
-          ) : null}
-          <InputGroup.Addon align="inline-end">
-            <VisibilityTrigger
-              {...visibilityTriggerProps}
-              asChild
-              className={classNames?.visibilityTrigger}
-            >
-              <InputGroup.Button size="icon-xs" variant="ghost">
-                <Indicator
-                  {...restIndicatorProps}
-                  className={classNames?.indicator}
-                  fallback={fallback ?? <EyeSlashIcon />}
+                <InputGroup.Button
+                  {...restClearButtonProps}
+                  aria-label={m("passwordInput.clear")}
+                  data-part="clear-trigger"
+                  data-scope="password-input"
+                  onClick={(event) => {
+                    handleClear();
+                    onClearClick?.(event);
+                  }}
+                  size="icon-xs"
+                  type="button"
+                  variant="ghost"
                 >
-                  {children ?? <EyeIcon />}
-                </Indicator>
-              </InputGroup.Button>
-            </VisibilityTrigger>
-          </InputGroup.Addon>
-        </InputGroup>
-      </Control>
+                  {clearButtonChildren ?? <XIcon />}
+                </InputGroup.Button>
+              </InputGroup.Addon>
+            ) : null}
+            <InputGroup.Addon align="inline-end">
+              <VisibilityTrigger
+                {...visibilityTriggerProps}
+                className={classNames?.visibilityTrigger}
+                render={
+                  <InputGroup.Button size="icon-xs" variant="ghost">
+                    <Indicator
+                      {...restIndicatorProps}
+                      className={classNames?.indicator}
+                      fallback={fallback ?? <EyeSlashIcon />}
+                    >
+                      {children ?? <EyeIcon />}
+                    </Indicator>
+                  </InputGroup.Button>
+                }
+              />
+            </InputGroup.Addon>
+          </InputGroup>
+        }
+      />
     </Root>
   );
 }

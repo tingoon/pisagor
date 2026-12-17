@@ -232,11 +232,14 @@ function ShorthandPlay({ className }: { className?: string }) {
   const { running } = useTimerContext();
 
   return (
-    <TimerPlay asChild className={className}>
-      <Button size="icon-sm" variant="ghost">
-        {running ? <PauseIcon /> : <PlayIcon />}
-      </Button>
-    </TimerPlay>
+    <TimerPlay
+      className={className}
+      render={
+        <Button size="icon-sm" variant="ghost">
+          {running ? <PauseIcon /> : <PlayIcon />}
+        </Button>
+      }
+    />
   );
 }
 
@@ -267,11 +270,14 @@ export function TimerShorthand({
       {showControls && (
         <TimerControl className={classNames?.control}>
           <ShorthandPlay className={classNames?.actionTrigger} />
-          <TimerReset asChild className={classNames?.actionTrigger}>
-            <Button size="icon-sm" variant="ghost">
-              <ArrowCounterClockwiseIcon />
-            </Button>
-          </TimerReset>
+          <TimerReset
+            className={classNames?.actionTrigger}
+            render={
+              <Button size="icon-sm" variant="ghost">
+                <ArrowCounterClockwiseIcon />
+              </Button>
+            }
+          />
         </TimerControl>
       )}
     </Root>

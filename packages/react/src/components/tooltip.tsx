@@ -59,7 +59,7 @@ export interface TooltipProps
   /** Extra props forwarded to the tooltip trigger element */
   triggerProps?: Omit<
     TooltipTriggerProps,
-    "asChild" | "children" | "className"
+    "asChild" | "children" | "className" | "render"
   >;
 }
 // #endregion
@@ -78,7 +78,7 @@ const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
 
 const TooltipTrigger = withContext<TooltipTriggerProps>(
   TooltipPrimitive.Trigger,
-  { defaultProps: { asChild: true }, name: "Trigger" },
+  { name: "Trigger" },
 );
 
 const TooltipPositioner = withContext<TooltipPositionerProps>(
@@ -122,7 +122,7 @@ function TooltipShorthand({
         {(api) => children(api.getTriggerProps())}
       </TooltipPrimitive.Context>
     ) : (
-      <TooltipTrigger {...triggerProps}>{children}</TooltipTrigger>
+      <TooltipTrigger {...triggerProps} render={children as ReactElement} />
     );
 
   return (

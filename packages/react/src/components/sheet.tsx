@@ -8,7 +8,7 @@ import type {
 import { XIcon } from "@phosphor-icons/react";
 import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button } from "./button";
 import type { DialogBodyProps, DialogFooterProps } from "./dialog";
@@ -122,7 +122,7 @@ export function SheetShorthand({
   return (
     <Root {...rest} modal={modal}>
       {trigger !== undefined && (
-        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+        <Dialog.Trigger render={trigger as ReactElement} />
       )}
 
       <Portal>
@@ -151,15 +151,18 @@ export function SheetShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.inline}>
-                <Button
-                  aria-label={m("sheet.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.inline}
+                render={
+                  <Button
+                    aria-label={m("sheet.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>

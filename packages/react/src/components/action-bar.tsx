@@ -14,7 +14,12 @@ import type {
   ActionBarValueContract,
 } from "@pisagor/contracts";
 import { actionBarRecipe } from "@pisagor/recipes";
-import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import type {
+  ComponentProps,
+  MouseEvent,
+  ReactNode,
+  ReactElement,
+} from "react";
 import { createContext, use, useCallback, useMemo } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Badge, type BadgeProps } from "./badge";
@@ -278,20 +283,20 @@ export function ActionBarPositioner({
 
   return (
     <Presence
-      asChild
       lazyMount={lazyMount}
       present={isOpen}
       unmountOnExit={unmountOnExit}
-    >
-      <div
-        {...rest}
-        className={slots.positioner({ className })}
-        data-part="positioner"
-        data-placement={positioning.placement}
-        data-scope="action-bar"
-        style={{ "--gutter": positioning.gutter, ...style }}
-      />
-    </Presence>
+      render={
+        <div
+          {...rest}
+          className={slots.positioner({ className })}
+          data-part="positioner"
+          data-placement={positioning.placement}
+          data-scope="action-bar"
+          style={{ "--gutter": positioning.gutter, ...style }}
+        />
+      }
+    />
   );
 }
 
@@ -399,9 +404,10 @@ export function ActionBarShorthand({
   return (
     <ActionBarRoot {...rest}>
       {trigger !== undefined && (
-        <ActionBarTrigger asChild className={classNames?.trigger}>
-          {trigger}
-        </ActionBarTrigger>
+        <ActionBarTrigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>

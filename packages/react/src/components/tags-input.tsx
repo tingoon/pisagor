@@ -193,43 +193,50 @@ export function TagsInputShorthand({
 }: TagsInputProps) {
   return (
     <Root {...rest} size={size}>
-      <Control asChild className={classNames?.control}>
-        <InputGroup size={size} variant={variant}>
-          <TagsInputPrimitive.Context>
-            {(api) => (
-              <>
-                {api.value.map((value, index) => (
-                  <Item index={index} key={value} value={value}>
-                    <ItemPreview>
-                      <ItemText>{value}</ItemText>
-                      <ItemDeleteTrigger asChild>
+      <Control
+        className={classNames?.control}
+        render={
+          <InputGroup size={size} variant={variant}>
+            <TagsInputPrimitive.Context>
+              {(api) => (
+                <>
+                  {api.value.map((value, index) => (
+                    <Item index={index} key={value} value={value}>
+                      <ItemPreview>
+                        <ItemText>{value}</ItemText>
+                        <ItemDeleteTrigger
+                          render={
+                            <InputGroup.Button size="icon-xs" variant="ghost">
+                              <XIcon aria-hidden />
+                            </InputGroup.Button>
+                          }
+                        />
+                      </ItemPreview>
+                      <ItemInput render={<InputGroup.Input />} />
+                    </Item>
+                  ))}
+
+                  <Input
+                    className={classNames?.input}
+                    render={<InputGroup.Input placeholder={placeholder} />}
+                  />
+
+                  {clearable && api.value.length > 0 && (
+                    <ClearTrigger
+                      className={classNames?.clearTrigger}
+                      render={
                         <InputGroup.Button size="icon-xs" variant="ghost">
                           <XIcon aria-hidden />
                         </InputGroup.Button>
-                      </ItemDeleteTrigger>
-                    </ItemPreview>
-                    <ItemInput asChild>
-                      <InputGroup.Input />
-                    </ItemInput>
-                  </Item>
-                ))}
-
-                <Input asChild className={classNames?.input}>
-                  <InputGroup.Input placeholder={placeholder} />
-                </Input>
-
-                {clearable && api.value.length > 0 && (
-                  <ClearTrigger asChild className={classNames?.clearTrigger}>
-                    <InputGroup.Button size="icon-xs" variant="ghost">
-                      <XIcon aria-hidden />
-                    </InputGroup.Button>
-                  </ClearTrigger>
-                )}
-              </>
-            )}
-          </TagsInputPrimitive.Context>
-        </InputGroup>
-      </Control>
+                      }
+                    />
+                  )}
+                </>
+              )}
+            </TagsInputPrimitive.Context>
+          </InputGroup>
+        }
+      />
     </Root>
   );
 }

@@ -12,7 +12,7 @@ import type {
   HoverCardRootContract,
 } from "@pisagor/contracts";
 import { hoverCardRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 
 // #region Context
@@ -93,9 +93,10 @@ export function HoverCardShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>

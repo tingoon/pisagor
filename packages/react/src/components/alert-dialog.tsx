@@ -15,7 +15,7 @@ import type {
   AlertDialogRootContract,
 } from "@pisagor/contracts";
 import { alertDialogRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
@@ -133,20 +133,12 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
 
 /** Confirming action: a close trigger rendered as a `Button`. */
 function Action({ variant = "default", ...rest }: AlertDialogActionProps) {
-  return (
-    <CloseTrigger asChild>
-      <Button {...rest} variant={variant} />
-    </CloseTrigger>
-  );
+  return <CloseTrigger render={<Button {...rest} variant={variant} />} />;
 }
 
 /** Dismissing action: a close trigger rendered as an outline `Button`. */
 function Cancel(props: AlertDialogCancelProps) {
-  return (
-    <CloseTrigger asChild>
-      <Button {...props} variant="outline" />
-    </CloseTrigger>
-  );
+  return <CloseTrigger render={<Button {...props} variant="outline" />} />;
 }
 // #endregion
 
@@ -169,9 +161,10 @@ export function AlertDialogShorthand({
   return (
     <Root {...rest} modal={modal}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -204,15 +197,18 @@ export function AlertDialogShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.inline}>
-                <Button
-                  aria-label={m("dialog.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.inline}
+                render={
+                  <Button
+                    aria-label={m("dialog.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>

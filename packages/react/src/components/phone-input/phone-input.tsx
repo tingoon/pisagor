@@ -210,31 +210,31 @@ function CountrySelect({
         <Combobox.Control className={slots.countryControl()}>
           <Combobox.Trigger
             aria-label={m("phoneInput.selectCountry")}
-            asChild
             className={slots.countrySelect()}
             disabled={isDisabled}
             onBlur={onBlur}
             onFocus={onFocus}
-          >
-            <InputGroup.Button
-              className={slots.countryButton()}
-              disabled={isDisabled}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              {value ? (
-                <Flag
-                  country={value}
-                  countryName={
-                    items.find((item) => item.value === value)?.label ?? value
-                  }
-                />
-              ) : null}
-              {callingCode ? <span>+{callingCode}</span> : null}
-              <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
-            </InputGroup.Button>
-          </Combobox.Trigger>
+            render={
+              <InputGroup.Button
+                className={slots.countryButton()}
+                disabled={isDisabled}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                {value ? (
+                  <Flag
+                    country={value}
+                    countryName={
+                      items.find((item) => item.value === value)?.label ?? value
+                    }
+                  />
+                ) : null}
+                {callingCode ? <span>+{callingCode}</span> : null}
+                <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
+              </InputGroup.Button>
+            }
+          />
         </Combobox.Control>
       </InputGroup.Addon>
       <Portal>
@@ -245,12 +245,16 @@ function CountrySelect({
           >
             <div className={slots.searchGroup()}>
               <InputGroup size={size}>
-                <Combobox.Input asChild>
-                  <InputGroup.Input
-                    className={slots.search({ className: classNames?.search })}
-                    placeholder={m("phoneInput.search")}
-                  />
-                </Combobox.Input>
+                <Combobox.Input
+                  render={
+                    <InputGroup.Input
+                      className={slots.search({
+                        className: classNames?.search,
+                      })}
+                      placeholder={m("phoneInput.search")}
+                    />
+                  }
+                />
               </InputGroup>
             </div>
             <Combobox.List>

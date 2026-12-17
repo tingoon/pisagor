@@ -5,8 +5,9 @@ import type { ComponentProps, JSX } from "react";
 export type FormControlVariant = "primary" | "secondary";
 
 /**
- * Native host props + Ark `PolymorphicProps` (`asChild`) for `ark.*` wrappers.
- * Prefer Ark’s `HTMLArkProps<"tag">` when polymorphism is not needed.
+ * Native host props + Ark `PolymorphicProps` (`render` / deprecated `asChild`)
+ * for `ark.*` wrappers. Prefer Ark’s `HTMLArkProps<"tag">` when polymorphism is
+ * not needed.
  */
 export type ArkComponentProps<T extends keyof JSX.IntrinsicElements> =
   ComponentProps<T> & PolymorphicProps;

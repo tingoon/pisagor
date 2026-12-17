@@ -13,7 +13,7 @@ import type {
 } from "@ark-ui/react";
 import type { DrawerContract, DrawerRootContract } from "@pisagor/contracts";
 import { drawerRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { ScrollArea } from "./scroll-area";
 
@@ -151,9 +151,10 @@ export function DrawerShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>

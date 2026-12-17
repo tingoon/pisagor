@@ -24,7 +24,7 @@ import type {
   DropdownMenuRootContract,
 } from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 
 // #region Context
@@ -253,9 +253,10 @@ export function DropdownMenuShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>

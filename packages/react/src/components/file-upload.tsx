@@ -23,7 +23,7 @@ import type {
   FileUploadRootContract,
 } from "@pisagor/contracts";
 import { fileUploadItemRecipe, fileUploadRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button } from "./button";
 import { type MessageKey, useLocale } from "./provider/context";
@@ -53,7 +53,7 @@ export type FileUploadItemProps = FileUploadItemPrimitiveProps &
 
 export interface FileUploadProps
   extends Omit<FileUploadRootProps, "children" | "title">, FileUploadContract {
-  /** Content rendered as a clear-all trigger (via `asChild`). */
+  /** Content rendered as a clear-all trigger (via `render`). */
   clearTrigger?: ReactNode;
   /** Secondary text in the dropzone. */
   description?: ReactNode;
@@ -82,7 +82,7 @@ export interface FileUploadProps
   showList?: boolean;
   /** Primary text in the dropzone. */
   title?: ReactNode;
-  /** Content rendered as the file picker trigger (via `asChild`). */
+  /** Content rendered as the file picker trigger (via `render`). */
   trigger?: ReactNode;
 }
 
@@ -250,17 +250,20 @@ function FileList({
             </div>
           ))}
         </div>
-        <ItemDeleteTrigger asChild className={itemClassNames?.deleteTrigger}>
-          <Button
-            className={itemSlots.deleteButton({
-              className: itemClassNames?.deleteButton,
-            })}
-            size="icon-xs"
-            variant="ghost"
-          >
-            <XIcon aria-hidden />
-          </Button>
-        </ItemDeleteTrigger>
+        <ItemDeleteTrigger
+          className={itemClassNames?.deleteTrigger}
+          render={
+            <Button
+              className={itemSlots.deleteButton({
+                className: itemClassNames?.deleteButton,
+              })}
+              size="icon-xs"
+              variant="ghost"
+            >
+              <XIcon aria-hidden />
+            </Button>
+          }
+        />
       </Item>
     );
   };
@@ -314,18 +317,17 @@ export function FileUploadShorthand({
   ...rest
 }: FileUploadProps) {
   const triggerNode = trigger ? (
-    <Trigger asChild className={classNames?.trigger}>
-      {trigger}
-    </Trigger>
+    <Trigger className={classNames?.trigger} render={trigger as ReactElement} />
   ) : null;
 
   return (
     <Root {...rest}>
       {label ? <Label className={classNames?.label}>{label}</Label> : null}
       {clearTrigger ? (
-        <ClearTrigger asChild className={classNames?.clearTrigger}>
-          {clearTrigger}
-        </ClearTrigger>
+        <ClearTrigger
+          className={classNames?.clearTrigger}
+          render={clearTrigger as ReactElement}
+        />
       ) : null}
       {dropzone ? (
         <Dropzone className={classNames?.dropzone}>

@@ -351,16 +351,18 @@ export function SidebarRoot(props: SidebarProps) {
                 </Sheet.Description>
               </Sheet.Header>
               <div className={slots.mobileBody()}>{children}</div>
-              <Sheet.CloseTrigger asChild>
-                <Button
-                  aria-label={m("sheet.close")}
-                  className={sheetRecipe().inline()}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </Sheet.CloseTrigger>
+              <Sheet.CloseTrigger
+                render={
+                  <Button
+                    aria-label={m("sheet.close")}
+                    className={sheetRecipe().inline()}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             </Sheet.Content>
           </Sheet.Positioner>
         </Portal>

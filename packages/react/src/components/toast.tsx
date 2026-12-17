@@ -59,12 +59,12 @@ export interface ToastItemProps extends ToastItemRootProps, ToastItemContract {
   /** Extra props forwarded to the toast action trigger element */
   actionTriggerProps?: Omit<
     ToastActionTriggerProps,
-    "asChild" | "children" | "className" | "onClick"
+    "asChild" | "children" | "className" | "onClick" | "render"
   >;
   /** Extra props forwarded to the toast close trigger element */
   closeTriggerProps?: Omit<
     ToastCloseTriggerProps,
-    "asChild" | "children" | "className"
+    "asChild" | "children" | "className" | "render"
   >;
   /** Extra props forwarded to the toast description element */
   descriptionProps?: Omit<ToastDescriptionProps, "children" | "className">;
@@ -178,26 +178,29 @@ function ToastItemContent({
         {toastData.action && (
           <ToastPrimitive.ActionTrigger
             {...actionTriggerProps}
-            asChild
             onClick={toastData.action.onClick}
-          >
-            <Button size="sm" variant="secondary">
-              {toastData.action.label}
-            </Button>
-          </ToastPrimitive.ActionTrigger>
+            render={
+              <Button size="sm" variant="secondary">
+                {toastData.action.label}
+              </Button>
+            }
+          />
         )}
 
         {!isNotClosable && (
-          <ToastPrimitive.CloseTrigger {...closeTriggerProps} asChild>
-            <Button
-              aria-label={m("toast.close")}
-              className={slots.close({ className: classNames?.close })}
-              size="icon-xs"
-              variant="ghost"
-            >
-              <XIcon />
-            </Button>
-          </ToastPrimitive.CloseTrigger>
+          <ToastPrimitive.CloseTrigger
+            {...closeTriggerProps}
+            render={
+              <Button
+                aria-label={m("toast.close")}
+                className={slots.close({ className: classNames?.close })}
+                size="icon-xs"
+                variant="ghost"
+              >
+                <XIcon />
+              </Button>
+            }
+          />
         )}
       </div>
     </>

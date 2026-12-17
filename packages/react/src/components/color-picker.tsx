@@ -390,15 +390,18 @@ function ShorthandClearTrigger({ className }: { className?: string }) {
 
   return (
     <InputGroup.Addon align="inline-end">
-      <ClearTrigger asChild className={className}>
-        <InputGroup.Button
-          aria-label={m("colorPicker.clearColor")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <XIcon />
-        </InputGroup.Button>
-      </ClearTrigger>
+      <ClearTrigger
+        className={className}
+        render={
+          <InputGroup.Button
+            aria-label={m("colorPicker.clearColor")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <XIcon />
+          </InputGroup.Button>
+        }
+      />
     </InputGroup.Addon>
   );
 }
@@ -418,11 +421,14 @@ function DefaultContent({ classNames }: Pick<ColorPickerProps, "classNames">) {
         <div
           className={slots.channelRow({ className: classNames?.channelRow })}
         >
-          <EyeDropperTrigger asChild className={classNames?.eyeDropperTrigger}>
-            <Button size="icon-md" variant="outline">
-              <EyedropperIcon />
-            </Button>
-          </EyeDropperTrigger>
+          <EyeDropperTrigger
+            className={classNames?.eyeDropperTrigger}
+            render={
+              <Button size="icon-md" variant="outline">
+                <EyedropperIcon />
+              </Button>
+            }
+          />
 
           <div
             className={slots.channelStack({
@@ -464,15 +470,19 @@ export function ColorPickerShorthand({
     <Root {...rest}>
       <Control className={classNames?.control}>
         <InputGroup variant={variant}>
-          <Trigger asChild className={classNames?.trigger}>
-            <InputGroup.Addon>
-              <SwatchPreview className={classNames?.inputSwatch} />
-            </InputGroup.Addon>
-          </Trigger>
+          <Trigger
+            className={classNames?.trigger}
+            render={
+              <InputGroup.Addon>
+                <SwatchPreview className={classNames?.inputSwatch} />
+              </InputGroup.Addon>
+            }
+          />
 
-          <Input asChild className={classNames?.channelInput}>
-            <InputGroup.Input />
-          </Input>
+          <Input
+            className={classNames?.channelInput}
+            render={<InputGroup.Input />}
+          />
 
           {clearable && (
             <ShorthandClearTrigger className={classNames?.clearTrigger} />

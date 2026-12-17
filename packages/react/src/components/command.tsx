@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import {
   type CollectionItem,
   Portal,
@@ -243,9 +244,9 @@ function SearchInput({
             className={slots.inputIcon({ className: classNames?.inputIcon })}
           />
         </InputGroup.Addon>
-        <Combobox.Input asChild>
-          <InputGroup.Input autoFocus placeholder={placeholder} />
-        </Combobox.Input>
+        <Combobox.Input
+          render={<InputGroup.Input autoFocus placeholder={placeholder} />}
+        />
       </InputGroup>
     </Control>
   );
@@ -271,7 +272,7 @@ export function CommandDialog({
   return (
     <Dialog.Root size="lg" {...rest}>
       {trigger !== undefined && (
-        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+        <Dialog.Trigger render={trigger as ReactElement} />
       )}
 
       <Portal>

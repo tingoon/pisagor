@@ -20,7 +20,7 @@ import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import type { TourRootContract } from "@pisagor/contracts";
 import type { TourRecipeSlot } from "@pisagor/recipes";
 import { tourRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { useEffect } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button } from "./button";
@@ -196,9 +196,10 @@ export function TourShorthand({
       unmountOnExit={unmountOnExit}
     >
       {trigger !== undefined && (
-        <ark.button asChild onClick={() => tour.start()}>
-          {trigger}
-        </ark.button>
+        <ark.button
+          onClick={() => tour.start()}
+          render={trigger as ReactElement}
+        />
       )}
 
       {children}
@@ -228,24 +229,24 @@ export function TourShorthand({
                     {actions.map((action) => (
                       <ActionTrigger
                         action={action}
-                        asChild
                         className={classNames?.actionTrigger}
                         key={action.label}
-                      >
-                        <Button
-                          size="sm"
-                          variant={
-                            action.action === "dismiss" ||
-                            action.action === "prev"
-                              ? "outline"
-                              : "default"
-                          }
-                        >
-                          {action.action === "prev" && <CaretLeftIcon />}
-                          {action.label}
-                          {action.action === "next" && <CaretRightIcon />}
-                        </Button>
-                      </ActionTrigger>
+                        render={
+                          <Button
+                            size="sm"
+                            variant={
+                              action.action === "dismiss" ||
+                              action.action === "prev"
+                                ? "outline"
+                                : "default"
+                            }
+                          >
+                            {action.action === "prev" && <CaretLeftIcon />}
+                            {action.label}
+                            {action.action === "next" && <CaretRightIcon />}
+                          </Button>
+                        }
+                      />
                     ))}
                   </Control>
                 )
@@ -253,16 +254,19 @@ export function TourShorthand({
             </TourPrimitive.Actions>
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.close}>
-                <Button
-                  className={classNames?.closeButton}
-                  size="icon-md"
-                  variant="ghost"
-                >
-                  <XIcon />
-                  <CloseLabel />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.close}
+                render={
+                  <Button
+                    className={classNames?.closeButton}
+                    size="icon-md"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                    <CloseLabel />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>

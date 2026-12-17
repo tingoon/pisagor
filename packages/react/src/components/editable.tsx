@@ -208,32 +208,39 @@ export function EditableShorthand({
   return (
     <Root {...rest} placeholder={placeholder}>
       <Area className={classNames?.area}>
-        <Input asChild className={classNames?.input}>
-          {multiline ? <Textarea /> : <TextInput size={size} />}
-        </Input>
+        <Input
+          className={classNames?.input}
+          render={multiline ? <Textarea /> : <TextInput size={size} />}
+        />
         <Preview className={classNames?.preview} size={size} />
       </Area>
 
       {showControls && (
         <Control className={classNames?.control}>
-          <CancelTrigger asChild className={classNames?.cancelTrigger}>
-            <Button
-              aria-label={m("editable.cancel")}
-              size={buttonSize}
-              variant="outline"
-            >
-              <XIcon />
-            </Button>
-          </CancelTrigger>
-          <SubmitTrigger asChild className={classNames?.submitTrigger}>
-            <Button
-              aria-label={m("editable.submit")}
-              size={buttonSize}
-              variant="outline"
-            >
-              <CheckIcon />
-            </Button>
-          </SubmitTrigger>
+          <CancelTrigger
+            className={classNames?.cancelTrigger}
+            render={
+              <Button
+                aria-label={m("editable.cancel")}
+                size={buttonSize}
+                variant="outline"
+              >
+                <XIcon />
+              </Button>
+            }
+          />
+          <SubmitTrigger
+            className={classNames?.submitTrigger}
+            render={
+              <Button
+                aria-label={m("editable.submit")}
+                size={buttonSize}
+                variant="outline"
+              >
+                <CheckIcon />
+              </Button>
+            }
+          />
         </Control>
       )}
     </Root>

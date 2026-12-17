@@ -92,15 +92,18 @@ function SignaturePadShorthand({
       >
         <Segment className={classNames?.segment} />
         {clearable ? (
-          <ClearTrigger asChild className={classNames?.clearTrigger}>
-            <Button
-              aria-label={m("signaturePad.clearSignature")}
-              size="icon-md"
-              variant="ghost"
-            >
-              <ArrowCounterClockwiseIcon />
-            </Button>
-          </ClearTrigger>
+          <ClearTrigger
+            className={classNames?.clearTrigger}
+            render={
+              <Button
+                aria-label={m("signaturePad.clearSignature")}
+                size="icon-md"
+                variant="ghost"
+              >
+                <ArrowCounterClockwiseIcon />
+              </Button>
+            }
+          />
         ) : null}
         <Guide className={classNames?.guide} />
       </Control>

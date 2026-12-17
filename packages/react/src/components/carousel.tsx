@@ -165,16 +165,20 @@ export function CarouselShorthand({ slides = [], ...rest }: CarouselProps) {
   return (
     <CarouselRoot {...rest} slideCount={slides.length}>
       <CarouselControl>
-        <CarouselPrevTrigger asChild>
-          <Button clickEffect={false} pill size="icon-md" variant="outline">
-            <CaretLeftIcon aria-hidden />
-          </Button>
-        </CarouselPrevTrigger>
-        <CarouselNextTrigger asChild>
-          <Button clickEffect={false} pill size="icon-md" variant="outline">
-            <CaretRightIcon aria-hidden />
-          </Button>
-        </CarouselNextTrigger>
+        <CarouselPrevTrigger
+          render={
+            <Button clickEffect={false} pill size="icon-md" variant="outline">
+              <CaretLeftIcon aria-hidden />
+            </Button>
+          }
+        />
+        <CarouselNextTrigger
+          render={
+            <Button clickEffect={false} pill size="icon-md" variant="outline">
+              <CaretRightIcon aria-hidden />
+            </Button>
+          }
+        />
       </CarouselControl>
 
       <CarouselItemGroup>

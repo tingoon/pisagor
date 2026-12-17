@@ -159,15 +159,17 @@ function ComboboxClearButton() {
   }
 
   return (
-    <ClearTrigger asChild>
-      <InputGroup.Button
-        aria-label={m("combobox.clear")}
-        size="icon-xs"
-        variant="ghost"
-      >
-        <XIcon aria-hidden />
-      </InputGroup.Button>
-    </ClearTrigger>
+    <ClearTrigger
+      render={
+        <InputGroup.Button
+          aria-label={m("combobox.clear")}
+          size="icon-xs"
+          variant="ghost"
+        >
+          <XIcon aria-hidden />
+        </InputGroup.Button>
+      }
+    />
   );
 }
 
@@ -201,27 +203,27 @@ function ComboboxShorthand({
     >
       <Control>
         <InputGroup className={className} size={size} variant={variant}>
-          <Input asChild>
-            <InputGroup.Input id={id} placeholder={placeholder} />
-          </Input>
+          <Input
+            render={<InputGroup.Input id={id} placeholder={placeholder} />}
+          />
           <InputGroup.Addon align="inline-end">
             {showTrigger ? (
               <InputGroup.Button
-                asChild
                 className={classNames?.triggerHidden}
                 size="icon-xs"
                 variant="ghost"
-              >
-                <Trigger>
-                  <Button
-                    aria-label={m("combobox.toggle")}
-                    className={classNames?.triggerButton}
-                    variant="ghost"
-                  >
-                    <CaretUpDownIcon aria-hidden />
-                  </Button>
-                </Trigger>
-              </InputGroup.Button>
+                render={
+                  <Trigger>
+                    <Button
+                      aria-label={m("combobox.toggle")}
+                      className={classNames?.triggerButton}
+                      variant="ghost"
+                    >
+                      <CaretUpDownIcon aria-hidden />
+                    </Button>
+                  </Trigger>
+                }
+              />
             ) : null}
             {clearable ? <ComboboxClearButton /> : null}
           </InputGroup.Addon>

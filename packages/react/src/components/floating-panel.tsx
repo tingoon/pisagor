@@ -22,7 +22,7 @@ import {
 import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
 import { createSlotRecipeContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
@@ -154,36 +154,45 @@ function StageControls() {
 
   return (
     <>
-      <StageTrigger asChild stage="minimized">
-        <Button
-          aria-label={m("floatingPanel.minimize")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <MinusIcon />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="minimized"
+        render={
+          <Button
+            aria-label={m("floatingPanel.minimize")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <MinusIcon />
+          </Button>
+        }
+      />
 
-      <StageTrigger asChild stage="maximized">
-        <Button
-          aria-label={m("floatingPanel.maximize")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <ArrowsOutIcon />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="maximized"
+        render={
+          <Button
+            aria-label={m("floatingPanel.maximize")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <ArrowsOutIcon />
+          </Button>
+        }
+      />
 
-      <StageTrigger asChild stage="default">
-        <Button
-          aria-label={m("floatingPanel.restore")}
-          size="icon-xs"
-          variant="outline"
-        >
-          <CornersInIcon className={slots.maximizedIcon()} />
-          <ArrowsOutIcon className={slots.minimizedIcon()} />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="default"
+        render={
+          <Button
+            aria-label={m("floatingPanel.restore")}
+            size="icon-xs"
+            variant="outline"
+          >
+            <CornersInIcon className={slots.maximizedIcon()} />
+            <ArrowsOutIcon className={slots.minimizedIcon()} />
+          </Button>
+        }
+      />
     </>
   );
 }
@@ -207,9 +216,10 @@ export function FloatingPanelShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -229,16 +239,16 @@ export function FloatingPanelShorthand({
 
                     {showCloseButton && (
                       <CloseTrigger
-                        asChild
                         className={classNames?.closeTrigger}
-                      >
-                        <Button
-                          aria-label={m("floatingPanel.close")}
-                          size="icon-xs"
-                        >
-                          <XIcon />
-                        </Button>
-                      </CloseTrigger>
+                        render={
+                          <Button
+                            aria-label={m("floatingPanel.close")}
+                            size="icon-xs"
+                          >
+                            <XIcon />
+                          </Button>
+                        }
+                      />
                     )}
                   </Control>
                 )}
