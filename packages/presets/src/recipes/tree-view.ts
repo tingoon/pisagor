@@ -73,7 +73,7 @@ export const treeViewItemRecipe = tv({
   slots: {
     base: [],
     checkbox: "[&_svg]:size-3!",
-    icon: "in-[[data-scope=tree-view][data-part=item]:has([data-scope=tree-view][data-part=node-checkbox])]:hidden",
+    icon: "in-[[data-scope=tree-view][data-part=node]:has([data-scope=tree-view][data-part=node-checkbox])]:hidden",
     renameInput: [
       "h-full min-w-0",
       "flex-1",

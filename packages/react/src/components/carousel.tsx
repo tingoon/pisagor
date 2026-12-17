@@ -44,7 +44,7 @@ interface CarouselPresetItem extends Omit<BaseCarouselPresetItem, "content"> {
 
 export interface CarouselProps
   extends
-    Omit<CarouselRootProps, "children" | "slideCount" | "recipe">,
+    Omit<CarouselRootProps, "children" | "count" | "recipe">,
     CarouselRootContract,
     CarouselContract {
   slides?: CarouselPresetItem[];
@@ -163,7 +163,7 @@ export const CarouselItem = withContext<CarouselItemProps>(
 // #region Shorthand
 export function CarouselShorthand({ slides = [], ...rest }: CarouselProps) {
   return (
-    <CarouselRoot {...rest} slideCount={slides.length}>
+    <CarouselRoot {...rest} count={slides.length}>
       <CarouselControl>
         <CarouselPrevTrigger
           render={

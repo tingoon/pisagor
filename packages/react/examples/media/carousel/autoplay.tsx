@@ -2,5 +2,5 @@ import { Carousel } from "@pisagor/react";
 import { numberedSlides } from "./helpers";
 
 export function Autoplay() {
-  return <Carousel autoplay loop slides={numberedSlides(8)} />;
+  return <Carousel autoPlay loop slides={numberedSlides(8)} />;
 }

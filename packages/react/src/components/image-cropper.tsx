@@ -102,11 +102,11 @@ export function ImageCropperShorthand({
             <Grid axis="vertical" className={classNames?.grid} />
           )}
 
-          {handlePositions.map((position) => (
+          {handlePositions.map((placement) => (
             <Handle
               className={classNames?.handle}
-              key={position}
-              position={position}
+              key={placement}
+              placement={placement}
             />
           ))}
         </Selection>

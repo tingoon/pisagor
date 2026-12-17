@@ -266,11 +266,11 @@ export function FloatingPanelShorthand({
             )}
 
             {resizable &&
-              resizeAxes.map((axis) => (
+              resizeAxes.map((placement) => (
                 <ResizeTrigger
-                  axis={axis}
+                  placement={placement}
                   className={classNames?.resizeTrigger}
-                  key={axis}
+                  key={placement}
                 />
               ))}
           </Content>

@@ -6,7 +6,7 @@ export function ThumbnailIndicator() {
   const slides = imageSources();
 
   return (
-    <Carousel.Root loop slideCount={slides.length}>
+    <Carousel.Root loop count={slides.length}>
       <Carousel.Control className="relative">
         <Carousel.PrevTrigger asChild>
           <Button clickEffect={false} pill size="icon-md" variant="outline">

@@ -43,19 +43,25 @@ export function WithContextMenu() {
     return (
       <TreeView.NodeProvider {...rest} indexPath={indexPath} node={node}>
         {node.children ? (
-          <TreeView.Branch>
+          <TreeView.NodeGroup>
             <ContextMenu.Root>
-              <ContextMenu.ContextTrigger asChild>
-                <TreeView.BranchControl>
-                  <TreeView.BranchIndicator>
-                    <CaretRightIcon />
-                  </TreeView.BranchIndicator>
-                  <TreeView.BranchText>
-                    <FolderIcon />
-                    {node.name}
-                  </TreeView.BranchText>
-                </TreeView.BranchControl>
-              </ContextMenu.ContextTrigger>
+              <ContextMenu.ContextTrigger
+                render={
+                  <TreeView.Node>
+                    <TreeView.Cell>
+                      <TreeView.NodeExpandTrigger>
+                        <TreeView.NodeIndicator type="expanded">
+                          <CaretRightIcon />
+                        </TreeView.NodeIndicator>
+                      </TreeView.NodeExpandTrigger>
+                      <TreeView.NodeText>
+                        <FolderIcon />
+                        {node.name}
+                      </TreeView.NodeText>
+                    </TreeView.Cell>
+                  </TreeView.Node>
+                }
+              />
               <Portal>
                 <ContextMenu.Positioner>
                   <ContextMenu.Content className="w-40">
@@ -81,8 +87,8 @@ export function WithContextMenu() {
                 </ContextMenu.Positioner>
               </Portal>
             </ContextMenu.Root>
-            <TreeView.BranchContent>
-              <TreeView.BranchIndentGuide />
+            <TreeView.NodeGroupContent>
+              <TreeView.IndentGuide />
               {node.children.map((child, index) => (
                 <TreeNode
                   indexPath={[...indexPath, index]}
@@ -90,16 +96,20 @@ export function WithContextMenu() {
                   node={child}
                 />
               ))}
-            </TreeView.BranchContent>
-          </TreeView.Branch>
+            </TreeView.NodeGroupContent>
+          </TreeView.NodeGroup>
         ) : (
           <ContextMenu.Root>
-            <ContextMenu.ContextTrigger asChild>
-              <TreeView.Item>
-                <FileIcon />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
-            </ContextMenu.ContextTrigger>
+            <ContextMenu.ContextTrigger
+              render={
+                <TreeView.Node>
+                  <TreeView.Cell>
+                    <FileIcon />
+                    <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  </TreeView.Cell>
+                </TreeView.Node>
+              }
+            />
             <Portal>
               <ContextMenu.Positioner>
                 <ContextMenu.Content className="w-40">

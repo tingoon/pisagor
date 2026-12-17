@@ -33,8 +33,17 @@ const InputOTPOptionsContext = createContext<FormControlShellVariantProps>({});
 // #endregion
 
 // #region Types
-export type InputOTPRootProps = Omit<PinInputRootProps, "onValueChange"> &
+export type InputOTPRootProps = Omit<
+  PinInputRootProps,
+  "count" | "onValueChange"
+> &
   InputOtpRootContract & {
+    /**
+     * Number of pin slots (Ark `count`). Shorthand also accepts `length`.
+     *
+     * @defaultValue 6
+     */
+    count?: number;
     /** Called with the slot values when they change. */
     onValueChange?: (value: string[]) => void;
   };
@@ -66,6 +75,7 @@ const RootBase = withProvider<PinInputRootProps & InputOtpRootContract>(
 /** Root; renders the hidden form input and shares `size` / `variant`. */
 function Root({
   children,
+  count = 6,
   otp = true,
   placeholder,
   onValueChange,
@@ -77,6 +87,7 @@ function Root({
     <InputOTPOptionsContext value={{ size, variant }}>
       <RootBase
         {...rest}
+        count={count}
         onValueChange={
           onValueChange ? (details) => onValueChange(details.value) : undefined
         }
@@ -137,7 +148,7 @@ export function InputOTPShorthand({
   ...rest
 }: InputOTPProps) {
   return (
-    <Root {...rest}>
+    <Root {...rest} count={rest.count ?? length}>
       <Control className={classNames?.control}>
         {Array.from({ length }, (_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: slots are positional.
