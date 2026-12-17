@@ -1,5 +1,5 @@
-export {
-  DownloadTrigger,
-  type DownloadTriggerBaseProps,
-  type DownloadTriggerProps,
-} from "@ark-ui/react";
+export { DownloadTrigger } from "@ark-ui/react/download-trigger";
+export type {
+  DownloadTriggerBaseProps,
+  DownloadTriggerProps,
+} from "@ark-ui/react/download-trigger";

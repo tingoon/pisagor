@@ -41,7 +41,6 @@ export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   defaultProps: {
     closeDelay: 300,
@@ -50,7 +49,7 @@ const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   },
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<HoverCardTriggerProps>(HoverCardPrimitive.Trigger, {

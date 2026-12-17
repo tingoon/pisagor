@@ -10,7 +10,7 @@
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.
-  const root = withProvider(() => rest, { name: "Root", slot: "base" });
+  const root = withProvider(() => rest, { name: "Root", slot: "root" });
 </script>
 
 <FloatingPanelPrimitive.Root {...root.props}>

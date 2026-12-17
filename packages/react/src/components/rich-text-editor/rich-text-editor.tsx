@@ -11,7 +11,7 @@ import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useMemo } from "react";
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { useLocale } from "../provider/context";
 import { Toggle } from "../toggle";
 import { VisuallyHidden } from "../visually-hidden";
@@ -21,7 +21,7 @@ import {
 } from "./rich-text-editor.context";
 
 // #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "RichTextEditor",
   recipe: richTextEditorRecipe,
 });
@@ -75,12 +75,12 @@ type RichTextEditorToolbarProps = ComponentPropsWithRef<"div">;
 type RichTextEditorContentProps = ComponentPropsWithRef<"div">;
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<RichTextEditorRootProps>("div", {
+// #region Anatomy
+const RootBase = withProvider("div", {
+  slot: "root",
   defaultProps: {
     role: "group",
   },
-  name: "Root",
 });
 
 function Root({
@@ -183,13 +183,11 @@ function Root({
   );
 }
 
-const ToolbarBase = withContext<RichTextEditorToolbarProps>("div", {
-  name: "Toolbar",
-});
+const ToolbarBase = withContext("div", "toolbar");
 
 function Toolbar({ children, className, ...rest }: RichTextEditorToolbarProps) {
   const { m } = useLocale();
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { editor } = useRichTextEditorState();
   const activeMarks = useEditorState({
     editor,
@@ -277,9 +275,7 @@ function Toolbar({ children, className, ...rest }: RichTextEditorToolbarProps) {
   );
 }
 
-const ContentBase = withContext<RichTextEditorContentProps>("div", {
-  name: "Content",
-});
+const ContentBase = withContext("div", "content");
 
 function Content({ className, ...rest }: RichTextEditorContentProps) {
   const { editor } = useRichTextEditorState();

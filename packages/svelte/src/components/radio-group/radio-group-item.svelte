@@ -9,7 +9,7 @@
   type Props = RadioGroupItemProps & RadioGroupItemRootContract;
 
   let { children, ...rest }: Props = $props();
-  const item = withProvider(() => rest, { name: "Item", slot: "base" });
+  const item = withProvider(() => rest, { name: "Item", slot: "root" });
 </script>
 
 <RadioGroupPrimitive.Item {...item.props}>

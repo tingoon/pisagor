@@ -2,10 +2,10 @@ import type { TableRootContract } from "@pisagor/contracts";
 import { tableRecipe } from "@pisagor/recipes";
 import type { ComponentPropsWithRef } from "react";
 
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { Context: TableStylesContext, withContext } = createSlotRecipeContext({
+const { Context: TableStylesContext, withContext } = createSlotContext({
   name: "Table",
   recipe: tableRecipe,
 });
@@ -37,7 +37,7 @@ export type TableCellProps = ComponentPropsWithRef<"td">;
 export type TableCaptionProps = ComponentPropsWithRef<"caption">;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function TableRoot({
   size = "md",
   variant = "plain",
@@ -53,7 +53,7 @@ export function TableRoot({
       <div className={slots.wrapper()} data-part="wrapper" data-scope="table">
         <table
           {...rest}
-          className={slots.base({ className })}
+          className={slots.root({ className })}
           data-hoverable={isHoverable}
           data-part="root"
           data-scope="table"
@@ -64,19 +64,13 @@ export function TableRoot({
   );
 }
 
-export const TableHeader = withContext<TableHeaderProps>("thead", {
-  name: "Header",
-});
-export const TableBody = withContext<TableBodyProps>("tbody", { name: "Body" });
-export const TableFooter = withContext<TableFooterProps>("tfoot", {
-  name: "Footer",
-});
-export const TableRow = withContext<TableRowProps>("tr", { name: "Row" });
-export const TableHead = withContext<TableHeadProps>("th", { name: "Head" });
-export const TableCell = withContext<TableCellProps>("td", { name: "Cell" });
-export const TableCaption = withContext<TableCaptionProps>("caption", {
-  name: "Caption",
-});
+export const TableHeader = withContext("thead", "header");
+export const TableBody = withContext("tbody", "body");
+export const TableFooter = withContext("tfoot", "footer");
+export const TableRow = withContext("tr", "row");
+export const TableHead = withContext("th", "head");
+export const TableCell = withContext("td", "cell");
+export const TableCaption = withContext("caption", "caption");
 // #endregion
 
 // #region Display Names

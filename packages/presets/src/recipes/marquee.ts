@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const marqueeRecipe = tv({
   slots: {
-    base: ["group/marquee", "relative", "w-full max-w-full", "isolate"],
+    root: ["group/marquee", "relative", "w-full max-w-full", "isolate"],
     content: [
       "flex",
       "min-w-max",

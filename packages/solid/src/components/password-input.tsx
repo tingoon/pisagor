@@ -80,7 +80,7 @@ export interface PasswordInputProps
 // #region Parts
 const Root = withProvider<PasswordInputRootProps>(PasswordInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Label = withContext<PasswordInputLabelProps>(

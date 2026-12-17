@@ -105,18 +105,17 @@ export interface DropdownMenuProps
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
   defaultProps: { positioning: { placement: "bottom-end" } },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Nested menu root; opens to the side of its `TriggerItem`. */
 const Sub = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
   defaultProps: { positioning: { placement: "right-start" } },
   name: "Sub",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<DropdownMenuTriggerProps>(MenuPrimitive.Trigger, {
@@ -182,12 +181,12 @@ const Shortcut = withContext<DropdownMenuShortcutProps>("span", {
 const Item = withItemProvider<DropdownMenuItemProps>(MenuPrimitive.Item, {
   defaultProps: menuScope,
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const QuickItemBase = withItemProvider<DropdownMenuItemProps>(
   MenuPrimitive.Item,
-  { defaultProps: menuScope, name: "QuickItem", part: "item", slot: "base" },
+  { defaultProps: menuScope, name: "QuickItem", part: "item", slot: "root" },
 );
 
 /** Stacked icon + label item for quick-action grids. */
@@ -205,7 +204,7 @@ function QuickItem(props: DropdownMenuItemProps): JSX.Element {
 
 const CheckboxItemBase = withItemProvider<DropdownMenuCheckboxItemProps>(
   MenuPrimitive.CheckboxItem,
-  { defaultProps: menuScope, name: "CheckboxItem", part: "item", slot: "base" },
+  { defaultProps: menuScope, name: "CheckboxItem", part: "item", slot: "root" },
 );
 
 /** Checkbox item; inset by default to leave room for `ItemIndicator`. */
@@ -217,7 +216,7 @@ function CheckboxItem(props: DropdownMenuCheckboxItemProps): JSX.Element {
 
 const RadioItemBase = withItemProvider<DropdownMenuRadioItemProps>(
   MenuPrimitive.RadioItem,
-  { defaultProps: menuScope, name: "RadioItem", part: "item", slot: "base" },
+  { defaultProps: menuScope, name: "RadioItem", part: "item", slot: "root" },
 );
 
 /** Radio item; inset by default to leave room for `ItemIndicator`. */
@@ -229,7 +228,7 @@ function RadioItem(props: DropdownMenuRadioItemProps): JSX.Element {
 
 const TriggerItem = withItemProvider<DropdownMenuTriggerItemProps>(
   MenuPrimitive.TriggerItem,
-  { defaultProps: menuScope, name: "TriggerItem", slot: "base" },
+  { defaultProps: menuScope, name: "TriggerItem", slot: "root" },
 );
 
 const ItemText = withItemContext<DropdownMenuItemTextProps>(

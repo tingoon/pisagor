@@ -20,7 +20,7 @@ export type SkeletonCircleProps = ComponentPropsWithRef<"div"> &
   SkeletonRootContract;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function SkeletonRoot({
   size = "md",
   recipe = skeletonRecipe,
@@ -32,7 +32,7 @@ export function SkeletonRoot({
   return (
     <div
       {...rest}
-      className={slots.base({ className })}
+      className={slots.root({ className })}
       data-part="root"
       data-scope="skeleton"
     />

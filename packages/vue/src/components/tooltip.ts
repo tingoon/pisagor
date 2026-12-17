@@ -69,7 +69,6 @@ function isTriggerHandle(
 }
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
   defaultProps: {
     closeDelay: 150,
@@ -78,7 +77,7 @@ const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
   },
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const TooltipTrigger = withContext<TooltipTriggerProps>(

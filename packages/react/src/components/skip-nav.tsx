@@ -1,4 +1,5 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
@@ -31,7 +32,7 @@ export interface SkipNavContentProps
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 const SKIP_NAV_ID = "skip-nav-content";
 
 export function SkipNavLink({

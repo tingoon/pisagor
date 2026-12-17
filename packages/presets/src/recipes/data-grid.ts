@@ -9,7 +9,7 @@ export const dataGridRecipe = tv({
   },
   slots: {
     anchor: "hidden",
-    base: ["flex w-full flex-col gap-3"],
+    root: ["flex w-full flex-col gap-3"],
     columnResizer: [
       "absolute inset-e-0 top-0 z-10 h-full w-1 cursor-col-resize touch-none select-none",
       "hover:bg-primary/40 bg-transparent",

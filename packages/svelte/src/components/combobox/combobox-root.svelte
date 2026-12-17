@@ -10,7 +10,7 @@
   type Props = ArkRootProps<CollectionItem> & ComboboxRootContract;
 
   let { children, ...rest }: Props = $props();
-  const root = withProvider(() => rest, { name: "Root", slot: "base" });
+  const root = withProvider(() => rest, { name: "Root", slot: "root" });
 </script>
 
 <ComboboxPrimitive.Root {...root.props}>

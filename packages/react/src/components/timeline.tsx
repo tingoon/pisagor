@@ -1,22 +1,21 @@
 import type {
   TimelineContract,
   TimelineItemContract,
-  TimelineItemRootContract,
   TimelinePresetItem as BaseTimelinePresetItem,
   TimelineRootContract,
 } from "@pisagor/contracts";
 import { timelineItemRecipe, timelineRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Timeline",
   recipe: timelineItemRecipe,
 });
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function TimelineRoot({
   orientation = "vertical",
   recipe = timelineRecipe,
@@ -34,35 +33,25 @@ export function TimelineRoot({
   );
 }
 
-export const TimelineItem = withProvider<
-  ComponentProps<"li"> & TimelineItemRootContract
->("li", {
+export const TimelineItem = withProvider("li", {
+  slot: "root",
   name: "Item",
-  slot: "base",
 });
 
-export const TimelineIndicator = withContext<ComponentProps<"div">>("div", {
-  name: "Indicator",
-});
+export const TimelineIndicator = withContext("div", "indicator");
 
-export const TimelineSeparator = withContext<ComponentProps<"div">>("div", {
+export const TimelineSeparator = withContext("div", {
+  slot: "separator",
   defaultProps: {
     "aria-hidden": "true",
   },
-  name: "Separator",
 });
 
-export const TimelineContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+export const TimelineContent = withContext("div", "content");
 
-export const TimelineTitle = withContext<ComponentProps<"div">>("div", {
-  name: "Title",
-});
+export const TimelineTitle = withContext("div", "title");
 
-export const TimelineDescription = withContext<ComponentProps<"div">>("div", {
-  name: "Description",
-});
+export const TimelineDescription = withContext("div", "description");
 // #endregion
 
 // #region Types

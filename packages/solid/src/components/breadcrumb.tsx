@@ -75,7 +75,7 @@ const BreadcrumbRootBase = withBreadcrumbProvider<BreadcrumbRootProps>(
   ark.nav,
   {
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 
@@ -99,7 +99,7 @@ const BreadcrumbList = withBreadcrumbContext<BreadcrumbListProps>(ark.ol, {
 
 const BreadcrumbItem = withBreadcrumbItemProvider<BreadcrumbItemRootProps>(
   ark.li,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "root" },
 );
 
 const BreadcrumbLink = withBreadcrumbItemContext<BreadcrumbLinkProps>(ark.a, {
@@ -153,7 +153,7 @@ export function BreadcrumbShorthand(props: BreadcrumbProps): JSX.Element {
     "separator" in local ? local.separator : <CaretRightIcon />;
 
   return (
-    <BreadcrumbRoot {...rest} class={cn(local.classNames?.base, local.class)}>
+    <BreadcrumbRoot {...rest} class={cn(local.classNames?.root, local.class)}>
       <Show when={local.items}>
         {(items) => (
           <BreadcrumbList class={local.classNames?.list}>

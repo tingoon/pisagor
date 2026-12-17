@@ -1,33 +1,28 @@
-import { Portal, Tour as TourPrimitive, ark, useTour } from "@ark-ui/react";
+import { Portal } from "@ark-ui/react/portal";
+import { Tour as ArkTour, useTour } from "@ark-ui/react/tour";
+import { ark } from "@ark-ui/react/factory";
 import type {
-  TourActionTriggerProps,
-  TourArrowProps,
-  TourArrowTipProps,
-  TourBackdropProps,
-  TourCloseTriggerProps,
-  TourContentProps,
-  TourControlProps,
-  TourDescriptionProps,
-  TourPositionerProps,
-  TourProgressTextProps,
   TourRootProps as TourRootPrimitiveProps,
-  TourSpotlightProps,
   TourStepDetails,
-  TourTitleProps,
   UseTourProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tour";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import type { TourRootContract } from "@pisagor/contracts";
 import type { TourRecipeSlot } from "@pisagor/recipes";
 import { tourRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type {
+  ComponentPropsWithRef,
+  CSSProperties,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { useEffect } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Tour",
   recipe: tourRecipe,
 });
@@ -68,87 +63,48 @@ export interface TourProps
 }
 // #endregion
 
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const Root = withProvider<TourRootProps>(TourPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkTour.Root, "root");
 
-const Backdrop = withContext<TourBackdropProps>(TourPrimitive.Backdrop, {
-  name: "Backdrop",
-});
+const Backdrop = withContext(ArkTour.Backdrop, "backdrop");
 
-const Spotlight = withContext<TourSpotlightProps>(TourPrimitive.Spotlight, {
-  name: "Spotlight",
-});
+const Spotlight = withContext(ArkTour.Spotlight, "spotlight");
 
-const Positioner = withContext<TourPositionerProps>(TourPrimitive.Positioner, {
-  name: "Positioner",
-});
+const Positioner = withContext(ArkTour.Positioner, "positioner");
 
-const Content = withContext<TourContentProps>(TourPrimitive.Content, {
-  name: "Content",
-});
+const Content = withContext(ArkTour.Content, "content");
 
-const ArrowTip = withContext<TourArrowTipProps>(TourPrimitive.ArrowTip, {
-  name: "ArrowTip",
-});
+const ArrowTip = withContext(ArkTour.ArrowTip, "arrowTip");
 
-const Arrow = withContext<TourArrowProps>(TourPrimitive.Arrow, {
-  defaultProps: {
-    children: <ArrowTip />,
-    style: {
-      "--arrow-background": "var(--background)",
-      "--arrow-size": "calc(1.5 * var(--spacing))",
-    },
-  },
-  name: "Arrow",
-});
+const Arrow = withContext(ArkTour.Arrow, "arrow");
 
-const Header = withContext<TourHeaderProps>("div", { name: "Header" });
+const Header = withContext("div", "header");
 
-const Title = withContext<TourTitleProps>(TourPrimitive.Title, {
-  name: "Title",
-});
+const Title = withContext(ArkTour.Title, "title");
 
-const Description = withContext<TourDescriptionProps>(
-  TourPrimitive.Description,
-  { name: "Description" },
-);
+const Description = withContext(ArkTour.Description, "description");
 
-const ProgressText = withContext<TourProgressTextProps>(
-  TourPrimitive.ProgressText,
-  { name: "ProgressText" },
-);
+const ProgressText = withContext(ArkTour.ProgressText, "progressText");
 
-const Body = withContext<TourBodyProps>("div", { name: "Body" });
+const Body = withContext("div", "body");
 
-const Control = withContext<TourControlProps>(TourPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkTour.Control, "control");
 
-const ActionTrigger = withContext<TourActionTriggerProps>(
-  TourPrimitive.ActionTrigger,
-  { name: "ActionTrigger" },
-);
+const ActionTrigger = withContext(ArkTour.ActionTrigger, "actionTrigger");
 
-const CloseTrigger = withContext<TourCloseTriggerProps>(
-  TourPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
+const CloseTrigger = withContext(ArkTour.CloseTrigger, "closeTrigger");
 
 /** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<TourCloseTriggerProps>(
-  TourPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
-);
+const InlineCloseTrigger = withContext(ArkTour.CloseTrigger, {
+  slot: "close",
+  name: "CloseTrigger",
+});
 // #endregion
 
 // #region Shorthand
 function CloseLabel() {
   const { m } = useLocale();
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return <span className={slots.closeLabel()}>{m("tour.close")}</span>;
 }
@@ -196,9 +152,10 @@ export function TourShorthand({
       unmountOnExit={unmountOnExit}
     >
       {trigger !== undefined && (
-        <ark.button asChild onClick={() => tour.start()}>
-          {trigger}
-        </ark.button>
+        <ark.button
+          onClick={() => tour.start()}
+          render={trigger as ReactElement}
+        />
       )}
 
       {children}
@@ -210,7 +167,15 @@ export function TourShorthand({
         <Positioner className={classNames?.positioner}>
           <Content className={classNames?.content}>
             {showArrow && (
-              <Arrow className={classNames?.arrow}>
+              <Arrow
+                className={classNames?.arrow}
+                style={
+                  {
+                    "--arrow-background": "var(--background)",
+                    "--arrow-size": "calc(1.5 * var(--spacing))",
+                  } as CSSProperties
+                }
+              >
                 <ArrowTip className={classNames?.arrowTip} />
               </Arrow>
             )}
@@ -221,48 +186,51 @@ export function TourShorthand({
               <Description className={classNames?.description} />
             </Header>
 
-            <TourPrimitive.Actions>
+            <ArkTour.Actions>
               {(actions) =>
                 actions.length > 0 && (
                   <Control className={classNames?.control}>
                     {actions.map((action) => (
                       <ActionTrigger
                         action={action}
-                        asChild
                         className={classNames?.actionTrigger}
                         key={action.label}
-                      >
-                        <Button
-                          size="sm"
-                          variant={
-                            action.action === "dismiss" ||
-                            action.action === "prev"
-                              ? "outline"
-                              : "default"
-                          }
-                        >
-                          {action.action === "prev" && <CaretLeftIcon />}
-                          {action.label}
-                          {action.action === "next" && <CaretRightIcon />}
-                        </Button>
-                      </ActionTrigger>
+                        render={
+                          <Button
+                            size="sm"
+                            variant={
+                              action.action === "dismiss" ||
+                              action.action === "prev"
+                                ? "outline"
+                                : "default"
+                            }
+                          >
+                            {action.action === "prev" && <CaretLeftIcon />}
+                            {action.label}
+                            {action.action === "next" && <CaretRightIcon />}
+                          </Button>
+                        }
+                      />
                     ))}
                   </Control>
                 )
               }
-            </TourPrimitive.Actions>
+            </ArkTour.Actions>
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.close}>
-                <Button
-                  className={classNames?.closeButton}
-                  size="icon-md"
-                  variant="ghost"
-                >
-                  <XIcon />
-                  <CloseLabel />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.close}
+                render={
+                  <Button
+                    className={classNames?.closeButton}
+                    size="icon-md"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                    <CloseLabel />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>
@@ -272,7 +240,7 @@ export function TourShorthand({
 }
 // #endregion
 
-export { useTour, useTourContext } from "@ark-ui/react";
+export { useTour, useTourContext } from "@ark-ui/react/tour";
 
 export type {
   TourActionTriggerProps,
@@ -289,11 +257,11 @@ export type {
   TourTitleProps,
   UseTourProps,
   UseTourReturn,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tour";
 
 export const Tour = Object.assign(TourShorthand, {
   ActionTrigger,
-  Actions: TourPrimitive.Actions,
+  Actions: ArkTour.Actions,
   Arrow,
   ArrowTip,
   Backdrop,

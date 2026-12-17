@@ -15,7 +15,7 @@
 
   let { children, ...rest }: Props = $props();
 
-  const root = withItemProvider(() => rest, { name: "Item", slot: "base" });
+  const root = withItemProvider(() => rest, { name: "Item", slot: "root" });
 </script>
 
 <AccordionPrimitive.Item {...root.props}>

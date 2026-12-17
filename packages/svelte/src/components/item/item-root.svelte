@@ -38,7 +38,7 @@
 <Ark
   as="div"
   {...rest}
-  class={slots.base({ class: cn(className), variant })}
+  class={slots.root({ class: cn(className), variant })}
   data-part="root"
   data-scope="item"
   data-variant={variant}

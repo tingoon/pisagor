@@ -182,7 +182,7 @@ export function createSlotRecipeContext<
 
   function slotOf(options: WithSlotRecipeOptions<Slot>): Slot {
     return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
+      (options.name === "Root" ? "root" : toCamelCase(options.name))) as Slot;
   }
 
   function partOf(options: WithSlotRecipeOptions<Slot>) {
@@ -244,7 +244,7 @@ export function createSlotRecipeContext<
    * shared root contract as `P` — variants / `recipe` are not inferred from the
    * recipe (same call shape as React / Solid):
    *
-   * `withProvider<AlertRootContract>("div", { name: "Root", slot: "base" })`
+   * `withProvider<AlertRootContract>("div", { name: "Root", slot: "root" })`
    */
   function withProvider<P extends object = Record<never, never>>(
     component: SlotHost,

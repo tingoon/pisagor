@@ -114,7 +114,7 @@ const TOAST_ICONS = {
 const ToastItemRoot: Component<ToastItemRootProps> =
   withProvider<ToastItemRootContract>(ToastPrimitive.Root, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 
 function ToastItemContent(

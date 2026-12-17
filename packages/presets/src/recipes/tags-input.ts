@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const tagsInputRecipe = tv({
   slots: {
-    base: ["group/tags-input", "flex w-full flex-col gap-2"],
+    root: ["group/tags-input", "flex w-full flex-col gap-2"],
     clearTrigger: [
       "text-muted-foreground hover:text-foreground ms-auto shrink-0 self-center",
       "duration-fast transition ease-out",
@@ -25,7 +25,7 @@ export const tagsInputRecipe = tv({
 
 export const tagsInputItemRecipe = tv({
   slots: {
-    base: [
+    root: [
       "h-6 max-w-full in-data-[size=lg]:h-7 in-data-[size=sm]:h-5",
       "ps-1.5 pe-0.5 in-data-[size=lg]:ps-2 in-data-[size=sm]:ps-1",
       "inline-flex shrink-0 items-center gap-1",

@@ -4,7 +4,7 @@ export const dropdownMenuRecipe = tv({
   slots: {
     arrow: [],
     arrowTip: ["border-s border-t"],
-    base: [],
+    root: [],
     content: [
       "z-[calc(var(--z-index-popover)+var(--nested-layer-count,0))]",
       "max-h-(--available-height) not-[class*='w-']:min-w-32",
@@ -53,7 +53,7 @@ export const dropdownMenuItemRecipe = tv({
     variant: "default",
   },
   slots: {
-    base: [
+    root: [
       "group/dropdown-menu-item",
       "relative",
       "w-full",
@@ -73,16 +73,16 @@ export const dropdownMenuItemRecipe = tv({
   },
   variants: {
     inset: {
-      true: { base: "ps-8" },
+      true: { root: "ps-8" },
     },
     variant: {
       default: {
-        base: [
+        root: [
           "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
         ],
       },
       destructive: {
-        base: [
+        root: [
           "text-destructive",
           "data-highlighted:bg-destructive/10",
           "**:[svg]:text-destructive!",

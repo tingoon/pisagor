@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const treeViewRecipe = tv({
   slots: {
-    base: [
+    root: [
       "[--indentation:--spacing(4)] [--item-gap:--spacing(2)]",
       "[--padding-block:--spacing(1.5)] [--padding-inline:--spacing(3)]",
       "[--icon-size:--spacing(4)]",
@@ -29,6 +29,7 @@ export const treeViewRecipe = tv({
       "[&_svg]:size-4 [&_svg]:shrink-0",
       "motion-reduce:transition-none!",
     ],
+    cell: [],
     label: ["text-foreground text-sm font-medium select-none"],
     tree: [
       "flex flex-col text-sm",
@@ -39,7 +40,7 @@ export const treeViewRecipe = tv({
 
 export const treeViewBranchRecipe = tv({
   slots: {
-    base: "relative",
+    root: "relative",
     content: [
       "relative overflow-hidden",
       "data-[state=open]:animate-[expand_var(--duration-fast)_ease-out]",
@@ -71,9 +72,9 @@ export const treeViewBranchRecipe = tv({
 
 export const treeViewItemRecipe = tv({
   slots: {
-    base: [],
+    root: [],
     checkbox: "[&_svg]:size-3!",
-    icon: "in-[[data-scope=tree-view][data-part=item]:has([data-scope=tree-view][data-part=node-checkbox])]:hidden",
+    icon: "in-[[data-scope=tree-view][data-part=node]:has([data-scope=tree-view][data-part=node-checkbox])]:hidden",
     renameInput: [
       "h-full min-w-0",
       "flex-1",

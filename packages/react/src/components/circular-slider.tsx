@@ -1,7 +1,7 @@
 import {
-  AngleSlider as AngleSliderPrimitive,
+  AngleSlider as ArkAngleSlider,
   useAngleSliderContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/angle-slider";
 import type {
   AngleSliderControlProps,
   AngleSliderHiddenInputProps,
@@ -11,7 +11,7 @@ import type {
   AngleSliderRootProps,
   AngleSliderThumbProps,
   AngleSliderValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/angle-slider";
 import type {
   CircularSliderContract,
   CircularSliderRootContract,
@@ -19,10 +19,10 @@ import type {
 import { circularSliderRecipe } from "@pisagor/recipes";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { createContext, use, useMemo } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "CircularSlider",
   recipe: circularSliderRecipe,
 });
@@ -122,11 +122,8 @@ export type CircularSliderThumbProps = AngleSliderThumbProps;
 export type CircularSliderValueTextProps = AngleSliderValueTextProps;
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<CircularSliderRootBaseProps>(
-  AngleSliderPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+// #region Anatomy
+const RootBase = withProvider(ArkAngleSlider.Root, "root");
 
 /** Root; provides ring geometry and passes the numeric angle to `onValueChange`. */
 function Root({
@@ -167,27 +164,18 @@ function Root({
   );
 }
 
-const Label = withContext<CircularSliderLabelProps>(
-  AngleSliderPrimitive.Label,
-  { name: "Label" },
-);
+const Label = withContext(ArkAngleSlider.Label, "label");
 
-const Control = withContext<CircularSliderControlProps>(
-  AngleSliderPrimitive.Control,
-  { name: "Control" },
-);
+const Control = withContext(ArkAngleSlider.Control, "control");
 
-const MarkerGroup = withContext<CircularSliderMarkerGroupProps>(
-  AngleSliderPrimitive.MarkerGroup,
-  { name: "MarkerGroup" },
-);
+const MarkerGroup = withContext(ArkAngleSlider.MarkerGroup, "markerGroup");
 
-const HiddenInput = AngleSliderPrimitive.HiddenInput;
+const HiddenInput = ArkAngleSlider.HiddenInput;
 
-const ValueTextBase = withContext<CircularSliderValueTextProps>(
-  AngleSliderPrimitive.ValueText,
-  { name: "ValueText", slot: "value" },
-);
+const ValueTextBase = withContext(ArkAngleSlider.ValueText, {
+  slot: "value",
+  name: "ValueText",
+});
 
 /** Value text; renders the numeric angle when no children are given. */
 function ValueText({ children, ...props }: CircularSliderValueTextProps) {
@@ -199,7 +187,7 @@ function ValueText({ children, ...props }: CircularSliderValueTextProps) {
 /** SVG progress ring (track + range) sized from the root geometry. */
 function Ring({ className, ...props }: CircularSliderRingProps) {
   const api = useAngleSliderContext();
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { size, thickness, ringRadius, ringCircumference } =
     useCircularSliderGeometry();
 
@@ -239,12 +227,12 @@ function Ring({ className, ...props }: CircularSliderRingProps) {
 
 /** Thumb positioned on the ring; renders its handle by default. */
 function Thumb({ children, className, ...props }: CircularSliderThumbProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { thumbSize, ringRadius } = useCircularSliderGeometry();
   const halfThumb = thumbSize / 2;
 
   return (
-    <AngleSliderPrimitive.Thumb
+    <ArkAngleSlider.Thumb
       {...props}
       className={slots.thumb({ className })}
       style={{ "--size": `${thumbSize}px`, ...props.style }}
@@ -258,13 +246,13 @@ function Thumb({ children, className, ...props }: CircularSliderThumbProps) {
           }}
         />
       )}
-    </AngleSliderPrimitive.Thumb>
+    </ArkAngleSlider.Thumb>
   );
 }
 
 /** Marker sized and offset from the ring geometry. */
 function Marker({ className, style, ...props }: CircularSliderMarkerProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { size, thickness, ringRadius } = useCircularSliderGeometry();
 
   const markerHeight = Math.max(8, Math.min(thickness * 1.1, 16));
@@ -273,7 +261,7 @@ function Marker({ className, style, ...props }: CircularSliderMarkerProps) {
     size / 2 - ringRadius - markerHeight / 2 + (thickness + 4);
 
   return (
-    <AngleSliderPrimitive.Marker
+    <ArkAngleSlider.Marker
       {...props}
       className={slots.marker({ className })}
       style={{
@@ -362,7 +350,7 @@ CircularSliderShorthand.displayName = "CircularSlider";
 // #endregion
 
 export const CircularSlider = Object.assign(CircularSliderShorthand, {
-  Context: AngleSliderPrimitive.Context,
+  Context: ArkAngleSlider.Context,
   Control,
   HiddenInput,
   Label,

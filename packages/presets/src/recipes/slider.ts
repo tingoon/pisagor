@@ -6,7 +6,7 @@ export const sliderRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       "flex flex-col gap-3",
       "data-[orientation=horizontal]:w-full",
       "data-[orientation=vertical]:h-full",

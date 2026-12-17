@@ -1,21 +1,17 @@
-import { NumberInput as NumberInputPrimitive } from "@ark-ui/react";
+import { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input";
 import type {
-  NumberInputControlProps as NumberInputControlPrimitiveProps,
   NumberInputDecrementTriggerProps as NumberInputDecrementTriggerPrimitiveProps,
   NumberInputIncrementTriggerProps as NumberInputIncrementTriggerPrimitiveProps,
   NumberInputInputProps as NumberInputInputPrimitiveProps,
-  NumberInputLabelProps,
   NumberInputRootProps as NumberInputRootPrimitiveProps,
-  NumberInputScrubberProps,
-  NumberInputValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/number-input";
 import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import type {
   NumberInputContract,
   NumberInputRootContract,
 } from "@pisagor/contracts";
 import { numberInputRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import type { ReactNode } from "react";
 import { Button } from "./button";
 import { Field } from "./field";
@@ -23,7 +19,7 @@ import { Input as TextInput, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "NumberInput",
   recipe: numberInputRecipe,
 });
@@ -72,11 +68,8 @@ export type NumberInputIncrementTriggerProps =
 export type NumberInputInputProps = NumberInputInputPrimitiveProps;
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<NumberInputRootBaseProps>(
-  NumberInputPrimitive.Root,
-  { name: "Root" },
-);
+// #region Anatomy
+const RootBase = withProvider(ArkNumberInput.Root, "root");
 
 /** Root; `onValueChange` receives the numeric value. */
 function Root({ onValueChange, ...rest }: NumberInputRootProps) {
@@ -92,32 +85,19 @@ function Root({ onValueChange, ...rest }: NumberInputRootProps) {
   );
 }
 
-const Label = withContext<NumberInputLabelProps>(NumberInputPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkNumberInput.Label, "label");
 
-const Scrubber = withContext<NumberInputScrubberProps>(
-  NumberInputPrimitive.Scrubber,
-  { name: "Scrubber" },
-);
+const Scrubber = withContext(ArkNumberInput.Scrubber, "scrubber");
 
-const Control = withContext<NumberInputControlPrimitiveProps>(
-  NumberInputPrimitive.Control,
-  { name: "Control" },
-);
+const Control = withContext(ArkNumberInput.Control, "control");
 
-const Input = withContext<NumberInputInputProps>(NumberInputPrimitive.Input, {
-  name: "Input",
-});
+const Input = withContext(ArkNumberInput.Input, "input");
 
-const ValueText = withContext<NumberInputValueTextProps>(
-  NumberInputPrimitive.ValueText,
-  { name: "ValueText" },
-);
+const ValueText = withContext(ArkNumberInput.ValueText, "valueText");
 
-const DecrementTriggerBase = withContext<NumberInputDecrementTriggerProps>(
-  NumberInputPrimitive.DecrementTrigger,
-  { name: "DecrementTrigger" },
+const DecrementTriggerBase = withContext(
+  ArkNumberInput.DecrementTrigger,
+  "decrementTrigger",
 );
 
 /** Decrement trigger with a localized default `aria-label`. */
@@ -129,9 +109,9 @@ function DecrementTrigger(props: NumberInputDecrementTriggerProps) {
   );
 }
 
-const IncrementTriggerBase = withContext<NumberInputIncrementTriggerProps>(
-  NumberInputPrimitive.IncrementTrigger,
-  { name: "IncrementTrigger" },
+const IncrementTriggerBase = withContext(
+  ArkNumberInput.IncrementTrigger,
+  "incrementTrigger",
 );
 
 /** Increment trigger with a localized default `aria-label`. */
@@ -145,10 +125,10 @@ function IncrementTrigger(props: NumberInputIncrementTriggerProps) {
 
 /** Clears the value; renders nothing while empty. Not an Ark part. */
 function ClearTrigger({ className }: { className?: string }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
-    <NumberInputPrimitive.Context>
+    <ArkNumberInput.Context>
       {(api) => {
         const hasValue =
           api.value !== undefined &&
@@ -166,7 +146,7 @@ function ClearTrigger({ className }: { className?: string }) {
           />
         );
       }}
-    </NumberInputPrimitive.Context>
+    </ArkNumberInput.Context>
   );
 }
 // #endregion
@@ -184,11 +164,10 @@ export function NumberInputShorthand({
   return (
     <Root {...rest}>
       {label !== undefined && (
-        <Scrubber asChild className={classNames?.scrubber}>
-          <Label asChild>
-            <Field.Label>{label}</Field.Label>
-          </Label>
-        </Scrubber>
+        <Scrubber
+          className={classNames?.scrubber}
+          render={<Label render={<Field.Label>{label}</Field.Label>} />}
+        />
       )}
 
       <Control
@@ -196,25 +175,32 @@ export function NumberInputShorthand({
         data-clearable={clearable || undefined}
       >
         {showTriggers && (
-          <DecrementTrigger asChild className={classNames?.decrementTrigger}>
-            <Button variant="ghost">
-              <MinusIcon aria-hidden />
-            </Button>
-          </DecrementTrigger>
+          <DecrementTrigger
+            className={classNames?.decrementTrigger}
+            render={
+              <Button variant="ghost">
+                <MinusIcon aria-hidden />
+              </Button>
+            }
+          />
         )}
 
-        <Input asChild className={classNames?.input}>
-          <TextInput {...inputProps} placeholder={placeholder} />
-        </Input>
+        <Input
+          className={classNames?.input}
+          render={<TextInput {...inputProps} placeholder={placeholder} />}
+        />
 
         {clearable && <ClearTrigger className={classNames?.clearTrigger} />}
 
         {showTriggers && (
-          <IncrementTrigger asChild className={classNames?.incrementTrigger}>
-            <Button variant="ghost">
-              <PlusIcon aria-hidden />
-            </Button>
-          </IncrementTrigger>
+          <IncrementTrigger
+            className={classNames?.incrementTrigger}
+            render={
+              <Button variant="ghost">
+                <PlusIcon aria-hidden />
+              </Button>
+            }
+          />
         )}
       </Control>
     </Root>
@@ -226,7 +212,7 @@ export type {
   NumberInputLabelProps,
   NumberInputScrubberProps,
   NumberInputValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/number-input";
 
 export const NumberInput = Object.assign(NumberInputShorthand, {
   ClearTrigger,

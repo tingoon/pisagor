@@ -10,7 +10,7 @@
   const root = withProvider(() => rest, {
     defaultProps: { positioning: { placement: "bottom-end" } },
     name: "Root",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

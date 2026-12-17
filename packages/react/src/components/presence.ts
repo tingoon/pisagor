@@ -1,5 +1,2 @@
-export {
-  Presence,
-  type PresenceBaseProps,
-  type PresenceProps,
-} from "@ark-ui/react";
+export { Presence } from "@ark-ui/react/presence";
+export type { PresenceBaseProps, PresenceProps } from "@ark-ui/react/presence";

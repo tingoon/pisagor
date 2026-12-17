@@ -8,7 +8,7 @@ export const fieldRecipe = tv({
     reverse: false,
   },
   slots: {
-    base: [
+    root: [
       "group/field",
       "w-full",
       "flex gap-2",
@@ -73,14 +73,14 @@ export const fieldRecipe = tv({
   variants: {
     orientation: {
       horizontal: {
-        base: [
+        root: [
           "flex-row items-center",
           "*:data-[scope=field]:data-[part=label]:flex-auto",
           "has-[>[data-scope=field][data-part=content]]:items-start has-[>[data-scope=field][data-part=content]]:[&>[role=checkbox],&>[role=radio]]:mt-px",
         ],
       },
       responsive: {
-        base: [
+        root: [
           "flex-col *:w-full [&>.sr-only]:w-auto",
           "@md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto",
           "@md/field-group:*:data-[scope=field]:data-[part=label]:flex-auto",
@@ -89,12 +89,12 @@ export const fieldRecipe = tv({
         ],
       },
       vertical: {
-        base: ["flex-col *:w-full [&>.sr-only]:w-auto"],
+        root: ["flex-col *:w-full [&>.sr-only]:w-auto"],
       },
     },
     reverse: {
       true: {
-        base: [
+        root: [
           "data-[orientation=horizontal]:flex-row-reverse",
           "data-[orientation=vertical]:flex-col-reverse",
           "data-[orientation=responsive]:flex-col-reverse",

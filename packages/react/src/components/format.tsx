@@ -1,21 +1,21 @@
-import { Format as FormatPrimitive } from "@ark-ui/react";
+import { Format as ArkFormat } from "@ark-ui/react/format";
 import type {
   FormatByteProps,
   FormatNumberProps,
   FormatRelativeTimeProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/format";
 
-// #region Parts
+// #region Anatomy
 export function FormatByte({ ...rest }: FormatByteProps) {
-  return <FormatPrimitive.Byte {...rest} />;
+  return <ArkFormat.Byte {...rest} />;
 }
 
 export function FormatNumber({ ...rest }: FormatNumberProps) {
-  return <FormatPrimitive.Number {...rest} />;
+  return <ArkFormat.Number {...rest} />;
 }
 
 export function FormatRelativeTime({ ...rest }: FormatRelativeTimeProps) {
-  return <FormatPrimitive.RelativeTime {...rest} />;
+  return <ArkFormat.RelativeTime {...rest} />;
 }
 // #endregion
 
@@ -30,7 +30,7 @@ export type {
   FormatByteProps,
   FormatNumberProps,
   FormatRelativeTimeProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/format";
 
 export const Format = {
   Byte: FormatByte,

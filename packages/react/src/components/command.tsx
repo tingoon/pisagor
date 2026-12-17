@@ -1,9 +1,8 @@
-import {
-  type CollectionItem,
-  Portal,
-  useFilter,
-  useListCollection,
-} from "@ark-ui/react";
+import type { ReactElement } from "react";
+import { useListCollection } from "@ark-ui/react/collection";
+import type { CollectionItem } from "@ark-ui/react/collection";
+import { Portal } from "@ark-ui/react/portal";
+import { useFilter } from "@ark-ui/react/locale";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import type {
   CommandContract,
@@ -18,7 +17,7 @@ import {
   Fragment,
   type ReactNode,
 } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import type {
   ComboboxContentProps,
   ComboboxControlProps,
@@ -35,7 +34,7 @@ import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Command",
   recipe: commandRecipe,
 });
@@ -102,8 +101,9 @@ export interface CommandDialogProps
 }
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<CommandRootProps>(Combobox.Root, {
+// #region Anatomy
+const RootBase = withProvider(Combobox.Root, {
+  slot: "root",
   defaultProps: {
     closeOnSelect: false,
     disableLayer: true,
@@ -113,8 +113,6 @@ const RootBase = withProvider<CommandRootProps>(Combobox.Root, {
     selectionBehavior: "clear",
     showIndicator: false,
   },
-  name: "Root",
-  slot: "base",
 });
 
 /** Always-open combobox tuned for command palettes. */
@@ -122,31 +120,21 @@ const Root = RootBase as <T extends CollectionItem = CollectionItem>(
   props: CommandRootProps<T>,
 ) => ReturnType<FunctionComponent>;
 
-const Control = withContext<CommandControlProps>(Combobox.Control, {
-  name: "Control",
-});
+const Control = withContext(Combobox.Control, "control");
 
 const Input = Combobox.Input;
 
-const Content = withContext<CommandContentProps>(Combobox.Content, {
-  name: "Content",
-});
+const Content = withContext(Combobox.Content, "content");
 
-const List = withContext<CommandListProps>(Combobox.List, { name: "List" });
+const List = withContext(Combobox.List, "list");
 
-const Empty = withContext<CommandEmptyProps>(Combobox.Empty, {
-  name: "Empty",
-});
+const Empty = withContext(Combobox.Empty, "empty");
 
-const Separator_ = withContext<CommandSeparatorProps>(Separator, {
-  name: "Separator",
-});
+const Separator_ = withContext(Separator, "separator");
 
-const Shortcut = withContext<CommandShortcutProps>("span", {
-  name: "Shortcut",
-});
+const Shortcut = withContext("span", "shortcut");
 
-const Footer = withContext<CommandFooterProps>("div", { name: "Footer" });
+const Footer = withContext("div", "footer");
 // #endregion
 
 // #region Shorthand
@@ -232,7 +220,7 @@ function SearchInput({
   classNames,
   placeholder,
 }: Pick<CommandProps, "classNames" | "placeholder">) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Control className={classNames?.control}>
@@ -243,18 +231,16 @@ function SearchInput({
             className={slots.inputIcon({ className: classNames?.inputIcon })}
           />
         </InputGroup.Addon>
-        <Combobox.Input asChild>
-          <InputGroup.Input autoFocus placeholder={placeholder} />
-        </Combobox.Input>
+        <Combobox.Input
+          render={<InputGroup.Input autoFocus placeholder={placeholder} />}
+        />
       </InputGroup>
     </Control>
   );
 }
 
 /** Height-capped list region used by the shorthand. */
-const ListArea = withContext<ComponentPropsWithRef<"div">>("div", {
-  name: "ListWrapper",
-});
+const ListArea = withContext("div", "listWrapper");
 
 /** Command palette in a dialog. */
 export function CommandDialog({
@@ -271,7 +257,7 @@ export function CommandDialog({
   return (
     <Dialog.Root size="lg" {...rest}>
       {trigger !== undefined && (
-        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+        <Dialog.Trigger render={trigger as ReactElement} />
       )}
 
       <Portal>

@@ -32,7 +32,7 @@
 <div class={slots.wrapper()} data-part="wrapper" data-scope="table">
   <table
     {...rest}
-    class={slots.base({ class: cn(className) })}
+    class={slots.root({ class: cn(className) })}
     data-hoverable={isHoverable}
     data-part="root"
     data-scope="table"

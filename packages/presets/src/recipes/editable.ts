@@ -45,7 +45,7 @@ export const editableRecipe = tv({
   },
   slots: {
     area: "w-full",
-    base: [
+    root: [
       "group/editable",
       "relative",
       "w-full",

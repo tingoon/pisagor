@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const collapsibleRecipe = tv({
   slots: {
-    base: "group/collapsible",
+    root: "group/collapsible",
     body: [],
     content: [
       "h-(--collapsed-height)",

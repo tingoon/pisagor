@@ -9,7 +9,7 @@
   const part = withItemProvider(() => rest, {
     defaultProps: { "data-scope": "menu" },
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

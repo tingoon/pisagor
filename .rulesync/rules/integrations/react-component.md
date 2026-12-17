@@ -41,23 +41,34 @@ src/components/<name>/
 
 Package source stays **story-free**. Stories live in `apps/react` (e.g. `apps/react/src/components/<name>.stories.tsx`).
 
-### Slot recipe context (`createSlotRecipeContext`)
+### Slot recipe context (`createSlotContext`)
 
-Internal helper at `src/internal/create-slot-recipe-context.tsx` (not public `utils`). Import relatively by depth (`../internal/create-slot-recipe-context` / `../../internal/…`).
+Internal helper at `src/internal/create-slot-context.tsx` (not public `utils`). Import relatively by depth (`../internal/create-slot-context` / `../../internal/…`).
 
 ```ts
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
+
 const {
   Context: FooStylesContext,
-  useStyles,
+  useSlots,
+  useVariants,
   withContext,
   withProvider,
-} = createSlotRecipeContext({ name: "Foo", recipe: fooRecipe });
+} = createSlotContext({ name: "Foo", recipe: fooRecipe });
+
+// #region Anatomy
+const Root = withProvider(ArkCheckbox.Root, "root");
+const Control = withContext(ArkCheckbox.Control, "control");
+const Label = withContext(ArkCheckbox.Label, "label");
+// #endregion
 ```
 
-- Factory options: `{ name, recipe }` — PascalCase `name` (kebab-cased for `data-scope`). Part options: `{ name, slot?, part?, defaultProps? }` — only `name` is required. When omitted, `slot` = camelCase of `name` (`ClearTrigger` → `clearTrigger`; `Root` → `base`) and `part` (`data-part`) = kebab-case of `name` (`clear-trigger`; `Root` → `root`). Pass `slot` / `part` only when they differ from those defaults (e.g. `Header` → `slot: "panelHeader", part: "panel-header"`; `Indicator` → `part: "item-indicator"`).
-- Keep `useStyles` unaliased when the module has a single recipe context. Alias only when two or more `useStyles` hooks share a file (e.g. `useStyles: useTagsInput` + `useStyles: useTagsInputItem`). Public re-exports can use `export { useStyles as useFoo }`.
-- `withProvider` / `withContext` wrap a host element or Ark part. Prefer a **native** tag string (`"div"`) for layout/presentational hosts; use `ark.*` only when `asChild` polymorphism is required; use Ark machine primitives for headless parts.
-- `withProvider` / `withContext` take the **full props type** as `P` (optional, defaults to `{}`) — nothing is inferred from the host argument: `withProvider<FooRootProps>("div", { name: "Root", slot: "base" })`, `withContext<FooTitleProps>("div", { name: "Title" })`. Define public part props with `type FooRootProps = ComponentProps<"div"> & FooRootContract` (React 19: `ComponentProps<"tag">` includes `ref`). Prefer named `*Props` over inline intersections. Same call shape as Vue / Solid.
+- Factory options: `{ name, recipe }` — PascalCase `name` (kebab-cased for `data-scope`).
+- Part arg: typed slot string (`"label"`) or `{ slot, defaultProps?, name?, part?, dataScope? }`. Prefer the string form when only the slot is needed. `name` / `part` override DevTools label and `data-part` when they differ from the slot (`base` → Root / `root`).
+- Keep `useSlots` / `useVariants` unaliased when the module has a single recipe context. Alias only when two or more hooks share a file. Public re-exports can use `export { useSlots as useFoo }`.
+- `#region Anatomy` holds **every** `withProvider` / `withContext` part — Ark primitives **and** native hosts (`"div"`, `"button"`, `ark.*`). Slot context still resolves classNames for non-Ark parts. Put closed/composed functions (e.g. `function Checkbox`) **below** Anatomy.
+- `withProvider` / `withContext` infer props from the host (`ComponentProps<C>`). **No explicit type params** — `withContext(ArkCombobox.Control, "control")`, not `withContext<ComboboxControlProps>(…)`. Rare escapes (generic collection roots, `defaultProps` locking required props) use a trailing `as FunctionComponent<…>` cast. Define public part props with `type FooRootProps = ComponentProps<"div"> & FooRootContract` (React 19: `ComponentProps<"tag">` includes `ref`). Prefer named `*Props` over inline intersections.
+- Ark: named imports with `Ark*` alias from subpaths — `import { Dialog as ArkDialog } from "@ark-ui/react/dialog"` (not the root barrel). Split `Portal`, `ark` / types, collections, locale, and hotkeys onto their subpaths.
 - Hand-written roots that need dual providers: `<FooStylesContext value={{ slots, variants }}>` around the primitive (and a thin state context when needed).
 - Thin **non-style** state uses `createContext` from package `utils` (or raw React `createContext`) — keep it separate from the slot-recipe Context.
 
@@ -216,7 +227,7 @@ Every `<name>.tsx` file uses `#region` blocks in this order. Skip regions that d
 
 | Order | Region                 | When                                                                                                                  |
 | ----- | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1     | `Context`              | `createSlotRecipeContext` + thin in-file state (single-file components)                                               |
+| 1     | `Context`              | `createSlotContext` + thin in-file state (single-file components)                                                     |
 | 2     | `Types`                | Props, variant prop types (imported from recipes), item interfaces (not context value types)                          |
 | 3     | `Hooks`                | File-local hooks not exported from the root barrel                                                                    |
 | 4     | `Component` / `Parts`  | Single export (`Component`) or two+ parts (`Parts`) — not shorthand/closed compose                                    |
@@ -243,7 +254,7 @@ Slot-recipe setup lives in `#region Context` in `<name>.tsx` (or `<name>.context
 - Do not add a `#region Variants` or call `tv()` in component packages — own recipes in `@pisagor/recipes`.
 - Do not add an `Exports` region — public API belongs in `index.ts`.
 - Do not add empty `#region` / `#endregion` pairs — skip regions that have no content.
-- Do not move slot-recipe `createSlotRecipeContext` into a public `utils` export — keep it under `src/internal/`.
+- Do not move slot-recipe `createSlotContext` into a public `utils` export — keep it under `src/internal/`.
 - Do not declare `export type` / `export interface` props outside `#region Types` — keep every part props type in Types; Parts only contain component functions.
 
 **Note:** Types region order is file-level type declaration order — not the same as [react.mdc → Props order](../react.mdc) field groups.

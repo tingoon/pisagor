@@ -194,7 +194,7 @@
 
 <div
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   data-part="root"
   data-resizing={regionResizing ? "" : undefined}
   data-scope="app-shell"

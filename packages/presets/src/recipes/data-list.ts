@@ -1,12 +1,12 @@
 import { tv } from "tailwind-variants";
 
 export const dataListRecipe = tv({
-  base: ["group/data-list", "flex flex-col gap-1", "text-sm"],
+  root: ["group/data-list", "flex flex-col gap-1", "text-sm"],
 });
 
 export const dataListItemRecipe = tv({
   slots: {
-    base: [
+    root: [
       "flex gap-4 py-2",
       "group-data-[orientation=horizontal]/data-list:flex-row group-data-[orientation=horizontal]/data-list:items-center",
       "group-data-[orientation=vertical]/data-list:flex-col group-data-[orientation=vertical]/data-list:gap-1",

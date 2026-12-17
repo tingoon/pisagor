@@ -1,25 +1,17 @@
-import { Dialog as DialogPrimitive, Portal } from "@ark-ui/react";
-import type {
-  DialogBackdropProps,
-  DialogCloseTriggerProps,
-  DialogContentProps,
-  DialogDescriptionProps,
-  DialogPositionerProps,
-  DialogRootProps as DialogRootPrimitiveProps,
-  DialogTitleProps,
-  DialogTriggerProps,
-} from "@ark-ui/react";
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
+import type { DialogRootProps as DialogRootPrimitiveProps } from "@ark-ui/react/dialog";
 import { XIcon } from "@phosphor-icons/react";
 import type { DialogContract, DialogRootContract } from "@pisagor/contracts";
 import { dialogRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Dialog",
   recipe: dialogRecipe,
 });
@@ -57,54 +49,34 @@ export interface DialogProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<DialogRootProps>(DialogPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkDialog.Root, "root");
 
-const Trigger = withContext<DialogTriggerProps>(DialogPrimitive.Trigger, {
-  name: "Trigger",
-});
+const Trigger = withContext(ArkDialog.Trigger, "trigger");
 
-const Backdrop = withContext<DialogBackdropProps>(DialogPrimitive.Backdrop, {
-  name: "Backdrop",
-});
+const Backdrop = withContext(ArkDialog.Backdrop, "backdrop");
 
-const Positioner = withContext<DialogPositionerProps>(
-  DialogPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkDialog.Positioner, "positioner");
 
-const Content = withContext<DialogContentProps>(DialogPrimitive.Content, {
-  name: "Content",
-});
+const Content = withContext(ArkDialog.Content, "content");
 
-const Header = withContext<DialogHeaderProps>("div", { name: "Header" });
+const Header = withContext("div", "header");
 
-const Title = withContext<DialogTitleProps>(DialogPrimitive.Title, {
-  name: "Title",
-});
+const Title = withContext(ArkDialog.Title, "title");
 
-const Description = withContext<DialogDescriptionProps>(
-  DialogPrimitive.Description,
-  { name: "Description" },
-);
+const Description = withContext(ArkDialog.Description, "description");
 
-const Body = withContext<DialogBodyProps>("div", { name: "Body" });
+const Body = withContext("div", "body");
 
-const Footer = withContext<DialogFooterProps>("div", { name: "Footer" });
+const Footer = withContext("div", "footer");
 
-const CloseTrigger = withContext<DialogCloseTriggerProps>(
-  DialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
+const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger");
 
 /** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
-  DialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
-);
+const InlineCloseTrigger = withContext(ArkDialog.CloseTrigger, {
+  slot: "inline",
+  name: "CloseTrigger",
+});
 // #endregion
 
 // #region Shorthand
@@ -126,9 +98,10 @@ export function DialogShorthand({
   return (
     <Root {...rest} modal={modal}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -161,15 +134,18 @@ export function DialogShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.inline}>
-                <Button
-                  aria-label={m("dialog.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.inline}
+                render={
+                  <Button
+                    aria-label={m("dialog.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>
@@ -187,7 +163,7 @@ export type {
   DialogPositionerProps,
   DialogTitleProps,
   DialogTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/dialog";
 
 export const Dialog = Object.assign(DialogShorthand, {
   Backdrop,

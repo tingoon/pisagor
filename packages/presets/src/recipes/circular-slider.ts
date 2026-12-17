@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const circularSliderRecipe = tv({
   slots: {
-    base: [
+    root: [
       "relative",
       "flex flex-col items-center justify-center",
       "data-disabled:pointer-events-none data-disabled:opacity-64",

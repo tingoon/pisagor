@@ -1,48 +1,31 @@
-import { Progress as ProgressPrimitive } from "@ark-ui/react";
+import { Progress as ArkProgress } from "@ark-ui/react/progress";
 import type {
   ProgressRangeProps,
   ProgressTrackProps,
   ProgressValueTextProps,
-} from "@ark-ui/react";
-import type {
-  ProgressContract,
-  ProgressRootContract,
-} from "@pisagor/contracts";
+} from "@ark-ui/react/progress";
+import type { ProgressContract } from "@pisagor/contracts";
 import { progressRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Progress",
   recipe: progressRecipe,
 });
 // #endregion
 
-// #region Parts
-const ProgressRoot = withProvider<
-  ComponentProps<typeof ProgressPrimitive.Root> & ProgressRootContract
->(ProgressPrimitive.Root, { name: "Root" });
+// #region Anatomy
+const ProgressRoot = withProvider(ArkProgress.Root, "root");
 
-const ProgressHeader = withContext<ComponentProps<"div">>("div", {
-  name: "Header",
-});
+const ProgressHeader = withContext("div", "header");
 
-const ProgressValueText = withContext<
-  ComponentProps<typeof ProgressPrimitive.ValueText>
->(ProgressPrimitive.ValueText, { name: "ValueText" });
+const ProgressValueText = withContext(ArkProgress.ValueText, "valueText");
 
-const ProgressTrack = withContext<
-  ComponentProps<typeof ProgressPrimitive.Track>
->(ProgressPrimitive.Track, {
-  name: "Track",
-});
+const ProgressTrack = withContext(ArkProgress.Track, "track");
 
-const ProgressRange = withContext<
-  ComponentProps<typeof ProgressPrimitive.Range>
->(ProgressPrimitive.Range, {
-  name: "Range",
-});
+const ProgressRange = withContext(ArkProgress.Range, "range");
 // #endregion
 
 // #region Types
@@ -103,7 +86,7 @@ export function Progress({
     >
       {showHeader && (
         <ProgressHeader className={classNames?.header}>
-          {label && <ProgressPrimitive.Label>{label}</ProgressPrimitive.Label>}
+          {label && <ArkProgress.Label>{label}</ArkProgress.Label>}
           {isValueVisible && (
             <ProgressValueText
               {...valueProps}
@@ -132,4 +115,4 @@ export type {
   ProgressRangeProps,
   ProgressTrackProps,
   ProgressValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/progress";

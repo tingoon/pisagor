@@ -83,11 +83,10 @@ export interface FloatingPanelProps extends FloatingPanelRootProps {
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<FloatingPanelRootProps>(FloatingPanelPrimitive.Root, {
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<FloatingPanelTriggerProps>(

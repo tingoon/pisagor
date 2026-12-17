@@ -1,4 +1,5 @@
-import { createListCollection, Portal } from "@ark-ui/react";
+import { createListCollection } from "@ark-ui/react/collection";
+import { Portal } from "@ark-ui/react/portal";
 import { CaretUpDownIcon, CheckIcon, GlobeIcon } from "@phosphor-icons/react";
 import type {
   PhoneInputContract,
@@ -16,7 +17,7 @@ import RPNPhoneInput, {
   type Country,
   getCountryCallingCode,
 } from "react-phone-number-input";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import type { FormControlVariant } from "../../internal";
 import { Combobox, type ComboboxContentProps } from "../combobox";
 import type { InputProps } from "../input";
@@ -26,7 +27,7 @@ import { PhoneInputContext, usePhoneInput } from "./phone-input.context";
 import { phoneInputFlags } from "./phone-input-flags";
 
 // #region Context
-const { Context } = createSlotRecipeContext({
+const { Context } = createSlotContext({
   name: "PhoneInput",
   recipe: phoneInputRecipe,
 });
@@ -88,7 +89,7 @@ export interface PhoneInputProps
 type PhoneInputContainerProps = ComponentProps<"div">;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function Container({ children, className, ...rest }: PhoneInputContainerProps) {
   const { size, variant } = usePhoneInput();
 
@@ -210,31 +211,31 @@ function CountrySelect({
         <Combobox.Control className={slots.countryControl()}>
           <Combobox.Trigger
             aria-label={m("phoneInput.selectCountry")}
-            asChild
             className={slots.countrySelect()}
             disabled={isDisabled}
             onBlur={onBlur}
             onFocus={onFocus}
-          >
-            <InputGroup.Button
-              className={slots.countryButton()}
-              disabled={isDisabled}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              {value ? (
-                <Flag
-                  country={value}
-                  countryName={
-                    items.find((item) => item.value === value)?.label ?? value
-                  }
-                />
-              ) : null}
-              {callingCode ? <span>+{callingCode}</span> : null}
-              <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
-            </InputGroup.Button>
-          </Combobox.Trigger>
+            render={
+              <InputGroup.Button
+                className={slots.countryButton()}
+                disabled={isDisabled}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                {value ? (
+                  <Flag
+                    country={value}
+                    countryName={
+                      items.find((item) => item.value === value)?.label ?? value
+                    }
+                  />
+                ) : null}
+                {callingCode ? <span>+{callingCode}</span> : null}
+                <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
+              </InputGroup.Button>
+            }
+          />
         </Combobox.Control>
       </InputGroup.Addon>
       <Portal>
@@ -245,12 +246,16 @@ function CountrySelect({
           >
             <div className={slots.searchGroup()}>
               <InputGroup size={size}>
-                <Combobox.Input asChild>
-                  <InputGroup.Input
-                    className={slots.search({ className: classNames?.search })}
-                    placeholder={m("phoneInput.search")}
-                  />
-                </Combobox.Input>
+                <Combobox.Input
+                  render={
+                    <InputGroup.Input
+                      className={slots.search({
+                        className: classNames?.search,
+                      })}
+                      placeholder={m("phoneInput.search")}
+                    />
+                  }
+                />
               </InputGroup>
             </div>
             <Combobox.List>

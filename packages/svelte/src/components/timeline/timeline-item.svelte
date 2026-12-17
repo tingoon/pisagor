@@ -14,7 +14,7 @@
 
   const root = withProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

@@ -4,7 +4,10 @@ import {
   AvatarGroupShorthand,
 } from "./avatar-group";
 
-export type { AvatarFallbackProps, AvatarImageProps } from "@ark-ui/react";
+export type {
+  AvatarFallbackProps,
+  AvatarImageProps,
+} from "@ark-ui/react/avatar";
 
 export { Avatar, type AvatarProps } from "./avatar";
 export type {

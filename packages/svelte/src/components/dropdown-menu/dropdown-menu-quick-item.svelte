@@ -18,7 +18,7 @@
       defaultProps: { "data-scope": "menu" },
       name: "QuickItem",
       part: "item",
-      slot: "base",
+      slot: "root",
     },
   );
 </script>

@@ -34,7 +34,7 @@
   );
   const root = withBottomNavigationItemProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

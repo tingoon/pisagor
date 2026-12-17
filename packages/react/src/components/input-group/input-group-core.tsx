@@ -34,7 +34,7 @@ export type InputGroupTextProps = ComponentProps<"span"> &
   InputGroupTextRootContract;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function InputGroupRoot({
   size = "md",
   variant: variantProp,

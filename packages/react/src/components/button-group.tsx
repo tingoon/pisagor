@@ -1,33 +1,30 @@
 import type { ButtonGroupRootContract } from "@pisagor/contracts";
 import { buttonGroupRecipe } from "@pisagor/recipes";
 import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Separator, type SeparatorProps } from "./separator";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "ButtonGroup",
   recipe: buttonGroupRecipe,
 });
 // #endregion
 
-// #region Parts
-export const ButtonGroupRoot = withProvider<
-  ComponentProps<"fieldset"> & ButtonGroupRootContract
->("fieldset", { name: "Root" }) as FunctionComponent<
-  ComponentProps<"fieldset"> & ButtonGroupRootContract
->;
+// #region Anatomy
+export const ButtonGroupRoot = withProvider(
+  "fieldset",
+  "root",
+) as FunctionComponent<ComponentProps<"fieldset"> & ButtonGroupRootContract>;
 
-export const ButtonGroupText = withContext<ComponentProps<"div">>("div", {
-  name: "Text",
-});
+export const ButtonGroupText = withContext("div", "text");
 
 export function ButtonGroupSeparator({
   orientation = "vertical",
   className,
   ...rest
 }: SeparatorProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Separator

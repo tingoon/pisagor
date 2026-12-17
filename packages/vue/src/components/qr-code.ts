@@ -33,7 +33,7 @@ type ArkPart = Parameters<typeof h>[0];
 // #region Parts
 export const QrCodeRoot = withProvider<QrCodeRootContract>(
   QrCodePrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const QrCodeFrame = withContext(QrCodePrimitive.Frame, {

@@ -92,7 +92,7 @@ const Root = withProvider<CommandRootProps>(Combobox.Root, {
     showIndicator: false,
   },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Control = withContext(Combobox.Control, { name: "Control" });

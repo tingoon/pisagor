@@ -24,7 +24,7 @@
   const slots = $derived(recipe());
 </script>
 
-<CalendarPrimitive.TableCell class={slots.base()} {value} {visibleRange}>
+<CalendarPrimitive.TableCell class={slots.root()} {value} {visibleRange}>
   <CalendarPrimitive.TableCellTrigger
     {...rest}
     class={slots.trigger({ class: cn(className) })}

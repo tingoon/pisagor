@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const circularProgressRecipe = tv({
   slots: {
-    base: [
+    root: [
       "group/circular-progress",
       "relative",
       "inline-flex items-center justify-center",

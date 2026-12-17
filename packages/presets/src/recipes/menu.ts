@@ -2,7 +2,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const menuRecipe = tv({
   slots: {
-    base: ["group/menu", "w-full"],
+    root: ["group/menu", "w-full"],
     group: ["flex flex-col gap-1"],
     groupLabel: [
       "px-2 py-1.5",
@@ -53,7 +53,7 @@ export const menuRecipe = tv({
 });
 
 export const menuItemRecipe = tv({
-  base: menuRecipe().item(),
+  root: menuRecipe().item(),
   defaultVariants: {
     /** Visual emphasis. */
     variant: "default",

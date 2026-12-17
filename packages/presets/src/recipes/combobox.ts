@@ -6,7 +6,7 @@ export const comboboxRecipe = tv({
     showIndicator: true,
   },
   slots: {
-    base: [],
+    root: [],
     clearTrigger: [],
     content: [
       "z-popover relative",

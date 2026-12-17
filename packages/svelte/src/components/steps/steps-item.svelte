@@ -8,7 +8,7 @@
   let { children, ...rest }: Props = $props();
   const root = withStepsItemProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

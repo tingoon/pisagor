@@ -1,21 +1,21 @@
 import type { FrameRootContract } from "@pisagor/contracts";
 import { frameRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { SurfaceContext } from "./surface/surface.context";
 
 // #region Context
 const {
   Context: FrameStylesContext,
-  useStyles,
+  useSlots,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Frame",
   recipe: frameRecipe,
 });
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function FrameRoot({
   size = "md",
   children,
@@ -30,7 +30,7 @@ export function FrameRoot({
       <FrameStylesContext value={{ slots, variants: {} as never }}>
         <div
           {...rest}
-          className={slots.base({ className })}
+          className={slots.root({ className })}
           data-part="root"
           data-scope="frame"
         >
@@ -46,7 +46,7 @@ export function FramePanel({
   className,
   ...rest
 }: ComponentProps<"div">) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -62,28 +62,28 @@ export function FramePanel({
   );
 }
 
-export const FrameHeader = withContext<ComponentProps<"header">>("header", {
+export const FrameHeader = withContext("header", {
+  slot: "panelHeader",
   name: "Header",
   part: "panel-header",
-  slot: "panelHeader",
 });
 
-export const FrameTitle = withContext<ComponentProps<"div">>("div", {
+export const FrameTitle = withContext("div", {
+  slot: "panelTitle",
   name: "Title",
   part: "panel-title",
-  slot: "panelTitle",
 });
 
-export const FrameDescription = withContext<ComponentProps<"div">>("div", {
+export const FrameDescription = withContext("div", {
+  slot: "panelDescription",
   name: "Description",
   part: "panel-description",
-  slot: "panelDescription",
 });
 
-export const FrameFooter = withContext<ComponentProps<"footer">>("footer", {
+export const FrameFooter = withContext("footer", {
+  slot: "panelFooter",
   name: "Footer",
   part: "panel-footer",
-  slot: "panelFooter",
 });
 // #endregion
 

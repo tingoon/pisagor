@@ -7,16 +7,16 @@ import type {
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "DataList",
   recipe: dataListItemRecipe,
 });
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function DataListRoot({
   orientation = "horizontal",
   children,
@@ -40,21 +40,19 @@ export function DataListRoot({
   );
 }
 
-const DataListItemRoot = withProvider<
-  ComponentProps<"div"> & DataListItemRootContract
->("div", {
+const DataListItemRoot = withProvider("div", {
+  slot: "root",
   name: "Item",
-  slot: "base",
 });
 
-const DataListItemLabel = withContext<ComponentProps<"dt">>("dt", {
-  name: "ItemLabel",
+const DataListItemLabel = withContext("dt", {
   slot: "label",
+  name: "ItemLabel",
 });
 
-const DataListItemValue = withContext<ComponentProps<"dd">>("dd", {
-  name: "ItemValue",
+const DataListItemValue = withContext("dd", {
   slot: "value",
+  name: "ItemValue",
 });
 
 export function DataListItem({

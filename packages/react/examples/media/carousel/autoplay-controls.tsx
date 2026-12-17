@@ -11,7 +11,7 @@ export function AutoplayControls() {
   const slides = numberedSlides(8);
 
   return (
-    <Carousel.Root autoplay loop slideCount={slides.length}>
+    <Carousel.Root autoPlay loop count={slides.length}>
       <Carousel.Control>
         <Carousel.PrevTrigger asChild>
           <Button clickEffect={false} pill size="icon-md" variant="outline">

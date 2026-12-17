@@ -70,7 +70,7 @@ export function TimelineRoot(props: TimelineRootProps): JSX.Element {
 
 export const TimelineItem = withProvider<TimelineItemProps>("li", {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 export const TimelineIndicator = withContext<TimelineIndicatorProps>("div", {

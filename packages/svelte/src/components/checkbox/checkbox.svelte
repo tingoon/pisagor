@@ -45,7 +45,7 @@
     ? handleCheckedChange
     : undefined}
 >
-  <CheckboxControl class={classNames?.base}>
+  <CheckboxControl class={classNames?.control}>
     <CheckboxIndicator class={classNames?.indicator}>
       <CheckIcon />
     </CheckboxIndicator>

@@ -8,7 +8,7 @@ export type KbdProps = ComponentProps<"kbd"> & KbdRootContract;
 export type KbdGroupProps = ComponentProps<"div"> & KbdGroupRootContract;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function KbdRoot({
   size = "md",
   variant = "default",

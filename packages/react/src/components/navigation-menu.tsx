@@ -1,4 +1,5 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type {
   NavigationMenuRootContract,
   NavigationMenuContract,
@@ -11,11 +12,11 @@ import type {
   FunctionComponent,
   KeyboardEvent,
 } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "NavigationMenu",
   recipe: navigationMenuRecipe,
 });
@@ -111,10 +112,11 @@ function focusContentLink(contentId: string, position: "first" | "last") {
 }
 // #endregion
 
-// #region Parts
-const NavigationMenuNav = withProvider<
-  ComponentProps<"nav"> & NavigationMenuRootContract
->("nav", { name: "Root" }) as FunctionComponent<NavigationMenuProps>;
+// #region Anatomy
+const NavigationMenuNav = withProvider(
+  "nav",
+  "root",
+) as FunctionComponent<NavigationMenuProps>;
 
 export function NavigationMenuRoot({
   "aria-label": ariaLabel,
@@ -133,9 +135,7 @@ export function NavigationMenuRoot({
   );
 }
 
-const NavigationMenuListBase = withContext<ComponentProps<"ul">>("ul", {
-  name: "List",
-});
+const NavigationMenuListBase = withContext("ul", "list");
 
 export function NavigationMenuList({
   onKeyDown,
@@ -154,9 +154,7 @@ export function NavigationMenuList({
   );
 }
 
-const NavigationMenuItemBase = withContext<ComponentProps<"li">>("li", {
-  name: "Item",
-});
+const NavigationMenuItemBase = withContext("li", "item");
 
 export function NavigationMenuItem({
   onBlur,
@@ -203,7 +201,7 @@ export function NavigationMenuTrigger({
   onKeyDown,
   ...rest
 }: NavigationMenuTriggerProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const item = use(NavigationMenuItemContext);
 
   if (!item) {
@@ -244,18 +242,17 @@ export function NavigationMenuTrigger({
 }
 
 /** Open-state indicator for a trigger; pass your own icon (e.g. a caret). */
-export const NavigationMenuIndicator =
-  withContext<NavigationMenuIndicatorProps>("span", {
-    defaultProps: { "aria-hidden": true },
-    name: "Indicator",
-  });
+export const NavigationMenuIndicator = withContext("span", {
+  slot: "indicator",
+  defaultProps: { "aria-hidden": true },
+});
 
 export function NavigationMenuContent({
   className,
   onKeyDown,
   ...rest
 }: NavigationMenuContentProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const item = use(NavigationMenuItemContext);
 
   if (!item) {
@@ -298,7 +295,7 @@ export function NavigationMenuLink({
   className,
   ...rest
 }: NavigationMenuLinkProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <ark.a

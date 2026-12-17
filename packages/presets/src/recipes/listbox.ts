@@ -2,7 +2,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const listboxRecipe = tv({
   slots: {
-    base: ["w-full", "flex flex-col gap-1.5", "text-foreground"],
+    root: ["w-full", "flex flex-col gap-1.5", "text-foreground"],
     content: [
       "w-full",
       "flex flex-col gap-1",
@@ -27,7 +27,7 @@ export const listboxItemRecipe = tv({
     variant: "default",
   },
   slots: {
-    base: [
+    root: [
       "group/listbox-item",
       "relative",
       "flex items-center gap-2",
@@ -55,7 +55,7 @@ export const listboxItemRecipe = tv({
   variants: {
     variant: {
       default: {
-        base: [
+        root: [
           "text-popover-foreground",
           "data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground",
           "hover:bg-accent hover:text-accent-foreground",
@@ -63,7 +63,7 @@ export const listboxItemRecipe = tv({
         ],
       },
       destructive: {
-        base: [
+        root: [
           "text-destructive",
           "hover:bg-destructive/10",
           "data-highlighted:bg-destructive/10",

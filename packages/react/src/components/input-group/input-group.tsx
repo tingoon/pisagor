@@ -6,7 +6,7 @@ import { cn } from "@pisagor/utils";
 import { Input, type InputProps } from "../input/input";
 import { Textarea, type TextareaProps } from "../textarea";
 
-// #region Parts
+// #region Anatomy
 export function InputGroupInput({
   className,
   classNames,

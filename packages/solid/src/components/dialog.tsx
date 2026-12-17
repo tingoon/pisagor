@@ -69,7 +69,7 @@ export interface DialogProps
 // #region Parts
 const Root = withProvider<DialogRootProps>(DialogPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<DialogTriggerProps>(DialogPrimitive.Trigger, {

@@ -1,38 +1,25 @@
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "@phosphor-icons/react";
-import type {
-  StatContract,
-  StatRootContract,
-  StatTrendRootContract,
-} from "@pisagor/contracts";
+import type { StatContract, StatTrendRootContract } from "@pisagor/contracts";
 import { statRecipe, statTrendRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale, type MessageKey } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Stat",
   recipe: statRecipe,
 });
 // #endregion
 
-// #region Parts
-export const StatRoot = withProvider<ComponentProps<"div"> & StatRootContract>(
-  "div",
-  { name: "Root" },
-);
+// #region Anatomy
+export const StatRoot = withProvider("div", "root");
 
-export const StatLabel = withContext<ComponentProps<"div">>("div", {
-  name: "Label",
-});
+export const StatLabel = withContext("div", "label");
 
-export const StatValue = withContext<ComponentProps<"div">>("div", {
-  name: "Value",
-});
+export const StatValue = withContext("div", "value");
 
-export const StatDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
+export const StatDescription = withContext("p", "description");
 
 const TREND_ICONS = {
   down: <ArrowDownIcon aria-hidden />,

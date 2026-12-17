@@ -1,8 +1,8 @@
-import {
-  JsonTreeView as JsonTreeViewPrimitive,
-  type JsonTreeViewRootProps as JsonTreeViewRootPrimitiveProps,
-  type JsonTreeViewTreeProps,
-} from "@ark-ui/react";
+import { JsonTreeView as ArkJsonTreeView } from "@ark-ui/react/json-tree-view";
+import type {
+  JsonTreeViewRootProps as JsonTreeViewRootPrimitiveProps,
+  JsonTreeViewTreeProps,
+} from "@ark-ui/react/json-tree-view";
 import { CaretRightIcon } from "@phosphor-icons/react";
 import type {
   JsonTreeViewContract,
@@ -10,11 +10,11 @@ import type {
 } from "@pisagor/contracts";
 import { jsonTreeViewRecipe } from "@pisagor/recipes";
 
-import type { FunctionComponent, ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { FunctionComponent } from "react";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "JsonTreeView",
   recipe: jsonTreeViewRecipe,
 });
@@ -38,18 +38,13 @@ export interface JsonTreeViewProps extends Omit<
 }
 // #endregion
 
-// #region Parts
-const JsonTreeViewRoot = withProvider<
-  ComponentProps<typeof JsonTreeViewPrimitive.Root> & JsonTreeViewRootContract
->(JsonTreeViewPrimitive.Root, {
-  name: "Root",
-}) as FunctionComponent<JsonTreeViewRootProps>;
+// #region Anatomy
+const JsonTreeViewRoot = withProvider(
+  ArkJsonTreeView.Root,
+  "root",
+) as FunctionComponent<JsonTreeViewRootProps>;
 
-const JsonTreeViewTree = withContext<
-  ComponentProps<typeof JsonTreeViewPrimitive.Tree>
->(JsonTreeViewPrimitive.Tree, {
-  name: "Tree",
-});
+const JsonTreeViewTree = withContext(ArkJsonTreeView.Tree, "tree");
 // #endregion
 
 // #region Closed
@@ -73,7 +68,7 @@ function JsonTreeViewShorthand({
 }
 // #endregion
 
-export type { JsonTreeViewTreeProps } from "@ark-ui/react";
+export type { JsonTreeViewTreeProps } from "@ark-ui/react/json-tree-view";
 
 export const JsonTreeView = Object.assign(JsonTreeViewShorthand, {
   Root: JsonTreeViewRoot,

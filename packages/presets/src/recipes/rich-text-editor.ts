@@ -6,7 +6,7 @@ import {
 } from "./form-control";
 
 export const richTextEditorRecipe = tv({
-  compoundVariants: formControlFillCompounds({ slot: "base" }),
+  compoundVariants: formControlFillCompounds({ slot: "root" }),
   defaultVariants: {
     /** Surface variant. */
     surfaceVariant: undefined,
@@ -14,7 +14,7 @@ export const richTextEditorRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       ...formControlShellBase,
       "m-0 min-w-0 border-solid p-0",
       "flex h-auto min-h-32 flex-col gap-0 overflow-hidden p-0",

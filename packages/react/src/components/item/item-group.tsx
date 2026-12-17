@@ -12,7 +12,7 @@ export type ItemSeparatorProps = Omit<SeparatorProps, "recipe"> &
   ItemRootContract;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function ItemGroup({
   variant = "default",
   children,

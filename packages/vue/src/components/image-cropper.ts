@@ -53,7 +53,7 @@ const handlePositions = ["n", "e", "s", "w", "ne", "se", "sw", "nw"] as const;
 // #region Parts
 export const ImageCropperRoot = withProvider<ImageCropperRootContract>(
   ImageCropperPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const ImageCropperViewport = withContext(

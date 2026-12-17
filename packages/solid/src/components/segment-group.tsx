@@ -111,7 +111,7 @@ export function SegmentGroupShorthand(props: SegmentGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (
-    <SegmentGroupRoot {...rest} class={cn(local.classNames?.base, local.class)}>
+    <SegmentGroupRoot {...rest} class={cn(local.classNames?.root, local.class)}>
       <SegmentGroupIndicator class={local.classNames?.indicator} />
       <For each={local.items ?? []}>
         {(item) => (

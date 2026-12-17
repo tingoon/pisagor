@@ -1,23 +1,17 @@
-import { SignaturePad as SignaturePadPrimitive } from "@ark-ui/react";
-import type {
-  SignaturePadClearTriggerProps,
-  SignaturePadControlProps,
-  SignaturePadGuideProps,
-  SignaturePadRootProps as SignaturePadRootPrimitiveProps,
-  SignaturePadSegmentProps,
-} from "@ark-ui/react";
+import { SignaturePad as ArkSignaturePad } from "@ark-ui/react/signature-pad";
+import type { SignaturePadRootProps as SignaturePadRootPrimitiveProps } from "@ark-ui/react/signature-pad";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 import type {
   SignaturePadContract,
   SignaturePadRootContract,
 } from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "SignaturePad",
   recipe: signaturePadRecipe,
 });
@@ -40,33 +34,16 @@ export interface SignaturePadProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<SignaturePadRootProps>(SignaturePadPrimitive.Root, {
-  name: "Root",
-});
+// #region Anatomy
+const Root = withProvider(ArkSignaturePad.Root, "root");
 
-const Control = withContext<SignaturePadControlProps>(
-  SignaturePadPrimitive.Control,
-  {
-    name: "Control",
-  },
-);
+const Control = withContext(ArkSignaturePad.Control, "control");
 
-const Segment = withContext<SignaturePadSegmentProps>(
-  SignaturePadPrimitive.Segment,
-  {
-    name: "Segment",
-  },
-);
+const Segment = withContext(ArkSignaturePad.Segment, "segment");
 
-const ClearTrigger = withContext<SignaturePadClearTriggerProps>(
-  SignaturePadPrimitive.ClearTrigger,
-  { name: "ClearTrigger" },
-);
+const ClearTrigger = withContext(ArkSignaturePad.ClearTrigger, "clearTrigger");
 
-const Guide = withContext<SignaturePadGuideProps>(SignaturePadPrimitive.Guide, {
-  name: "Guide",
-});
+const Guide = withContext(ArkSignaturePad.Guide, "guide");
 // #endregion
 
 // #region Closed
@@ -92,15 +69,18 @@ function SignaturePadShorthand({
       >
         <Segment className={classNames?.segment} />
         {clearable ? (
-          <ClearTrigger asChild className={classNames?.clearTrigger}>
-            <Button
-              aria-label={m("signaturePad.clearSignature")}
-              size="icon-md"
-              variant="ghost"
-            >
-              <ArrowCounterClockwiseIcon />
-            </Button>
-          </ClearTrigger>
+          <ClearTrigger
+            className={classNames?.clearTrigger}
+            render={
+              <Button
+                aria-label={m("signaturePad.clearSignature")}
+                size="icon-md"
+                variant="ghost"
+              >
+                <ArrowCounterClockwiseIcon />
+              </Button>
+            }
+          />
         ) : null}
         <Guide className={classNames?.guide} />
       </Control>

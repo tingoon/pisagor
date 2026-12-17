@@ -1,40 +1,18 @@
 import {
-  ColorPicker as ColorPickerPrimitive,
-  Portal,
-  ark,
+  ColorPicker as ArkColorPicker,
   parseColor as parseColorArk,
   useColorPickerContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/color-picker";
+import { Portal } from "@ark-ui/react/portal";
+import { ark } from "@ark-ui/react/factory";
 import type {
   ColorPickerAreaProps as ColorPickerAreaPrimitiveProps,
-  ColorPickerAreaBackgroundProps,
-  ColorPickerAreaThumbProps,
   ColorPickerChannelInputProps,
-  ColorPickerChannelSliderLabelProps,
-  ColorPickerChannelSliderProps,
-  ColorPickerChannelSliderThumbProps,
-  ColorPickerChannelSliderTrackProps,
-  ColorPickerChannelSliderValueTextProps,
-  ColorPickerContentProps,
-  ColorPickerControlProps,
   ColorPickerEyeDropperTriggerProps,
-  ColorPickerFormatSelectProps,
-  ColorPickerFormatTriggerProps,
-  ColorPickerLabelProps,
-  ColorPickerPositionerProps,
   ColorPickerRootProps as ColorPickerRootPrimitiveProps,
-  ColorPickerSwatchGroupProps,
-  ColorPickerSwatchIndicatorProps,
-  ColorPickerSwatchProps,
-  ColorPickerSwatchTriggerProps,
-  ColorPickerTransparencyGridProps,
-  ColorPickerTriggerProps,
   ColorPickerValueChangeDetails,
-  ColorPickerValueSwatchProps,
-  ColorPickerValueTextProps,
-  ColorPickerViewProps,
-  HTMLArkProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/color-picker";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import { useUncontrolled } from "@mantine/hooks";
 import { EyedropperIcon, XIcon } from "@phosphor-icons/react";
 import type {
@@ -43,14 +21,19 @@ import type {
 } from "@pisagor/contracts";
 import { colorPickerRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import { type ComponentPropsWithRef, type ReactNode, useMemo } from "react";
-import { type FormControlVariant, createSlotRecipeContext } from "../internal";
+import {
+  type ComponentPropsWithRef,
+  type FunctionComponent,
+  type ReactNode,
+  useMemo,
+} from "react";
+import { type FormControlVariant, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "ColorPicker",
   recipe: colorPickerRecipe,
 });
@@ -112,7 +95,7 @@ export type ColorPickerInputProps = Partial<ColorPickerChannelInputProps>;
 export type ColorPickerSwatchPreviewProps = ComponentPropsWithRef<"div">;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 /**
  * Parses a color string into an Ark UI color object.
  *
@@ -120,9 +103,7 @@ export type ColorPickerSwatchPreviewProps = ComponentPropsWithRef<"div">;
  */
 export const parseColor = parseColorArk;
 
-const RootBase = withProvider<
-  ColorPickerRootPrimitiveProps & ColorPickerRootContract
->(ColorPickerPrimitive.Root, { name: "Root" });
+const RootBase = withProvider(ArkColorPicker.Root, "root");
 
 /** Root with string `value` / `defaultValue` / `onValueChange`. */
 function Root({
@@ -159,43 +140,24 @@ function Root({
     >
       {children}
 
-      <ColorPickerPrimitive.HiddenInput />
+      <ArkColorPicker.HiddenInput />
     </RootBase>
   );
 }
 
-const Label = withContext<ColorPickerLabelProps>(ColorPickerPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkColorPicker.Label, "label");
 
-const Control = withContext<ColorPickerControlProps>(
-  ColorPickerPrimitive.Control,
-  { name: "Control" },
-);
+const Control = withContext(ArkColorPicker.Control, "control");
 
-const Trigger = withContext<ColorPickerTriggerProps>(
-  ColorPickerPrimitive.Trigger,
-  { name: "Trigger" },
-);
+const Trigger = withContext(ArkColorPicker.Trigger, "trigger");
 
-const Positioner = withContext<ColorPickerPositionerProps>(
-  ColorPickerPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkColorPicker.Positioner, "positioner");
 
-const Content = withContext<ColorPickerContentProps>(
-  ColorPickerPrimitive.Content,
-  { name: "Content" },
-);
+const Content = withContext(ArkColorPicker.Content, "content");
 
-const View = withContext<ColorPickerViewProps>(ColorPickerPrimitive.View, {
-  name: "View",
-});
+const View = withContext(ArkColorPicker.View, "view");
 
-const AreaBase = withContext<ColorPickerAreaPrimitiveProps>(
-  ColorPickerPrimitive.Area,
-  { name: "Area" },
-);
+const AreaBase = withContext(ArkColorPicker.Area, "area");
 
 function Area({ showDots = false, className, ...rest }: ColorPickerAreaProps) {
   return (
@@ -212,59 +174,51 @@ function Area({ showDots = false, className, ...rest }: ColorPickerAreaProps) {
   );
 }
 
-const AreaBackground = withContext<ColorPickerAreaBackgroundProps>(
-  ColorPickerPrimitive.AreaBackground,
-  { name: "AreaBackground" },
+const AreaBackground = withContext(
+  ArkColorPicker.AreaBackground,
+  "areaBackground",
 );
 
-const AreaThumb = withContext<ColorPickerAreaThumbProps>(
-  ColorPickerPrimitive.AreaThumb,
-  { name: "AreaThumb" },
+const AreaThumb = withContext(ArkColorPicker.AreaThumb, "areaThumb");
+
+const ChannelSlider = withContext(
+  ArkColorPicker.ChannelSlider,
+  "channelSlider",
 );
 
-const ChannelSlider = withContext<ColorPickerChannelSliderProps>(
-  ColorPickerPrimitive.ChannelSlider,
-  { name: "ChannelSlider" },
+const ChannelSliderLabel = withContext(ArkColorPicker.ChannelSliderLabel, {
+  slot: "label",
+  name: "ChannelSliderLabel",
+});
+
+const ChannelSliderTrack = withContext(
+  ArkColorPicker.ChannelSliderTrack,
+  "channelSliderTrack",
 );
 
-const ChannelSliderLabel = withContext<ColorPickerChannelSliderLabelProps>(
-  ColorPickerPrimitive.ChannelSliderLabel,
-  { name: "ChannelSliderLabel", slot: "label" },
+const ChannelSliderThumb = withContext(
+  ArkColorPicker.ChannelSliderThumb,
+  "channelSliderThumb",
 );
 
-const ChannelSliderTrack = withContext<ColorPickerChannelSliderTrackProps>(
-  ColorPickerPrimitive.ChannelSliderTrack,
-  { name: "ChannelSliderTrack" },
+const ChannelSliderValueText = withContext(
+  ArkColorPicker.ChannelSliderValueText,
+  { slot: "valueText", name: "ChannelSliderValueText" },
 );
 
-const ChannelSliderThumb = withContext<ColorPickerChannelSliderThumbProps>(
-  ColorPickerPrimitive.ChannelSliderThumb,
-  { name: "ChannelSliderThumb" },
+const Input = withContext(ArkColorPicker.ChannelInput, {
+  slot: "channelInput",
+  defaultProps: { channel: "hex" },
+}) as FunctionComponent<ColorPickerInputProps>;
+
+const TransparencyGrid = withContext(
+  ArkColorPicker.TransparencyGrid,
+  "transparencyGrid",
 );
 
-const ChannelSliderValueText =
-  withContext<ColorPickerChannelSliderValueTextProps>(
-    ColorPickerPrimitive.ChannelSliderValueText,
-    { name: "ChannelSliderValueText", slot: "valueText" },
-  );
-
-const Input = withContext<ColorPickerInputProps>(
-  ColorPickerPrimitive.ChannelInput,
-  {
-    defaultProps: { channel: "hex" },
-    name: "ChannelInput",
-    slot: "channelInput",
-  },
-);
-
-const TransparencyGrid = withContext<ColorPickerTransparencyGridProps>(
-  ColorPickerPrimitive.TransparencyGrid,
-  { name: "TransparencyGrid" },
-);
-
-const EyeDropperTriggerBase = withContext<ColorPickerEyeDropperTriggerProps>(
-  ColorPickerPrimitive.EyeDropperTrigger,
-  { name: "EyeDropperTrigger" },
+const EyeDropperTriggerBase = withContext(
+  ArkColorPicker.EyeDropperTrigger,
+  "eyeDropperTrigger",
 );
 
 /** Eye dropper trigger with a localized default `aria-label`. */
@@ -279,47 +233,30 @@ function EyeDropperTrigger(props: ColorPickerEyeDropperTriggerProps) {
   );
 }
 
-const FormatSelect = withContext<ColorPickerFormatSelectProps>(
-  ColorPickerPrimitive.FormatSelect,
-  { name: "FormatSelect" },
+const FormatSelect = withContext(ArkColorPicker.FormatSelect, "formatSelect");
+
+const FormatTrigger = withContext(
+  ArkColorPicker.FormatTrigger,
+  "formatTrigger",
 );
 
-const FormatTrigger = withContext<ColorPickerFormatTriggerProps>(
-  ColorPickerPrimitive.FormatTrigger,
-  { name: "FormatTrigger" },
+const SwatchGroup = withContext(ArkColorPicker.SwatchGroup, "swatchGroup");
+
+const SwatchTrigger = withContext(
+  ArkColorPicker.SwatchTrigger,
+  "swatchTrigger",
 );
 
-const SwatchGroup = withContext<ColorPickerSwatchGroupProps>(
-  ColorPickerPrimitive.SwatchGroup,
-  { name: "SwatchGroup" },
+const Swatch = withContext(ArkColorPicker.Swatch, "swatch");
+
+const SwatchIndicator = withContext(
+  ArkColorPicker.SwatchIndicator,
+  "swatchIndicator",
 );
 
-const SwatchTrigger = withContext<ColorPickerSwatchTriggerProps>(
-  ColorPickerPrimitive.SwatchTrigger,
-  { name: "SwatchTrigger" },
-);
+const ValueText = withContext(ArkColorPicker.ValueText, "valueText");
 
-const Swatch = withContext<ColorPickerSwatchProps>(
-  ColorPickerPrimitive.Swatch,
-  {
-    name: "Swatch",
-  },
-);
-
-const SwatchIndicator = withContext<ColorPickerSwatchIndicatorProps>(
-  ColorPickerPrimitive.SwatchIndicator,
-  { name: "SwatchIndicator" },
-);
-
-const ValueText = withContext<ColorPickerValueTextProps>(
-  ColorPickerPrimitive.ValueText,
-  { name: "ValueText" },
-);
-
-const ValueSwatch = withContext<ColorPickerValueSwatchProps>(
-  ColorPickerPrimitive.ValueSwatch,
-  { name: "ValueSwatch" },
-);
+const ValueSwatch = withContext(ArkColorPicker.ValueSwatch, "valueSwatch");
 
 /**
  * Clears the color (sets it fully transparent). Not an Ark part; renders a
@@ -331,7 +268,7 @@ function ClearTrigger({
   ...rest
 }: ColorPickerClearTriggerProps) {
   const { m } = useLocale();
-  const { slots } = useStyles();
+  const slots = useSlots();
   const api = useColorPickerContext();
 
   return (
@@ -352,7 +289,7 @@ function ClearTrigger({
 
 /** Transparency grid with the current color on top, sized for input addons. */
 function SwatchPreview({ className, ...rest }: ColorPickerSwatchPreviewProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -361,10 +298,8 @@ function SwatchPreview({ className, ...rest }: ColorPickerSwatchPreviewProps) {
       data-part="input-swatch"
       data-scope="color-picker"
     >
-      <ColorPickerPrimitive.TransparencyGrid
-        className={slots.inputSwatchGrid()}
-      />
-      <ColorPickerPrimitive.ValueSwatch className={slots.inputSwatchSwatch()} />
+      <ArkColorPicker.TransparencyGrid className={slots.inputSwatchGrid()} />
+      <ArkColorPicker.ValueSwatch className={slots.inputSwatchSwatch()} />
     </div>
   );
 }
@@ -390,22 +325,25 @@ function ShorthandClearTrigger({ className }: { className?: string }) {
 
   return (
     <InputGroup.Addon align="inline-end">
-      <ClearTrigger asChild className={className}>
-        <InputGroup.Button
-          aria-label={m("colorPicker.clearColor")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <XIcon />
-        </InputGroup.Button>
-      </ClearTrigger>
+      <ClearTrigger
+        className={className}
+        render={
+          <InputGroup.Button
+            aria-label={m("colorPicker.clearColor")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <XIcon />
+          </InputGroup.Button>
+        }
+      />
     </InputGroup.Addon>
   );
 }
 
 /** Area plus eye dropper, hue and alpha sliders. */
 function DefaultContent({ classNames }: Pick<ColorPickerProps, "classNames">) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <>
@@ -418,11 +356,14 @@ function DefaultContent({ classNames }: Pick<ColorPickerProps, "classNames">) {
         <div
           className={slots.channelRow({ className: classNames?.channelRow })}
         >
-          <EyeDropperTrigger asChild className={classNames?.eyeDropperTrigger}>
-            <Button size="icon-md" variant="outline">
-              <EyedropperIcon />
-            </Button>
-          </EyeDropperTrigger>
+          <EyeDropperTrigger
+            className={classNames?.eyeDropperTrigger}
+            render={
+              <Button size="icon-md" variant="outline">
+                <EyedropperIcon />
+              </Button>
+            }
+          />
 
           <div
             className={slots.channelStack({
@@ -464,15 +405,19 @@ export function ColorPickerShorthand({
     <Root {...rest}>
       <Control className={classNames?.control}>
         <InputGroup variant={variant}>
-          <Trigger asChild className={classNames?.trigger}>
-            <InputGroup.Addon>
-              <SwatchPreview className={classNames?.inputSwatch} />
-            </InputGroup.Addon>
-          </Trigger>
+          <Trigger
+            className={classNames?.trigger}
+            render={
+              <InputGroup.Addon>
+                <SwatchPreview className={classNames?.inputSwatch} />
+              </InputGroup.Addon>
+            }
+          />
 
-          <Input asChild className={classNames?.channelInput}>
-            <InputGroup.Input />
-          </Input>
+          <Input
+            className={classNames?.channelInput}
+            render={<InputGroup.Input />}
+          />
 
           {clearable && (
             <ShorthandClearTrigger className={classNames?.clearTrigger} />
@@ -517,7 +462,7 @@ export type {
   ColorPickerValueSwatchProps,
   ColorPickerValueTextProps,
   ColorPickerViewProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/color-picker";
 
 export const ColorPicker = Object.assign(ColorPickerShorthand, {
   Area,

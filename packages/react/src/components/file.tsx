@@ -1,22 +1,19 @@
 import { FileIcon } from "@phosphor-icons/react";
-import type { FileContract, FileRootContract } from "@pisagor/contracts";
+import type { FileContract } from "@pisagor/contracts";
 import { type FileVariantProps, fileRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Format } from "./format";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "File",
   recipe: fileRecipe,
 });
 // #endregion
 
-// #region Parts
-export const FileRoot = withProvider<ComponentProps<"div"> & FileRootContract>(
-  "div",
-  { name: "Root" },
-);
+// #region Anatomy
+export const FileRoot = withProvider("div", "root");
 
 export function FileMedia({
   variant = "icon",
@@ -24,7 +21,7 @@ export function FileMedia({
   className,
   ...rest
 }: ComponentProps<"div"> & FileVariantProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -39,17 +36,11 @@ export function FileMedia({
   );
 }
 
-export const FileContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+export const FileContent = withContext("div", "content");
 
-export const FileName = withContext<ComponentProps<"div">>("div", {
-  name: "Name",
-});
+export const FileName = withContext("div", "name");
 
-export const FileMeta = withContext<ComponentProps<"div">>("div", {
-  name: "Meta",
-});
+export const FileMeta = withContext("div", "meta");
 
 export function FileSize({
   value,
@@ -58,7 +49,7 @@ export function FileSize({
 }: Omit<ComponentProps<"div">, "children"> & {
   value: number;
 }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -72,9 +63,7 @@ export function FileSize({
   );
 }
 
-export const FileActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
+export const FileActions = withContext("div", "actions");
 // #endregion
 
 // #region Types

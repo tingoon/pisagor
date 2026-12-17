@@ -75,7 +75,7 @@ type SwipeDirection = keyof typeof SWIPE_DIRECTION_TO_PLACEMENT;
 
 const RootBase = withProvider<
   DrawerRootProps & Pick<DrawerRootContract, "placement">
->(DrawerPrimitive.Root, { name: "Root", renderless: true, slot: "base" });
+>(DrawerPrimitive.Root, { name: "Root", renderless: true, slot: "root" });
 
 const Root = defineComponent<DrawerRootProps>(
   (props, { attrs, slots }) => {

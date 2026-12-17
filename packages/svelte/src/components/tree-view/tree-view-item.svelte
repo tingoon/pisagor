@@ -17,7 +17,7 @@
   const styles = useTreeViewStyles();
   const item = withTreeViewItemProvider(
     () => ({ ...rest, class: cn(styles.slots.control(), className) }),
-    { name: "Item", slot: "base" },
+    { name: "Item", slot: "root" },
   );
 </script>
 

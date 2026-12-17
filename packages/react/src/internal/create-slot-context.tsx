@@ -1,5 +1,5 @@
 import { createContext, createElement, use } from "react";
-import type { ElementType, FunctionComponent } from "react";
+import type { ComponentProps, ElementType, FunctionComponent } from "react";
 import type { ClassValue, VariantProps } from "tailwind-variants";
 import { useFormControlSurface } from "../components/surface/use-form-control-surface";
 
@@ -28,23 +28,35 @@ export interface SlotRecipeStyles<
 type RecipeVariantProps<R extends SlotRecipeFn> =
   string extends keyof VariantProps<R> ? Record<never, never> : VariantProps<R>;
 
-export interface WithSlotRecipeOptions<Slot extends string = string> {
+/**
+ * Extra binding options when the 2nd arg is an object. Prefer the string form
+ * (`"label"`) when only the slot is needed.
+ */
+export interface WithSlotOptions<Slot extends string = string> {
+  /** Recipe slot key (typed against the recipe). */
+  slot: Slot;
   /**
-   * PascalCase part name (`Alert.Title`). Only required field — `slot` and
-   * `part` are derived from this when omitted.
+   * DevTools part label / `data-part` override. When omitted: `base` → `Root` /
+   * `root`, otherwise PascalCase of `slot`.
    */
-  name: string;
-  /**
-   * Recipe slot. When omitted: `Root` → `base`, otherwise camelCase of `name`
-   * (`ClearTrigger` → `clearTrigger`).
-   */
-  slot?: Slot;
-  /**
-   * `data-part` value. When omitted: `Root` → `root`, otherwise kebab-case of
-   * `name` (`ClearTrigger` → `clear-trigger`).
-   */
+  name?: string;
+  /** Explicit `data-part` value. When omitted, derived from `name` or `slot`. */
   part?: string;
+  /** Overrides `data-scope` on this part (default: recipe context name). */
+  dataScope?: string;
   defaultProps?: Record<string, unknown>;
+}
+
+/** 2nd arg: typed slot name, or `{ slot, defaultProps?, … }`. */
+export type WithSlotArg<Slot extends string> = Slot | WithSlotOptions<Slot>;
+
+export interface CreateSlotContextOptions<
+  Name extends string,
+  R extends SlotRecipeFn,
+> {
+  /** PascalCase component name (DevTools prefix; kebab-cased for `data-scope`). */
+  name: Name;
+  recipe: R;
 }
 
 function variantKeysOf(recipe: SlotRecipeFn) {
@@ -78,15 +90,6 @@ function splitRecipeProps(
   return { rest, variants: definedOnly(variants) };
 }
 
-export interface CreateSlotRecipeContextOptions<
-  Name extends string,
-  R extends SlotRecipeFn,
-> {
-  /** PascalCase component name (DevTools prefix; kebab-cased for `data-scope`). */
-  name: Name;
-  recipe: R;
-}
-
 function toKebabCase(value: string) {
   return value
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
@@ -94,15 +97,43 @@ function toKebabCase(value: string) {
     .toLowerCase();
 }
 
-/** PascalCase part name → recipe slot key (`ClearTrigger` → `clearTrigger`). */
-function toCamelCase(value: string) {
-  return value.charAt(0).toLowerCase() + value.slice(1);
+/** PascalCase part label from a camelCase slot (`itemControl` → `ItemControl`). */
+function partNameFromSlot(slot: string) {
+  if (slot === "root") return "Root";
+  return slot.charAt(0).toUpperCase() + slot.slice(1);
 }
 
-export function createSlotRecipeContext<
+function resolveSlotArg<Slot extends string>(
+  arg: WithSlotArg<Slot>,
+): {
+  slot: Slot;
+  options: Omit<WithSlotOptions<Slot>, "slot">;
+} {
+  if (typeof arg === "string") return { options: {}, slot: arg };
+  const { slot, ...options } = arg;
+  return { options, slot };
+}
+
+/**
+ * `data-part` + DevTools name from slot, with optional `name` / `part`
+ * overrides. `base` → part `Root`, data-part `root`.
+ */
+function partMeta(slot: string, nameOverride?: string, partOverride?: string) {
+  const partName = nameOverride ?? partNameFromSlot(slot);
+  const dataPart =
+    partOverride ??
+    (nameOverride != null
+      ? toKebabCase(nameOverride)
+      : slot === "root"
+        ? "root"
+        : toKebabCase(partName));
+  return { dataPart, partName };
+}
+
+export function createSlotContext<
   const Name extends string,
   R extends SlotRecipeFn,
->({ name, recipe: defaultRecipe }: CreateSlotRecipeContextOptions<Name, R>) {
+>({ name, recipe: defaultRecipe }: CreateSlotContextOptions<Name, R>) {
   type Slots = ReturnType<R>;
   type Variants = RecipeVariantProps<R>;
   type Styles = SlotRecipeStyles<Slots, Variants>;
@@ -112,27 +143,7 @@ export function createSlotRecipeContext<
   const dataScope = toKebabCase(name);
   StylesContext.displayName = `${name}Context`;
 
-  function resolveSlot(options: WithSlotRecipeOptions<Slot>) {
-    return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
-  }
-
-  function resolvePart(options: WithSlotRecipeOptions<Slot>) {
-    return (
-      options.part ??
-      (options.name === "Root" ? "root" : toKebabCase(options.name))
-    );
-  }
-
-  /** `data-part` / `data-scope` always win over consumer props. */
-  function dataIdentity(options: WithSlotRecipeOptions<Slot>) {
-    return {
-      "data-part": resolvePart(options),
-      "data-scope": options.defaultProps?.["data-scope"] ?? dataScope,
-    };
-  }
-
-  function useStyles() {
+  function readStyles() {
     const styles = use(StylesContext);
 
     if (styles === undefined) {
@@ -142,21 +153,52 @@ export function createSlotRecipeContext<
     return styles;
   }
 
-  /**
-   * Styled root. Pass the full props type — nothing is inferred from the host
-   * (`P` is optional and defaults to `{}`). `ref` is a normal React 19 prop on
-   * `P` (use `ComponentProps<"tag">`):
-   *
-   * `withProvider<AlertRootProps>("div", { name: "Root", slot: "base" })`
-   */
-  function withProvider<P extends object = Record<never, never>>(
-    Component: ElementType,
-    options: WithSlotRecipeOptions<Slot>,
-  ): FunctionComponent<P> {
-    const partName = options.name;
-    const slot = resolveSlot(options);
+  /** Resolved slot functions from the Root recipe call. */
+  function useSlots() {
+    return readStyles().slots;
+  }
 
-    function ProviderComponent(props: P) {
+  /** Resolved variant values (after `defaultVariants`). */
+  function useVariants() {
+    return readStyles().variants;
+  }
+
+  function dataIdentity(
+    options: Omit<WithSlotOptions<Slot>, "slot">,
+    slot: Slot,
+  ) {
+    const { dataPart } = partMeta(slot, options.name, options.part);
+    return {
+      "data-part": dataPart,
+      "data-scope":
+        options.dataScope ?? options.defaultProps?.["data-scope"] ?? dataScope,
+    };
+  }
+
+  /** Host props minus recipe/variant keys the provider owns. */
+  type ProviderProps<C extends ElementType> = Omit<
+    ComponentProps<C>,
+    "recipe" | keyof Variants
+  > &
+    Variants & {
+      recipe?: R;
+    };
+
+  /**
+   * Styled root. Props are inferred from `Component`. Prefer the string slot
+   * form when only the slot is needed:
+   *
+   * `withProvider(ArkCheckbox.Root, "root")` `withProvider("div", { slot:
+   * "base", defaultProps: {…} })`
+   */
+  function withProvider<C extends ElementType>(
+    Component: C,
+    slotOrOptions: WithSlotArg<Slot>,
+  ): FunctionComponent<ProviderProps<C>> {
+    const { options, slot } = resolveSlotArg(slotOrOptions);
+    const { partName } = partMeta(slot, options.name, options.part);
+
+    function ProviderComponent(props: ProviderProps<C>) {
       const recipe = ((props as { recipe?: R }).recipe ?? defaultRecipe) as R;
       const { rest, variants } = splitRecipeProps(
         props as Record<string, unknown>,
@@ -200,11 +242,11 @@ export function createSlotRecipeContext<
           ...dataAttrs,
           ...options.defaultProps,
           ...dom,
-          ...dataIdentity(options),
+          ...dataIdentity(options, slot),
           className: (slots[slot] as SlotFn)({
             className: [defaultClassName, className],
           }),
-        }),
+        } as ComponentProps<C>),
       );
     }
 
@@ -214,32 +256,35 @@ export function createSlotRecipeContext<
   }
 
   /**
-   * Styled descendant. Same shape as `withProvider`; `P` is optional:
+   * Styled descendant. Props are inferred from `Component`. Prefer the string
+   * slot form when only the slot is needed:
    *
-   * `withContext<AlertTitleProps>("div", { name: "Title" })`
-   * `withContext("div", { name: "Title" })`
+   * `withContext(ArkCheckbox.Control, "control")` `withContext("div", { slot:
+   * "header", defaultProps: {…} })`
    */
-  function withContext<P extends object = Record<never, never>>(
-    Component: ElementType,
-    options: WithSlotRecipeOptions<Slot>,
-  ): FunctionComponent<P> {
-    const partName = options.name;
-    const slot = resolveSlot(options);
+  function withContext<C extends ElementType>(
+    Component: C,
+    slotOrOptions: WithSlotArg<Slot>,
+  ): FunctionComponent<ComponentProps<C>> {
+    const { options, slot } = resolveSlotArg(slotOrOptions);
+    const { partName } = partMeta(slot, options.name, options.part);
 
-    function SlotComponent(props: P) {
-      const { slots } = useStyles();
-      const { className, ...rest } = props as P & { className?: ClassValue };
+    function SlotComponent(props: ComponentProps<C>) {
+      const slots = useSlots();
+      const { className, ...rest } = props as ComponentProps<C> & {
+        className?: ClassValue;
+      };
       const defaultClassName = options.defaultProps?.className as
         ClassValue | undefined;
 
       return createElement(Component, {
         ...options.defaultProps,
         ...rest,
-        ...dataIdentity(options),
+        ...dataIdentity(options, slot),
         className: (slots[slot] as SlotFn)({
           className: [defaultClassName, className],
         }),
-      });
+      } as ComponentProps<C>);
     }
 
     SlotComponent.displayName = `${name}.${partName}`;
@@ -249,7 +294,8 @@ export function createSlotRecipeContext<
 
   return {
     Context: StylesContext,
-    useStyles,
+    useSlots,
+    useVariants,
     withContext,
     withProvider,
   };

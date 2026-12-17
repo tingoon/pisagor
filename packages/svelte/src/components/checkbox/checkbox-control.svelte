@@ -18,7 +18,7 @@
       "data-variant":
         (styles.variants as CheckboxRootContract).variant ?? "primary",
     }),
-    { name: "Control", slot: "base" },
+    { name: "Control", slot: "control" },
   );
 </script>
 

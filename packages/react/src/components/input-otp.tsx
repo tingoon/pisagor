@@ -1,10 +1,8 @@
-import { PinInput as PinInputPrimitive } from "@ark-ui/react";
+import { PinInput as ArkPinInput } from "@ark-ui/react/pin-input";
 import type {
-  PinInputControlProps,
   PinInputInputProps,
-  PinInputLabelProps,
   PinInputRootProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/pin-input";
 import type {
   InputOtpContract,
   InputOtpRootContract,
@@ -20,11 +18,11 @@ import {
   createContext,
   use,
 } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "InputOTP",
   recipe: inputOtpRecipe,
 });
@@ -33,8 +31,17 @@ const InputOTPOptionsContext = createContext<FormControlShellVariantProps>({});
 // #endregion
 
 // #region Types
-export type InputOTPRootProps = Omit<PinInputRootProps, "onValueChange"> &
+export type InputOTPRootProps = Omit<
+  PinInputRootProps,
+  "count" | "onValueChange"
+> &
   InputOtpRootContract & {
+    /**
+     * Number of pin slots (Ark `count`). Shorthand also accepts `length`.
+     *
+     * @defaultValue 6
+     */
+    count?: number;
     /** Called with the slot values when they change. */
     onValueChange?: (value: string[]) => void;
   };
@@ -57,15 +64,13 @@ export type InputOTPInputProps = PinInputInputProps &
 export type InputOTPSeparatorProps = ComponentPropsWithRef<"hr">;
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<PinInputRootProps & InputOtpRootContract>(
-  PinInputPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+// #region Anatomy
+const RootBase = withProvider(ArkPinInput.Root, "root");
 
 /** Root; renders the hidden form input and shares `size` / `variant`. */
 function Root({
   children,
+  count = 6,
   otp = true,
   placeholder,
   onValueChange,
@@ -77,6 +82,7 @@ function Root({
     <InputOTPOptionsContext value={{ size, variant }}>
       <RootBase
         {...rest}
+        count={count}
         onValueChange={
           onValueChange ? (details) => onValueChange(details.value) : undefined
         }
@@ -86,23 +92,19 @@ function Root({
       >
         {children}
 
-        <PinInputPrimitive.HiddenInput />
+        <ArkPinInput.HiddenInput />
       </RootBase>
     </InputOTPOptionsContext>
   );
 }
 
-const Label = withContext<PinInputLabelProps>(PinInputPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkPinInput.Label, "label");
 
-const Control = withContext<PinInputControlProps>(PinInputPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkPinInput.Control, "control");
 
 /** One character slot, styled like a form input. */
 function Input({ size, variant, className, ...rest }: InputOTPInputProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const options = use(InputOTPOptionsContext);
   const surfaceVariant = useFormControlSurface();
   const resolvedSize = size ?? options.size ?? "md";
@@ -110,7 +112,7 @@ function Input({ size, variant, className, ...rest }: InputOTPInputProps) {
 
   // Plain input (not Field.Input) so each slot keeps its own pin-input id.
   return (
-    <PinInputPrimitive.Input
+    <ArkPinInput.Input
       {...rest}
       className={inputRootRecipe({
         className: slots.input({ className }),
@@ -124,9 +126,7 @@ function Input({ size, variant, className, ...rest }: InputOTPInputProps) {
   );
 }
 
-const Separator = withContext<InputOTPSeparatorProps>("hr", {
-  name: "Separator",
-});
+const Separator = withContext("hr", "separator");
 // #endregion
 
 // #region Shorthand
@@ -137,7 +137,7 @@ export function InputOTPShorthand({
   ...rest
 }: InputOTPProps) {
   return (
-    <Root {...rest}>
+    <Root {...rest} count={rest.count ?? length}>
       <Control className={classNames?.control}>
         {Array.from({ length }, (_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: slots are positional.
@@ -156,8 +156,8 @@ export function InputOTPShorthand({
 }
 // #endregion
 
-export type { PinInputControlProps as InputOTPControlProps } from "@ark-ui/react";
-export type { PinInputLabelProps as InputOTPLabelProps } from "@ark-ui/react";
+export type { PinInputControlProps as InputOTPControlProps } from "@ark-ui/react/pin-input";
+export type { PinInputLabelProps as InputOTPLabelProps } from "@ark-ui/react/pin-input";
 
 export const InputOTP = Object.assign(InputOTPShorthand, {
   Control,

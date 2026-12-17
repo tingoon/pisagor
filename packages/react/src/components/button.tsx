@@ -1,4 +1,4 @@
-import { ark } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
 import type { ButtonRootContract } from "@pisagor/contracts";
 import { buttonRecipe } from "@pisagor/recipes";
 import type { ArkComponentProps } from "../internal";
@@ -28,7 +28,7 @@ export function Button({
     <ark.button
       {...rest}
       aria-busy={loading || undefined}
-      className={slots.base({ className })}
+      className={slots.root({ className })}
       data-part="root"
       data-scope="button"
       data-size={size}

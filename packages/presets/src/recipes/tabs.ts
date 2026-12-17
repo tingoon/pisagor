@@ -8,7 +8,7 @@ export const tabsRecipe = tv({
     variant: "default",
   },
   slots: {
-    base: ["flex flex-col gap-2", "data-[orientation=vertical]:flex-row"],
+    root: ["flex flex-col gap-2", "data-[orientation=vertical]:flex-row"],
     content: ["flex-1 outline-hidden"],
     indicator: [
       "absolute inset-s-0 bottom-0",

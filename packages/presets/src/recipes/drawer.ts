@@ -17,7 +17,7 @@ export const drawerRecipe = tv({
       "transparency-reduce:[--blur:0px]",
       "motion-reduce:animate-none!",
     ],
-    base: [],
+    root: [],
     body: [
       "flex-1",
       "p-(--space)",

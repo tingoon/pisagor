@@ -1,25 +1,25 @@
-import {
-  Field as FieldPrimitive,
-  Fieldset as FieldsetPrimitive,
-} from "@ark-ui/react";
+import { Field as ArkField } from "@ark-ui/react/field";
+import { Fieldset as ArkFieldset } from "@ark-ui/react/fieldset";
 import type {
   FieldErrorTextProps,
   FieldHelperTextProps,
   FieldLabelProps,
   FieldRootProps as FieldRootPrimitiveProps,
+} from "@ark-ui/react/field";
+import type {
   FieldsetLegendProps,
   FieldsetRootProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/fieldset";
 import type { FieldRootContract } from "@pisagor/contracts";
 import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { use } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Separator } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Context
-const { Context: FieldStylesContext, withProvider } = createSlotRecipeContext({
+const { Context: FieldStylesContext, withProvider } = createSlotContext({
   name: "Field",
   recipe: fieldRecipe,
 });
@@ -56,17 +56,13 @@ export type FieldRequiredIndicatorProps = ComponentPropsWithRef<"span">;
 
 export type FieldTitleProps = ComponentPropsWithRef<"div">;
 
-export type FieldDescriptionProps = ComponentProps<
-  typeof FieldPrimitive.HelperText
->;
+export type FieldDescriptionProps = ComponentProps<typeof ArkField.HelperText>;
 
 export type FieldSeparatorProps = ComponentPropsWithRef<"div">;
 // #endregion
 
-// #region Parts
-export const FieldRoot = withProvider<FieldRootProps>(FieldPrimitive.Root, {
-  name: "Root",
-});
+// #region Anatomy
+export const FieldRoot = withProvider(ArkField.Root, "root");
 
 export function FieldSet({
   children,
@@ -78,9 +74,9 @@ export function FieldSet({
 
   return (
     <FieldStylesContext value={{ slots, variants: {} as never }}>
-      <FieldsetPrimitive.Root {...rest} className={slots.set({ className })}>
+      <ArkFieldset.Root {...rest} className={slots.set({ className })}>
         {children}
-      </FieldsetPrimitive.Root>
+      </ArkFieldset.Root>
     </FieldStylesContext>
   );
 }
@@ -93,7 +89,7 @@ export function FieldLegend({
   const slots = useFieldSlots();
 
   return (
-    <FieldsetPrimitive.Legend
+    <ArkFieldset.Legend
       {...rest}
       className={slots.legend({ className })}
       data-variant={variant}
@@ -139,9 +135,7 @@ export function FieldContent({ className, ...rest }: FieldContentProps) {
 export function FieldLabel({ className, ...rest }: FieldLabelProps) {
   const slots = useFieldSlots();
 
-  return (
-    <FieldPrimitive.Label {...rest} className={slots.label({ className })} />
-  );
+  return <ArkField.Label {...rest} className={slots.label({ className })} />;
 }
 
 export function FieldRequiredIndicator({
@@ -152,13 +146,13 @@ export function FieldRequiredIndicator({
   const slots = useFieldSlots();
 
   return (
-    <FieldPrimitive.RequiredIndicator
+    <ArkField.RequiredIndicator
       {...rest}
       aria-hidden
       className={slots.requiredIndicator({ className })}
     >
       {children ?? "*"}
-    </FieldPrimitive.RequiredIndicator>
+    </ArkField.RequiredIndicator>
   );
 }
 
@@ -182,7 +176,7 @@ export function FieldDescription({
   const slots = useFieldSlots();
 
   return (
-    <FieldPrimitive.HelperText
+    <ArkField.HelperText
       {...rest}
       className={slots.description({ className })}
       data-part="description"
@@ -227,10 +221,7 @@ export function FieldHelper({ className, ...rest }: FieldHelperProps) {
   const slots = useFieldSlots();
 
   return (
-    <FieldPrimitive.HelperText
-      {...rest}
-      className={slots.helper({ className })}
-    />
+    <ArkField.HelperText {...rest} className={slots.helper({ className })} />
   );
 }
 
@@ -238,10 +229,7 @@ export function FieldError({ className, ...rest }: FieldErrorProps) {
   const slots = useFieldSlots();
 
   return (
-    <FieldPrimitive.ErrorText
-      {...rest}
-      className={slots.error({ className })}
-    />
+    <ArkField.ErrorText {...rest} className={slots.error({ className })} />
   );
 }
 // #endregion
@@ -261,7 +249,7 @@ FieldError.displayName = "Field.Error";
 
 // #endregion
 
-export type { FieldLabelProps } from "@ark-ui/react";
+export type { FieldLabelProps } from "@ark-ui/react/field";
 
 export const Field = Object.assign(FieldRoot, {
   Content: FieldContent,

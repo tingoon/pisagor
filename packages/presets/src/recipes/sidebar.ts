@@ -8,7 +8,7 @@ export const sidebarRecipe = tv({
     placement: "left",
   },
   slots: {
-    base: [
+    root: [
       "h-full w-(--sidebar-width)",
       "flex flex-col",
       "bg-muted",

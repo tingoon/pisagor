@@ -26,7 +26,7 @@
 
 <SplitterPrimitive.RootProvider
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
 >
   {@render children?.()}
 </SplitterPrimitive.RootProvider>

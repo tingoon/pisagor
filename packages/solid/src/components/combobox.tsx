@@ -87,7 +87,7 @@ export interface ComboboxProps
 // #region Parts
 const Root = withProvider<ComboboxRootProps>(ComboboxPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Control = withContext<ComboboxControlProps>(ComboboxPrimitive.Control, {

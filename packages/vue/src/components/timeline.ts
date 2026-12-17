@@ -86,7 +86,7 @@ export const TimelineRoot = defineComponent({
 
 export const TimelineItem = withProvider<TimelineItemRootContract>("li", {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 export const TimelineIndicator = withContext("div", { name: "Indicator" });

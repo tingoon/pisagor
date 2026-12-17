@@ -7,7 +7,7 @@ export const fileRecipe = tv({
   },
   slots: {
     actions: ["flex shrink-0 items-center gap-1"],
-    base: [
+    root: [
       "group/file",
       "inline-flex w-full min-w-0 items-center gap-3",
       "border-border/50 bg-card rounded-2xl border p-2",

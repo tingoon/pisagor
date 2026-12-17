@@ -1,22 +1,21 @@
-import { Tabs as TabsPrimitive } from "@ark-ui/react";
+import { Tabs as ArkTabs } from "@ark-ui/react/tabs";
 import type {
   TabContentProps,
-  TabIndicatorProps,
   TabListProps,
   TabTriggerProps,
   TabsRootProps as TabsRootPrimitiveProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tabs";
 import type {
   TabsPresetItem as BaseTabsPresetItem,
   TabsRootContract,
   TabsContract,
 } from "@pisagor/contracts";
 import { tabsRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode, ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { FunctionComponent, ReactNode } from "react";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Tabs",
   recipe: tabsRecipe,
 });
@@ -48,31 +47,19 @@ export interface TabsProps
 }
 // #endregion
 
-// #region Parts
-export const TabsRoot = withProvider<
-  ComponentProps<typeof TabsPrimitive.Root> & TabsRootContract
->(TabsPrimitive.Root, { name: "Root" }) as FunctionComponent<TabsRootProps>;
+// #region Anatomy
+export const TabsRoot = withProvider(
+  ArkTabs.Root,
+  "root",
+) as FunctionComponent<TabsRootProps>;
 
-export const TabsList = withContext<TabsListProps>(TabsPrimitive.List, {
-  name: "List",
-});
+export const TabsList = withContext(ArkTabs.List, "list");
 
-export const TabsIndicator = withContext<TabIndicatorProps>(
-  TabsPrimitive.Indicator,
-  { name: "Indicator" },
-);
+export const TabsIndicator = withContext(ArkTabs.Indicator, "indicator");
 
-export const TabsTrigger = withContext<
-  ComponentProps<typeof TabsPrimitive.Trigger>
->(TabsPrimitive.Trigger, {
-  name: "Trigger",
-});
+export const TabsTrigger = withContext(ArkTabs.Trigger, "trigger");
 
-export const TabsContent = withContext<
-  ComponentProps<typeof TabsPrimitive.Content>
->(TabsPrimitive.Content, {
-  name: "Content",
-});
+export const TabsContent = withContext(ArkTabs.Content, "content");
 // #endregion
 
 // #region Shorthand

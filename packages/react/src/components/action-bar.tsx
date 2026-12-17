@@ -1,10 +1,8 @@
-import {
-  ark,
-  Portal,
-  Presence,
-  useHotkey,
-  type HTMLArkProps,
-} from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
+import { Portal } from "@ark-ui/react/portal";
+import { Presence } from "@ark-ui/react/presence";
+import { useHotkey } from "@ark-ui/react/hotkeys";
 import { useUncontrolled } from "@mantine/hooks";
 import { XIcon } from "@phosphor-icons/react";
 import type {
@@ -14,9 +12,14 @@ import type {
   ActionBarValueContract,
 } from "@pisagor/contracts";
 import { actionBarRecipe } from "@pisagor/recipes";
-import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import type {
+  ComponentProps,
+  MouseEvent,
+  ReactNode,
+  ReactElement,
+} from "react";
 import { createContext, use, useCallback, useMemo } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Badge, type BadgeProps } from "./badge";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
@@ -25,9 +28,10 @@ import { Separator, type SeparatorProps } from "./separator";
 // #region Context
 const {
   Context: ActionBarStylesContext,
-  useStyles,
+  useSlots,
+  useVariants,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "ActionBar",
   recipe: actionBarRecipe,
 });
@@ -76,7 +80,7 @@ function useActionBarState() {
 }
 
 function useActionBar() {
-  return { ...useStyles(), ...useActionBarState() };
+  return { slots: useSlots(), variants: useVariants(), ...useActionBarState() };
 }
 // #endregion
 
@@ -163,7 +167,7 @@ export type ActionBarBodyProps = ComponentProps<"div">;
 const defaultPositioning = { gutter: "16px", placement: "bottom" } as const;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function ActionBarRoot({
   closeOnEscape = true,
   defaultOpen = false,
@@ -278,20 +282,20 @@ export function ActionBarPositioner({
 
   return (
     <Presence
-      asChild
       lazyMount={lazyMount}
       present={isOpen}
       unmountOnExit={unmountOnExit}
-    >
-      <div
-        {...rest}
-        className={slots.positioner({ className })}
-        data-part="positioner"
-        data-placement={positioning.placement}
-        data-scope="action-bar"
-        style={{ "--gutter": positioning.gutter, ...style }}
-      />
-    </Presence>
+      render={
+        <div
+          {...rest}
+          className={slots.positioner({ className })}
+          data-part="positioner"
+          data-placement={positioning.placement}
+          data-scope="action-bar"
+          style={{ "--gutter": positioning.gutter, ...style }}
+        />
+      }
+    />
   );
 }
 
@@ -299,7 +303,7 @@ export function ActionBarContent({
   className,
   ...rest
 }: ActionBarContentProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -316,7 +320,7 @@ export function ActionBarSeparator({
   className,
   ...rest
 }: ActionBarSeparatorProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Separator
@@ -363,7 +367,7 @@ export function ActionBarValue({
   className,
   ...rest
 }: ActionBarValueProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Badge
@@ -378,9 +382,7 @@ export function ActionBarValue({
   );
 }
 
-export const ActionBarBody = withContext<ComponentProps<"div">>("div", {
-  name: "Body",
-});
+export const ActionBarBody = withContext("div", "body");
 // #endregion
 
 // #region Shorthand
@@ -399,9 +401,10 @@ export function ActionBarShorthand({
   return (
     <ActionBarRoot {...rest}>
       {trigger !== undefined && (
-        <ActionBarTrigger asChild className={classNames?.trigger}>
-          {trigger}
-        </ActionBarTrigger>
+        <ActionBarTrigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>

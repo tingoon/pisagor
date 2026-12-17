@@ -1,28 +1,22 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
-import type {
-  MenuContract,
-  MenuItemRootContract,
-  MenuRootContract,
-} from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
+import type { MenuContract, MenuItemRootContract } from "@pisagor/contracts";
 import { menuItemRecipe, menuRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { createContext, use } from "react";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Menu",
   recipe: menuRecipe,
 });
 // #endregion
 
-// #region Parts
-const MenuRootBase = withProvider<ComponentProps<"nav"> & MenuRootContract>(
-  "nav",
-  { name: "Root" },
-);
+// #region Anatomy
+const MenuRootBase = withProvider("nav", "root");
 
 export function MenuRoot({
   "aria-label": ariaLabelProp,
@@ -37,9 +31,9 @@ export function MenuRoot({
 /** True inside `Menu.List`, so separators render as `<li>`. */
 const MenuInsideListContext = createContext(false);
 
-const MenuListBase = withContext<ComponentProps<"ul">>("ul", {
+const MenuListBase = withContext("ul", {
+  slot: "list",
   defaultProps: { role: "list" },
-  name: "List",
 });
 
 export function MenuList(props: MenuListProps) {
@@ -50,14 +44,12 @@ export function MenuList(props: MenuListProps) {
   );
 }
 
-export const MenuGroup = withContext<ComponentProps<"div">>("div", {
+export const MenuGroup = withContext("div", {
+  slot: "group",
   defaultProps: { role: "group" },
-  name: "Group",
 });
 
-export const MenuGroupLabel = withContext<ComponentProps<"div">>("div", {
-  name: "GroupLabel",
-});
+export const MenuGroupLabel = withContext("div", "groupLabel");
 
 export function MenuItem({
   variant = "default",
@@ -66,7 +58,7 @@ export function MenuItem({
   className,
   ...rest
 }: MenuItemProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <li className={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
@@ -87,7 +79,7 @@ export function MenuLink({
   className,
   ...rest
 }: MenuLinkProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <li className={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
@@ -103,14 +95,14 @@ export function MenuLink({
   );
 }
 
-const MenuSeparatorDiv = withContext<ComponentProps<"div">>("div", {
+const MenuSeparatorDiv = withContext("div", {
+  slot: "separator",
   defaultProps: { "aria-hidden": true, role: "separator" },
-  name: "Separator",
 });
 
-const MenuSeparatorItem = withContext<ComponentProps<"li">>("li", {
+const MenuSeparatorItem = withContext("li", {
+  slot: "separator",
   defaultProps: { "aria-hidden": true, role: "separator" },
-  name: "Separator",
 });
 
 export function MenuSeparator(props: MenuSeparatorProps) {
@@ -123,9 +115,7 @@ export function MenuSeparator(props: MenuSeparatorProps) {
   );
 }
 
-export const MenuShortcut = withContext<ComponentProps<"span">>("span", {
-  name: "Shortcut",
-});
+export const MenuShortcut = withContext("span", "shortcut");
 // #endregion
 
 // #region Types

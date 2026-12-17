@@ -11,7 +11,7 @@
   let { children, ...rest }: Props = $props();
   const part = withFileUploadItemProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

@@ -49,7 +49,7 @@ const { withContext, withProvider } = createSlotRecipeContext({
 
 export const PasswordInputRoot = withProvider<PasswordInputRootContract>(
   PasswordInputPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const PasswordInputLabel = withContext(PasswordInputPrimitive.Label, {

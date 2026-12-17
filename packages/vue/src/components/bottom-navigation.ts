@@ -99,7 +99,7 @@ export const BottomNavigationList = withBottomNavigationContext("div", {
 const BottomNavigationItemBase =
   withBottomNavigationItemProvider<BottomNavigationItemRootContract>(ark.a, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 
 export const BottomNavigationItem = defineComponent({

@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const linkBoxRecipe = tv({
   slots: {
-    base: [
+    root: [
       "relative",
       "[&_a[href]:not([data-scope=link-box][data-part=overlay])]:relative [&_a[href]:not([data-scope=link-box][data-part=overlay])]:z-1",
     ],

@@ -1,28 +1,21 @@
-import { ark } from "@ark-ui/react";
-import type { AvatarGroupRootContract } from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+
 import { avatarGroupRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { Avatar } from "./avatar";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "AvatarGroup",
   recipe: avatarGroupRecipe,
 });
 // #endregion
 
-// #region Parts
-export const AvatarGroupRoot = withProvider<
-  ComponentProps<"div"> & AvatarGroupRootContract
->("div", { name: "Root" });
+// #region Anatomy
+export const AvatarGroupRoot = withProvider("div", "root");
 
-export const AvatarGroupCount = withContext<ComponentProps<typeof ark.div>>(
-  ark.div,
-  {
-    name: "Count",
-  },
-);
+export const AvatarGroupCount = withContext(ark.div, "count");
 // #endregion
 
 // #region Types

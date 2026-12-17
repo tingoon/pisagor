@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const stepsRecipe = tv({
   slots: {
-    base: [
+    root: [
       "flex flex-col gap-4",
       "data-[orientation=vertical]:min-h-32 data-[orientation=vertical]:flex-row data-[orientation=vertical]:gap-8",
     ],
@@ -22,7 +22,7 @@ export const stepsRecipe = tv({
 
 export const stepsItemRecipe = tv({
   slots: {
-    base: [
+    root: [
       "group/step",
       "relative flex flex-1",
       "data-[orientation=vertical]:items-start",

@@ -1,4 +1,5 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import { CaretRightIcon } from "@phosphor-icons/react";
 import type {
   BreadcrumbContract,
@@ -11,14 +12,14 @@ import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react";
 import { Fragment } from "react";
 import { cn } from "@pisagor/utils";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Context
 const {
   withContext: withBreadcrumbContext,
   withProvider: withBreadcrumbProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Breadcrumb",
   recipe: breadcrumbRecipe,
 });
@@ -26,7 +27,7 @@ const {
 const {
   withContext: withBreadcrumbItemContext,
   withProvider: withBreadcrumbItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BreadcrumbItem",
   recipe: breadcrumbItemRecipe,
 });
@@ -65,11 +66,8 @@ export interface BreadcrumbProps
 }
 // #endregion
 
-// #region Parts
-const BreadcrumbRootBase = withBreadcrumbProvider<BreadcrumbRootProps>("nav", {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const BreadcrumbRootBase = withBreadcrumbProvider("nav", "root");
 
 /** Navigation landmark with a localized default `aria-label`. */
 export function BreadcrumbRoot({
@@ -86,13 +84,10 @@ export function BreadcrumbRoot({
   );
 }
 
-export const BreadcrumbList = withBreadcrumbContext<ComponentProps<"ol">>(
-  "ol",
-  {
-    defaultProps: { role: "list" },
-    name: "List",
-  },
-);
+export const BreadcrumbList = withBreadcrumbContext("ol", {
+  slot: "list",
+  defaultProps: { role: "list" },
+});
 
 export type BreadcrumbItemRootProps = ComponentProps<"li"> &
   BreadcrumbItemRootContract;
@@ -100,37 +95,24 @@ export type BreadcrumbItemRootProps = ComponentProps<"li"> &
 export type BreadcrumbItemProps = BreadcrumbItemRootProps &
   BreadcrumbItemContract;
 
-export const BreadcrumbItem =
-  withBreadcrumbItemProvider<BreadcrumbItemRootProps>("li", {
-    name: "Item",
-    slot: "base",
-  });
+export const BreadcrumbItem = withBreadcrumbItemProvider("li", {
+  slot: "root",
+  name: "Item",
+});
 
-export const BreadcrumbLink = withBreadcrumbItemContext<BreadcrumbLinkProps>(
-  ark.a,
-  {
-    name: "Link",
-  },
-);
+export const BreadcrumbLink = withBreadcrumbItemContext(ark.a, "link");
 
-export const BreadcrumbPage = withBreadcrumbItemContext<BreadcrumbPageProps>(
-  "span",
-  {
-    defaultProps: { "aria-current": "page" },
-    name: "Page",
-  },
-);
+export const BreadcrumbPage = withBreadcrumbItemContext("span", {
+  slot: "page",
+  defaultProps: { "aria-current": "page" },
+});
 
-export const BreadcrumbSeparator =
-  withBreadcrumbContext<BreadcrumbSeparatorProps>("li", {
-    defaultProps: { "aria-hidden": "true", role: "presentation" },
-    name: "Separator",
-  });
+export const BreadcrumbSeparator = withBreadcrumbContext("li", {
+  slot: "separator",
+  defaultProps: { "aria-hidden": "true", role: "presentation" },
+});
 
-const BreadcrumbEllipsisBase = withBreadcrumbContext<BreadcrumbEllipsisProps>(
-  "span",
-  { name: "Ellipsis" },
-);
+const BreadcrumbEllipsisBase = withBreadcrumbContext("span", "ellipsis");
 
 /**
  * Collapsed-items marker; render your icon inside. Adds localized screen-reader
@@ -160,7 +142,7 @@ export function BreadcrumbShorthand({
   ...rest
 }: BreadcrumbProps) {
   return (
-    <BreadcrumbRoot {...rest} className={cn(classNames?.base, className)}>
+    <BreadcrumbRoot {...rest} className={cn(classNames?.root, className)}>
       {items && (
         <BreadcrumbList className={classNames?.list}>
           {items.map((item, index) => (

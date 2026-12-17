@@ -1,40 +1,26 @@
-import { ark } from "@ark-ui/react";
-import type {
-  EmptyStateContract,
-  EmptyStateRootContract,
-} from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { EmptyStateContract } from "@pisagor/contracts";
 import { emptyStateRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "EmptyState",
   recipe: emptyStateRecipe,
 });
 // #endregion
 
-// #region Parts
-export const EmptyStateRoot = withProvider<
-  ComponentProps<typeof ark.div> & EmptyStateRootContract
->(ark.div, { name: "Root" });
+// #region Anatomy
+export const EmptyStateRoot = withProvider(ark.div, "root");
 
-export const EmptyStateMedia = withContext<ComponentProps<"div">>("div", {
-  name: "Media",
-});
+export const EmptyStateMedia = withContext("div", "media");
 
-export const EmptyStateTitle = withContext<ComponentProps<typeof ark.h3>>(
-  ark.h3,
-  { name: "Title" },
-);
+export const EmptyStateTitle = withContext(ark.h3, "title");
 
-export const EmptyStateDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
+export const EmptyStateDescription = withContext("p", "description");
 
-export const EmptyStateActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
+export const EmptyStateActions = withContext("div", "actions");
 // #endregion
 
 // #region Types

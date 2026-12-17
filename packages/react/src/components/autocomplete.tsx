@@ -1,4 +1,4 @@
-import type { CollectionItem } from "@ark-ui/react";
+import type { CollectionItem } from "@ark-ui/react/collection";
 import type { FormControlVariant } from "../internal";
 import type { ComboboxRootProps } from "./combobox";
 import { Combobox } from "./combobox";
@@ -34,7 +34,7 @@ export interface AutocompleteProps extends Omit<
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function AutocompleteRoot<T extends CollectionItem = CollectionItem>(
   props: AutocompleteRootProps<T>,
 ) {

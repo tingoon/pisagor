@@ -100,7 +100,7 @@ function toCamelCase(value: string) {
  *
  * ```astro
  * ---
- * const root = withProvider(Astro.props, { name: "Root", slot: "base" });
+ * const root = withProvider(Astro.props, { name: "Root", slot: "root" });
  * ---
  * <div {...root.props}><slot /></div>
  * ```
@@ -124,7 +124,7 @@ export function createSlotRecipeContext<
 
   function slotOf(options: WithSlotRecipeOptions<Slot>): Slot {
     return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
+      (options.name === "Root" ? "root" : toCamelCase(options.name))) as Slot;
   }
 
   function partOf(options: WithSlotRecipeOptions<Slot>) {

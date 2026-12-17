@@ -1,7 +1,5 @@
-import {
-  FieldInput as InputPrimitive,
-  type FieldInputProps,
-} from "@ark-ui/react";
+import { FieldInput as ArkFieldInput } from "@ark-ui/react/field";
+import type { FieldInputProps } from "@ark-ui/react/field";
 import type { InputContract, InputRootContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
@@ -95,7 +93,7 @@ export function Input({
 
   if (skipClearable) {
     return (
-      <InputPrimitive
+      <ArkFieldInput
         {...rest}
         {...controlProps}
         className={recipe({ className, size, ...shellArgs })}
@@ -113,7 +111,7 @@ export function Input({
 
   return (
     <InputGroupRoot size={size} variant={variantProp}>
-      <InputPrimitive
+      <ArkFieldInput
         {...rest}
         className={slots.clearableRoot({
           className: cn(className, classNames?.clearableRoot),

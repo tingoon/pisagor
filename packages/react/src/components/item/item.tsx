@@ -1,22 +1,23 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type { ItemRootContract } from "@pisagor/contracts";
 import { type ItemVariantProps, itemRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { useItemGroup } from "./item-group.context";
 
 // #region Context
 const {
   Context: ItemStylesContext,
-  useStyles,
+  useSlots,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Item",
   recipe: itemRecipe,
 });
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function ItemRoot({
   size: sizeProp,
   variant: variantProp,
@@ -39,7 +40,7 @@ export function ItemRoot({
     <ItemStylesContext value={{ slots, variants: resolved as never }}>
       <ark.div
         {...rest}
-        className={slots.base({ className })}
+        className={slots.root({ className })}
         data-part="root"
         data-scope="item"
         data-variant={variant}
@@ -56,7 +57,7 @@ export function ItemMedia({
   className,
   ...rest
 }: ComponentProps<"div"> & ItemVariantProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -71,29 +72,17 @@ export function ItemMedia({
   );
 }
 
-export const ItemContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+export const ItemContent = withContext("div", "content");
 
-export const ItemTitle = withContext<ComponentProps<"div">>("div", {
-  name: "Title",
-});
+export const ItemTitle = withContext("div", "title");
 
-export const ItemDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
+export const ItemDescription = withContext("p", "description");
 
-export const ItemActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
+export const ItemActions = withContext("div", "actions");
 
-export const ItemHeader = withContext<ComponentProps<"div">>("div", {
-  name: "Header",
-});
+export const ItemHeader = withContext("div", "header");
 
-export const ItemFooter = withContext<ComponentProps<"div">>("div", {
-  name: "Footer",
-});
+export const ItemFooter = withContext("div", "footer");
 // #endregion
 
 // #region Types

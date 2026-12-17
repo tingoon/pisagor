@@ -178,7 +178,7 @@ export function ToggleGroupShorthand(props: ToggleGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (
-    <ToggleGroupRoot {...rest} class={cn(local.classNames?.base, local.class)}>
+    <ToggleGroupRoot {...rest} class={cn(local.classNames?.root, local.class)}>
       <For each={local.items}>
         {(item) => (
           <ToggleGroupItem

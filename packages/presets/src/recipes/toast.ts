@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const toastRecipe = tv({
-  base: [
+  root: [
     "w-[calc(100%-var(--viewport-offset-left))] sm:w-(--width)",
     "data-[align=center]:left-[calc(var(--viewport-offset-right)/2)]!",
     "sm:data-[align=center]:w-full",
@@ -11,7 +11,7 @@ export const toastRecipe = tv({
 export const toastItemRecipe = tv({
   slots: {
     actions: ["flex items-center gap-2"],
-    base: [
+    root: [
       "z-(--z-index) translate-x-(--x) translate-y-(--y)",
       "relative",
       "w-[calc(100%-var(--viewport-offset-left))] sm:w-(--width)",

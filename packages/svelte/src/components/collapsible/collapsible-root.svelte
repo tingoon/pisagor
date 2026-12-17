@@ -31,7 +31,7 @@
 
 <CollapsiblePrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   {collapsedHeight}
   data-partial-collapse={collapsedHeight ? "" : undefined}
   lazyMount={collapsedHeight ? false : lazyMount}

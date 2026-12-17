@@ -15,7 +15,7 @@
   let { orientation = "vertical", children, ...rest }: Props = $props();
   const root = withTimerItemGroupProvider(() => rest, {
     name: "ItemGroup",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

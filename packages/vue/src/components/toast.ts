@@ -130,7 +130,7 @@ export const ToasterRoot = defineComponent({
 
 const ToastItemRoot = withProvider<ToastItemRootContract>(ToastPrimitive.Root, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const itemBagProps = {

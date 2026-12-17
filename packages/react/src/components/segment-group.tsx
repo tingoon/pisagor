@@ -1,20 +1,20 @@
-import {
-  SegmentGroup as SegmentGroupPrimitive,
-  type SegmentGroupItemProps as SegmentGroupItemPrimitiveProps,
-  type SegmentGroupRootProps as SegmentGroupRootPrimitiveProps,
-} from "@ark-ui/react";
+import { SegmentGroup as ArkSegmentGroup } from "@ark-ui/react/segment-group";
+import type {
+  SegmentGroupItemProps as SegmentGroupItemPrimitiveProps,
+  SegmentGroupRootProps as SegmentGroupRootPrimitiveProps,
+} from "@ark-ui/react/segment-group";
 import type {
   SegmentGroupPresetItem as BaseSegmentGroupPresetItem,
   SegmentGroupRootContract,
   SegmentGroupContract,
 } from "@pisagor/contracts";
 import { segmentGroupRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode, ComponentProps } from "react";
+import type { FunctionComponent, ReactNode } from "react";
 import { cn } from "@pisagor/utils";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "SegmentGroup",
   recipe: segmentGroupRecipe,
 });
@@ -54,10 +54,11 @@ export interface SegmentGroupProps
 export type SegmentGroupItemProps = SegmentGroupItemPrimitiveProps;
 // #endregion
 
-// #region Parts
-const SegmentGroupRootBase = withProvider<
-  ComponentProps<typeof SegmentGroupPrimitive.Root> & SegmentGroupRootContract
->(SegmentGroupPrimitive.Root, { name: "Root" }) as FunctionComponent<
+// #region Anatomy
+const SegmentGroupRootBase = withProvider(
+  ArkSegmentGroup.Root,
+  "root",
+) as FunctionComponent<
   SegmentGroupRootPrimitiveProps & Omit<SegmentGroupRootContract, "items">
 >;
 
@@ -82,26 +83,21 @@ export function SegmentGroupRoot({
   );
 }
 
-const SegmentGroupItem = withContext<SegmentGroupItemProps>(
-  SegmentGroupPrimitive.Item,
-  { name: "Item" },
+const SegmentGroupItem = withContext(ArkSegmentGroup.Item, "item");
+
+const SegmentGroupItemControl = withContext(
+  ArkSegmentGroup.ItemControl,
+  "itemControl",
 );
 
-const SegmentGroupItemControl = withContext<
-  ComponentProps<typeof SegmentGroupPrimitive.ItemControl>
->(SegmentGroupPrimitive.ItemControl, { name: "ItemControl" });
+const SegmentGroupItemHiddenInput = ArkSegmentGroup.ItemHiddenInput;
 
-const SegmentGroupItemHiddenInput = SegmentGroupPrimitive.ItemHiddenInput;
+const SegmentGroupItemText = withContext(ArkSegmentGroup.ItemText, "itemText");
 
-const SegmentGroupItemText = withContext<
-  ComponentProps<typeof SegmentGroupPrimitive.ItemText>
->(SegmentGroupPrimitive.ItemText, { name: "ItemText" });
-
-const SegmentGroupIndicator = withContext<
-  ComponentProps<typeof SegmentGroupPrimitive.Indicator>
->(SegmentGroupPrimitive.Indicator, {
-  name: "Indicator",
-});
+const SegmentGroupIndicator = withContext(
+  ArkSegmentGroup.Indicator,
+  "indicator",
+);
 // #endregion
 
 // #region Shorthand
@@ -112,7 +108,7 @@ export function SegmentGroupShorthand({
   ...rest
 }: SegmentGroupProps) {
   return (
-    <SegmentGroupRoot {...rest} className={cn(classNames?.base, className)}>
+    <SegmentGroupRoot {...rest} className={cn(classNames?.root, className)}>
       <SegmentGroupIndicator className={classNames?.indicator} />
       {items?.map((item) => (
         <SegmentGroupItem
@@ -145,7 +141,7 @@ export type {
   SegmentGroupItemControlProps,
   SegmentGroupItemHiddenInputProps,
   SegmentGroupItemTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/segment-group";
 
 export const SegmentGroup = Object.assign(SegmentGroupShorthand, {
   Indicator: SegmentGroupIndicator,

@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const imageCropperRecipe = tv({
   slots: {
-    base: [
+    root: [
       "[--cropper-accent:var(--color-on-media)] [--cropper-handler-size:--spacing(2)] [--cropper-handler-width:--spacing(1)]",
       "relative",
       "w-full",

@@ -62,7 +62,7 @@ const ControlBase = withContext<CheckboxControlProps>(
   CheckboxPrimitive.Control,
   {
     name: "Control",
-    slot: "base",
+    slot: "control",
   },
 );
 
@@ -96,7 +96,7 @@ export function CheckboxShorthand(props: CheckboxProps): JSX.Element {
 
   return (
     <Root {...rest}>
-      <Control class={local.classNames?.base}>
+      <Control class={local.classNames?.control}>
         <Indicator class={local.classNames?.indicator}>
           <CheckIcon />
         </Indicator>

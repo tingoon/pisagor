@@ -1,10 +1,5 @@
-import { Collapsible as CollapsiblePrimitive } from "@ark-ui/react";
-import type {
-  CollapsibleContentProps,
-  CollapsibleIndicatorProps,
-  CollapsibleRootProps as CollapsibleRootPrimitiveProps,
-  CollapsibleTriggerProps,
-} from "@ark-ui/react";
+import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible";
+import type { CollapsibleRootProps as CollapsibleRootPrimitiveProps } from "@ark-ui/react/collapsible";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import type {
   CollapsibleContract,
@@ -12,10 +7,10 @@ import type {
 } from "@pisagor/contracts";
 import { collapsibleRecipe } from "@pisagor/recipes";
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Collapsible",
   recipe: collapsibleRecipe,
 });
@@ -42,11 +37,8 @@ export interface CollapsibleProps
 }
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<CollapsibleRootProps>(CollapsiblePrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const RootBase = withProvider(ArkCollapsible.Root, "root");
 
 /** Root; `collapsedHeight` keeps content mounted for partial collapse. */
 function Root({
@@ -68,22 +60,13 @@ function Root({
   );
 }
 
-const Trigger = withContext<CollapsibleTriggerProps>(
-  CollapsiblePrimitive.Trigger,
-  { name: "Trigger" },
-);
+const Trigger = withContext(ArkCollapsible.Trigger, "trigger");
 
-const Indicator = withContext<CollapsibleIndicatorProps>(
-  CollapsiblePrimitive.Indicator,
-  { name: "Indicator" },
-);
+const Indicator = withContext(ArkCollapsible.Indicator, "indicator");
 
-const Content = withContext<CollapsibleContentProps>(
-  CollapsiblePrimitive.Content,
-  { name: "Content" },
-);
+const Content = withContext(ArkCollapsible.Content, "content");
 
-const Body = withContext<CollapsibleBodyProps>("div", { name: "Body" });
+const Body = withContext("div", "body");
 // #endregion
 
 // #region Shorthand
@@ -120,7 +103,7 @@ export type {
   CollapsibleContentProps,
   CollapsibleIndicatorProps,
   CollapsibleTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/collapsible";
 
 export const Collapsible = Object.assign(CollapsibleShorthand, {
   Body,

@@ -62,7 +62,7 @@ export type InputOTPSeparatorProps = HTMLArkProps<"hr">;
 // #region Parts
 const RootBase = withProvider<PinInputRootProps & InputOtpRootContract>(
   PinInputPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; renders the hidden form input and shares `size` / `variant`. */

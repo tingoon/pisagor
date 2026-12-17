@@ -76,7 +76,7 @@ export const TagsInputContext = TagsInputPrimitive.Context;
 
 const RootBase = withProvider<
   Omit<TagsInputRootPrimitiveProps, "size"> & TagsInputRootBaseContract
->(TagsInputPrimitive.Root, { name: "Root", slot: "base" });
+>(TagsInputPrimitive.Root, { name: "Root", slot: "root" });
 
 /** Root; renders the hidden form input and exposes `data-size`. */
 function Root(props: TagsInputRootProps): JSX.Element {
@@ -108,7 +108,7 @@ function Root(props: TagsInputRootProps): JSX.Element {
 
 const RootProviderBase = withProvider<
   Omit<TagsInputRootProviderPrimitiveProps, "size"> & TagsInputRootBaseContract
->(TagsInputPrimitive.RootProvider, { name: "RootProvider", slot: "base" });
+>(TagsInputPrimitive.RootProvider, { name: "RootProvider", slot: "root" });
 
 /** Root for an external `useTagsInput` instance. */
 function RootProvider(props: TagsInputRootProviderProps): JSX.Element {
@@ -151,7 +151,7 @@ function ClearTrigger(props: TagsInputClearTriggerProps): JSX.Element {
 
 const Item = withItemProvider<TagsInputItemProps>(TagsInputPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const ItemPreview = withItemContext<TagsInputItemPreviewProps>(

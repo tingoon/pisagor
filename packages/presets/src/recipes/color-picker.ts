@@ -15,7 +15,7 @@ export const colorPickerRecipe = tv({
       "ring-border/64 outline-hidden",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
     ],
-    base: ["group/color-picker", "w-fit", "flex gap-2"],
+    root: ["group/color-picker", "w-fit", "flex gap-2"],
     channelInput: [],
     channelRow: ["flex items-center gap-3"],
     channelSlider: [

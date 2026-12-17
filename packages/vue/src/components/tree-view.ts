@@ -168,7 +168,7 @@ export const TreeViewRoot = withProvider<TreeViewRootContract>(
   {
     defaultProps: { lazyMount: true, unmountOnExit: true },
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 
@@ -192,7 +192,7 @@ export const TreeViewNodeProvider = defineComponent({
 
 export const TreeViewBranch = withBranchProvider<TreeViewBranchRootContract>(
   TreeViewPrimitive.Branch,
-  { name: "Branch", slot: "base" },
+  { name: "Branch", slot: "root" },
 );
 
 export const TreeViewBranchControl = withContext(
@@ -227,7 +227,7 @@ export const TreeViewBranchIndentGuide = withBranchContext(
 
 const ItemBase = withItemProvider<TreeViewItemRootContract>(
   TreeViewPrimitive.Item,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "root" },
 );
 
 /** Item; shares the row (`control`) styles with `BranchControl`. */

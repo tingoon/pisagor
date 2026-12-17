@@ -1,11 +1,10 @@
-import { RadioGroup as RadioGroupPrimitive } from "@ark-ui/react";
+import { RadioGroup as ArkRadioGroup } from "@ark-ui/react/radio-group";
 import type {
-  RadioGroupItemControlProps,
   RadioGroupItemProps as RadioGroupItemPrimitiveProps,
   RadioGroupItemTextProps,
   RadioGroupLabelProps,
   RadioGroupRootProps as RadioGroupRootPrimitiveProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/radio-group";
 import type {
   RadioGroupContract,
   RadioGroupItemRootContract,
@@ -18,10 +17,10 @@ import {
   radioGroupRecipe,
 } from "@pisagor/recipes";
 import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "RadioGroup",
   recipe: radioGroupItemRecipe,
 });
@@ -49,7 +48,7 @@ type RadioGroupItemProps = RadioGroupItemPrimitiveProps &
   RadioGroupItemRootContract;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function Root({
   children,
   onValueChange,
@@ -58,7 +57,7 @@ function Root({
   ...rest
 }: RadioGroupRootProps) {
   return (
-    <RadioGroupPrimitive.Root
+    <ArkRadioGroup.Root
       {...rest}
       className={recipe({ className })}
       onValueChange={
@@ -66,44 +65,41 @@ function Root({
       }
     >
       {children}
-    </RadioGroupPrimitive.Root>
+    </ArkRadioGroup.Root>
   );
 }
 
-const Item = withProvider<RadioGroupItemProps>(RadioGroupPrimitive.Item, {
+const Item = withProvider(ArkRadioGroup.Item, {
+  slot: "root",
   name: "Item",
-  slot: "base",
 });
 
-const ItemControl = withContext<RadioGroupItemControlProps>(
-  RadioGroupPrimitive.ItemControl,
-  {
-    name: "ItemControl",
-    slot: "control",
-  },
-);
+const ItemControl = withContext(ArkRadioGroup.ItemControl, {
+  slot: "control",
+  name: "ItemControl",
+});
 
 function ItemText({ children, className, ...rest }: RadioGroupItemTextProps) {
   return (
-    <RadioGroupPrimitive.ItemText
+    <ArkRadioGroup.ItemText
       {...rest}
       className={fieldRecipe().label({ className })}
     >
       {children}
-    </RadioGroupPrimitive.ItemText>
+    </ArkRadioGroup.ItemText>
   );
 }
 
-const ItemHiddenInput = RadioGroupPrimitive.ItemHiddenInput;
+const ItemHiddenInput = ArkRadioGroup.ItemHiddenInput;
 
 function Label({ children, className, ...rest }: RadioGroupLabelProps) {
   return (
-    <RadioGroupPrimitive.Label
+    <ArkRadioGroup.Label
       {...rest}
       className={fieldRecipe().label({ className })}
     >
       {children}
-    </RadioGroupPrimitive.Label>
+    </ArkRadioGroup.Label>
   );
 }
 // #endregion
@@ -131,7 +127,7 @@ export type {
   RadioGroupItemHiddenInputProps,
   RadioGroupItemTextProps,
   RadioGroupLabelProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/radio-group";
 export type { RadioGroupItemProps };
 
 export const RadioGroup = Object.assign(RadioGroupShorthand, {

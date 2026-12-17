@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 export const navbarRecipe = tv({
   slots: {
     actions: ["flex shrink-0 items-center gap-2"],
-    base: [
+    root: [
       "group/navbar",
       "flex w-full items-center gap-4",
       "min-h-14 shrink-0",

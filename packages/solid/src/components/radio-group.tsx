@@ -76,7 +76,7 @@ function Root(props: RadioGroupRootProps): JSX.Element {
 
 const Item = withProvider<RadioGroupItemProps>(RadioGroupPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const ItemControl = withContext<RadioGroupItemControlProps>(

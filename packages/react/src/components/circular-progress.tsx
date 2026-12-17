@@ -1,34 +1,34 @@
 import {
-  Progress as ProgressPrimitive,
+  Progress as ArkProgress,
   useProgress,
   useProgressContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/progress";
 import type {
   ProgressRootProps,
   ProgressRootProviderProps,
   ProgressValueTextProps,
   UseProgressReturn,
-} from "@ark-ui/react";
+} from "@ark-ui/react/progress";
 import type {
   CircularProgressContract,
   CircularProgressRootContract,
 } from "@pisagor/contracts";
 import { circularProgressRecipe } from "@pisagor/recipes";
 import type { ComponentProps, FunctionComponent, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "CircularProgress",
   recipe: circularProgressRecipe,
 });
 // #endregion
 
-// #region Parts
-const CircularProgressRoot = withProvider<
-  ComponentProps<typeof ProgressPrimitive.RootProvider> &
-    CircularProgressRootContract
->(ProgressPrimitive.RootProvider, { name: "Root" }) as FunctionComponent<
+// #region Anatomy
+const CircularProgressRoot = withProvider(
+  ArkProgress.RootProvider,
+  "root",
+) as FunctionComponent<
   ProgressRootProviderProps & CircularProgressRootContract
 >;
 
@@ -48,14 +48,12 @@ function getProgressbarProps(progress: UseProgressReturn) {
   } as const;
 }
 
-const CircularProgressValueWrapper = withContext<ComponentProps<"span">>(
-  "span",
-  { name: "ValueWrapper" },
-);
+const CircularProgressValueWrapper = withContext("span", "valueWrapper");
 
-const CircularProgressValueText = withContext<
-  ComponentProps<typeof ProgressPrimitive.ValueText>
->(ProgressPrimitive.ValueText, { name: "ValueText" });
+const CircularProgressValueText = withContext(
+  ArkProgress.ValueText,
+  "valueText",
+);
 
 interface CircularProgressTrackPartProps {
   size?: number;
@@ -75,7 +73,7 @@ function CircularProgressTrack({
   trackProps,
   className,
 }: CircularProgressTrackPartProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { max, min, value } = useProgressContext();
 
   const radius = size / 2 - thickness / 2;

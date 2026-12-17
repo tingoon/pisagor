@@ -248,7 +248,7 @@ export const ToggleGroupShorthand = defineComponent({
         ToggleGroupRoot as ArkPart,
         {
           ...(attrs as object),
-          class: cn(props.classNames?.base, attrs.class as ClassValue),
+          class: cn(props.classNames?.root, attrs.class as ClassValue),
           defaultValue: props.defaultValue,
           disabled: props.disabled,
           multiple: props.multiple,

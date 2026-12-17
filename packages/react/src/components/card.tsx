@@ -1,11 +1,12 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type { CardContract, CardRootContract } from "@pisagor/contracts";
 import { type CardVariantProps, cardRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Card",
   recipe: cardRecipe,
 });
@@ -23,15 +24,15 @@ export type CardHeaderProps = ComponentPropsWithRef<"div">;
 export type CardProps = CardRootProps & CardContract;
 // #endregion
 
-// #region Parts
-export const CardRoot = withProvider<CardRootProps>(ark.div, { name: "Root" });
+// #region Anatomy
+export const CardRoot = withProvider(ark.div, "root");
 
 export function CardMedia({
   variant = "default",
   className,
   ...rest
 }: CardMediaProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
@@ -44,27 +45,17 @@ export function CardMedia({
   );
 }
 
-export const CardHeader = withContext<CardHeaderProps>("div", {
-  name: "Header",
-});
+export const CardHeader = withContext("div", "header");
 
-export const CardTitle = withContext<CardTitleProps>(ark.h3, { name: "Title" });
+export const CardTitle = withContext(ark.h3, "title");
 
-export const CardDescription = withContext<CardDescriptionProps>("p", {
-  name: "Description",
-});
+export const CardDescription = withContext("p", "description");
 
-export const CardAction = withContext<CardActionProps>("div", {
-  name: "Action",
-});
+export const CardAction = withContext("div", "action");
 
-export const CardContent = withContext<CardContentProps>("div", {
-  name: "Content",
-});
+export const CardContent = withContext("div", "content");
 
-export const CardFooter = withContext<CardFooterProps>("div", {
-  name: "Footer",
-});
+export const CardFooter = withContext("div", "footer");
 // #endregion
 
 CardMedia.displayName = "Card.Media";

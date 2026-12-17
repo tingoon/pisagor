@@ -18,7 +18,7 @@ export const dialogRecipe = tv({
       "transparency-reduce:backdrop-blur-none",
       "motion-reduce:animate-none!",
     ],
-    base: [],
+    root: [],
     body: [
       "flex-1",
       "p-(--space)",

@@ -12,7 +12,7 @@
 
   const root = withAccordionProvider(() => ({ ...rest, collapsible }), {
     name: "Root",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

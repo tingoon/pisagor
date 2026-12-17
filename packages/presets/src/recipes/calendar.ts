@@ -16,7 +16,7 @@ export const calendarRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: ["[--cell-size:--spacing(9)]", "w-fit"],
+    root: ["[--cell-size:--spacing(9)]", "w-fit"],
     control: ["inline-flex items-center gap-2"],
     label: ["text-sm font-medium"],
     nextTrigger: "ms-auto",
@@ -70,7 +70,7 @@ export const calendarRecipe = tv({
 
 export const calendarTableCellRecipe = tv({
   slots: {
-    base: [
+    root: [
       "relative",
       "h-(--cell-size) w-full",
       "text-center select-none",

@@ -85,7 +85,7 @@ export interface AlertDialogProps
 const Root = withProvider<AlertDialogRootProps>(AlertDialogPrimitive.Root, {
   defaultProps: { role: "alertdialog" },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 // Zag looks triggers up by `[data-scope="dialog"]`, so keep the Ark scope.

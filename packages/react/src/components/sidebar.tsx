@@ -1,4 +1,7 @@
-import { ark, Portal, useHotkey, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
+import { Portal } from "@ark-ui/react/portal";
+import { useHotkey } from "@ark-ui/react/hotkeys";
 import { XIcon } from "@phosphor-icons/react";
 import type { SidebarRootContract } from "@pisagor/contracts";
 import {
@@ -18,7 +21,7 @@ import {
 } from "react";
 import type { ComponentPropsWithRef, CSSProperties } from "react";
 import { useIsMobile } from "../hooks";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { Input, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
@@ -31,9 +34,9 @@ import { Tooltip, type TooltipProps } from "./tooltip";
 // #region Context
 const {
   Context: SidebarStylesContext,
-  useStyles,
+  useSlots,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sidebar",
   recipe: sidebarRecipe,
 });
@@ -58,13 +61,13 @@ export type SidebarContextProps = SidebarState & {
 
 /** Returns the nearest sidebar styles + state. */
 export function useSidebar(): SidebarContextProps {
-  const styles = useStyles();
+  const slots = useSlots();
   const state = use(SidebarStateContext);
   if (state === undefined) {
     throw new Error("useSidebar must be used within SidebarStateContext.");
   }
 
-  return { ...styles, ...state };
+  return { slots, ...state };
 }
 // #endregion
 
@@ -203,7 +206,7 @@ const SIDEBAR_WIDTH_MOBILE = "calc(var(--spacing) * 72)";
 const SIDEBAR_WIDTH_ICON = "calc(var(--spacing) * 12)";
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function SidebarProvider({
   defaultOpen = true,
   disableHotkey = false,
@@ -313,7 +316,7 @@ export function SidebarRoot(props: SidebarProps) {
     return (
       <div
         {...rest}
-        className={slots.base({ className })}
+        className={slots.root({ className })}
         data-part="root"
         data-scope="sidebar"
       >
@@ -351,16 +354,18 @@ export function SidebarRoot(props: SidebarProps) {
                 </Sheet.Description>
               </Sheet.Header>
               <div className={slots.mobileBody()}>{children}</div>
-              <Sheet.CloseTrigger asChild>
-                <Button
-                  aria-label={m("sheet.close")}
-                  className={sheetRecipe().inline()}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </Sheet.CloseTrigger>
+              <Sheet.CloseTrigger
+                render={
+                  <Button
+                    aria-label={m("sheet.close")}
+                    className={sheetRecipe().inline()}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             </Sheet.Content>
           </Sheet.Positioner>
         </Portal>
@@ -448,9 +453,7 @@ export function SidebarRail({ className, ...rest }: SidebarRailProps) {
   );
 }
 
-export const SidebarInset = withContext<SidebarInsetProps>("main", {
-  name: "Inset",
-});
+export const SidebarInset = withContext("main", "inset");
 
 export function SidebarInput({ className, classNames, ...rest }: InputProps) {
   const { slots } = useSidebar();
@@ -465,14 +468,14 @@ export function SidebarInput({ className, classNames, ...rest }: InputProps) {
   );
 }
 
-export const SidebarHeader = withContext<SidebarHeaderProps>("div", {
+export const SidebarHeader = withContext("div", {
+  slot: "header",
   defaultProps: { "data-sidebar": "header" },
-  name: "Header",
 });
 
-export const SidebarFooter = withContext<SidebarFooterProps>("div", {
+export const SidebarFooter = withContext("div", {
+  slot: "footer",
   defaultProps: { "data-sidebar": "footer" },
-  name: "Footer",
 });
 
 export function SidebarSeparator({ className, ...rest }: SeparatorProps) {
@@ -509,14 +512,14 @@ export function SidebarContent({
   );
 }
 
-export const SidebarGroup = withContext<SidebarGroupProps>("div", {
+export const SidebarGroup = withContext("div", {
+  slot: "group",
   defaultProps: { "data-sidebar": "group" },
-  name: "Group",
 });
 
-export const SidebarGroupLabel = withContext<SidebarGroupLabelProps>("div", {
+export const SidebarGroupLabel = withContext("div", {
+  slot: "groupLabel",
   defaultProps: { "data-sidebar": "group-label" },
-  name: "GroupLabel",
 });
 
 export function SidebarGroupAction({
@@ -546,22 +549,19 @@ export function SidebarGroupAction({
   );
 }
 
-export const SidebarGroupContent = withContext<SidebarGroupContentProps>(
-  "div",
-  {
-    defaultProps: { "data-sidebar": "group-content" },
-    name: "GroupContent",
-  },
-);
-
-export const SidebarMenu = withContext<SidebarMenuProps>("ul", {
-  defaultProps: { "data-sidebar": "menu" },
-  name: "Menu",
+export const SidebarGroupContent = withContext("div", {
+  slot: "groupContent",
+  defaultProps: { "data-sidebar": "group-content" },
 });
 
-export const SidebarMenuItem = withContext<SidebarMenuItemProps>("li", {
+export const SidebarMenu = withContext("ul", {
+  slot: "menu",
+  defaultProps: { "data-sidebar": "menu" },
+});
+
+export const SidebarMenuItem = withContext("li", {
+  slot: "menuItem",
   defaultProps: { "data-sidebar": "menu-item" },
-  name: "MenuItem",
 });
 
 export function SidebarMenuButton({
@@ -641,9 +641,9 @@ export function SidebarMenuAction({
   );
 }
 
-export const SidebarMenuBadge = withContext<SidebarMenuBadgeProps>("div", {
+export const SidebarMenuBadge = withContext("div", {
+  slot: "menuBadge",
   defaultProps: { "data-sidebar": "menu-badge" },
-  name: "MenuBadge",
 });
 
 export function SidebarMenuSkeleton({
@@ -680,14 +680,14 @@ export function SidebarMenuSkeleton({
   );
 }
 
-export const SidebarMenuSub = withContext<SidebarMenuSubProps>("ul", {
+export const SidebarMenuSub = withContext("ul", {
+  slot: "menuSub",
   defaultProps: { "data-sidebar": "menu-sub" },
-  name: "MenuSub",
 });
 
-export const SidebarMenuSubItem = withContext<SidebarMenuSubItemProps>("li", {
+export const SidebarMenuSubItem = withContext("li", {
+  slot: "menuSubItem",
   defaultProps: { "data-sidebar": "menu-sub-item" },
-  name: "MenuSubItem",
 });
 
 export function SidebarMenuSubButton({

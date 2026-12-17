@@ -32,7 +32,7 @@ export interface QrCodeProps
 // #region Parts
 const Root = withProvider<QrCodeRootProps>(QrCodePrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Frame = withContext<QrCodeFrameProps>(QrCodePrimitive.Frame, {

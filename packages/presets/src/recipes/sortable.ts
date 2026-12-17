@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from "tailwind-variants";
 
 export const sortableRecipe = tv({
-  base: ["m-0 flex list-none gap-2 p-0"],
+  root: ["m-0 flex list-none gap-2 p-0"],
   defaultVariants: {
     /** Layout orientation. */
     orientation: "vertical",
@@ -16,7 +16,7 @@ export const sortableRecipe = tv({
 
 export const sortableItemRecipe = tv({
   slots: {
-    base: [
+    root: [
       "list-none",
       "relative",
       "border-border/50 bg-card rounded-2xl border",
@@ -39,7 +39,7 @@ export const sortableItemRecipe = tv({
   variants: {
     disabled: {
       true: {
-        base: "pointer-events-none opacity-50",
+        root: "pointer-events-none opacity-50",
         handle: "pointer-events-none opacity-50",
       },
     },

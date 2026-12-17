@@ -92,7 +92,7 @@ export type {
 // #region Parts
 const RootBase = withProvider<FileUploadRootContract>(
   FileUploadPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; renders the hidden input and passes accepted files to `onValueChange`. */
@@ -166,7 +166,7 @@ export const FileUploadItemGroup = withContext(FileUploadPrimitive.ItemGroup, {
 
 export const FileUploadItem = withItemProvider<FileUploadItemRootContract>(
   FileUploadPrimitive.Item,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "root" },
 );
 
 export const FileUploadItemPreview = withItemContext(

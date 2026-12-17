@@ -1,28 +1,23 @@
-import { Dialog as AlertDialogPrimitive, Portal } from "@ark-ui/react";
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
 import type {
-  DialogBackdropProps,
   DialogCloseTriggerProps,
-  DialogContentProps,
-  DialogDescriptionProps,
-  DialogPositionerProps,
   DialogRootProps as DialogRootPrimitiveProps,
-  DialogTitleProps,
-  DialogTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/dialog";
 import { XIcon } from "@phosphor-icons/react";
 import type {
   AlertDialogContract,
   AlertDialogRootContract,
 } from "@pisagor/contracts";
 import { alertDialogRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "AlertDialog",
   recipe: alertDialogRecipe,
 });
@@ -78,75 +73,50 @@ export interface AlertDialogProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<AlertDialogRootProps>(AlertDialogPrimitive.Root, {
+// #region Anatomy
+const Root = withProvider(ArkDialog.Root, {
+  slot: "root",
   defaultProps: { role: "alertdialog" },
-  name: "Root",
-  slot: "base",
 });
 
 // Zag looks triggers up by `[data-scope="dialog"]`, so keep the Ark scope.
-const Trigger = withContext<DialogTriggerProps>(AlertDialogPrimitive.Trigger, {
+const Trigger = withContext(ArkDialog.Trigger, {
+  slot: "trigger",
   defaultProps: { "data-scope": "dialog" },
-  name: "Trigger",
 });
 
-const Backdrop = withContext<DialogBackdropProps>(
-  AlertDialogPrimitive.Backdrop,
-  { name: "Backdrop" },
-);
+const Backdrop = withContext(ArkDialog.Backdrop, "backdrop");
 
-const Positioner = withContext<DialogPositionerProps>(
-  AlertDialogPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkDialog.Positioner, "positioner");
 
-const Content = withContext<DialogContentProps>(AlertDialogPrimitive.Content, {
-  name: "Content",
-});
+const Content = withContext(ArkDialog.Content, "content");
 
-const Header = withContext<AlertDialogHeaderProps>("div", { name: "Header" });
+const Header = withContext("div", "header");
 
-const Title = withContext<DialogTitleProps>(AlertDialogPrimitive.Title, {
-  name: "Title",
-});
+const Title = withContext(ArkDialog.Title, "title");
 
-const Description = withContext<DialogDescriptionProps>(
-  AlertDialogPrimitive.Description,
-  { name: "Description" },
-);
+const Description = withContext(ArkDialog.Description, "description");
 
-const Body = withContext<AlertDialogBodyProps>("div", { name: "Body" });
+const Body = withContext("div", "body");
 
-const Footer = withContext<AlertDialogFooterProps>("div", { name: "Footer" });
+const Footer = withContext("div", "footer");
 
-const CloseTrigger = withContext<DialogCloseTriggerProps>(
-  AlertDialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
+const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger");
 
 /** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
-  AlertDialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
-);
+const InlineCloseTrigger = withContext(ArkDialog.CloseTrigger, {
+  slot: "inline",
+  name: "CloseTrigger",
+});
 
 /** Confirming action: a close trigger rendered as a `Button`. */
 function Action({ variant = "default", ...rest }: AlertDialogActionProps) {
-  return (
-    <CloseTrigger asChild>
-      <Button {...rest} variant={variant} />
-    </CloseTrigger>
-  );
+  return <CloseTrigger render={<Button {...rest} variant={variant} />} />;
 }
 
 /** Dismissing action: a close trigger rendered as an outline `Button`. */
 function Cancel(props: AlertDialogCancelProps) {
-  return (
-    <CloseTrigger asChild>
-      <Button {...props} variant="outline" />
-    </CloseTrigger>
-  );
+  return <CloseTrigger render={<Button {...props} variant="outline" />} />;
 }
 // #endregion
 
@@ -169,9 +139,10 @@ export function AlertDialogShorthand({
   return (
     <Root {...rest} modal={modal}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -204,15 +175,18 @@ export function AlertDialogShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.inline}>
-                <Button
-                  aria-label={m("dialog.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.inline}
+                render={
+                  <Button
+                    aria-label={m("dialog.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>
@@ -235,7 +209,7 @@ export type {
   DialogPositionerProps as AlertDialogPositionerProps,
   DialogTitleProps as AlertDialogTitleProps,
   DialogTriggerProps as AlertDialogTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/dialog";
 
 export const AlertDialog = Object.assign(AlertDialogShorthand, {
   Action,

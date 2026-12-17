@@ -190,7 +190,7 @@ export const SegmentGroupShorthand = defineComponent({
         SegmentGroupRoot as ArkPart,
         {
           ...(attrs as object),
-          class: cn(props.classNames?.base, props.class),
+          class: cn(props.classNames?.root, props.class),
           defaultValue: props.defaultValue,
           disabled: props.disabled,
           onValueChange: props.onValueChange,

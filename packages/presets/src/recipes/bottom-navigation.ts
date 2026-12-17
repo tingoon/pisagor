@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const bottomNavigationRecipe = tv({
   slots: {
-    base: [
+    root: [
       "w-full",
       "min-h-[calc(var(--spacing)*14+env(safe-area-inset-bottom,0))]",
     ],
@@ -22,7 +22,7 @@ export const bottomNavigationRecipe = tv({
 
 export const bottomNavigationItemRecipe = tv({
   slots: {
-    base: [
+    root: [
       "relative",
       "min-w-0",
       "flex flex-1 flex-col items-center justify-center gap-0.5",

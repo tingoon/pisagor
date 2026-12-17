@@ -80,7 +80,7 @@ export type {
 // #region Parts
 export const StepsRoot = withStepsProvider<StepsRootContract>(
   StepsPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const StepsList = withStepsContext(StepsPrimitive.List, {
@@ -91,7 +91,7 @@ export const StepsItem = withStepsItemProvider<StepsItemRootContract>(
   StepsPrimitive.Item,
   {
     name: "Item",
-    slot: "base",
+    slot: "root",
   },
 );
 

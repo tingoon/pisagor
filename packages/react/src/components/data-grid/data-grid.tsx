@@ -187,7 +187,7 @@ function columnSizeStyle<TData extends RowData>(
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function DataGridHeader<TData extends RowData>({
   children,
 }: DataGridHeaderProps) {
@@ -662,7 +662,7 @@ function DataGridRoot<TData extends RowData>({
   return (
     <DataGridContext value={contextValue as DataGridContextValue<RowData>}>
       <div
-        className={slots.base({ className })}
+        className={slots.root({ className })}
         data-part="root"
         data-scope="data-grid"
       >

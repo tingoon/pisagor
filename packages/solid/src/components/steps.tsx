@@ -86,7 +86,7 @@ export interface StepsProps
 // #region Parts
 const Root = withStepsProvider<StepsRootProps>(StepsPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const List = withStepsContext<StepsListProps>(StepsPrimitive.List, {
@@ -95,7 +95,7 @@ const List = withStepsContext<StepsListProps>(StepsPrimitive.List, {
 
 const Item = withStepsItemProvider<StepsItemProps>(StepsPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withStepsItemContext<StepsTriggerProps>(

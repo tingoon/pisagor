@@ -1,7 +1,7 @@
 import {
   LocaleProvider as ArkLocaleProvider,
   useLocaleContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/locale";
 import { IconContext } from "@phosphor-icons/react";
 import { defaultMotion, resolveLocale } from "@pisagor/utils";
 import type { LocaleConfig, MotionConfig } from "@pisagor/utils";
@@ -32,7 +32,7 @@ export type MotionProviderProps = PropsWithChildren<Partial<MotionConfig>>;
 export type ToasterProviderProps = ToasterProps;
 // #endregion
 
-// #region Parts
+// #region Anatomy
 /** Mirrors Phosphor icons and sets `dir` from the nearest Ark locale. */
 function LocaleDir({ children }: { children: ReactNode }) {
   const { dir } = useLocaleContext();

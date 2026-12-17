@@ -1,27 +1,20 @@
-import { ark } from "@ark-ui/react";
-import type {
-  AnnouncementContract,
-  AnnouncementRootContract,
-} from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { AnnouncementContract } from "@pisagor/contracts";
 import { announcementRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Announcement",
   recipe: announcementRecipe,
 });
 // #endregion
 
-// #region Parts
-export const AnnouncementRoot = withProvider<
-  ComponentProps<typeof ark.div> & AnnouncementRootContract
->(ark.div, { name: "Root" });
+// #region Anatomy
+export const AnnouncementRoot = withProvider(ark.div, "root");
 
-export const AnnouncementTitle = withContext<ComponentProps<"span">>("span", {
-  name: "Title",
-});
+export const AnnouncementTitle = withContext("span", "title");
 // #endregion
 
 // #region Types

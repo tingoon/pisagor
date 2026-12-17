@@ -86,7 +86,7 @@ const ControlBase = withContext<CheckboxControlProps>(
   CheckboxPrimitive.Control,
   {
     name: "Control",
-    slot: "base",
+    slot: "control",
   },
 );
 
@@ -143,7 +143,7 @@ const CheckboxShorthand = defineComponent({
       const label = slotOrProp(slots.label, props.label);
 
       return h(Root, attrs, () => [
-        h(Control, { class: classNames?.base }, () => [
+        h(Control, { class: classNames?.root }, () => [
           h(Indicator, { class: classNames?.indicator }, () => h(PhCheck)),
           h(
             Indicator,

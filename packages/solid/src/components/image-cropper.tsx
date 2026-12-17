@@ -47,7 +47,7 @@ export interface ImageCropperProps
 // #region Parts
 const Root = withProvider<ImageCropperRootProps>(ImageCropperPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Viewport = withContext<ImageCropperViewportProps>(

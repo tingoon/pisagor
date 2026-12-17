@@ -76,7 +76,7 @@ export interface BreadcrumbItemProps
 // #region Parts
 const BreadcrumbRootBase = withBreadcrumbProvider<BreadcrumbRootContract>(
   "nav",
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Navigation landmark with a localized default `aria-label`. */
@@ -106,7 +106,7 @@ export const BreadcrumbList = withBreadcrumbContext("ol", {
 export const BreadcrumbItem =
   withBreadcrumbItemProvider<BreadcrumbItemRootContract>("li", {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 
 export const BreadcrumbLink = withBreadcrumbItemContext(ark.a, {
@@ -173,7 +173,7 @@ export const BreadcrumbShorthand = defineComponent({
         {
           ...attrs,
           ariaLabel: props.ariaLabel,
-          class: cn(classNames?.base, attrs.class as ClassValue),
+          class: cn(classNames?.root, attrs.class as ClassValue),
         },
         () =>
           props.items

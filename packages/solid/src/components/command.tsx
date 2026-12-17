@@ -110,7 +110,7 @@ const RootBase = withProvider<CommandRootProps>(Combobox.Root, {
     showIndicator: false,
   },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Always-open combobox tuned for command palettes. */

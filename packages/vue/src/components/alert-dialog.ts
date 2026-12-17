@@ -85,7 +85,7 @@ const Root = withProvider<AlertDialogRootProps>(AlertDialogPrimitive.Root, {
   defaultProps: { role: "alertdialog" },
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 // Zag looks triggers up by `[data-scope="dialog"]`, so keep the Ark scope.

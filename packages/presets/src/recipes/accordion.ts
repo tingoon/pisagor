@@ -2,7 +2,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const accordionRecipe = tv({
   slots: {
-    base: [
+    root: [
       "flex",
       "data-[orientation=horizontal]:h-80 data-[orientation=horizontal]:flex-row",
       "data-[orientation=vertical]:flex-col",
@@ -16,7 +16,7 @@ export const accordionItemRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "[overflow-anchor:none]",
       "data-[orientation=vertical]:border-b data-[orientation=vertical]:last:border-b-0",
       "data-[orientation=horizontal]:flex data-[orientation=horizontal]:border-e",

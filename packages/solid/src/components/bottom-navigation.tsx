@@ -95,7 +95,7 @@ const BottomNavigationItemBase: Component<HTMLArkProps<"a">> =
     ComponentProps<typeof ark.a> & BottomNavigationItemRootContract
   >(ark.a, {
     name: "Item",
-    slot: "base",
+    slot: "root",
   });
 
 export function BottomNavigationItem(

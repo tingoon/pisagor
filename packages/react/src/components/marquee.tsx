@@ -1,17 +1,13 @@
-import {
-  Marquee as MarqueePrimitive,
-  type MarqueeContentProps,
-  type MarqueeRootProps as MarqueeRootPrimitiveProps,
-  type MarqueeViewportProps,
-} from "@ark-ui/react";
+import { Marquee as ArkMarquee } from "@ark-ui/react/marquee";
+import type { MarqueeRootProps as MarqueeRootPrimitiveProps } from "@ark-ui/react/marquee";
 import type { MarqueeRootContract, MarqueeContract } from "@pisagor/contracts";
 import { marqueeRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode, ComponentProps } from "react";
+import type { FunctionComponent, ReactNode } from "react";
 import { Children, isValidElement } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Marquee",
   recipe: marqueeRecipe,
 });
@@ -41,10 +37,11 @@ export interface MarqueeProps
 }
 // #endregion
 
-// #region Parts
-const MarqueeRootBase = withProvider<
-  ComponentProps<typeof MarqueePrimitive.Root> & MarqueeRootContract
->(MarqueePrimitive.Root, { name: "Root" }) as FunctionComponent<
+// #region Anatomy
+const MarqueeRootBase = withProvider(
+  ArkMarquee.Root,
+  "root",
+) as FunctionComponent<
   MarqueeRootPrimitiveProps & Omit<MarqueeRootContract, "items">
 >;
 
@@ -71,29 +68,13 @@ export function MarqueeRoot({
   );
 }
 
-const MarqueeViewport = withContext<MarqueeViewportProps>(
-  MarqueePrimitive.Viewport,
-  { name: "Viewport" },
-);
+const MarqueeViewport = withContext(ArkMarquee.Viewport, "viewport");
 
-const MarqueeContent = withContext<MarqueeContentProps>(
-  MarqueePrimitive.Content,
-  { name: "Content" },
-);
+const MarqueeContent = withContext(ArkMarquee.Content, "content");
 
-const MarqueeItem = withContext<ComponentProps<typeof MarqueePrimitive.Item>>(
-  MarqueePrimitive.Item,
-  {
-    name: "Item",
-  },
-);
+const MarqueeItem = withContext(ArkMarquee.Item, "item");
 
-const MarqueeEdge = withContext<ComponentProps<typeof MarqueePrimitive.Edge>>(
-  MarqueePrimitive.Edge,
-  {
-    name: "Edge",
-  },
-);
+const MarqueeEdge = withContext(ArkMarquee.Edge, "edge");
 // #endregion
 
 // #region Shorthand
@@ -151,7 +132,7 @@ export type {
   MarqueeEdgeProps,
   MarqueeItemProps,
   MarqueeViewportProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/marquee";
 
 export const Marquee = Object.assign(MarqueeShorthand, {
   Content: MarqueeContent,

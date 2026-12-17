@@ -12,7 +12,7 @@ interface InputClearButtonProps extends InputGroupButtonProps {
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function InputClearButton({ onClear, ...rest }: InputClearButtonProps) {
   const { m } = useLocale();
 

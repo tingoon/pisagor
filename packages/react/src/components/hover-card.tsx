@@ -1,22 +1,16 @@
-import { HoverCard as HoverCardPrimitive, Portal } from "@ark-ui/react";
-import type {
-  HoverCardArrowProps,
-  HoverCardArrowTipProps,
-  HoverCardContentProps,
-  HoverCardPositionerProps,
-  HoverCardRootProps as HoverCardRootPrimitiveProps,
-  HoverCardTriggerProps,
-} from "@ark-ui/react";
+import { HoverCard as ArkHoverCard } from "@ark-ui/react/hover-card";
+import { Portal } from "@ark-ui/react/portal";
+import type { HoverCardRootProps as HoverCardRootPrimitiveProps } from "@ark-ui/react/hover-card";
 import type {
   HoverCardContract,
   HoverCardRootContract,
 } from "@pisagor/contracts";
 import { hoverCardRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "HoverCard",
   recipe: hoverCardRecipe,
 });
@@ -40,46 +34,25 @@ export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
 }
 // #endregion
 
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
+// #region Anatomy
+const Root = withProvider(ArkHoverCard.Root, {
+  slot: "root",
   defaultProps: {
     closeDelay: 300,
     openDelay: 600,
     positioning: { placement: "top" },
   },
-  name: "Root",
-  slot: "base",
 });
 
-const Trigger = withContext<HoverCardTriggerProps>(HoverCardPrimitive.Trigger, {
-  name: "Trigger",
-});
+const Trigger = withContext(ArkHoverCard.Trigger, "trigger");
 
-const Positioner = withContext<HoverCardPositionerProps>(
-  HoverCardPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkHoverCard.Positioner, "positioner");
 
-const Content = withContext<HoverCardContentProps>(HoverCardPrimitive.Content, {
-  name: "Content",
-});
+const Content = withContext(ArkHoverCard.Content, "content");
 
-const ArrowTip = withContext<HoverCardArrowTipProps>(
-  HoverCardPrimitive.ArrowTip,
-  { name: "ArrowTip" },
-);
+const ArrowTip = withContext(ArkHoverCard.ArrowTip, "arrowTip");
 
-const Arrow = withContext<HoverCardArrowProps>(HoverCardPrimitive.Arrow, {
-  defaultProps: {
-    children: <ArrowTip />,
-    style: {
-      "--arrow-background": "var(--popover)",
-      "--arrow-size": "calc(1.5 * var(--spacing))",
-    },
-  },
-  name: "Arrow",
-});
+const Arrow = withContext(ArkHoverCard.Arrow, "arrow");
 // #endregion
 
 // #region Shorthand
@@ -93,9 +66,10 @@ export function HoverCardShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -104,7 +78,15 @@ export function HoverCardShorthand({
             {children}
 
             {showArrow && (
-              <Arrow className={classNames?.arrow}>
+              <Arrow
+                className={classNames?.arrow}
+                style={
+                  {
+                    "--arrow-background": "var(--popover)",
+                    "--arrow-size": "calc(1.5 * var(--spacing))",
+                  } as CSSProperties
+                }
+              >
                 <ArrowTip className={classNames?.arrowTip} />
               </Arrow>
             )}
@@ -122,7 +104,7 @@ export type {
   HoverCardContentProps,
   HoverCardPositionerProps,
   HoverCardTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/hover-card";
 
 export const HoverCard = Object.assign(HoverCardShorthand, {
   Arrow,

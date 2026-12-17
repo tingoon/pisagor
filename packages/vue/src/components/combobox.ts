@@ -76,7 +76,7 @@ const Root = withProvider<ComboboxRootContract>(
   ComboboxPrimitive.Root as ArkHost,
   {
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 

@@ -16,7 +16,7 @@ export const numberInputRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       "group/number-field flex w-full flex-col items-start gap-2",
       "has-[[data-scope=number-input][data-part=increment-trigger]]:has-[[data-scope=number-input][data-part=decrement-trigger]]:**:data-[scope=number-input]:data-[part=input]:text-center",
     ],

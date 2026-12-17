@@ -67,7 +67,7 @@ const Root = withAccordionProvider<AccordionRootContract>(
   {
     defaultProps: { collapsible: true },
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 
@@ -75,7 +75,7 @@ const Item = withItemProvider<LocalAccordionItemProps>(
   AccordionPrimitive.Item,
   {
     name: "Item",
-    slot: "base",
+    slot: "root",
   },
 );
 

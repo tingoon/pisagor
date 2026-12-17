@@ -65,10 +65,9 @@ export interface PopoverProps
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` styles the content surface.
 const Root = withProvider<PopoverRootProps>(PopoverPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<PopoverTriggerProps>(PopoverPrimitive.Trigger, {
@@ -86,7 +85,7 @@ const Positioner = withContext<PopoverPositionerProps>(
 
 const Content = withContext<PopoverContentProps>(PopoverPrimitive.Content, {
   name: "Content",
-  slot: "base",
+  slot: "root",
 });
 
 const Arrow = withContext<PopoverArrowProps>(PopoverPrimitive.Arrow, {
@@ -157,7 +156,7 @@ export function PopoverShorthand(props: PopoverProps): JSX.Element {
 
       <Portal>
         <Positioner class={local.classNames?.positioner}>
-          <Content class={local.classNames?.base}>
+          <Content class={local.classNames?.root}>
             <Show when={local.showArrow ?? false}>
               <Arrow class={local.classNames?.arrow}>
                 <ArrowTip class={local.classNames?.arrowTip} />

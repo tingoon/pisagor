@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const breadcrumbRecipe = tv({
   slots: {
-    base: [],
+    root: [],
     ellipsis: "flex size-4 items-center justify-center [&_svg]:size-full",
     list: [
       "flex flex-wrap items-center gap-1.5 sm:gap-2.5",
@@ -14,7 +14,7 @@ export const breadcrumbRecipe = tv({
 
 export const breadcrumbItemRecipe = tv({
   slots: {
-    base: ["inline-flex items-center gap-1.5"],
+    root: ["inline-flex items-center gap-1.5"],
     link: [
       "text-nowrap",
       "rounded-md border border-transparent",

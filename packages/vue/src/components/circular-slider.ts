@@ -110,7 +110,7 @@ export type {
 // #region Parts
 const RootBase = withProvider<CircularSliderRootContract>(
   AngleSliderPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; provides ring geometry and passes the numeric angle to `onValueChange`. */

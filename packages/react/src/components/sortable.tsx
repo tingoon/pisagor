@@ -19,7 +19,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { createContext as createNamedContext } from "../utils";
 import { useLocale } from "./provider/context";
 
@@ -56,11 +56,10 @@ interface SortableContextValue {
 export const { SortableContext, useSortable } =
   createNamedContext("Sortable")<SortableContextValue>();
 
-const { Context: SortableItemStylesContext, useStyles } =
-  createSlotRecipeContext({
-    name: "Sortable",
-    recipe: sortableItemRecipe,
-  });
+const { Context: SortableItemStylesContext, useSlots } = createSlotContext({
+  name: "Sortable",
+  recipe: sortableItemRecipe,
+});
 
 interface SortableItemState {
   id: string;
@@ -73,7 +72,7 @@ const SortableItemStateContext = createContext<SortableItemState | undefined>(
 SortableItemStateContext.displayName = "SortableItemStateContext";
 
 function useSortableItem() {
-  const styles = useStyles();
+  const slots = useSlots();
   const state = use(SortableItemStateContext);
   if (state === undefined) {
     throw new Error(
@@ -81,7 +80,7 @@ function useSortableItem() {
     );
   }
 
-  return { ...styles, ...state };
+  return { slots, ...state };
 }
 // #endregion
 
@@ -139,7 +138,7 @@ function reorder(list: string[], from: number, to: number) {
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 export function SortableRoot({
   orientation = "vertical",
   disabled = false,
@@ -410,7 +409,7 @@ export function SortableItem({
         <div
           {...rest}
           {...itemProps}
-          className={slots.base({ className, disabled })}
+          className={slots.root({ className, disabled })}
           data-part="item"
           data-scope="sortable"
           role="listitem"

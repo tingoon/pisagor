@@ -80,10 +80,9 @@ export interface TourProps
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<TourRootProps>(TourPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Backdrop = withContext<TourBackdropProps>(TourPrimitive.Backdrop, {

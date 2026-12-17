@@ -6,7 +6,7 @@ import {
 } from "./form-control";
 
 export const radioGroupRecipe = tv({
-  base: [
+  root: [
     "flex flex-col gap-3 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap",
     "data-invalid:text-destructive",
   ],
@@ -24,7 +24,7 @@ export const radioGroupItemRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: ["inline-flex items-center gap-2", "data-disabled:opacity-64"],
+    root: ["inline-flex items-center gap-2", "data-disabled:opacity-64"],
     control: [
       ...formControlRadioToggleBase,
       "data-focus-visible:data-invalid:border-destructive/64 data-focus-visible:data-invalid:ring-destructive/48",

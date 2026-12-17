@@ -102,7 +102,7 @@ export function createSlotRecipeContext<
 
   function slotOf(options: WithSlotRecipeOptions<Slot>): Slot {
     return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
+      (options.name === "Root" ? "root" : toCamelCase(options.name))) as Slot;
   }
 
   function partOf(options: WithSlotRecipeOptions<Slot>) {
@@ -142,7 +142,7 @@ export function createSlotRecipeContext<
    * full props type as `P` — nothing is inferred from the host (same call shape
    * as React / Vue):
    *
-   * `withProvider<AlertRootProps>("div", { name: "Root", slot: "base" })`
+   * `withProvider<AlertRootProps>("div", { name: "Root", slot: "root" })`
    */
   function withProvider<P extends object = Record<never, never>>(
     component: ValidComponent,

@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const floatingPanelRecipe = tv({
   slots: {
-    base: [],
+    root: [],
     body: [
       "flex flex-col gap-4",
       "p-(--space)",

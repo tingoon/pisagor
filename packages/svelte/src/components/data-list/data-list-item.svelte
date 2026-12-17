@@ -38,7 +38,7 @@
 
 <div
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   data-part="item"
   data-scope="data-list"
 >

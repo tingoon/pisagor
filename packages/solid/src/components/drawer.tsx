@@ -76,7 +76,7 @@ const SWIPE_DIRECTION_TO_PLACEMENT = {
 
 const RootBase = withProvider<
   DrawerRootProps & Pick<DrawerRootContract, "placement">
->(DrawerPrimitive.Root, { name: "Root", slot: "base" });
+>(DrawerPrimitive.Root, { name: "Root", slot: "root" });
 
 function Root(props: DrawerRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["swipeDirection"]);

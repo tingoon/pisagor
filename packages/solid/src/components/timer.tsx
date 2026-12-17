@@ -85,7 +85,7 @@ export type TimerItemLabelProps = HTMLArkProps<"div">;
 // #region Parts
 const Root = withTimerProvider<TimerRootProps>(TimerPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const TimerArea = withTimerContext<TimerAreaProps>(TimerPrimitive.Area, {
@@ -96,7 +96,7 @@ const TimerItemGroupBase = withTimerItemGroupProvider<TimerItemGroupProps>(
   "div",
   {
     name: "ItemGroup",
-    slot: "base",
+    slot: "root",
   },
 );
 

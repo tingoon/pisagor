@@ -54,7 +54,7 @@ export interface PaginationItemLinkProps extends ButtonProps {
 // #region Parts
 const Root = withProvider<PaginationRootProps>(PaginationPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const PrevTrigger = withContext<PaginationPrevTriggerProps>(

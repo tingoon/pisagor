@@ -2,7 +2,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const resizableRecipe = tv({
   slots: {
-    base: [
+    root: [
       "flex size-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col",
     ],
     resizeTrigger: [
@@ -39,7 +39,7 @@ export const resizableEdgeHandleRecipe = tv({
     placement: "start",
   },
   slots: {
-    base: [
+    root: [
       "group/resize-handle absolute inset-y-0 z-30 flex w-1 touch-none flex-col items-center border-0 bg-transparent p-0",
       "hover:bg-accent/60 active:bg-accent opacity-0 transition-opacity hover:opacity-100 active:opacity-100",
       "focus-visible:bg-accent/60 focus-visible:ring-ring focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:outline-hidden",
@@ -56,13 +56,13 @@ export const resizableEdgeHandleRecipe = tv({
   },
   variants: {
     handlePosition: {
-      bottom: { base: "justify-end pb-2" },
-      center: { base: "justify-center" },
-      top: { base: "justify-start pt-2" },
+      bottom: { root: "justify-end pb-2" },
+      center: { root: "justify-center" },
+      top: { root: "justify-start pt-2" },
     },
     placement: {
-      end: { base: "inset-s-0" },
-      start: { base: "inset-e-0" },
+      end: { root: "inset-s-0" },
+      start: { root: "inset-e-0" },
     },
   },
 });

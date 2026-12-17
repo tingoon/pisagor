@@ -70,7 +70,7 @@
 <!-- Provides ring geometry; passes the numeric angle to `onValueChange`. -->
 <AngleSliderPrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   onValueChange={onValueChange ? handleValueChange : undefined}
   {step}
   style={`--thickness: ${thickness}px; height: ${size}px; width: ${size}px; ${style ?? ""}`}

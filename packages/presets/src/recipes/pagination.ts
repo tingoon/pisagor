@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const paginationRecipe = tv({
   slots: {
-    base: ["mx-auto", "w-full", "flex justify-center gap-1"],
+    root: ["mx-auto", "w-full", "flex justify-center gap-1"],
     ellipsis: [
       "h-8 w-12",
       "flex items-end justify-center",

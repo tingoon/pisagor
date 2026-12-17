@@ -14,7 +14,7 @@
   let { children, ...rest }: Props = $props();
   const root = withTreeViewProvider(() => rest, {
     name: "Root",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

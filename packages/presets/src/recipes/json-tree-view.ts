@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const jsonTreeViewRecipe = tv({
   slots: {
-    base: [
+    root: [
       "w-full min-w-0",
       "text-foreground font-mono",
       "**:data-[part=branch-content]:relative",

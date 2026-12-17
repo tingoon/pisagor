@@ -84,7 +84,7 @@
   }: Props = $props();
   const root = withTreeViewProvider(() => rest, {
     name: "Root",
-    slot: "base",
+    slot: "root",
   });
   const nodes = $derived(
     (rest.collection?.rootNode.children ?? []) as TreeNodeType[],

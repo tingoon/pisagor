@@ -1,60 +1,40 @@
-import { ScrollArea as ScrollAreaPrimitive } from "@ark-ui/react";
+import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area";
 import type {
-  ScrollAreaContentProps,
-  ScrollAreaCornerProps,
   ScrollAreaRootProps as ScrollAreaRootPrimitiveProps,
   ScrollAreaScrollbarProps,
   ScrollAreaThumbProps,
   ScrollAreaViewportProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/scroll-area";
 import type {
   ScrollAreaContract,
   ScrollAreaRootContract,
 } from "@pisagor/contracts";
 import { scrollAreaRecipe } from "@pisagor/recipes";
 import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "ScrollArea",
   recipe: scrollAreaRecipe,
 });
 // #endregion
 
-// #region Parts
-const ScrollAreaRoot = withProvider<
-  ComponentProps<typeof ScrollAreaPrimitive.Root> & ScrollAreaRootContract
->(ScrollAreaPrimitive.Root, { name: "Root" }) as FunctionComponent<
-  ScrollAreaRootPrimitiveProps & ScrollAreaRootContract
->;
+// #region Anatomy
+const ScrollAreaRoot = withProvider(
+  ArkScrollArea.Root,
+  "root",
+) as FunctionComponent<ScrollAreaRootPrimitiveProps & ScrollAreaRootContract>;
 
-const ScrollAreaViewport = withContext<ScrollAreaViewportProps>(
-  ScrollAreaPrimitive.Viewport,
-  { name: "Viewport" },
-);
+const ScrollAreaViewport = withContext(ArkScrollArea.Viewport, "viewport");
 
-const ScrollAreaContent = withContext<ScrollAreaContentProps>(
-  ScrollAreaPrimitive.Content,
-  { name: "Content" },
-);
+const ScrollAreaContent = withContext(ArkScrollArea.Content, "content");
 
-const ScrollAreaCorner = withContext<ScrollAreaCornerProps>(
-  ScrollAreaPrimitive.Corner,
-  { name: "Corner" },
-);
+const ScrollAreaCorner = withContext(ArkScrollArea.Corner, "corner");
 
-const ScrollAreaScrollbar = withContext<
-  ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>
->(ScrollAreaPrimitive.Scrollbar, {
-  name: "Scrollbar",
-});
+const ScrollAreaScrollbar = withContext(ArkScrollArea.Scrollbar, "scrollbar");
 
-const ScrollAreaThumb = withContext<
-  ComponentProps<typeof ScrollAreaPrimitive.Thumb>
->(ScrollAreaPrimitive.Thumb, {
-  name: "Thumb",
-});
+const ScrollAreaThumb = withContext(ArkScrollArea.Thumb, "thumb");
 // #endregion
 
 // #region Types
@@ -127,7 +107,7 @@ export type {
   ScrollAreaScrollbarProps,
   ScrollAreaThumbProps,
   ScrollAreaViewportProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/scroll-area";
 
 export const ScrollArea = Object.assign(ScrollAreaShorthand, {
   Content: ScrollAreaContent,

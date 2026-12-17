@@ -79,7 +79,7 @@ export type {
 // sheet-specific slots layer on top of them.
 const Root = withProvider<SheetRootProps>(Dialog.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Positioner = withContext<SheetPositionerProps>(

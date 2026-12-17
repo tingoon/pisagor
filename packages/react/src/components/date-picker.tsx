@@ -1,18 +1,12 @@
 import {
-  DatePicker as DatePickerPrimitive,
-  Portal,
+  DatePicker as ArkDatePicker,
   useDatePickerContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/date-picker";
+import { Portal } from "@ark-ui/react/portal";
 import type {
-  DatePickerClearTriggerProps,
-  DatePickerContentProps,
-  DatePickerControlProps,
   DatePickerInputProps as DatePickerInputPrimitiveProps,
-  DatePickerPositionerProps,
   DatePickerRootProps as DatePickerRootPrimitiveProps,
-  DatePickerTriggerProps,
-  DatePickerValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/date-picker";
 import {
   CalendarIcon,
   CaretLeftIcon,
@@ -26,7 +20,7 @@ import type {
 } from "@pisagor/contracts";
 import { calendarRecipe, datePickerRecipe } from "@pisagor/recipes";
 import { createContext, type ReactNode, use } from "react";
-import { type FormControlVariant, createSlotRecipeContext } from "../internal";
+import { type FormControlVariant, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { Calendar, CalendarSlotsContext } from "./calendar";
 import type { InputProps } from "./input";
@@ -38,8 +32,8 @@ import { useFormControlSurface } from "./surface/use-form-control-surface";
 const {
   Context: DatePickerSlotsContext,
   withContext,
-  useStyles,
-} = createSlotRecipeContext({
+  useSlots,
+} = createSlotContext({
   name: "DatePicker",
   recipe: datePickerRecipe,
 });
@@ -99,7 +93,7 @@ export interface DatePickerProps
 
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function Root({
   variant,
   positioning = { placement: "top" },
@@ -122,7 +116,7 @@ function Root({
         <CalendarSlotsContext
           value={{ slots: calendarSlots, variants: calendarResolved as never }}
         >
-          <DatePickerPrimitive.Root
+          <ArkDatePicker.Root
             {...rest}
             inline={false}
             onValueChange={
@@ -133,47 +127,26 @@ function Root({
             positioning={positioning}
           >
             {children}
-          </DatePickerPrimitive.Root>
+          </ArkDatePicker.Root>
         </CalendarSlotsContext>
       </DatePickerVariantContext>
     </DatePickerSlotsContext>
   );
 }
 
-const Control = withContext<DatePickerControlProps>(
-  DatePickerPrimitive.Control,
-  { name: "Control" },
-);
+const Control = withContext(ArkDatePicker.Control, "control");
 
-const Trigger = withContext<DatePickerTriggerProps>(
-  DatePickerPrimitive.Trigger,
-  { name: "Trigger" },
-);
+const Trigger = withContext(ArkDatePicker.Trigger, "trigger");
 
-const Input = withContext<DatePickerInputPrimitiveProps>(
-  DatePickerPrimitive.Input,
-  { name: "Input" },
-);
+const Input = withContext(ArkDatePicker.Input, "input");
 
-const ClearTrigger = withContext<DatePickerClearTriggerProps>(
-  DatePickerPrimitive.ClearTrigger,
-  { name: "ClearTrigger" },
-);
+const ClearTrigger = withContext(ArkDatePicker.ClearTrigger, "clearTrigger");
 
-const Positioner = withContext<DatePickerPositionerProps>(
-  DatePickerPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkDatePicker.Positioner, "positioner");
 
-const Content = withContext<DatePickerContentProps>(
-  DatePickerPrimitive.Content,
-  { name: "Content" },
-);
+const Content = withContext(ArkDatePicker.Content, "content");
 
-const ValueText = withContext<DatePickerValueTextProps>(
-  DatePickerPrimitive.ValueText,
-  { name: "ValueText" },
-);
+const ValueText = withContext(ArkDatePicker.ValueText, "valueText");
 
 const PresetTrigger = Calendar.PresetTrigger;
 
@@ -225,18 +198,22 @@ function DefaultCalendar() {
   return (
     <>
       <Calendar.ViewControl>
-        <Calendar.PrevTrigger asChild>
-          <Button size="icon-md" variant="ghost">
-            <CaretLeftIcon aria-hidden className="rtl:rotate-180" />
-          </Button>
-        </Calendar.PrevTrigger>
+        <Calendar.PrevTrigger
+          render={
+            <Button size="icon-md" variant="ghost">
+              <CaretLeftIcon aria-hidden className="rtl:rotate-180" />
+            </Button>
+          }
+        />
         <Calendar.MonthSelect />
         <Calendar.YearSelect />
-        <Calendar.NextTrigger asChild>
-          <Button size="icon-md" variant="ghost">
-            <CaretRightIcon aria-hidden className="rtl:rotate-180" />
-          </Button>
-        </Calendar.NextTrigger>
+        <Calendar.NextTrigger
+          render={
+            <Button size="icon-md" variant="ghost">
+              <CaretRightIcon aria-hidden className="rtl:rotate-180" />
+            </Button>
+          }
+        />
       </Calendar.ViewControl>
       <Calendar.Table>
         <Calendar.WeekDays />
@@ -256,16 +233,18 @@ function ShorthandClearTrigger() {
   }
 
   return (
-    <ClearTrigger asChild>
-      <InputGroup.Button
-        aria-label={m("datePicker.clear")}
-        size="icon-xs"
-        type="button"
-        variant="ghost"
-      >
-        <XIcon />
-      </InputGroup.Button>
-    </ClearTrigger>
+    <ClearTrigger
+      render={
+        <InputGroup.Button
+          aria-label={m("datePicker.clear")}
+          size="icon-xs"
+          type="button"
+          variant="ghost"
+        >
+          <XIcon />
+        </InputGroup.Button>
+      }
+    />
   );
 }
 
@@ -316,31 +295,35 @@ function ShorthandField({
   DatePickerProps,
   "classNames" | "clearable" | "inputProps" | "placeholder" | "size" | "variant"
 > & { openLabel: string }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Control className={classNames?.control}>
       <InputGroup size={size} variant={variant}>
-        <Input asChild>
-          <InputGroup.Input {...inputProps} placeholder={placeholder} />
-        </Input>
+        <Input
+          render={
+            <InputGroup.Input {...inputProps} placeholder={placeholder} />
+          }
+        />
 
         <InputGroup.Addon align="inline-end">
           {clearable && <ShorthandClearTrigger />}
 
-          <Trigger asChild>
-            <InputGroup.Button
-              aria-label={openLabel}
-              size="icon-xs"
-              type="button"
-              variant="ghost"
-            >
-              <CalendarIcon
-                aria-hidden
-                className={slots.icon({ className: classNames?.icon })}
-              />
-            </InputGroup.Button>
-          </Trigger>
+          <Trigger
+            render={
+              <InputGroup.Button
+                aria-label={openLabel}
+                size="icon-xs"
+                type="button"
+                variant="ghost"
+              >
+                <CalendarIcon
+                  aria-hidden
+                  className={slots.icon({ className: classNames?.icon })}
+                />
+              </InputGroup.Button>
+            }
+          />
         </InputGroup.Addon>
       </InputGroup>
     </Control>
@@ -356,7 +339,7 @@ export type {
   DatePickerPresetTriggerProps,
   DatePickerTriggerProps,
   DatePickerValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/date-picker";
 
 export const DatePicker = Object.assign(DatePickerShorthand, {
   ClearTrigger,

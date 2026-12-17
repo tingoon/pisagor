@@ -54,7 +54,7 @@ export const signaturePadRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       "h-40 min-h-40 w-full",
       "flex flex-col gap-1.5",
       "data-disabled:opacity-64 data-disabled:grayscale",

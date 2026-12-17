@@ -9,7 +9,7 @@ export const cardRecipe = tv({
   },
   slots: {
     action: ["col-start-2 row-span-2 row-start-1 self-start justify-self-end"],
-    base: [
+    root: [
       "[--space:--spacing(6)]",
       "group/card",
       "py-(--space)",
@@ -49,12 +49,12 @@ export const cardRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "gap-6 [--space:--spacing(8)]",
+        root: "gap-6 [--space:--spacing(8)]",
         title: "text-2xl",
       },
       md: {},
       sm: {
-        base: "gap-4 [--space:--spacing(4)]",
+        root: "gap-4 [--space:--spacing(4)]",
         title: "text-lg",
       },
     },

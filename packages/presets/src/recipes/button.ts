@@ -14,7 +14,7 @@ export const buttonRecipe = tv({
     variant: "default",
   },
   slots: {
-    base: [
+    root: [
       "relative",
       "inline-flex shrink-0 items-center justify-center gap-2",
       "text-sm font-medium whitespace-nowrap",
@@ -35,17 +35,17 @@ export const buttonRecipe = tv({
   variants: {
     clickEffect: {
       true: {
-        base: "active:not-aria-haspopup:scale-97 motion-reduce:active:scale-100",
+        root: "active:not-aria-haspopup:scale-97 motion-reduce:active:scale-100",
       },
     },
     loading: {
       true: {
-        base: "pointer-events-none",
+        root: "pointer-events-none",
       },
     },
     pill: {
       true: {
-        base: [
+        root: [
           "rounded-full",
           "has-[>svg]:data-[size=xs]:pe-3",
           "has-[>svg]:data-[size=sm]:pe-3.5",
@@ -56,24 +56,24 @@ export const buttonRecipe = tv({
       },
     },
     size: {
-      "icon-lg": { base: "size-9" },
-      "icon-md": { base: "size-8" },
-      "icon-sm": { base: "size-7" },
-      "icon-xl": { base: "size-10 [&_svg:not([class*='size-'])]:size-5" },
-      "icon-xs": { base: "size-6 rounded-xs" },
-      lg: { base: ["h-9", "px-3.5"] },
-      md: { base: ["h-8", "px-3", "py-2"] },
+      "icon-lg": { root: "size-9" },
+      "icon-md": { root: "size-8" },
+      "icon-sm": { root: "size-7" },
+      "icon-xl": { root: "size-10 [&_svg:not([class*='size-'])]:size-5" },
+      "icon-xs": { root: "size-6 rounded-xs" },
+      lg: { root: ["h-9", "px-3.5"] },
+      md: { root: ["h-8", "px-3", "py-2"] },
       sm: {
-        base: [
+        root: [
           "h-7",
           "px-2.5",
           "gap-1.5",
           "[&_svg:not([class*='size-'])]:size-3.5",
         ],
       },
-      xl: { base: ["h-10", "text-base", "px-4"] },
+      xl: { root: ["h-10", "text-base", "px-4"] },
       xs: {
-        base: [
+        root: [
           "h-6",
           "gap-1.5",
           "px-2",
@@ -85,7 +85,7 @@ export const buttonRecipe = tv({
     },
     variant: {
       default: {
-        base: [
+        root: [
           "bg-primary",
           "border border-transparent shadow-xs",
           "text-primary-foreground",
@@ -94,7 +94,7 @@ export const buttonRecipe = tv({
         ],
       },
       destructive: {
-        base: [
+        root: [
           "bg-destructive",
           "text-destructive-foreground",
           "border border-transparent shadow-xs",
@@ -103,14 +103,14 @@ export const buttonRecipe = tv({
         ],
       },
       ghost: {
-        base: [
+        root: [
           "hover:bg-accent hover:text-accent-foreground",
           "border border-transparent",
           "focus-visible:border-primary",
         ],
       },
       link: {
-        base: [
+        root: [
           "text-primary",
           "underline-offset-4",
           "border border-transparent",
@@ -119,7 +119,7 @@ export const buttonRecipe = tv({
         ],
       },
       outline: {
-        base: [
+        root: [
           "bg-transparent",
           "text-foreground",
           "border-border/60 border shadow-none",
@@ -129,7 +129,7 @@ export const buttonRecipe = tv({
         ],
       },
       secondary: {
-        base: [
+        root: [
           "bg-secondary",
           "text-secondary-foreground",
           "border border-transparent shadow-none",

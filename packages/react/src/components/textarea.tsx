@@ -1,7 +1,5 @@
-import {
-  Field as FieldPrimitive,
-  type FieldTextareaProps,
-} from "@ark-ui/react";
+import { Field as ArkField } from "@ark-ui/react/field";
+import type { FieldTextareaProps } from "@ark-ui/react/field";
 import type {
   TextareaContract,
   TextareaRootContract,
@@ -9,7 +7,7 @@ import type {
 import { textareaRecipe } from "@pisagor/recipes";
 import type { ChangeEventHandler, ReactNode, RefAttributes } from "react";
 import { useClearableInput } from "../hooks";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Input } from "./input";
 import {
   InputGroupAddon,
@@ -18,11 +16,10 @@ import {
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Context
-const { Context, withContext, withProvider, useStyles } =
-  createSlotRecipeContext({
-    name: "Textarea",
-    recipe: textareaRecipe,
-  });
+const { Context, withContext, withProvider, useSlots } = createSlotContext({
+  name: "Textarea",
+  recipe: textareaRecipe,
+});
 // #endregion
 
 // #region Types
@@ -48,19 +45,15 @@ type TextareaGroupProps = {
 };
 // #endregion
 
-// #region Parts
-const Root = withProvider<TextareaRootProps>(FieldPrimitive.Textarea, {
-  name: "Root",
+// #region Anatomy
+const Root = withProvider(ArkField.Textarea, {
   slot: "rootLayout",
+  name: "Root",
 });
 
-const ClearableRoot = withContext<TextareaRootProps>(FieldPrimitive.Textarea, {
-  name: "ClearableRoot",
-});
+const ClearableRoot = withContext(ArkField.Textarea, "clearableRoot");
 
-const GroupBase = withContext<TextareaGroupProps>(InputGroupRoot, {
-  name: "Group",
-});
+const GroupBase = withContext(InputGroupRoot, "group");
 
 function Group({ variant, children, className }: TextareaGroupProps) {
   return (
@@ -71,7 +64,7 @@ function Group({ variant, children, className }: TextareaGroupProps) {
 }
 
 function ClearAddon({ onClear }: { onClear: () => void }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <InputGroupAddon align="inline-end" className={slots.clearAddon()}>

@@ -86,7 +86,7 @@ export const TagsInputContext = TagsInputPrimitive.Context;
 
 const RootBase = withProvider(TagsInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; renders the hidden form input and exposes `data-size`. */
@@ -132,7 +132,7 @@ export const TagsInputRoot = defineComponent({
 
 const RootProviderBase = withProvider(TagsInputPrimitive.RootProvider, {
   name: "RootProvider",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root for an external `useTagsInput` instance. */
@@ -195,7 +195,7 @@ export const TagsInputClearTrigger = defineComponent({
 
 export const TagsInputItem = withItemProvider(TagsInputPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 export const TagsInputItemPreview = withItemContext(

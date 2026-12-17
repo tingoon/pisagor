@@ -68,7 +68,7 @@ type ArkPart = Parameters<typeof h>[0];
 
 const ListboxRootBase = withListboxProvider<ListboxRootContract>(
   ListboxPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; `onValueChange` receives the selected value(s) directly. */
@@ -103,7 +103,7 @@ export const ListboxContent = withListboxContext(ListboxPrimitive.Content, {
 
 export const ListboxItem = withListboxItemProvider<ListboxItemRootContract>(
   ListboxPrimitive.Item,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "root" },
 );
 
 export const ListboxItemText = withListboxItemContext(

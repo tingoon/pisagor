@@ -117,7 +117,7 @@ export function useDataTableRow<TData extends RowData>() {
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function DataTableHeader<TData extends RowData>({
   children,
 }: DataTableHeaderProps) {
@@ -375,7 +375,7 @@ function DataTableRoot<TData extends RowData>({
   return (
     <DataTableContext value={contextValue as DataTableContextValue<RowData>}>
       <div
-        className={slots.base({ className })}
+        className={slots.root({ className })}
         data-part="root"
         data-scope="data-table"
       >

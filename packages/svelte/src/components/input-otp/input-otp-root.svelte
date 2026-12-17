@@ -50,7 +50,7 @@
 
 <PinInputPrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   onValueChange={onValueChange ? handleValueChange : undefined}
   {otp}
   placeholder={placeholder ?? ""}

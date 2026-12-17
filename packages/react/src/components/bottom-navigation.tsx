@@ -1,4 +1,5 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type {
   BottomNavigationItemRootContract,
   BottomNavigationRootContract,
@@ -9,14 +10,14 @@ import {
 } from "@pisagor/recipes";
 import { createContext, use } from "react";
 import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Context
 const {
   withContext: withBottomNavigationContext,
   withProvider: withBottomNavigationProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationRecipe,
 });
@@ -24,7 +25,7 @@ const {
 const {
   withContext: withBottomNavigationItemContext,
   withProvider: withBottomNavigationItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationItemRecipe,
 });
@@ -63,10 +64,11 @@ export type BottomNavigationItemIconProps = ComponentProps<"span">;
 export type BottomNavigationItemLabelProps = ComponentProps<"span">;
 // #endregion
 
-// #region Parts
-const BottomNavigationNav = withBottomNavigationProvider<
-  ComponentProps<"nav"> & BottomNavigationRootContract
->("nav", { name: "Root" }) as FunctionComponent<ComponentProps<"nav">>;
+// #region Anatomy
+const BottomNavigationNav = withBottomNavigationProvider(
+  "nav",
+  "root",
+) as FunctionComponent<ComponentProps<"nav">>;
 
 export function BottomNavigationRoot({
   value,
@@ -85,17 +87,11 @@ export function BottomNavigationRoot({
   );
 }
 
-export const BottomNavigationList = withBottomNavigationContext<
-  ComponentProps<"div">
->("div", {
-  name: "List",
-});
+export const BottomNavigationList = withBottomNavigationContext("div", "list");
 
-const BottomNavigationItemBase = withBottomNavigationItemProvider<
-  ComponentProps<typeof ark.a> & BottomNavigationItemRootContract
->(ark.a, {
+const BottomNavigationItemBase = withBottomNavigationItemProvider(ark.a, {
+  slot: "root",
   name: "Item",
-  slot: "base",
 }) as FunctionComponent<HTMLArkProps<"a">>;
 
 export function BottomNavigationItem({
@@ -121,20 +117,22 @@ export function BottomNavigationItem({
   );
 }
 
-export const BottomNavigationItemIcon = withBottomNavigationItemContext<
-  ComponentProps<"span">
->("span", {
-  defaultProps: { "aria-hidden": true },
-  name: "ItemIcon",
-  slot: "icon",
-});
+export const BottomNavigationItemIcon = withBottomNavigationItemContext(
+  "span",
+  {
+    slot: "icon",
+    name: "ItemIcon",
+    defaultProps: { "aria-hidden": true },
+  },
+);
 
-export const BottomNavigationItemLabel = withBottomNavigationItemContext<
-  ComponentProps<"span">
->("span", {
-  name: "ItemLabel",
-  slot: "label",
-});
+export const BottomNavigationItemLabel = withBottomNavigationItemContext(
+  "span",
+  {
+    slot: "label",
+    name: "ItemLabel",
+  },
+);
 // #endregion
 
 // #region Display Names

@@ -1,18 +1,18 @@
-import { RatingGroup as RatingGroupPrimitive } from "@ark-ui/react";
+import { RatingGroup as ArkRatingGroup } from "@ark-ui/react/rating-group";
 import type {
   RatingGroupControlProps,
   RatingGroupItemProps,
   RatingGroupRootProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/rating-group";
 import { StarIcon } from "@phosphor-icons/react";
 import type { RatingContract, RatingRootContract } from "@pisagor/contracts";
 import { ratingRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { cloneElement } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Rating",
   recipe: ratingRecipe,
 });
@@ -61,21 +61,15 @@ export interface RatingProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<RatingRootProps>(RatingGroupPrimitive.Root, {
-  name: "Root",
-});
+// #region Anatomy
+const Root = withProvider(ArkRatingGroup.Root, "root");
 
-const Control = withContext<RatingControlProps>(RatingGroupPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkRatingGroup.Control, "control");
 
-const Item = withContext<RatingItemProps>(RatingGroupPrimitive.Item, {
-  name: "Item",
-});
+const Item = withContext(ArkRatingGroup.Item, "item");
 
-const Indicator = withContext<RatingIndicatorProps>("span", {
-  name: "Indicator",
+const Indicator = withContext("span", {
+  slot: "indicator",
   part: "item-indicator",
 });
 // #endregion
@@ -104,7 +98,7 @@ function RatingShorthand({
       }
     >
       <Control {...controlProps} className={classNames?.control}>
-        <RatingGroupPrimitive.Context>
+        <ArkRatingGroup.Context>
           {({ items }) =>
             items.map((item) => (
               <Item
@@ -113,7 +107,7 @@ function RatingShorthand({
                 index={item}
                 key={item}
               >
-                <RatingGroupPrimitive.ItemContext>
+                <ArkRatingGroup.ItemContext>
                   {({ half, highlighted }) => (
                     <Indicator
                       {...indicatorProps}
@@ -137,13 +131,13 @@ function RatingShorthand({
                       )}
                     </Indicator>
                   )}
-                </RatingGroupPrimitive.ItemContext>
+                </ArkRatingGroup.ItemContext>
               </Item>
             ))
           }
-        </RatingGroupPrimitive.Context>
+        </ArkRatingGroup.Context>
 
-        <RatingGroupPrimitive.HiddenInput />
+        <ArkRatingGroup.HiddenInput />
       </Control>
     </Root>
   );
@@ -151,11 +145,11 @@ function RatingShorthand({
 // #endregion
 
 export const Rating = Object.assign(RatingShorthand, {
-  Context: RatingGroupPrimitive.Context,
+  Context: ArkRatingGroup.Context,
   Control,
-  HiddenInput: RatingGroupPrimitive.HiddenInput,
+  HiddenInput: ArkRatingGroup.HiddenInput,
   Indicator,
   Item,
-  ItemContext: RatingGroupPrimitive.ItemContext,
+  ItemContext: ArkRatingGroup.ItemContext,
   Root,
 });

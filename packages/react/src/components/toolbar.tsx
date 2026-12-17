@@ -1,42 +1,34 @@
-import { ark } from "@ark-ui/react";
-import type { ToolbarContract, ToolbarRootContract } from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { ToolbarContract } from "@pisagor/contracts";
 import { toolbarRecipe } from "@pisagor/recipes";
 import { handleRovingFocusKeyDown } from "@pisagor/utils";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Toolbar",
   recipe: toolbarRecipe,
 });
 // #endregion
 
-// #region Parts
-export const ToolbarRoot = withProvider<
-  ComponentProps<"div"> & ToolbarRootContract
->("div", { name: "Root" });
+// #region Anatomy
+export const ToolbarRoot = withProvider("div", "root");
 
-export const ToolbarHeading = withContext<ComponentProps<"div">>("div", {
-  name: "Heading",
-});
+export const ToolbarHeading = withContext("div", "heading");
 
-export const ToolbarTitle = withContext<ComponentProps<typeof ark.h2>>(ark.h2, {
-  name: "Title",
-});
+export const ToolbarTitle = withContext(ark.h2, "title");
 
-export const ToolbarDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
+export const ToolbarDescription = withContext("p", "description");
 
-export const ToolbarActions = withContext<ComponentProps<"div">>("div", {
+export const ToolbarActions = withContext("div", {
+  slot: "actions",
   defaultProps: {
     "aria-orientation": "horizontal",
     onKeyDown: (event: KeyboardEvent<HTMLDivElement>) =>
       handleRovingFocusKeyDown(event.nativeEvent),
     role: "toolbar",
   },
-  name: "Actions",
 });
 // #endregion
 

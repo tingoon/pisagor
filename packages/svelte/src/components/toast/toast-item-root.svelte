@@ -6,7 +6,7 @@
   type Props = ToastRootProps & ToastItemRootContract;
 
   let { children, ...rest }: Props = $props();
-  const root = withProvider(() => rest, { name: "Item", slot: "base" });
+  const root = withProvider(() => rest, { name: "Item", slot: "root" });
 </script>
 
 <ToastPrimitive.Root {...root.props}>

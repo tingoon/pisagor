@@ -64,13 +64,13 @@ const Root = withAccordionProvider<AccordionRootProps>(
   {
     defaultProps: { collapsible: true },
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 
 const Item = withItemProvider<AccordionItemProps>(AccordionPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 }) as Component<AccordionItemProps>;
 
 const ItemTrigger = withContext<AccordionItemTriggerProps>(

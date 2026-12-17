@@ -1,18 +1,6 @@
-import { FloatingPanel as FloatingPanelPrimitive, Portal } from "@ark-ui/react";
-import type {
-  FloatingPanelBodyProps,
-  FloatingPanelCloseTriggerProps,
-  FloatingPanelContentProps,
-  FloatingPanelControlProps,
-  FloatingPanelDragTriggerProps,
-  FloatingPanelHeaderProps,
-  FloatingPanelPositionerProps,
-  FloatingPanelResizeTriggerProps,
-  FloatingPanelRootProps as FloatingPanelRootPrimitiveProps,
-  FloatingPanelStageTriggerProps,
-  FloatingPanelTitleProps,
-  FloatingPanelTriggerProps,
-} from "@ark-ui/react";
+import { FloatingPanel as ArkFloatingPanel } from "@ark-ui/react/floating-panel";
+import { Portal } from "@ark-ui/react/portal";
+import type { FloatingPanelRootProps as FloatingPanelRootPrimitiveProps } from "@ark-ui/react/floating-panel";
 import {
   ArrowsOutIcon,
   CornersInIcon,
@@ -22,14 +10,14 @@ import {
 import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
 // #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "FloatingPanel",
   recipe: floatingPanelRecipe,
 });
@@ -81,68 +69,35 @@ export interface FloatingPanelProps extends FloatingPanelRootProps {
 }
 // #endregion
 
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const Root = withProvider<FloatingPanelRootProps>(FloatingPanelPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkFloatingPanel.Root, "root");
 
-const Trigger = withContext<FloatingPanelTriggerProps>(
-  FloatingPanelPrimitive.Trigger,
-  { name: "Trigger" },
+const Trigger = withContext(ArkFloatingPanel.Trigger, "trigger");
+
+const Positioner = withContext(ArkFloatingPanel.Positioner, "positioner");
+
+const Content = withContext(ArkFloatingPanel.Content, "content");
+
+const DragTrigger = withContext(ArkFloatingPanel.DragTrigger, "dragTrigger");
+
+const Header = withContext(ArkFloatingPanel.Header, "header");
+
+const Title = withContext(ArkFloatingPanel.Title, "title");
+
+const Control = withContext(ArkFloatingPanel.Control, "control");
+
+const StageTrigger = withContext(ArkFloatingPanel.StageTrigger, "stageTrigger");
+
+const CloseTrigger = withContext(ArkFloatingPanel.CloseTrigger, "closeTrigger");
+
+const ResizeTrigger = withContext(
+  ArkFloatingPanel.ResizeTrigger,
+  "resizeTrigger",
 );
 
-const Positioner = withContext<FloatingPanelPositionerProps>(
-  FloatingPanelPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Body = withContext(ArkFloatingPanel.Body, "body");
 
-const Content = withContext<FloatingPanelContentProps>(
-  FloatingPanelPrimitive.Content,
-  { name: "Content" },
-);
-
-const DragTrigger = withContext<FloatingPanelDragTriggerProps>(
-  FloatingPanelPrimitive.DragTrigger,
-  { name: "DragTrigger" },
-);
-
-const Header = withContext<FloatingPanelHeaderProps>(
-  FloatingPanelPrimitive.Header,
-  { name: "Header" },
-);
-
-const Title = withContext<FloatingPanelTitleProps>(
-  FloatingPanelPrimitive.Title,
-  { name: "Title" },
-);
-
-const Control = withContext<FloatingPanelControlProps>(
-  FloatingPanelPrimitive.Control,
-  { name: "Control" },
-);
-
-const StageTrigger = withContext<FloatingPanelStageTriggerProps>(
-  FloatingPanelPrimitive.StageTrigger,
-  { name: "StageTrigger" },
-);
-
-const CloseTrigger = withContext<FloatingPanelCloseTriggerProps>(
-  FloatingPanelPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
-
-const ResizeTrigger = withContext<FloatingPanelResizeTriggerProps>(
-  FloatingPanelPrimitive.ResizeTrigger,
-  { name: "ResizeTrigger" },
-);
-
-const Body = withContext<FloatingPanelBodyProps>(FloatingPanelPrimitive.Body, {
-  name: "Body",
-});
-
-const Footer = withContext<FloatingPanelFooterProps>("div", { name: "Footer" });
+const Footer = withContext("div", "footer");
 // #endregion
 
 // #region Shorthand
@@ -150,40 +105,49 @@ const resizeAxes = ["n", "e", "w", "s", "ne", "se", "sw", "nw"] as const;
 
 function StageControls() {
   const { m } = useLocale();
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <>
-      <StageTrigger asChild stage="minimized">
-        <Button
-          aria-label={m("floatingPanel.minimize")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <MinusIcon />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="minimized"
+        render={
+          <Button
+            aria-label={m("floatingPanel.minimize")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <MinusIcon />
+          </Button>
+        }
+      />
 
-      <StageTrigger asChild stage="maximized">
-        <Button
-          aria-label={m("floatingPanel.maximize")}
-          size="icon-xs"
-          variant="ghost"
-        >
-          <ArrowsOutIcon />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="maximized"
+        render={
+          <Button
+            aria-label={m("floatingPanel.maximize")}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <ArrowsOutIcon />
+          </Button>
+        }
+      />
 
-      <StageTrigger asChild stage="default">
-        <Button
-          aria-label={m("floatingPanel.restore")}
-          size="icon-xs"
-          variant="outline"
-        >
-          <CornersInIcon className={slots.maximizedIcon()} />
-          <ArrowsOutIcon className={slots.minimizedIcon()} />
-        </Button>
-      </StageTrigger>
+      <StageTrigger
+        stage="default"
+        render={
+          <Button
+            aria-label={m("floatingPanel.restore")}
+            size="icon-xs"
+            variant="outline"
+          >
+            <CornersInIcon className={slots.maximizedIcon()} />
+            <ArrowsOutIcon className={slots.minimizedIcon()} />
+          </Button>
+        }
+      />
     </>
   );
 }
@@ -207,9 +171,10 @@ export function FloatingPanelShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
@@ -229,16 +194,16 @@ export function FloatingPanelShorthand({
 
                     {showCloseButton && (
                       <CloseTrigger
-                        asChild
                         className={classNames?.closeTrigger}
-                      >
-                        <Button
-                          aria-label={m("floatingPanel.close")}
-                          size="icon-xs"
-                        >
-                          <XIcon />
-                        </Button>
-                      </CloseTrigger>
+                        render={
+                          <Button
+                            aria-label={m("floatingPanel.close")}
+                            size="icon-xs"
+                          >
+                            <XIcon />
+                          </Button>
+                        }
+                      />
                     )}
                   </Control>
                 )}
@@ -256,11 +221,11 @@ export function FloatingPanelShorthand({
             )}
 
             {resizable &&
-              resizeAxes.map((axis) => (
+              resizeAxes.map((placement) => (
                 <ResizeTrigger
-                  axis={axis}
+                  placement={placement}
                   className={classNames?.resizeTrigger}
-                  key={axis}
+                  key={placement}
                 />
               ))}
           </Content>
@@ -283,7 +248,7 @@ export type {
   FloatingPanelStageTriggerProps,
   FloatingPanelTitleProps,
   FloatingPanelTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/floating-panel";
 
 export const FloatingPanel = Object.assign(FloatingPanelShorthand, {
   Body,

@@ -1,25 +1,11 @@
 import {
-  Combobox as ComboboxPrimitive,
-  Portal,
-  createListCollection,
+  Combobox as ArkCombobox,
   useComboboxContext,
-} from "@ark-ui/react";
-import type {
-  CollectionItem,
-  ComboboxClearTriggerProps,
-  ComboboxContentProps,
-  ComboboxControlProps,
-  ComboboxEmptyProps,
-  ComboboxInputProps,
-  ComboboxItemGroupLabelProps,
-  ComboboxItemGroupProps,
-  ComboboxItemIndicatorProps,
-  ComboboxItemProps,
-  ComboboxListProps,
-  ComboboxPositionerProps,
-  ComboboxRootProps as ComboboxRootPrimitiveProps,
-  ComboboxTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/combobox";
+import { Portal } from "@ark-ui/react/portal";
+import { createListCollection } from "@ark-ui/react/collection";
+import type { CollectionItem } from "@ark-ui/react/collection";
+import type { ComboboxRootProps as ComboboxRootPrimitiveProps } from "@ark-ui/react/combobox";
 import { CaretUpDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import type {
   ComboboxContract,
@@ -27,13 +13,14 @@ import type {
   ComboboxRootContract,
 } from "@pisagor/contracts";
 import { comboboxRecipe } from "@pisagor/recipes";
-import { type FormControlVariant, createSlotRecipeContext } from "../internal";
+import type { FunctionComponent } from "react";
+import { type FormControlVariant, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Combobox",
   recipe: comboboxRecipe,
 });
@@ -76,77 +63,38 @@ export interface ComboboxProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<ComboboxRootProps<CollectionItem>>(
-  ComboboxPrimitive.Root,
-  {
-    name: "Root",
-    slot: "base",
-  },
+// #region Anatomy
+const Root = withProvider(
+  ArkCombobox.Root,
+  "root",
+) as FunctionComponent<ComboboxRootProps>;
+
+const Control = withContext(ArkCombobox.Control, "control");
+
+const Input = withContext(ArkCombobox.Input, "input");
+
+const Trigger = withContext(ArkCombobox.Trigger, "trigger");
+
+const ClearTrigger = withContext(ArkCombobox.ClearTrigger, "clearTrigger");
+
+const Positioner = withContext(ArkCombobox.Positioner, "positioner");
+
+const Content = withContext(ArkCombobox.Content, "content");
+
+const ItemGroup = withContext(ArkCombobox.ItemGroup, "itemGroup");
+
+const ItemGroupLabel = withContext(
+  ArkCombobox.ItemGroupLabel,
+  "itemGroupLabel",
 );
 
-const Control = withContext<ComboboxControlProps>(ComboboxPrimitive.Control, {
-  name: "Control",
-});
+const Item = withContext(ArkCombobox.Item, "item");
 
-const Input = withContext<ComboboxInputProps>(ComboboxPrimitive.Input, {
-  name: "Input",
-});
+const ItemIndicator = withContext(ArkCombobox.ItemIndicator, "itemIndicator");
 
-const Trigger = withContext<ComboboxTriggerProps>(ComboboxPrimitive.Trigger, {
-  name: "Trigger",
-});
+const Empty = withContext(ArkCombobox.Empty, "empty");
 
-const ClearTrigger = withContext<ComboboxClearTriggerProps>(
-  ComboboxPrimitive.ClearTrigger,
-  {
-    name: "ClearTrigger",
-  },
-);
-
-const Positioner = withContext<ComboboxPositionerProps>(
-  ComboboxPrimitive.Positioner,
-  {
-    name: "Positioner",
-  },
-);
-
-const Content = withContext<ComboboxContentProps>(ComboboxPrimitive.Content, {
-  name: "Content",
-});
-
-const ItemGroup = withContext<ComboboxItemGroupProps>(
-  ComboboxPrimitive.ItemGroup,
-  {
-    name: "ItemGroup",
-  },
-);
-
-const ItemGroupLabel = withContext<ComboboxItemGroupLabelProps>(
-  ComboboxPrimitive.ItemGroupLabel,
-  {
-    name: "ItemGroupLabel",
-  },
-);
-
-const Item = withContext<ComboboxItemProps>(ComboboxPrimitive.Item, {
-  name: "Item",
-});
-
-const ItemIndicator = withContext<ComboboxItemIndicatorProps>(
-  ComboboxPrimitive.ItemIndicator,
-  {
-    name: "ItemIndicator",
-  },
-);
-
-const Empty = withContext<ComboboxEmptyProps>(ComboboxPrimitive.Empty, {
-  name: "Empty",
-});
-
-const List = withContext<ComboboxListProps>(ComboboxPrimitive.List, {
-  name: "List",
-});
+const List = withContext(ArkCombobox.List, "list");
 // #endregion
 
 // #region Shorthand
@@ -159,15 +107,17 @@ function ComboboxClearButton() {
   }
 
   return (
-    <ClearTrigger asChild>
-      <InputGroup.Button
-        aria-label={m("combobox.clear")}
-        size="icon-xs"
-        variant="ghost"
-      >
-        <XIcon aria-hidden />
-      </InputGroup.Button>
-    </ClearTrigger>
+    <ClearTrigger
+      render={
+        <InputGroup.Button
+          aria-label={m("combobox.clear")}
+          size="icon-xs"
+          variant="ghost"
+        >
+          <XIcon aria-hidden />
+        </InputGroup.Button>
+      }
+    />
   );
 }
 
@@ -201,27 +151,27 @@ function ComboboxShorthand({
     >
       <Control>
         <InputGroup className={className} size={size} variant={variant}>
-          <Input asChild>
-            <InputGroup.Input id={id} placeholder={placeholder} />
-          </Input>
+          <Input
+            render={<InputGroup.Input id={id} placeholder={placeholder} />}
+          />
           <InputGroup.Addon align="inline-end">
             {showTrigger ? (
               <InputGroup.Button
-                asChild
                 className={classNames?.triggerHidden}
                 size="icon-xs"
                 variant="ghost"
-              >
-                <Trigger>
-                  <Button
-                    aria-label={m("combobox.toggle")}
-                    className={classNames?.triggerButton}
-                    variant="ghost"
-                  >
-                    <CaretUpDownIcon aria-hidden />
-                  </Button>
-                </Trigger>
-              </InputGroup.Button>
+                render={
+                  <Trigger>
+                    <Button
+                      aria-label={m("combobox.toggle")}
+                      className={classNames?.triggerButton}
+                      variant="ghost"
+                    >
+                      <CaretUpDownIcon aria-hidden />
+                    </Button>
+                  </Trigger>
+                }
+              />
             ) : null}
             {clearable ? <ComboboxClearButton /> : null}
           </InputGroup.Addon>
@@ -267,12 +217,12 @@ export type {
   ComboboxListProps,
   ComboboxPositionerProps,
   ComboboxTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/combobox";
 
 export const Combobox = Object.assign(ComboboxShorthand, {
   ClearTrigger,
   Content,
-  Context: ComboboxPrimitive.Context,
+  Context: ArkCombobox.Context,
   Control,
   Empty,
   Input,

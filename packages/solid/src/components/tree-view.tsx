@@ -164,7 +164,7 @@ export const createFileIcons = (args: CreateFileIconsArgs) => ({ ...args });
 
 const Root = withProvider<TreeViewRootProps>(TreeViewPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 }) as TreeViewRootComponent<TreeViewRootContract>;
 
 const Label = withContext<TreeViewLabelProps>(TreeViewPrimitive.Label, {
@@ -183,7 +183,7 @@ function NodeProvider<T extends TreeNodeType>(
 
 const Branch = withBranchProvider<TreeViewBranchProps>(
   TreeViewPrimitive.Branch,
-  { name: "Branch", slot: "base" },
+  { name: "Branch", slot: "root" },
 );
 
 const BranchControl = withContext<TreeViewBranchControlProps>(
@@ -218,7 +218,7 @@ const BranchIndentGuide = withBranchContext<TreeViewBranchIndentGuideProps>(
 
 const ItemBase = withItemProvider<TreeViewItemProps>(TreeViewPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 /** Item; shares the row (`control`) styles with `BranchControl`. */

@@ -7,10 +7,10 @@ import {
 import type { AlertContract, AlertRootContract } from "@pisagor/contracts";
 import { alertRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Alert",
   recipe: alertRecipe,
 });
@@ -40,20 +40,14 @@ export interface AlertProps
 }
 // #endregion
 
-// #region Parts
-export const AlertRoot = withProvider<AlertRootProps>("div", { name: "Root" });
+// #region Anatomy
+export const AlertRoot = withProvider("div", "root");
 
-export const AlertTitle = withContext<AlertTitleProps>("div", {
-  name: "Title",
-});
+export const AlertTitle = withContext("div", "title");
 
-export const AlertDescription = withContext<AlertDescriptionProps>("div", {
-  name: "Description",
-});
+export const AlertDescription = withContext("div", "description");
 
-export const AlertAction = withContext<AlertActionProps>("div", {
-  name: "Action",
-});
+export const AlertAction = withContext("div", "action");
 // #endregion
 
 // #region Shorthand

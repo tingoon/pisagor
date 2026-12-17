@@ -1,22 +1,20 @@
-import { Slider as SliderPrimitive } from "@ark-ui/react";
+import { Slider as ArkSlider } from "@ark-ui/react/slider";
 import type {
   SliderControlProps,
-  SliderMarkerGroupProps,
-  SliderMarkerProps,
   SliderRangeProps,
   SliderRootProps as SliderRootPrimitiveProps,
   SliderThumbProps,
   SliderTrackProps,
   SliderValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/slider";
 import type { SliderContract, SliderRootContract } from "@pisagor/contracts";
 import { fieldRecipe, sliderRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
 import { useMemo } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Slider",
   recipe: sliderRecipe,
 });
@@ -72,69 +70,37 @@ export interface SliderProps
   valueTextProps?: Omit<SliderValueTextProps, "children" | "className">;
 }
 
-type SliderHeaderProps = ComponentProps<"div">;
-
-type SliderMarkerTickProps = ComponentProps<"span">;
-
-type SliderMarkerLabelProps = ComponentProps<"span">;
 // #endregion
 
-// #region Parts
-const Root = withProvider<SliderRootProps>(SliderPrimitive.Root, {
-  name: "Root",
-});
+// #region Anatomy
+const Root = withProvider(ArkSlider.Root, "root");
 
-const Header = withContext<SliderHeaderProps>("div", {
-  name: "Header",
-});
+const Header = withContext("div", "header");
 
-const ValueText = withContext<SliderValueTextProps>(SliderPrimitive.ValueText, {
-  name: "ValueText",
+const ValueText = withContext(ArkSlider.ValueText, {
   slot: "value",
+  name: "ValueText",
 });
 
-const Control = withContext<SliderControlProps>(SliderPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkSlider.Control, "control");
 
-const Track = withContext<SliderTrackProps>(SliderPrimitive.Track, {
-  name: "Track",
-});
+const Track = withContext(ArkSlider.Track, "track");
 
-const Range = withContext<SliderRangeProps>(SliderPrimitive.Range, {
-  name: "Range",
-});
+const Range = withContext(ArkSlider.Range, "range");
 
-const Thumb = withContext<SliderThumbProps>(SliderPrimitive.Thumb, {
-  name: "Thumb",
-});
+const Thumb = withContext(ArkSlider.Thumb, "thumb");
 
-const MarkerGroup = withContext<SliderMarkerGroupProps>(
-  SliderPrimitive.MarkerGroup,
-  { name: "MarkerGroup" },
-);
+const MarkerGroup = withContext(ArkSlider.MarkerGroup, "markerGroup");
 
-const Marker = withContext<SliderMarkerProps>(SliderPrimitive.Marker, {
-  name: "Marker",
-});
+const Marker = withContext(ArkSlider.Marker, "marker");
 
-const MarkerTick = withContext<SliderMarkerTickProps>("span", {
-  name: "MarkerTick",
-});
+const MarkerTick = withContext("span", "markerTick");
 
-const MarkerLabel = withContext<SliderMarkerLabelProps>("span", {
-  name: "MarkerLabel",
-});
+const MarkerLabel = withContext("span", "markerLabel");
 
-function Label({
-  className,
-  ...rest
-}: ComponentProps<typeof SliderPrimitive.Label>) {
+function Label({ className, ...rest }: ComponentProps<typeof ArkSlider.Label>) {
   return (
-    <SliderPrimitive.Label
-      {...rest}
-      className={fieldRecipe().label({ className })}
-    />
+    <ArkSlider.Label {...rest} className={fieldRecipe().label({ className })} />
   );
 }
 // #endregion
@@ -194,9 +160,9 @@ function SliderShorthand({
       {(label !== undefined || showValue) && (
         <Header className={classNames?.header}>
           {label !== undefined && (
-            <SliderPrimitive.Label className={fieldRecipe().label()}>
+            <ArkSlider.Label className={fieldRecipe().label()}>
               {label}
-            </SliderPrimitive.Label>
+            </ArkSlider.Label>
           )}
 
           {showValue && (
@@ -223,7 +189,7 @@ function SliderShorthand({
               key={key}
               tabIndex={tabIndex ?? undefined}
             >
-              <SliderPrimitive.HiddenInput />
+              <ArkSlider.HiddenInput />
             </Thumb>
           );
         })}
@@ -258,7 +224,7 @@ export type {
   SliderThumbProps,
   SliderTrackProps,
   SliderValueTextProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/slider";
 
 export const Slider = Object.assign(SliderShorthand, {
   Control,

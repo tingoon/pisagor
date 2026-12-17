@@ -66,7 +66,7 @@ const DataListItemRoot: Component<DataListItemRootProps> = withProvider<
   ComponentProps<"div"> & DataListItemRootContract
 >("div", {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const DataListItemLabel = withContext<ComponentProps<"dt">>("dt", {

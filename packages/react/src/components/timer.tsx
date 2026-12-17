@@ -1,11 +1,8 @@
-import { Timer as TimerPrimitive, useTimerContext } from "@ark-ui/react";
+import { Timer as ArkTimer, useTimerContext } from "@ark-ui/react/timer";
 import type {
   TimerActionTriggerProps,
-  TimerAreaProps,
-  TimerControlProps,
   TimerRootProps as TimerRootPrimitiveProps,
-  TimerSeparatorProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/timer";
 import {
   ArrowCounterClockwiseIcon,
   PauseIcon,
@@ -19,13 +16,13 @@ import type {
 import { timerItemGroupRecipe, timerRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { Fragment, use } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { type MessageKey, useLocale } from "./provider/context";
 
 // #region Context
 const { withContext: withTimerContext, withProvider: withTimerProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Timer",
     recipe: timerRecipe,
   });
@@ -34,7 +31,7 @@ const {
   Context: TimerItemGroupStylesContext,
   withContext: withTimerItemGroupContext,
   withProvider: withTimerItemGroupProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   // Same scope as Timer so recipe selectors ([data-scope=timer]) keep matching.
   name: "Timer",
   recipe: timerItemGroupRecipe,
@@ -77,23 +74,15 @@ export interface TimerProps
 export type TimerItemLabelProps = ComponentPropsWithRef<"div">;
 // #endregion
 
-// #region Parts
-const Root = withTimerProvider<TimerRootProps>(TimerPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withTimerProvider(ArkTimer.Root, "root");
 
-const TimerArea = withTimerContext<TimerAreaProps>(TimerPrimitive.Area, {
-  name: "Area",
-});
+const TimerArea = withTimerContext(ArkTimer.Area, "area");
 
-const TimerItemGroupBase = withTimerItemGroupProvider<TimerItemGroupProps>(
-  "div",
-  {
-    name: "ItemGroup",
-    slot: "base",
-  },
-);
+const TimerItemGroupBase = withTimerItemGroupProvider("div", {
+  slot: "root",
+  name: "ItemGroup",
+});
 
 function TimerItemGroup({
   orientation = "vertical",
@@ -115,12 +104,12 @@ function TimerItemGroup({
 function TimerItem({
   className,
   ...rest
-}: ComponentProps<typeof TimerPrimitive.Item>) {
+}: ComponentProps<typeof ArkTimer.Item>) {
   const styles = use(TimerItemGroupStylesContext);
   const slots = styles?.slots ?? timerItemGroupRecipe();
 
   return (
-    <TimerPrimitive.Item
+    <ArkTimer.Item
       data-part="item"
       data-scope="timer"
       {...rest}
@@ -129,26 +118,18 @@ function TimerItem({
   );
 }
 
-const TimerItemLabel = withTimerItemGroupContext<ComponentProps<"div">>("div", {
-  name: "ItemLabel",
+const TimerItemLabel = withTimerItemGroupContext("div", {
   slot: "label",
+  name: "ItemLabel",
 });
 
-const TimerSeparator = withTimerContext<TimerSeparatorProps>(
-  TimerPrimitive.Separator,
-  { defaultProps: { children: ":" }, name: "Separator" },
-);
+const TimerSeparator = withTimerContext(ArkTimer.Separator, "separator");
 
-const TimerControl = withTimerContext<TimerControlProps>(
-  TimerPrimitive.Control,
-  {
-    name: "Control",
-  },
-);
+const TimerControl = withTimerContext(ArkTimer.Control, "control");
 
-const TimerActionTrigger = withTimerContext<TimerActionTriggerProps>(
-  TimerPrimitive.ActionTrigger,
-  { name: "ActionTrigger" },
+const TimerActionTrigger = withTimerContext(
+  ArkTimer.ActionTrigger,
+  "actionTrigger",
 );
 
 function TimerPause(props: TimerActionProps) {
@@ -232,11 +213,14 @@ function ShorthandPlay({ className }: { className?: string }) {
   const { running } = useTimerContext();
 
   return (
-    <TimerPlay asChild className={className}>
-      <Button size="icon-sm" variant="ghost">
-        {running ? <PauseIcon /> : <PlayIcon />}
-      </Button>
-    </TimerPlay>
+    <TimerPlay
+      className={className}
+      render={
+        <Button size="icon-sm" variant="ghost">
+          {running ? <PauseIcon /> : <PlayIcon />}
+        </Button>
+      }
+    />
   );
 }
 
@@ -253,7 +237,11 @@ export function TimerShorthand({
       <TimerArea className={classNames?.area}>
         {units.map((unit, index) => (
           <Fragment key={unit}>
-            {index > 0 && <TimerSeparator className={classNames?.separator} />}
+            {index > 0 && (
+              <TimerSeparator className={classNames?.separator}>
+                :
+              </TimerSeparator>
+            )}
             <TimerItemGroup>
               <TimerItem type={unit} />
               <TimerItemLabel>
@@ -267,11 +255,14 @@ export function TimerShorthand({
       {showControls && (
         <TimerControl className={classNames?.control}>
           <ShorthandPlay className={classNames?.actionTrigger} />
-          <TimerReset asChild className={classNames?.actionTrigger}>
-            <Button size="icon-sm" variant="ghost">
-              <ArrowCounterClockwiseIcon />
-            </Button>
-          </TimerReset>
+          <TimerReset
+            className={classNames?.actionTrigger}
+            render={
+              <Button size="icon-sm" variant="ghost">
+                <ArrowCounterClockwiseIcon />
+              </Button>
+            }
+          />
         </TimerControl>
       )}
     </Root>
@@ -285,7 +276,7 @@ export type {
   TimerControlProps,
   TimerItemProps,
   TimerSeparatorProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/timer";
 
 export const Timer = Object.assign(TimerShorthand, {
   ActionTrigger: TimerActionTrigger,

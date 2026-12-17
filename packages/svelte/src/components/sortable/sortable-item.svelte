@@ -38,7 +38,7 @@
 <li
   {...rest}
   {...itemProps}
-  class={slots.base({ class: cn(className), disabled: sortable.disabled })}
+  class={slots.root({ class: cn(className), disabled: sortable.disabled })}
   data-part="item"
   data-scope="sortable"
 >

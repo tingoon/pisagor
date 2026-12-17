@@ -78,7 +78,7 @@ export type {
 const Root = withProvider<SheetRootProps>(Dialog.Root, {
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Positioner = withContext<SheetPositionerProps>(

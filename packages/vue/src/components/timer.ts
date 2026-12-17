@@ -82,7 +82,7 @@ export type {
 // #region Parts
 export const TimerRoot = withTimerProvider<TimerRootContract>(
   TimerPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const TimerArea = withTimerContext(TimerPrimitive.Area, {
@@ -92,7 +92,7 @@ export const TimerArea = withTimerContext(TimerPrimitive.Area, {
 const TimerItemGroupBase =
   withTimerItemGroupProvider<TimerItemGroupRootContract>("div", {
     name: "ItemGroup",
-    slot: "base",
+    slot: "root",
   });
 
 export const TimerItemGroup = defineComponent({

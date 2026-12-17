@@ -11,7 +11,7 @@
   let { children, size = "md", ...rest }: Props = $props();
   const root = withTagsInputProvider(() => ({ ...rest, "data-size": size }), {
     name: "RootProvider",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

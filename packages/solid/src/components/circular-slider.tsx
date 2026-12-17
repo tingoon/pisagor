@@ -114,7 +114,7 @@ export type CircularSliderValueTextProps = AngleSliderValueTextProps;
 // #region Parts
 const RootBase = withProvider<CircularSliderRootBaseProps>(
   AngleSliderPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 function styleObject(style: unknown): JSX.CSSProperties {

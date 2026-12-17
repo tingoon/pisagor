@@ -86,7 +86,7 @@ export const DataListRoot = defineComponent({
 
 const DataListItemRoot = withProvider<DataListItemRootContract>("div", {
   name: "Item",
-  slot: "base",
+  slot: "root",
 });
 
 const DataListItemLabel = withContext("dt", {

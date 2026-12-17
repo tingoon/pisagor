@@ -6,7 +6,7 @@ export function Compound() {
   const slides = numberedSlides(8);
 
   return (
-    <Carousel.Root slideCount={slides.length}>
+    <Carousel.Root count={slides.length}>
       <Carousel.Control>
         <Carousel.PrevTrigger asChild>
           <Button clickEffect={false} pill size="icon-md" variant="outline">

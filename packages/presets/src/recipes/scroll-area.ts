@@ -6,7 +6,7 @@ export const scrollAreaRecipe = tv({
     scrollFade: false,
   },
   slots: {
-    base: ["size-full min-h-0 [--fade-size:1.5rem]"],
+    root: ["size-full min-h-0 [--fade-size:1.5rem]"],
     content: [],
     corner: [],
     scrollbar: [

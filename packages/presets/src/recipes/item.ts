@@ -9,7 +9,7 @@ export const itemRecipe = tv({
   },
   slots: {
     actions: ["flex items-center gap-2"],
-    base: [
+    root: [
       "[--space:--spacing(3)]",
       "group/item",
       "flex w-full flex-wrap items-center",
@@ -54,20 +54,20 @@ export const itemRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "text-base [--space:--spacing(4)]",
+        root: "text-base [--space:--spacing(4)]",
         description: "text-base",
         title: "text-base",
       },
       md: {},
       sm: {
-        base: "text-xs [--space:--spacing(2)]",
+        root: "text-xs [--space:--spacing(2)]",
         description: "text-xs",
         title: "text-xs",
       },
     },
     variant: {
       default: {
-        base: "border-transparent",
+        root: "border-transparent",
         media: "bg-transparent",
       },
       icon: {
@@ -82,10 +82,10 @@ export const itemRecipe = tv({
         ],
       },
       muted: {
-        base: "bg-muted/48 border-transparent shadow-xs",
+        root: "bg-muted/48 border-transparent shadow-xs",
       },
       outline: {
-        base: "border-border/50 shadow-xs",
+        root: "border-border/50 shadow-xs",
       },
     },
   },

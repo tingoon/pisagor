@@ -6,7 +6,7 @@ export const statRecipe = tv({
     variant: "outline",
   },
   slots: {
-    base: [
+    root: [
       "group/stat",
       "flex w-full flex-col gap-1.5",
       "border-border/50 rounded-2xl border p-4",
@@ -20,20 +20,20 @@ export const statRecipe = tv({
   variants: {
     variant: {
       default: {
-        base: "border-transparent bg-transparent p-0 shadow-none",
+        root: "border-transparent bg-transparent p-0 shadow-none",
       },
       muted: {
-        base: "bg-muted/48 border-transparent",
+        root: "bg-muted/48 border-transparent",
       },
       outline: {
-        base: "border-border bg-card",
+        root: "border-border bg-card",
       },
     },
   },
 });
 
 export const statTrendRecipe = tv({
-  base: [
+  root: [
     "inline-flex w-fit items-center gap-1 rounded-md px-2 py-0.5",
     "text-xs font-medium",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",

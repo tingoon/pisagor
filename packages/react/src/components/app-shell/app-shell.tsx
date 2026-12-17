@@ -1,4 +1,4 @@
-import { useHotkey } from "@ark-ui/react";
+import { useHotkey } from "@ark-ui/react/hotkeys";
 import type { AppShellRootContract } from "@pisagor/contracts";
 import { appShellRecipe } from "@pisagor/recipes";
 import {
@@ -201,7 +201,7 @@ export function AppShellRoot({
       <AppShellContext value={contextValue}>
         <div
           {...rest}
-          className={slots.base({ className })}
+          className={slots.root({ className })}
           data-part="root"
           data-resizing={regionResizing ? "" : undefined}
           data-scope="app-shell"

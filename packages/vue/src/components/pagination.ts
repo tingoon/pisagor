@@ -53,7 +53,7 @@ export type {
 // #region Parts
 export const PaginationRoot = withProvider<PaginationRootContract>(
   PaginationPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 export const PaginationPrevTrigger = withContext(

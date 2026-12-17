@@ -1,16 +1,16 @@
-import { Switch as SwitchPrimitive } from "@ark-ui/react";
+import { Switch as ArkSwitch } from "@ark-ui/react/switch";
 import type {
   SwitchControlProps,
   SwitchHiddenInputProps,
   SwitchRootProps as SwitchRootPrimitiveProps,
   SwitchThumbProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/switch";
 import type { SwitchContract, SwitchRootContract } from "@pisagor/contracts";
 import { switchRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Switch",
   recipe: switchRecipe,
 });
@@ -30,21 +30,15 @@ export interface SwitchProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<SwitchRootProps>(SwitchPrimitive.Root, {
-  name: "Root",
-});
+// #region Anatomy
+const Root = withProvider(ArkSwitch.Root, "root");
 
-const Control = withContext<SwitchControlProps>(SwitchPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkSwitch.Control, "control");
 
-const Thumb = withContext<SwitchThumbProps>(SwitchPrimitive.Thumb, {
-  name: "Thumb",
-});
+const Thumb = withContext(ArkSwitch.Thumb, "thumb");
 
 function HiddenInput(props: SwitchHiddenInputProps) {
-  return <SwitchPrimitive.HiddenInput {...props} />;
+  return <ArkSwitch.HiddenInput {...props} />;
 }
 // #endregion
 
@@ -73,7 +67,7 @@ export type {
   SwitchControlProps,
   SwitchHiddenInputProps,
   SwitchThumbProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/switch";
 
 export const Switch = Object.assign(SwitchShorthand, {
   Control,

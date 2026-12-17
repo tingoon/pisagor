@@ -7,7 +7,7 @@ export const emptyStateRecipe = tv({
   },
   slots: {
     actions: ["mt-2", "flex flex-wrap items-center justify-center gap-2"],
-    base: [
+    root: [
       "group/empty-state",
       "flex w-full flex-col items-center justify-center gap-2",
       "border-border/60 bg-muted/24 rounded-2xl border border-dashed",
@@ -28,14 +28,14 @@ export const emptyStateRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "gap-3 p-12",
+        root: "gap-3 p-12",
         description: "text-base",
         media: "size-16",
         title: "text-2xl",
       },
       md: {},
       sm: {
-        base: "gap-1.5 p-6",
+        root: "gap-1.5 p-6",
         media: "size-10",
         title: "text-lg",
       },

@@ -50,7 +50,6 @@ export interface TooltipProps
 // #endregion
 
 // #region Parts
-// The root renders no element; `base` is an empty slot.
 const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
   defaultProps: {
     closeDelay: 150,
@@ -58,7 +57,7 @@ const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
     positioning: { placement: "top" },
   },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const TooltipTrigger = withContext<TooltipTriggerProps>(

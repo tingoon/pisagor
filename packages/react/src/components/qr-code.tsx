@@ -1,18 +1,12 @@
-import { QrCode as QrCodePrimitive } from "@ark-ui/react";
-import type {
-  QrCodeDownloadTriggerProps,
-  QrCodeFrameProps,
-  QrCodeOverlayProps,
-  QrCodePatternProps,
-  QrCodeRootProps as QrCodeRootPrimitiveProps,
-} from "@ark-ui/react";
+import { QrCode as ArkQrCode } from "@ark-ui/react/qr-code";
+import type { QrCodeRootProps as QrCodeRootPrimitiveProps } from "@ark-ui/react/qr-code";
 import type { QrCodeContract, QrCodeRootContract } from "@pisagor/contracts";
 import { qrCodeRecipe } from "@pisagor/recipes";
 import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "QrCode",
   recipe: qrCodeRecipe,
 });
@@ -28,27 +22,18 @@ export interface QrCodeProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<QrCodeRootProps>(QrCodePrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkQrCode.Root, "root");
 
-const Frame = withContext<QrCodeFrameProps>(QrCodePrimitive.Frame, {
-  name: "Frame",
-});
+const Frame = withContext(ArkQrCode.Frame, "frame");
 
-const Pattern = withContext<QrCodePatternProps>(QrCodePrimitive.Pattern, {
-  name: "Pattern",
-});
+const Pattern = withContext(ArkQrCode.Pattern, "pattern");
 
-const Overlay = withContext<QrCodeOverlayProps>(QrCodePrimitive.Overlay, {
-  name: "Overlay",
-});
+const Overlay = withContext(ArkQrCode.Overlay, "overlay");
 
-const DownloadTrigger = withContext<QrCodeDownloadTriggerProps>(
-  QrCodePrimitive.DownloadTrigger,
-  { name: "DownloadTrigger" },
+const DownloadTrigger = withContext(
+  ArkQrCode.DownloadTrigger,
+  "downloadTrigger",
 );
 // #endregion
 
@@ -73,7 +58,7 @@ export type {
   QrCodeFrameProps,
   QrCodeOverlayProps,
   QrCodePatternProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/qr-code";
 
 export const QrCode = Object.assign(QrCodeShorthand, {
   DownloadTrigger,

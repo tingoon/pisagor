@@ -1,32 +1,24 @@
-import type { NavbarContract, NavbarRootContract } from "@pisagor/contracts";
+import type { NavbarContract } from "@pisagor/contracts";
 import { navbarRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Navbar",
   recipe: navbarRecipe,
 });
 // #endregion
 
-// #region Parts
-export const NavbarRoot = withProvider<
-  ComponentProps<"header"> & NavbarRootContract
->("header", { name: "Root" });
+// #region Anatomy
+export const NavbarRoot = withProvider("header", "root");
 
-export const NavbarBrand = withContext<ComponentProps<"div">>("div", {
-  name: "Brand",
-});
+export const NavbarBrand = withContext("div", "brand");
 
-export const NavbarContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+export const NavbarContent = withContext("div", "content");
 
-const NavbarNavBase = withContext<ComponentProps<"nav">>("nav", {
-  name: "Nav",
-});
+const NavbarNavBase = withContext("nav", "nav");
 
 export function NavbarNav({
   "aria-label": ariaLabelProp,
@@ -38,9 +30,7 @@ export function NavbarNav({
   return <NavbarNavBase {...rest} aria-label={ariaLabel} />;
 }
 
-export const NavbarActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
+export const NavbarActions = withContext("div", "actions");
 // #endregion
 
 // #region Types

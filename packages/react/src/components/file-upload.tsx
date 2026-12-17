@@ -1,7 +1,7 @@
 import {
-  FileUpload as FileUploadPrimitive,
+  FileUpload as ArkFileUpload,
   useFileUploadContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/file-upload";
 import type {
   FileUploadClearTriggerProps,
   FileUploadDropzoneProps,
@@ -15,7 +15,7 @@ import type {
   FileUploadLabelProps,
   FileUploadRootProps as FileUploadRootPrimitiveProps,
   FileUploadTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/file-upload";
 import { UploadIcon, XIcon } from "@phosphor-icons/react";
 import type {
   FileUploadContract,
@@ -23,19 +23,19 @@ import type {
   FileUploadRootContract,
 } from "@pisagor/contracts";
 import { fileUploadItemRecipe, fileUploadRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { type MessageKey, useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "FileUpload",
   recipe: fileUploadRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "FileUploadItem",
     recipe: fileUploadItemRecipe,
   });
@@ -53,7 +53,7 @@ export type FileUploadItemProps = FileUploadItemPrimitiveProps &
 
 export interface FileUploadProps
   extends Omit<FileUploadRootProps, "children" | "title">, FileUploadContract {
-  /** Content rendered as a clear-all trigger (via `asChild`). */
+  /** Content rendered as a clear-all trigger (via `render`). */
   clearTrigger?: ReactNode;
   /** Secondary text in the dropzone. */
   description?: ReactNode;
@@ -82,7 +82,7 @@ export interface FileUploadProps
   showList?: boolean;
   /** Primary text in the dropzone. */
   title?: ReactNode;
-  /** Content rendered as the file picker trigger (via `asChild`). */
+  /** Content rendered as the file picker trigger (via `render`). */
   trigger?: ReactNode;
 }
 
@@ -100,11 +100,8 @@ export type {
 };
 // #endregion
 
-// #region Parts
-const RootBase = withProvider<FileUploadRootPrimitiveProps>(
-  FileUploadPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+// #region Anatomy
+const RootBase = withProvider(ArkFileUpload.Root, "root");
 
 /** Root; renders the hidden input and passes accepted files to `onValueChange`. */
 function Root({
@@ -122,28 +119,20 @@ function Root({
       }}
     >
       {children}
-      <FileUploadPrimitive.HiddenInput />
+      <ArkFileUpload.HiddenInput />
     </RootBase>
   );
 }
 
-const Label = withContext<FileUploadLabelProps>(FileUploadPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkFileUpload.Label, "label");
 
-const Dropzone = withContext<FileUploadDropzoneProps>(
-  FileUploadPrimitive.Dropzone,
-  { name: "Dropzone" },
-);
+const Dropzone = withContext(ArkFileUpload.Dropzone, "dropzone");
 
-const Trigger = withContext<FileUploadTriggerProps>(
-  FileUploadPrimitive.Trigger,
-  { name: "Trigger" },
-);
+const Trigger = withContext(ArkFileUpload.Trigger, "trigger");
 
-const ClearTriggerBase = withContext<FileUploadClearTriggerProps>(
-  FileUploadPrimitive.ClearTrigger,
-  { name: "ClearTrigger" },
+const ClearTriggerBase = withContext(
+  ArkFileUpload.ClearTrigger,
+  "clearTrigger",
 );
 
 /** Clear trigger with a localized default `aria-label`. */
@@ -155,40 +144,37 @@ function ClearTrigger(props: FileUploadClearTriggerProps) {
   );
 }
 
-const ItemGroup = withContext<FileUploadItemGroupProps>(
-  FileUploadPrimitive.ItemGroup,
-  { name: "ItemGroup" },
-);
+const ItemGroup = withContext(ArkFileUpload.ItemGroup, "itemGroup");
 
-const Item = withItemProvider<FileUploadItemProps>(FileUploadPrimitive.Item, {
+const Item = withItemProvider(ArkFileUpload.Item, {
+  slot: "root",
   name: "Item",
-  slot: "base",
 });
 
-const ItemPreview = withItemContext<FileUploadItemPreviewProps>(
-  FileUploadPrimitive.ItemPreview,
-  { name: "ItemPreview", slot: "preview" },
-);
+const ItemPreview = withItemContext(ArkFileUpload.ItemPreview, {
+  slot: "preview",
+  name: "ItemPreview",
+});
 
-const ItemPreviewImage = withItemContext<FileUploadItemPreviewImageProps>(
-  FileUploadPrimitive.ItemPreviewImage,
-  { name: "ItemPreviewImage", slot: "previewImage" },
-);
+const ItemPreviewImage = withItemContext(ArkFileUpload.ItemPreviewImage, {
+  slot: "previewImage",
+  name: "ItemPreviewImage",
+});
 
-const ItemName = withItemContext<FileUploadItemNameProps>(
-  FileUploadPrimitive.ItemName,
-  { name: "ItemName", slot: "name" },
-);
+const ItemName = withItemContext(ArkFileUpload.ItemName, {
+  slot: "name",
+  name: "ItemName",
+});
 
-const ItemSizeText = withItemContext<FileUploadItemSizeTextProps>(
-  FileUploadPrimitive.ItemSizeText,
-  { name: "ItemSizeText", slot: "sizeText" },
-);
+const ItemSizeText = withItemContext(ArkFileUpload.ItemSizeText, {
+  slot: "sizeText",
+  name: "ItemSizeText",
+});
 
-const ItemDeleteTriggerBase = withItemContext<FileUploadItemDeleteTriggerProps>(
-  FileUploadPrimitive.ItemDeleteTrigger,
-  { name: "ItemDeleteTrigger", slot: "deleteTrigger" },
-);
+const ItemDeleteTriggerBase = withItemContext(ArkFileUpload.ItemDeleteTrigger, {
+  slot: "deleteTrigger",
+  name: "ItemDeleteTrigger",
+});
 
 /** Item delete trigger with a localized default `aria-label`. */
 function ItemDeleteTrigger(props: FileUploadItemDeleteTriggerProps) {
@@ -250,17 +236,20 @@ function FileList({
             </div>
           ))}
         </div>
-        <ItemDeleteTrigger asChild className={itemClassNames?.deleteTrigger}>
-          <Button
-            className={itemSlots.deleteButton({
-              className: itemClassNames?.deleteButton,
-            })}
-            size="icon-xs"
-            variant="ghost"
-          >
-            <XIcon aria-hidden />
-          </Button>
-        </ItemDeleteTrigger>
+        <ItemDeleteTrigger
+          className={itemClassNames?.deleteTrigger}
+          render={
+            <Button
+              className={itemSlots.deleteButton({
+                className: itemClassNames?.deleteButton,
+              })}
+              size="icon-xs"
+              variant="ghost"
+            >
+              <XIcon aria-hidden />
+            </Button>
+          }
+        />
       </Item>
     );
   };
@@ -294,7 +283,7 @@ function DropzoneText({
   className?: string;
   slot: "description" | "dropzoneIcon" | "helper" | "title";
 }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return <div className={slots[slot]({ className })}>{children}</div>;
 }
@@ -314,18 +303,17 @@ export function FileUploadShorthand({
   ...rest
 }: FileUploadProps) {
   const triggerNode = trigger ? (
-    <Trigger asChild className={classNames?.trigger}>
-      {trigger}
-    </Trigger>
+    <Trigger className={classNames?.trigger} render={trigger as ReactElement} />
   ) : null;
 
   return (
     <Root {...rest}>
       {label ? <Label className={classNames?.label}>{label}</Label> : null}
       {clearTrigger ? (
-        <ClearTrigger asChild className={classNames?.clearTrigger}>
-          {clearTrigger}
-        </ClearTrigger>
+        <ClearTrigger
+          className={classNames?.clearTrigger}
+          render={clearTrigger as ReactElement}
+        />
       ) : null}
       {dropzone ? (
         <Dropzone className={classNames?.dropzone}>
@@ -377,7 +365,7 @@ FileUploadShorthand.displayName = "FileUpload";
 
 export const FileUpload = Object.assign(FileUploadShorthand, {
   ClearTrigger,
-  Context: FileUploadPrimitive.Context,
+  Context: ArkFileUpload.Context,
   Dropzone,
   Item,
   ItemDeleteTrigger,

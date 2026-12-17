@@ -115,7 +115,7 @@ export const ListboxContent = withListboxContext<ListboxContentProps>(
 
 export const ListboxItem = withListboxItemProvider<ListboxItemProps>(
   ListboxPrimitive.Item,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "root" },
 );
 
 export const ListboxItemText = withListboxItemContext<ListboxItemTextProps>(

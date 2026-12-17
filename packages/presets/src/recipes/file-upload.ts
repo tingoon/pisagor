@@ -19,7 +19,7 @@ export const fileUploadRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       "group/file-upload",
       "relative",
       "flex flex-col justify-center gap-4",
@@ -62,7 +62,7 @@ export const fileUploadRecipe = tv({
 
 export const fileUploadItemRecipe = tv({
   slots: {
-    base: ["relative inline-flex"],
+    root: ["relative inline-flex"],
     content: ["min-w-0 flex-1 overflow-hidden"],
     deleteButton: [
       "rounded-lg",

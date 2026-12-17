@@ -16,7 +16,7 @@ export const alertRecipe = tv({
       "sm:[svg~&]:col-start-2",
       "sm:[svg~[data-scope=alert][data-part=description]~&]:col-start-3",
     ],
-    base: [
+    root: [
       "relative",
       "px-3.5 py-3",
       "grid w-full items-start gap-x-2 gap-y-0.5",
@@ -36,14 +36,14 @@ export const alertRecipe = tv({
   variants: {
     variant: {
       default: {
-        base: [
+        root: [
           "bg-input/4",
           "[&_svg]:text-muted-foreground",
           "[&_[data-scope=alert][data-part=action]_[data-variant=ghost]]:hover:bg-muted",
         ],
       },
       destructive: {
-        base: [
+        root: [
           "bg-destructive/4",
           "border-destructive/32",
           "[&_svg]:text-destructive",
@@ -51,7 +51,7 @@ export const alertRecipe = tv({
         ],
       },
       info: {
-        base: [
+        root: [
           "bg-info/4",
           "border-info/32",
           "[&_svg]:text-info",
@@ -59,7 +59,7 @@ export const alertRecipe = tv({
         ],
       },
       success: {
-        base: [
+        root: [
           "bg-success/4",
           "border-success/32",
           "[&_svg]:text-success",
@@ -67,7 +67,7 @@ export const alertRecipe = tv({
         ],
       },
       warning: {
-        base: [
+        root: [
           "bg-warning/4",
           "border-warning/32",
           "[&_svg]:text-warning",

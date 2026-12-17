@@ -1,35 +1,27 @@
-import { Avatar as AvatarPrimitive } from "@ark-ui/react";
-import type { AvatarFallbackProps, AvatarImageProps } from "@ark-ui/react";
-import type { AvatarContract, AvatarRootContract } from "@pisagor/contracts";
+import { Avatar as ArkAvatar } from "@ark-ui/react/avatar";
+import type {
+  AvatarFallbackProps,
+  AvatarImageProps,
+} from "@ark-ui/react/avatar";
+import type { AvatarContract } from "@pisagor/contracts";
 import { avatarRecipe } from "@pisagor/recipes";
 import { getInitials } from "@pisagor/utils";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Avatar",
   recipe: avatarRecipe,
 });
 // #endregion
 
-// #region Parts
-const AvatarRoot = withProvider<
-  ComponentProps<typeof AvatarPrimitive.Root> & AvatarRootContract
->(AvatarPrimitive.Root, { name: "Root" });
+// #region Anatomy
+const AvatarRoot = withProvider(ArkAvatar.Root, "root");
 
-const AvatarImage = withContext<ComponentProps<typeof AvatarPrimitive.Image>>(
-  AvatarPrimitive.Image,
-  {
-    name: "Image",
-  },
-);
+const AvatarImage = withContext(ArkAvatar.Image, "image");
 
-const AvatarFallback = withContext<
-  ComponentProps<typeof AvatarPrimitive.Fallback>
->(AvatarPrimitive.Fallback, {
-  name: "Fallback",
-});
+const AvatarFallback = withContext(ArkAvatar.Fallback, "fallback");
 // #endregion
 
 // #region Types

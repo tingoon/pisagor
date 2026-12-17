@@ -79,7 +79,7 @@
 
   <Portal>
     <PopoverPositioner class={classNames?.positioner}>
-      <PopoverContent class={classNames?.base}>
+      <PopoverContent class={classNames?.root}>
         {#if showArrow}
           <PopoverArrow class={classNames?.arrow}>
             <PopoverArrowTip class={classNames?.arrowTip} />

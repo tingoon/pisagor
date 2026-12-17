@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const commandRecipe = tv({
   slots: {
-    base: [
+    root: [
       "isolate",
       "flex min-h-0 flex-1 flex-col",
       "p-2",

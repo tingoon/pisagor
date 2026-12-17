@@ -370,7 +370,7 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
     >
       <div
         {...rest}
-        class={styles.slots.base({ class: local.class })}
+        class={styles.slots.root({ class: local.class })}
         data-part="root"
         data-scope="sidebar"
       >

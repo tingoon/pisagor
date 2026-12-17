@@ -6,7 +6,7 @@ export const inputOtpRecipe = tv({
     size: "md",
   },
   slots: {
-    base: "group/input-otp",
+    root: "group/input-otp",
     control: [
       "flex items-center gap-2",
       "*:data-[scope=pin-input]:data-[part=input]:size-9",

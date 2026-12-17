@@ -604,7 +604,7 @@ export const CalendarTableCell = defineComponent({
       return h(
         DatePickerPrimitive.TableCell as ArkPart,
         {
-          class: slots.base(),
+          class: slots.root(),
           value: props.value,
           visibleRange: props.visibleRange,
         },

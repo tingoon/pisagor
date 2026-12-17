@@ -21,7 +21,7 @@
 
 <div
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   data-part="root"
   data-scope="skeleton"
 >

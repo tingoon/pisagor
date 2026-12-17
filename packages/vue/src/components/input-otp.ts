@@ -75,7 +75,7 @@ export type {
 // #region Parts
 const RootBase = withProvider(PinInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; renders the hidden form input and shares `size` / `variant`. */

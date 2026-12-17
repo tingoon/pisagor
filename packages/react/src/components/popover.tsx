@@ -1,28 +1,23 @@
-import { Popover as PopoverPrimitive, Portal } from "@ark-ui/react";
-import type {
-  PopoverAnchorProps,
-  PopoverArrowProps,
-  PopoverArrowTipProps,
-  PopoverCloseTriggerProps,
-  PopoverContentProps,
-  PopoverDescriptionProps,
-  PopoverPositionerProps,
-  PopoverRootProps as PopoverRootPrimitiveProps,
-  PopoverTitleProps,
-  PopoverTriggerProps,
-} from "@ark-ui/react";
+import { Popover as ArkPopover } from "@ark-ui/react/popover";
+import { Portal } from "@ark-ui/react/portal";
+import type { PopoverRootProps as PopoverRootPrimitiveProps } from "@ark-ui/react/popover";
 import { XIcon } from "@phosphor-icons/react";
 import type { PopoverContract, PopoverRootContract } from "@pisagor/contracts";
 import { popoverRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type {
+  ComponentPropsWithRef,
+  CSSProperties,
+  ReactElement,
+  ReactNode,
+} from "react";
+import { createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Popover",
   recipe: popoverRecipe,
 });
@@ -61,71 +56,41 @@ export interface PopoverProps extends PopoverRootProps, PopoverContract {
 }
 // #endregion
 
-// #region Parts
-// The root renders no element; `base` styles the content surface.
-const Root = withProvider<PopoverRootProps>(PopoverPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkPopover.Root, "root");
 
-const Trigger = withContext<PopoverTriggerProps>(PopoverPrimitive.Trigger, {
-  name: "Trigger",
-});
+const Trigger = withContext(ArkPopover.Trigger, "trigger");
 
-const Anchor = withContext<PopoverAnchorProps>(PopoverPrimitive.Anchor, {
-  name: "Anchor",
-});
+const Anchor = withContext(ArkPopover.Anchor, "anchor");
 
-const Positioner = withContext<PopoverPositionerProps>(
-  PopoverPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const Positioner = withContext(ArkPopover.Positioner, "positioner");
 
-const Content = withContext<PopoverContentProps>(PopoverPrimitive.Content, {
+const Content = withContext(ArkPopover.Content, {
+  slot: "root",
   name: "Content",
-  slot: "base",
 });
 
-const ArrowTip = withContext<PopoverArrowTipProps>(PopoverPrimitive.ArrowTip, {
-  name: "ArrowTip",
-});
+const ArrowTip = withContext(ArkPopover.ArrowTip, "arrowTip");
 
-const Arrow = withContext<PopoverArrowProps>(PopoverPrimitive.Arrow, {
-  defaultProps: {
-    children: <ArrowTip />,
-    style: {
-      "--arrow-background": "var(--popover)",
-      "--arrow-size": "calc(1.5 * var(--spacing))",
-    },
-  },
-  name: "Arrow",
-});
+const Arrow = withContext(ArkPopover.Arrow, "arrow");
 
-const Header = withContext<PopoverHeaderProps>("div", { name: "Header" });
+const Header = withContext("div", "header");
 
-const Title = withContext<PopoverTitleProps>(PopoverPrimitive.Title, {
-  name: "Title",
-});
+const Title = withContext(ArkPopover.Title, "title");
 
-const Description = withContext<PopoverDescriptionProps>(
-  PopoverPrimitive.Description,
-  { name: "Description" },
-);
+const Description = withContext(ArkPopover.Description, "description");
 
-const Body = withContext<PopoverBodyProps>("div", { name: "Body" });
+const Body = withContext("div", "body");
 
-const Footer = withContext<PopoverFooterProps>("div", { name: "Footer" });
+const Footer = withContext("div", "footer");
 
-const CloseTrigger = withContext<PopoverCloseTriggerProps>(
-  PopoverPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
+const CloseTrigger = withContext(ArkPopover.CloseTrigger, "closeTrigger");
 
 /** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<PopoverCloseTriggerProps>(
-  PopoverPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
-);
+const InlineCloseTrigger = withContext(ArkPopover.CloseTrigger, {
+  slot: "close",
+  name: "CloseTrigger",
+});
 // #endregion
 
 // #region Shorthand
@@ -146,16 +111,25 @@ export function PopoverShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
+        <Trigger
+          className={classNames?.trigger}
+          render={trigger as ReactElement}
+        />
       )}
 
       <Portal>
         <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.base}>
+          <Content className={classNames?.root}>
             {showArrow && (
-              <Arrow className={classNames?.arrow}>
+              <Arrow
+                className={classNames?.arrow}
+                style={
+                  {
+                    "--arrow-background": "var(--popover)",
+                    "--arrow-size": "calc(1.5 * var(--spacing))",
+                  } as CSSProperties
+                }
+              >
                 <ArrowTip className={classNames?.arrowTip} />
               </Arrow>
             )}
@@ -187,15 +161,18 @@ export function PopoverShorthand({
             )}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.close}>
-                <Button
-                  aria-label={m("popover.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                className={classNames?.close}
+                render={
+                  <Button
+                    aria-label={m("popover.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>
@@ -215,7 +192,7 @@ export type {
   PopoverPositionerProps,
   PopoverTitleProps,
   PopoverTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/popover";
 
 export const Popover = Object.assign(PopoverShorthand, {
   Anchor,

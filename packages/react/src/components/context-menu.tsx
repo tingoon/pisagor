@@ -1,5 +1,6 @@
-import { Menu as MenuPrimitive, Portal } from "@ark-ui/react";
-import type { MenuContextTriggerProps } from "@ark-ui/react";
+import { Menu as ArkMenu } from "@ark-ui/react/menu";
+import { Portal } from "@ark-ui/react/portal";
+import type { MenuContextTriggerProps } from "@ark-ui/react/menu";
 import type {
   ContextMenuRootContract,
   DropdownMenuContract,
@@ -27,15 +28,13 @@ export interface ContextMenuProps
 }
 // #endregion
 
-// #region Parts
+// #region Anatomy
 function ContextTrigger({
   recipe = contextMenuRecipe,
   className,
   ...rest
 }: ContextMenuContextTriggerProps) {
-  return (
-    <MenuPrimitive.ContextTrigger {...rest} className={recipe({ className })} />
-  );
+  return <ArkMenu.ContextTrigger {...rest} className={recipe({ className })} />;
 }
 
 function Shortcut({ className, ...rest }: DropdownMenuShortcutProps) {

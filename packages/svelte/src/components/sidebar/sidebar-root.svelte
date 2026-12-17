@@ -36,7 +36,7 @@
 {#if collapsible === "none"}
   <div
     {...rest}
-    class={ctx.slots.base({ class: cn(className) })}
+    class={ctx.slots.root({ class: cn(className) })}
     data-part="root"
     data-scope="sidebar"
     {style}

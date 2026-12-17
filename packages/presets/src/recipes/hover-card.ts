@@ -4,7 +4,7 @@ export const hoverCardRecipe = tv({
   slots: {
     arrow: [],
     arrowTip: ["border-s border-t"],
-    base: [],
+    root: [],
     content: [
       "z-popover",
       "w-64",

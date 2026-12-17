@@ -42,7 +42,7 @@ export interface CollapsibleProps
 // #region Parts
 const RootBase = withProvider(CollapsiblePrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; `collapsedHeight` keeps content mounted for partial collapse. */

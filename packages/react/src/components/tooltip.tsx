@@ -1,21 +1,21 @@
-import { Portal, Tooltip as TooltipPrimitive } from "@ark-ui/react";
+import { Portal } from "@ark-ui/react/portal";
+import { Tooltip as ArkTooltip } from "@ark-ui/react/tooltip";
 import type {
   TooltipArrowProps,
-  TooltipArrowTipProps,
   TooltipContentProps,
   TooltipContextProps,
   TooltipPositionerProps,
   TooltipRootProps as TooltipRootPrimitiveProps,
   TooltipTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tooltip";
 import type { TooltipContract, TooltipRootContract } from "@pisagor/contracts";
 import { tooltipRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { ReactElement, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Tooltip",
   recipe: tooltipRecipe,
 });
@@ -59,48 +59,30 @@ export interface TooltipProps
   /** Extra props forwarded to the tooltip trigger element */
   triggerProps?: Omit<
     TooltipTriggerProps,
-    "asChild" | "children" | "className"
+    "asChild" | "children" | "className" | "render"
   >;
 }
 // #endregion
 
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
+// #region Anatomy
+const TooltipRoot = withProvider(ArkTooltip.Root, {
+  slot: "root",
   defaultProps: {
     closeDelay: 150,
     openDelay: 400,
     positioning: { placement: "top" },
   },
-  name: "Root",
-  slot: "base",
 });
 
-const TooltipTrigger = withContext<TooltipTriggerProps>(
-  TooltipPrimitive.Trigger,
-  { defaultProps: { asChild: true }, name: "Trigger" },
-);
+const TooltipTrigger = withContext(ArkTooltip.Trigger, "trigger");
 
-const TooltipPositioner = withContext<TooltipPositionerProps>(
-  TooltipPrimitive.Positioner,
-  { name: "Positioner" },
-);
+const TooltipPositioner = withContext(ArkTooltip.Positioner, "positioner");
 
-const TooltipContent = withContext<TooltipContentProps>(
-  TooltipPrimitive.Content,
-  {
-    name: "Content",
-  },
-);
+const TooltipContent = withContext(ArkTooltip.Content, "content");
 
-const TooltipArrow = withContext<TooltipArrowProps>(TooltipPrimitive.Arrow, {
-  name: "Arrow",
-});
+const TooltipArrow = withContext(ArkTooltip.Arrow, "arrow");
 
-const TooltipArrowTip = withContext<TooltipArrowTipProps>(
-  TooltipPrimitive.ArrowTip,
-  { name: "ArrowTip" },
-);
+const TooltipArrowTip = withContext(ArkTooltip.ArrowTip, "arrowTip");
 // #endregion
 
 // #region Shorthand
@@ -118,11 +100,11 @@ function TooltipShorthand({
 }: TooltipProps) {
   const trigger =
     typeof children === "function" ? (
-      <TooltipPrimitive.Context>
+      <ArkTooltip.Context>
         {(api) => children(api.getTriggerProps())}
-      </TooltipPrimitive.Context>
+      </ArkTooltip.Context>
     ) : (
-      <TooltipTrigger {...triggerProps}>{children}</TooltipTrigger>
+      <TooltipTrigger {...triggerProps} render={children as ReactElement} />
     );
 
   return (
@@ -156,7 +138,7 @@ export type {
   TooltipContentProps,
   TooltipPositionerProps,
   TooltipTriggerProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tooltip";
 
 export const Tooltip = Object.assign(TooltipShorthand, {
   Arrow: TooltipArrow,

@@ -10,7 +10,7 @@ export const checkboxGroupRecipe = tv({
 });
 
 export const checkboxRecipe = tv({
-  compoundVariants: formControlFillCompounds({ slot: "base" }),
+  compoundVariants: formControlFillCompounds({ slot: "control" }),
   defaultVariants: {
     /** Size scale. */
     size: "md",
@@ -20,14 +20,13 @@ export const checkboxRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    control: [
       ...formControlToggleBase,
       "data-focus-visible:data-invalid:border-destructive/64 data-focus-visible:data-invalid:ring-destructive/48",
       "[[data-disabled],[data-checked],[data-invalid]]:shadow-none",
       "data-invalid:border-destructive data-invalid:text-destructive data-invalid:ring-0.75 data-invalid:ring-destructive/24",
       "dark:not-data-checked:bg-input/32",
     ],
-    control: [],
     indicator: [
       "absolute -inset-px",
       "flex items-center justify-center",
@@ -42,9 +41,9 @@ export const checkboxRecipe = tv({
   },
   variants: {
     size: {
-      lg: { base: "size-5 rounded-sm" },
-      md: { base: "size-4 rounded-xs" },
-      sm: { base: "size-3.5 rounded-xs" },
+      lg: { control: "size-5 rounded-sm" },
+      md: { control: "size-4 rounded-xs" },
+      sm: { control: "size-3.5 rounded-xs" },
     },
     surfaceVariant: formControlSurfaceVariantOptions,
     variant: {

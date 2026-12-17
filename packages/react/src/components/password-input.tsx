@@ -1,4 +1,4 @@
-import { PasswordInput as PasswordInputPrimitive } from "@ark-ui/react";
+import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
 import type {
   PasswordInputControlProps,
   PasswordInputIndicatorProps,
@@ -6,7 +6,7 @@ import type {
   PasswordInputLabelProps,
   PasswordInputRootProps as PasswordInputRootPrimitiveProps,
   PasswordInputVisibilityTriggerProps as PasswordInputVisibilityTriggerPrimitiveProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/password-input";
 import { EyeIcon, EyeSlashIcon, XIcon } from "@phosphor-icons/react";
 import type {
   PasswordInputContract,
@@ -15,12 +15,12 @@ import type {
 import { passwordInputRecipe } from "@pisagor/recipes";
 import type { RefAttributes } from "react";
 import { useClearableInput } from "../hooks";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { InputGroup, type InputGroupButtonProps } from "./input-group";
 import { useLocale } from "./provider/context";
 
 // #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "PasswordInput",
   recipe: passwordInputRecipe,
 });
@@ -72,29 +72,18 @@ export interface PasswordInputProps
 }
 // #endregion
 
-// #region Parts
-const Root = withProvider<PasswordInputRootProps>(PasswordInputPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+// #region Anatomy
+const Root = withProvider(ArkPasswordInput.Root, "root");
 
-const Label = withContext<PasswordInputLabelProps>(
-  PasswordInputPrimitive.Label,
-  { name: "Label" },
-);
+const Label = withContext(ArkPasswordInput.Label, "label");
 
-const Control = withContext<PasswordInputControlProps>(
-  PasswordInputPrimitive.Control,
-  { name: "Control" },
-);
+const Control = withContext(ArkPasswordInput.Control, "control");
 
-const Input = withContext<
-  PasswordInputInputProps & RefAttributes<HTMLInputElement>
->(PasswordInputPrimitive.Input, { name: "Input" });
+const Input = withContext(ArkPasswordInput.Input, "input");
 
-const VisibilityTriggerBase = withContext<PasswordInputVisibilityTriggerProps>(
-  PasswordInputPrimitive.VisibilityTrigger,
-  { name: "VisibilityTrigger" },
+const VisibilityTriggerBase = withContext(
+  ArkPasswordInput.VisibilityTrigger,
+  "visibilityTrigger",
 );
 
 /** Visibility trigger with a localized default `aria-label`. */
@@ -109,10 +98,7 @@ function VisibilityTrigger(props: PasswordInputVisibilityTriggerProps) {
   );
 }
 
-const Indicator = withContext<PasswordInputIndicatorProps>(
-  PasswordInputPrimitive.Indicator,
-  { name: "Indicator" },
-);
+const Indicator = withContext(ArkPasswordInput.Indicator, "indicator");
 // #endregion
 
 // #region Shorthand
@@ -172,68 +158,69 @@ export function PasswordInputShorthand({
       recipe={recipe}
       visible={visible}
     >
-      <Control asChild className={classNames?.control}>
-        <InputGroup
-          data-clearable={clearable || undefined}
-          size={size}
-          variant={variant}
-        >
-          <Input
-            {...inputProps}
-            asChild
-            className={classNames?.input}
-            defaultValue={defaultValue}
-            disabled={disabled}
-            onChange={handleChange}
-            readOnly={readOnly}
-            ref={mergedRef}
-            value={value}
+      <Control
+        className={classNames?.control}
+        render={
+          <InputGroup
+            data-clearable={clearable || undefined}
+            size={size}
+            variant={variant}
           >
-            <InputGroup.Input clearable={false} />
-          </Input>
-          {canClear ? (
-            <InputGroup.Addon
-              align="inline-end"
-              className={slots.clearAddon({
-                className: classNames?.clearAddon,
-              })}
-            >
-              <InputGroup.Button
-                {...restClearButtonProps}
-                aria-label={m("passwordInput.clear")}
-                data-part="clear-trigger"
-                data-scope="password-input"
-                onClick={(event) => {
-                  handleClear();
-                  onClearClick?.(event);
-                }}
-                size="icon-xs"
-                type="button"
-                variant="ghost"
+            <Input
+              {...inputProps}
+              className={classNames?.input}
+              defaultValue={defaultValue}
+              disabled={disabled}
+              onChange={handleChange}
+              readOnly={readOnly}
+              ref={mergedRef}
+              value={value}
+              render={<InputGroup.Input clearable={false} />}
+            />
+            {canClear ? (
+              <InputGroup.Addon
+                align="inline-end"
+                className={slots.clearAddon({
+                  className: classNames?.clearAddon,
+                })}
               >
-                {clearButtonChildren ?? <XIcon />}
-              </InputGroup.Button>
-            </InputGroup.Addon>
-          ) : null}
-          <InputGroup.Addon align="inline-end">
-            <VisibilityTrigger
-              {...visibilityTriggerProps}
-              asChild
-              className={classNames?.visibilityTrigger}
-            >
-              <InputGroup.Button size="icon-xs" variant="ghost">
-                <Indicator
-                  {...restIndicatorProps}
-                  className={classNames?.indicator}
-                  fallback={fallback ?? <EyeSlashIcon />}
+                <InputGroup.Button
+                  {...restClearButtonProps}
+                  aria-label={m("passwordInput.clear")}
+                  data-part="clear-trigger"
+                  data-scope="password-input"
+                  onClick={(event) => {
+                    handleClear();
+                    onClearClick?.(event);
+                  }}
+                  size="icon-xs"
+                  type="button"
+                  variant="ghost"
                 >
-                  {children ?? <EyeIcon />}
-                </Indicator>
-              </InputGroup.Button>
-            </VisibilityTrigger>
-          </InputGroup.Addon>
-        </InputGroup>
-      </Control>
+                  {clearButtonChildren ?? <XIcon />}
+                </InputGroup.Button>
+              </InputGroup.Addon>
+            ) : null}
+            <InputGroup.Addon align="inline-end">
+              <VisibilityTrigger
+                {...visibilityTriggerProps}
+                className={classNames?.visibilityTrigger}
+                render={
+                  <InputGroup.Button size="icon-xs" variant="ghost">
+                    <Indicator
+                      {...restIndicatorProps}
+                      className={classNames?.indicator}
+                      fallback={fallback ?? <EyeSlashIcon />}
+                    >
+                      {children ?? <EyeIcon />}
+                    </Indicator>
+                  </InputGroup.Button>
+                }
+              />
+            </InputGroup.Addon>
+          </InputGroup>
+        }
+      />
     </Root>
   );
 }

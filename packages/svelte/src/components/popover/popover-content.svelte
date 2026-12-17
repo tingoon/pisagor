@@ -6,7 +6,7 @@
   import { withContext } from "./popover.context";
 
   let { children, ...rest }: PopoverContentProps = $props();
-  const part = withContext(() => rest, { name: "Content", slot: "base" });
+  const part = withContext(() => rest, { name: "Content", slot: "root" });
 </script>
 
 <PopoverPrimitive.Content {...part.props}>

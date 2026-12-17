@@ -5,7 +5,7 @@ export const popoverRecipe = tv({
     anchor: [],
     arrow: [],
     arrowTip: ["border-s border-t"],
-    base: [
+    root: [
       "relative",
       "z-[calc(var(--z-index-popover)+var(--layer-index,0))]",
       "[--space:--spacing(4)]",
