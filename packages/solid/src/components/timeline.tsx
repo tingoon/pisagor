@@ -17,7 +17,9 @@ const { withContext, withProvider } = createSlotContext({
 
 // #region Types
 export type TimelineRootProps = ComponentProps<"ol"> &
-  Omit<TimelineRootContract, "items">;
+  Omit<TimelineRootContract, "items"> & {
+    recipe?: typeof timelineRecipe;
+  };
 
 export type TimelineItemProps = ComponentProps<"li">;
 

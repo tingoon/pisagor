@@ -6,6 +6,8 @@
 
   type Props = HTMLAttributes<HTMLLIElement> & {
     value: string;
+  } & {
+    recipe?: typeof sortableItemRecipe;
   };
 
   let {

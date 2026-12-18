@@ -11,6 +11,8 @@
      * DOMPurify.sanitize(html)`. Recommended for user-generated content.
      */
     sanitize?: (html: string) => string;
+  } & {
+    recipe?: typeof proseRecipe;
   };
 
   let {

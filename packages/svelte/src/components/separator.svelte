@@ -11,6 +11,8 @@
      * @defaultValue false
      */
     decorative?: boolean;
+  } & {
+    recipe?: typeof separatorRecipe;
   };
 
   let {

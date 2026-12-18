@@ -5,6 +5,8 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
+  } & {
+    recipe?: typeof visuallyHiddenRecipe;
   };
 
   let {

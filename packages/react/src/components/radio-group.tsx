@@ -20,7 +20,9 @@ export type RadioGroupRootProps = Omit<
   ArkRadioGroup.RootProps,
   "onValueChange"
 > & {
-  onValueChange?: (value: string | null) => void;
+  onValueChange?: (value: string | null) => void & {
+    recipe?: typeof radioGroupRecipe;
+  };
 };
 
 type RadioGroupItemProps = ArkRadioGroup.ItemProps & RadioGroupItemRootContract;

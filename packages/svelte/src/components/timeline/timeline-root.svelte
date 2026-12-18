@@ -5,7 +5,9 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLOListElement> &
-    Omit<TimelineRootContract, "items">;
+    Omit<TimelineRootContract, "items"> & {
+      recipe?: typeof timelineRecipe;
+    };
 
   let {
     orientation = "vertical",

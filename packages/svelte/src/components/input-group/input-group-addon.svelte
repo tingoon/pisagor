@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & InputGroupAddonRootContract;
+  } & InputGroupAddonRootContract & {
+      recipe?: typeof inputGroupAddonRecipe;
+    };
 
   let {
     align = "inline-start",

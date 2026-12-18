@@ -13,7 +13,9 @@
     onValueChange?: (value: string[]) => void;
     size?: "sm" | "md" | "lg";
     variant?: "primary" | "secondary";
-  } & InputOtpRootContract;
+  } & InputOtpRootContract & {
+      recipe?: typeof inputOtpRecipe;
+    };
 
   let {
     children,

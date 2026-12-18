@@ -27,6 +27,13 @@ const TREND_ICONS = {
 
 export interface StatTrendOwnProps {
   icon?: ReactNode;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue statTrendRecipe
+   */
+  recipe?: typeof statTrendRecipe;
 }
 
 function Trend({

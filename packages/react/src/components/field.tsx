@@ -181,7 +181,10 @@ export interface FieldLegendProps extends ArkFieldset.LegendProps {
   variant?: "legend" | "label";
 }
 
-export type FieldSetProps = ArkFieldset.RootProps & FieldRootContract;
+export type FieldSetProps = ArkFieldset.RootProps &
+  FieldRootContract & {
+    recipe?: typeof fieldRecipe;
+  };
 
 export type FieldHelperProps = ArkField.HelperTextProps;
 

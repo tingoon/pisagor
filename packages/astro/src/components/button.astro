@@ -4,7 +4,10 @@ import { buttonRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 import Spinner from "./spinner.astro";
 
-type Props = HTMLAttributes<"button"> & ButtonRootContract;
+type Props = HTMLAttributes<"button"> &
+  ButtonRootContract & {
+    recipe?: typeof buttonRecipe;
+  };
 
 const {
   clickEffect = true,

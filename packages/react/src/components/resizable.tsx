@@ -44,9 +44,18 @@ export interface ResizableEdgeHandleProps
   onResizeStart?: () => void;
   /** Called when the width settles after drag or double-click reset. */
   onWidthChange: (width: number) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue resizableRecipe
+   */
+  recipe?: typeof resizableRecipe;
 }
 
-export type ResizableResizeTriggerProps = ArkSplitter.ResizeTriggerProps;
+export type ResizableResizeTriggerProps = ArkSplitter.ResizeTriggerProps & {
+  recipe?: typeof resizableEdgeHandleRecipe;
+};
 
 export type ResizablePanelProps = ArkSplitter.PanelProps;
 

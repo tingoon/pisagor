@@ -21,7 +21,9 @@
     /** Called with the pressed state when the toggle changes. */
     onValueChange?: (value: boolean) => void;
     buttonRecipe?: typeof buttonRecipe;
-  } & ToggleRootContract;
+  } & ToggleRootContract & {
+      recipe?: typeof toggleRecipe;
+    };
 
   let {
     size = "md",

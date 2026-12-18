@@ -36,7 +36,9 @@ export type RadioGroupRootProps = Omit<
   RadioGroupRootPrimitiveProps,
   "onValueChange"
 > & {
-  onValueChange?: (value: string | null) => void;
+  onValueChange?: (value: string | null) => void & {
+    recipe?: typeof radioGroupRecipe;
+  };
 };
 
 type RadioGroupItemProps = RadioGroupItemPrimitiveProps &

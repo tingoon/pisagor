@@ -22,7 +22,9 @@
     onWidthChange: (width: number) => void;
     placement: ResizableEdgePlacement;
     width: number;
-  } & ResizableEdgeHandleRootContract;
+  } & ResizableEdgeHandleRootContract & {
+      recipe?: typeof resizableEdgeHandleRecipe;
+    };
 
   let {
     placement,

@@ -7,6 +7,13 @@ export interface StatusProps
   extends ComponentProps<"span">, StatusRootContract {
   size?: StatusVariantProps["size"];
   variant?: StatusVariantProps["variant"];
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue statusRecipe
+   */
+  recipe?: typeof statusRecipe;
 }
 
 export function Status(props: StatusProps): JSX.Element {

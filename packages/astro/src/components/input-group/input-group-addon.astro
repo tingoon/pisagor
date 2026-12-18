@@ -3,7 +3,10 @@ import type { InputGroupAddonRootContract } from "@pisagor/contracts";
 import { inputGroupAddonRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div"> & InputGroupAddonRootContract;
+type Props = HTMLAttributes<"div"> &
+  InputGroupAddonRootContract & {
+    recipe?: typeof inputGroupAddonRecipe;
+  };
 
 const {
   align = "inline-start",

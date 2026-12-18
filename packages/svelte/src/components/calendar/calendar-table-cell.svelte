@@ -8,7 +8,9 @@
   import { cn } from "@pisagor/utils";
 
   type Props = Omit<DatePickerTableCellTriggerProps, "value"> &
-    Pick<DatePickerTableCellProps, "value" | "visibleRange">;
+    Pick<DatePickerTableCellProps, "value" | "visibleRange"> & {
+      recipe?: typeof calendarTableCellRecipe;
+    };
 
   let {
     value,

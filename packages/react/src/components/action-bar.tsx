@@ -41,6 +41,12 @@ export interface ActionBarRootProps
     ActionBarRootContract {
   children?: ReactNode;
   /**
+   * Style recipe override.
+   *
+   * @defaultValue actionBarRecipe
+   */
+  recipe?: typeof actionBarRecipe;
+  /**
    * Whether to close the action bar when the Escape key is pressed.
    *
    * @defaultValue true

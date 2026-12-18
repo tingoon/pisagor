@@ -308,6 +308,13 @@ export interface PhoneInputProps extends PhoneInputRootContract {
     "class" | "onChange" | "onBlur" | "size" | "type" | "value"
   >;
   popupProps?: Omit<ComboboxContentProps, "class" | "children">;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue phoneInputRecipe
+   */
+  recipe?: typeof phoneInputRecipe;
 }
 
 function PhoneInputShorthand(props: PhoneInputProps): JSX.Element {

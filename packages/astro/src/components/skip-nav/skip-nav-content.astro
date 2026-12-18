@@ -9,6 +9,13 @@ interface Props extends HTMLAttributes<"div"> {
    * @defaultValue "skip-nav-content"
    */
   id?: string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skipNavRecipe
+   */
+  recipe?: typeof skipNavRecipe;
 }
 
 const SKIP_NAV_ID = "skip-nav-content";

@@ -63,6 +63,13 @@ export interface PresetItem extends Omit<
 export interface TimelineProps
   extends Omit<ComponentProps<typeof Root>, "children">, TimelineContract {
   items?: PresetItem[];
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue timelineRecipe
+   */
+  recipe?: typeof timelineRecipe;
 }
 
 function TimelineShorthand({ items = [], ...rest }: TimelineProps) {

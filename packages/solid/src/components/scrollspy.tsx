@@ -15,6 +15,13 @@ export interface ScrollspyProps extends ComponentProps<"div"> {
   /** Accessor or getter for scroll target element */
   targetRef?: () => ScrollTarget;
   onUpdate?: (id: string) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue scrollspyRecipe
+   */
+  recipe?: typeof scrollspyRecipe;
 }
 
 function resolveScrollElement(target: ScrollTarget): HTMLElement | null {

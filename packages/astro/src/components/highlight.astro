@@ -31,6 +31,13 @@ interface Props extends HTMLAttributes<"mark"> {
    * @defaultValue false
    */
   exactMatch?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue highlightRecipe
+   */
+  recipe?: typeof highlightRecipe;
 }
 
 function escapeRegExp(value: string): string {

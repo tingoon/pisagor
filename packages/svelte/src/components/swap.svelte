@@ -16,7 +16,9 @@
     offIndicatorProps?: Omit<SwapIndicatorProps, "children" | "type">;
     onIndicatorProps?: Omit<SwapIndicatorProps, "children" | "type">;
   } & SwapRootContract &
-    SwapContract;
+    SwapContract & {
+      recipe?: typeof swapRecipe;
+    };
 
   let {
     variant = "fade",

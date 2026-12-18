@@ -40,6 +40,13 @@ export interface ContextMenuProps extends ComponentProps<
   children?: ReactNode;
   /** Area that opens the menu on right-click or long press. */
   trigger?: ReactElement;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue contextMenuRecipe
+   */
+  recipe?: typeof contextMenuRecipe;
 }
 
 function ContextMenuShorthand({

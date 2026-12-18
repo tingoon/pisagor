@@ -7,7 +7,9 @@
   import { cn } from "@pisagor/utils";
   import { Context } from "./collapsible.context";
 
-  type Props = CollapsibleRootProps;
+  type Props = CollapsibleRootProps & {
+    recipe?: typeof collapsibleRecipe;
+  };
 
   let {
     lazyMount,

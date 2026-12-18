@@ -109,6 +109,13 @@ export interface ClipboardProps
     ComponentProps<typeof ClipboardPrimitive.Label>,
     "children" | "class"
   >;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue clipboardRecipe
+   */
+  recipe?: typeof clipboardRecipe;
 }
 
 function ClipboardShorthand(props: ClipboardProps): JSX.Element {

@@ -3,7 +3,10 @@ import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export type KbdProps = ComponentProps<"kbd"> & KbdRootContract;
+export type KbdProps = ComponentProps<"kbd"> &
+  KbdRootContract & {
+    recipe?: typeof kbdRecipe;
+  };
 
 export type KbdGroupProps = ComponentProps<"div">;
 

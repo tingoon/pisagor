@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
-  } & StatusRootContract;
+  } & StatusRootContract & {
+      recipe?: typeof statusRecipe;
+    };
 
   let {
     recipe = statusRecipe,

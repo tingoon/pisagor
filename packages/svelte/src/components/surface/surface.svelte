@@ -18,7 +18,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & SurfaceRootContract;
+  } & SurfaceRootContract & {
+      recipe?: typeof surfaceRecipe;
+    };
 
   let {
     bordered = false,

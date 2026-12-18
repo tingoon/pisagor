@@ -3,7 +3,10 @@ import type { KbdRootContract } from "@pisagor/contracts";
 import { kbdRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"kbd"> & KbdRootContract;
+type Props = HTMLAttributes<"kbd"> &
+  KbdRootContract & {
+    recipe?: typeof kbdRecipe;
+  };
 
 const {
   variant = "default",

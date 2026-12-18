@@ -10,6 +10,13 @@ export interface SeparatorProps extends ComponentProps<"div"> {
    * @defaultValue false
    */
   decorative?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue separatorRecipe
+   */
+  recipe?: typeof separatorRecipe;
 }
 
 export function Separator(props: SeparatorProps): JSX.Element {

@@ -3,7 +3,9 @@ import type { SwapRootContract, SwapContract } from "@pisagor/contracts";
 import { swapRecipe } from "@pisagor/recipes";
 import type { ReactNode } from "react";
 
-export type SwapOnIndicatorProps = ArkSwap.IndicatorProps;
+export type SwapOnIndicatorProps = ArkSwap.IndicatorProps & {
+  recipe?: typeof swapRecipe;
+};
 
 export type SwapOffIndicatorProps = ArkSwap.IndicatorProps;
 

@@ -117,6 +117,7 @@ Recipes (`tv()`) are owned by **`@pisagor/recipes`**. Components import them; th
 - Import from the recipes barrel: `import { buttonRecipe, type ButtonVariantProps } from "@pisagor/recipes"`.
 - Shared form-control shells: `import { formControlShellRecipe, … } from "@pisagor/recipes"`.
 - Pass `surfaceVariant: useFormControlSurface()` into shell recipes so soft fills stay visible on muted Surface / Frame chrome. Do **not** auto-resolve primary/secondary shell `variant` from Surface.
+- **Hand-rolled hosts (no `withProvider`):** declare `recipe?: typeof fooRecipe` on props and default with `local.recipe ?? fooRecipe` (e.g. `Separator`). `withProvider` already injects `recipe`; do not rely on contracts for it.
 - **`cn()`:** one logical concern per string; consumer `class` last.
 - Use **semantic tokens** (`bg-muted`, `text-muted-foreground`).
 - **Root** always accepts **`class`** — never `rootClassName` / React `className`.

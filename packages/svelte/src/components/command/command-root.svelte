@@ -5,7 +5,9 @@
   import ComboboxRoot from "../combobox/combobox-root.svelte";
   import { Context } from "./command.context";
 
-  type Props = Omit<ComponentProps<typeof ComboboxRoot>, "recipe">;
+  type Props = Omit<ComponentProps<typeof ComboboxRoot>, "recipe"> & {
+    recipe?: typeof commandRecipe;
+  };
 
   let {
     recipe = commandRecipe,

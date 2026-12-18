@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & SkeletonRootContract;
+  } & SkeletonRootContract & {
+      recipe?: typeof skeletonRecipe;
+    };
 
   let {
     size = "md",

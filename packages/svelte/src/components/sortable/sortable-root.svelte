@@ -11,7 +11,9 @@
     items: string[];
     onValueChange?: (items: string[]) => void;
     orientation?: "vertical" | "horizontal";
-  } & SortableRootContract;
+  } & SortableRootContract & {
+      recipe?: typeof sortableRecipe;
+    };
 
   let {
     orientation = "vertical",

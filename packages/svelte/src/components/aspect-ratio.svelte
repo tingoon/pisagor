@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
-  } & AspectRatioContract;
+  } & AspectRatioContract & {
+      recipe?: typeof aspectRatioRecipe;
+    };
 
   let {
     ratio,

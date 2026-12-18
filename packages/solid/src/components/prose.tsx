@@ -9,6 +9,13 @@ export interface ProseProps extends Omit<ComponentProps<"div">, "innerHTML"> {
    * DOMPurify.sanitize(html)`. Recommended for user-generated content.
    */
   sanitize?: (html: string) => string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue proseRecipe
+   */
+  recipe?: typeof proseRecipe;
 }
 
 export function Prose(props: ProseProps): JSX.Element {

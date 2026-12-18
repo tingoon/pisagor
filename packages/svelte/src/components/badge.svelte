@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLSpanElement> & {
     children?: import("svelte").Snippet;
-  } & BadgeRootContract;
+  } & BadgeRootContract & {
+      recipe?: typeof badgeRecipe;
+    };
 
   let {
     pill = false,

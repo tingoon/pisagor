@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     lines?: number;
-  } & SkeletonRootContract;
+  } & SkeletonRootContract & {
+      recipe?: typeof skeletonRecipe;
+    };
 
   let {
     lines = 2,

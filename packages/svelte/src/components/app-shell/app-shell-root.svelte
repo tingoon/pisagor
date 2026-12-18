@@ -28,6 +28,8 @@
      * @defaultValue false
      */
     disableHotkey?: boolean;
+  } & {
+    recipe?: typeof appShellRecipe;
   };
 
   let {

@@ -11,6 +11,8 @@
       children?: import("svelte").Snippet;
       disabled?: boolean | null;
       type?: "button" | "reset" | "submit" | null;
+    } & {
+      recipe?: typeof buttonRecipe;
     };
 
   let {

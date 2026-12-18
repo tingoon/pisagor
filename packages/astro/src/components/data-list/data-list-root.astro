@@ -9,6 +9,13 @@ interface Props extends HTMLAttributes<"dl"> {
    * @defaultValue "horizontal"
    */
   orientation?: "horizontal" | "vertical";
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue dataListRecipe
+   */
+  recipe?: typeof dataListRecipe;
 }
 
 const {

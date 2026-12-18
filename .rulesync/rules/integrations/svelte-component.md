@@ -155,6 +155,7 @@ Recipes (`tv()`) are owned by **`@pisagor/recipes`**. Components import them; th
 - Shared form-control shells: `import { formControlShellRecipe, … } from "@pisagor/recipes"`.
 - Pass `surfaceVariant` from `useFormControlSurface()` into shell recipes. Do **not** auto-resolve primary/secondary shell `variant` from Surface.
 - Prefer `$derived` / slot-recipe helpers so variant changes update classes.
+- **Hand-rolled hosts (no `withProvider`):** declare `recipe?: typeof fooRecipe` on `Props` and default in `$props()`: `recipe = separatorRecipe`.
 - **`cn()`:** one logical concern per string; consumer `class` last.
 - Use **semantic tokens** (`bg-muted`, `text-muted-foreground`).
 - **Root** always accepts **`class`** — never `rootClass` / React `className`.

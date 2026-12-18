@@ -5,6 +5,8 @@
 
   type Props = HTMLAttributes<HTMLSpanElement> & {
     children?: import("svelte").Snippet;
+  } & {
+    recipe?: typeof inputGroupTextRecipe;
   };
 
   let {

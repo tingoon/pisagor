@@ -20,7 +20,9 @@
     children?: import("svelte").Snippet;
     features?: DataGridFeatures;
     columnResizeMode?: "onChange" | "onEnd";
-  } & Omit<TableOptions<DataGridFeatures, TData>, "features">;
+  } & Omit<TableOptions<DataGridFeatures, TData>, "features"> & {
+      recipe?: typeof dataGridRecipe;
+    };
 
   let {
     children,

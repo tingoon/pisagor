@@ -20,7 +20,10 @@ function Root({
   recipe = frameRecipe,
   className,
   ...rest
-}: ComponentProps<"div"> & FrameRootContract) {
+}: ComponentProps<"div"> &
+  FrameRootContract & {
+    recipe?: typeof frameRecipe;
+  }) {
   const slots = recipe({ size });
 
   return (

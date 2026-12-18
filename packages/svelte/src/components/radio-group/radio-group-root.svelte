@@ -9,6 +9,8 @@
   type Props = Omit<ArkRadioGroupRootProps, "onValueChange"> & {
     children?: import("svelte").Snippet;
     onValueChange?: (value: string | null) => void;
+  } & {
+    recipe?: typeof radioGroupRecipe;
   };
 
   let {

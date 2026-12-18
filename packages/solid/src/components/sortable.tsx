@@ -66,6 +66,13 @@ export interface SortableRootProps
   disabled?: boolean;
   items: string[];
   onValueChange?: (items: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sortableRecipe
+   */
+  recipe?: typeof sortableRecipe;
 }
 
 export interface SortableItemProps extends ComponentProps<"div"> {

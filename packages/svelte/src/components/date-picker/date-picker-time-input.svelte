@@ -12,6 +12,8 @@
     size?: "sm" | "md" | "lg";
     value?: string | undefined;
     variant?: "primary" | "secondary";
+  } & {
+    recipe?: typeof datePickerRecipe;
   };
 
   let {

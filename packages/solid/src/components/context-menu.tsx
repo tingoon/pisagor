@@ -13,7 +13,9 @@ import type {
 import { DropdownMenu } from "./dropdown-menu";
 
 // #region Types
-export type ContextMenuRootProps = DropdownMenuRootProps;
+export type ContextMenuRootProps = DropdownMenuRootProps & {
+  recipe?: typeof contextMenuRecipe;
+};
 
 export type ContextMenuContextTriggerProps = MenuContextTriggerProps;
 // #endregion

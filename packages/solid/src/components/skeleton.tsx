@@ -6,6 +6,13 @@ import { For, splitProps } from "solid-js";
 export interface SkeletonTextProps
   extends ComponentProps<"div">, SkeletonRootContract {
   lines?: number;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skeletonRecipe
+   */
+  recipe?: typeof skeletonRecipe;
 }
 
 export type SkeletonCircleProps = ComponentProps<"div"> & SkeletonRootContract;

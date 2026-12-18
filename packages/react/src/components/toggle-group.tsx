@@ -25,6 +25,13 @@ export interface ToggleGroupRootProps
     ItemOptions,
     Omit<ToggleGroupRootContract, "items"> {
   onValueChange?: (value: string | string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue toggleGroupRecipe
+   */
+  recipe?: typeof toggleGroupRecipe;
 }
 
 // #region Anatomy

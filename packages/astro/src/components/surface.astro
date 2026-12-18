@@ -19,6 +19,13 @@ interface Props extends HTMLAttributes<"div">, SurfaceRootContract {
    * @defaultValue 0
    */
   depth?: number;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue surfaceRecipe
+   */
+  recipe?: typeof surfaceRecipe;
 }
 
 const {

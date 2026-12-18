@@ -6,6 +6,8 @@
   type Props = HTMLAttributes<HTMLDListElement> & {
     children?: import("svelte").Snippet;
     orientation?: "horizontal" | "vertical";
+  } & {
+    recipe?: typeof dataListRecipe;
   };
 
   let {

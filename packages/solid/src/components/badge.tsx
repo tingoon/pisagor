@@ -3,7 +3,10 @@ import { badgeRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export type BadgeProps = ComponentProps<"span"> & BadgeRootContract;
+export type BadgeProps = ComponentProps<"span"> &
+  BadgeRootContract & {
+    recipe?: typeof badgeRecipe;
+  };
 
 export function Badge(props: BadgeProps): JSX.Element {
   const [local, rest] = splitProps(props, [

@@ -28,7 +28,10 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
   onValueChange?: (value: string | string[]) => void;
 } & Omit<"emptyText" | "items">;
 
-export type ListboxItemProps = ArkListbox.ItemProps & ListboxItemRootContract;
+export type ListboxItemProps = ArkListbox.ItemProps &
+  ListboxItemRootContract & {
+    recipe?: typeof listboxRecipe;
+  };
 
 // #region Anatomy
 const { Context: ListboxStylesContext, withContext: withListboxContext } =

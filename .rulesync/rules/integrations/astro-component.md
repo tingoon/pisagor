@@ -99,7 +99,7 @@ One per foldered compound. Export only the helper bindings the parts use. No run
 ## Styling
 
 - Import recipes from `@pisagor/recipes`; never call `tv()` in the package.
-- Every component accepts **`recipe`** (default `fooRecipe`) and **consumes** it — it must never leak to the DOM.
+- Every component accepts **`recipe`** (default `fooRecipe`) and **consumes** it — it must never leak to the DOM. Hand-rolled hosts (no `withProvider`) must declare `recipe?: typeof fooRecipe` on `Props` and default in the frontmatter: `recipe = separatorRecipe`.
 - Styling prop is **`class`** (Astro), never `className`.
 - **Single-element recipes:** `recipe({ …variants, class })` — no `classNames`.
 - **Multi-slot shorthands:** accept `classNames?: VariantClassNames<FooRecipeSlot>` from `src/internal/types` and pass `classNames.part` to the matching part; root stays `class`.

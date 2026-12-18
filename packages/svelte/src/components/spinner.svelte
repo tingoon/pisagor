@@ -11,6 +11,8 @@
     class?: ClassValue;
     "aria-hidden"?: boolean | "true" | "false" | undefined;
     "aria-label"?: string | undefined;
+  } & {
+    recipe?: typeof spinnerRecipe;
   };
 
   let {

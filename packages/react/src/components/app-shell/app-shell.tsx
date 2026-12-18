@@ -77,6 +77,13 @@ export interface AppShellRootProps
    * @defaultValue false
    */
   disableHotkey?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue appShellRecipe
+   */
+  recipe?: typeof appShellRecipe;
 }
 
 function useShellGridStyle(childSlots: AppShellSlots) {

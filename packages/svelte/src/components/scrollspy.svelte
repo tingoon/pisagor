@@ -13,6 +13,8 @@
     smooth?: boolean;
     /** Bindable scroll target element (or document). */
     target?: ScrollTarget;
+  } & {
+    recipe?: typeof scrollspyRecipe;
   };
 
   let {

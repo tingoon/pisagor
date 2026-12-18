@@ -15,7 +15,10 @@ const AUTO_VARIANTS = [
   "tertiary",
 ] as const satisfies readonly SurfaceVariant[];
 
-export type SurfaceProps = ComponentProps<"div"> & SurfaceRootContract;
+export type SurfaceProps = ComponentProps<"div"> &
+  SurfaceRootContract & {
+    recipe?: typeof surfaceRecipe;
+  };
 
 export function Surface(props: SurfaceProps): JSX.Element {
   const [local, rest] = splitProps(props, [

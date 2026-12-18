@@ -42,7 +42,14 @@ export interface CommandRootProps<
 > extends Omit<
   ComboboxRootProps<T>,
   "emptyText" | "items" | "placeholder" | "recipe"
-> {}
+> {
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue commandRecipe
+   */
+  recipe?: typeof commandRecipe;
+}
 
 export type CommandControlProps = ComboboxControlProps;
 

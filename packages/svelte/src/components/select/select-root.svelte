@@ -12,6 +12,8 @@
   type Props = Omit<ArkSelectRootProps<CollectionItem>, "onValueChange"> &
     SelectRootContract & {
       onValueChange?: (value: string | string[]) => void;
+    } & {
+      recipe?: typeof selectRecipe;
     };
 
   let {

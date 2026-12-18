@@ -8,7 +8,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: Snippet;
-  } & FieldRootContract;
+  } & FieldRootContract & {
+      recipe?: typeof fieldRecipe;
+    };
 
   let {
     recipe = fieldRecipe,

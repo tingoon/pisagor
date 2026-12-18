@@ -5,7 +5,10 @@ import { splitProps } from "solid-js";
 import { Separator, type SeparatorProps } from "../separator";
 import { ItemGroupContext } from "./item-group.context";
 
-export type ItemGroupProps = ComponentProps<"div"> & ItemRootContract;
+export type ItemGroupProps = ComponentProps<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 export type ItemSeparatorProps = Omit<SeparatorProps, "recipe"> &
   ItemRootContract;

@@ -7,6 +7,13 @@ interface Props extends HTMLAttributes<"div"> {
    * Trusted HTML content. When set, the default slot is ignored.
    */
   html?: string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue proseRecipe
+   */
+  recipe?: typeof proseRecipe;
 }
 
 const { html, recipe = proseRecipe, class: className, ...rest } = Astro.props;

@@ -9,6 +9,8 @@
   type Props = Omit<ArkCheckboxGroupProps, "onValueChange"> & {
     children?: import("svelte").Snippet;
     onValueChange?: (value: string[]) => void;
+  } & {
+    recipe?: typeof checkboxGroupRecipe;
   };
 
   let {

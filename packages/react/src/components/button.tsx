@@ -4,7 +4,10 @@ import { buttonRecipe } from "@pisagor/recipes";
 import type { ArkComponentProps } from "../internal";
 import { Spinner } from "./spinner";
 
-export type ButtonProps = ArkComponentProps<"button"> & ButtonRootContract;
+export type ButtonProps = ArkComponentProps<"button"> &
+  ButtonRootContract & {
+    recipe?: typeof buttonRecipe;
+  };
 
 // #region Component
 export function Button({

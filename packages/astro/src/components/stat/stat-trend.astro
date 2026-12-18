@@ -3,7 +3,10 @@ import type { StatTrendRootContract } from "@pisagor/contracts";
 import { statTrendRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div"> & StatTrendRootContract;
+type Props = HTMLAttributes<"div"> &
+  StatTrendRootContract & {
+    recipe?: typeof statTrendRecipe;
+  };
 
 const {
   trend = "neutral",

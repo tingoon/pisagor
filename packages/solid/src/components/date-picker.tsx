@@ -50,7 +50,9 @@ const { DatePickerVariantContext, useDatePickerVariant } = createContext(
 // #endregion
 
 // #region Types
-export type DatePickerInputProps = DatePickerInputPrimitiveProps;
+export type DatePickerInputProps = DatePickerInputPrimitiveProps & {
+  recipe?: typeof datePickerRecipe;
+};
 
 export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
 

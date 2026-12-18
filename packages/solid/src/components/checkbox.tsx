@@ -25,6 +25,13 @@ export interface CheckboxGroupProps extends Omit<
   "onValueChange"
 > {
   onValueChange?: (value: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue checkboxGroupRecipe
+   */
+  recipe?: typeof checkboxGroupRecipe;
 }
 
 type CheckboxRootProps = CheckboxRootPrimitiveProps & CheckboxRootContract;

@@ -22,7 +22,9 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type StatValueProps = ComponentProps<"div">;
+export type StatValueProps = ComponentProps<"div"> & {
+  recipe?: typeof statTrendRecipe;
+};
 export type StatTrendProps = ComponentProps<"div"> &
   StatTrendRootContract & {
     icon?: JSX.Element;

@@ -3,7 +3,9 @@ import type { JSX } from "solid-js";
 import { splitProps } from "solid-js";
 import { useLocale } from "./provider/context";
 
-export type SpinnerProps = JSX.SvgSVGAttributes<SVGSVGElement>;
+export type SpinnerProps = JSX.SvgSVGAttributes<SVGSVGElement> & {
+  recipe?: typeof spinnerRecipe;
+};
 
 export function Spinner(props: SpinnerProps): JSX.Element {
   const { m } = useLocale();

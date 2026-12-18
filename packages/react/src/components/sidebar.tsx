@@ -64,6 +64,13 @@ export interface SidebarProviderProps
    *   under the `sidebar_state` key.
    */
   onOpenChange?: (open: boolean) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sidebarRecipe
+   */
+  recipe?: typeof sidebarRecipe;
 }
 
 export interface SidebarProps extends ComponentPropsWithRef<"div"> {

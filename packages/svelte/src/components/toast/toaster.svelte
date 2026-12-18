@@ -15,6 +15,8 @@
   > & {
     style?: string | undefined;
     toaster?: CreateToasterReturn;
+  } & {
+    recipe?: typeof toastRecipe;
   };
 
   let {

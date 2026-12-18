@@ -351,6 +351,7 @@ Recipes (`tv()`) are owned by **`@pisagor/recipes`**. Component packages import 
 - Shared form-control shells: `import { formControlShellRecipe, … } from "@pisagor/recipes"`.
 - Prefer recipe-exported `{Name}VariantProps` / slot types over re-deriving `VariantProps<typeof …>` when the recipe already exports them.
 - Mirror recipe `defaultVariants` in runtime `props.default`; document with TSDoc `@defaultValue`.
+- **Hand-rolled hosts (no `withProvider`):** declare `recipe` with `default: fooRecipe` in `props` (e.g. `Separator`). `withProvider` already injects `recipe`; do not rely on contracts for it.
 - **Multi-part / slot recipes:** wire through [`createSlotRecipeContext`](#slot-recipe-context-createslotrecipecontext) (`withProvider` / `withContext` / `useStyles`). The helper emits `data-scope` / `data-part` / variant `data-*` on the host — do not hand-roll a parallel provide/inject for recipe slots.
 - **`cn()`:** one logical concern per string; consumer `class` last (mainly for single-element recipes and thin shells).
 - Use **semantic tokens** (`bg-muted`, `text-muted-foreground`).

@@ -33,7 +33,9 @@
     /** Called when the open state of the sidebar changes. */
     onOpenChange?: (open: boolean) => void;
     style?: string | undefined;
-  } & SidebarRootContract;
+  } & SidebarRootContract & {
+      recipe?: typeof sidebarRecipe;
+    };
 
   let {
     defaultOpen = true,

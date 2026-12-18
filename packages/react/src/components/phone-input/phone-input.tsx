@@ -271,6 +271,13 @@ export interface PhoneInputProps
    * `children`).
    */
   popupProps?: Omit<ComboboxContentProps, "className" | "children">;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue phoneInputRecipe
+   */
+  recipe?: typeof phoneInputRecipe;
 }
 
 function PhoneInputShorthand({

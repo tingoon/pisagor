@@ -25,6 +25,13 @@ interface DataListPresetItem extends Omit<
 
 export interface DataListRootProps extends ComponentProps<"dl"> {
   orientation?: "horizontal" | "vertical";
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue dataListRecipe
+   */
+  recipe?: typeof dataListRecipe;
 }
 
 type DataListItemRootProps = ComponentProps<"div">;

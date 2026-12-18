@@ -6,7 +6,9 @@
   import { contextMenuRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
-  type Props = MenuContextTriggerProps;
+  type Props = MenuContextTriggerProps & {
+    recipe?: typeof contextMenuRecipe;
+  };
 
   let {
     recipe = contextMenuRecipe,

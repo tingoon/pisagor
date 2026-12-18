@@ -14,7 +14,9 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 });
 // #endregion
 
-export type MenuRootProps = ComponentProps<"nav">;
+export type MenuRootProps = ComponentProps<"nav"> & {
+  recipe?: typeof menuItemRecipe;
+};
 
 export type MenuProps = MenuRootProps;
 

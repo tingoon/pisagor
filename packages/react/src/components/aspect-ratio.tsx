@@ -2,7 +2,10 @@ import type { AspectRatioContract } from "@pisagor/contracts";
 import { aspectRatioRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-export type AspectRatioProps = ComponentProps<"div"> & AspectRatioContract;
+export type AspectRatioProps = ComponentProps<"div"> &
+  AspectRatioContract & {
+    recipe?: typeof aspectRatioRecipe;
+  };
 
 // #region Component
 export function AspectRatio({

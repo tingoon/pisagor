@@ -9,6 +9,8 @@
   type Props = Omit<HTMLAnchorAttributes, "href" | "id"> & {
     children?: import("svelte").Snippet;
     id?: string;
+  } & {
+    recipe?: typeof skipNavRecipe;
   };
 
   let {

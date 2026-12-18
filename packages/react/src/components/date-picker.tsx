@@ -21,7 +21,9 @@ import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-export type DatePickerInputProps = ArkDatePicker.InputProps;
+export type DatePickerInputProps = ArkDatePicker.InputProps & {
+  recipe?: typeof datePickerRecipe;
+};
 
 export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
 

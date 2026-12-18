@@ -41,6 +41,13 @@ export interface SortableRootProps
   items: string[];
   /** Called with the reordered ids after a successful drop or keyboard move. */
   onValueChange?: (items: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sortableRecipe
+   */
+  recipe?: typeof sortableRecipe;
 }
 
 export interface SortableItemProps extends ComponentPropsWithRef<"div"> {

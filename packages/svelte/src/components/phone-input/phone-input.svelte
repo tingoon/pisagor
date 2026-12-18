@@ -50,7 +50,9 @@
       ComponentProps<typeof ComboboxContent>,
       "class" | "children"
     >;
-  } & PhoneInputRootContract;
+  } & PhoneInputRootContract & {
+      recipe?: typeof phoneInputRecipe;
+    };
 
   let {
     size = "md",

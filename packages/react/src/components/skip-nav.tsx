@@ -14,6 +14,13 @@ export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
    * @defaultValue "skip-nav-content"
    */
   id?: string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skipNavRecipe
+   */
+  recipe?: typeof skipNavRecipe;
 }
 
 export interface SkipNavContentProps extends ComponentProps<"div"> {

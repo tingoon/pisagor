@@ -22,6 +22,13 @@ export interface ToggleProps extends ArkToggle.RootProps, ToggleRootContract {
    * @defaultValue buttonRecipe
    */
   buttonRecipe?: typeof buttonRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue toggleRecipe
+   */
+  recipe?: typeof toggleRecipe;
 }
 
 // #region Component

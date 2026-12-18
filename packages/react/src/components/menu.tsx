@@ -110,7 +110,10 @@ function Separator(props: ComponentPropsWithRef<"div">) {
 const Shortcut = withContext("span", "shortcut");
 // #endregion
 
-export type MenuItemProps = HTMLArkProps<"button"> & MenuItemRootContract;
+export type MenuItemProps = HTMLArkProps<"button"> &
+  MenuItemRootContract & {
+    recipe?: typeof menuItemRecipe;
+  };
 
 export interface MenuLinkProps extends HTMLArkProps<"a"> {
   /** Whether the link represents the current page */

@@ -151,6 +151,13 @@ export interface TextareaProps extends TextareaRootProps {
   clearable?: boolean;
   /** Called with the string value when the textarea changes. */
   onValueChange?: (value: string) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue textareaRecipe
+   */
+  recipe?: typeof textareaRecipe;
 }
 
 function TextareaShorthand(props: TextareaProps): JSX.Element {

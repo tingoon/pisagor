@@ -9,7 +9,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & FrameRootContract;
+  } & FrameRootContract & {
+      recipe?: typeof frameRecipe;
+    };
 
   let {
     children,

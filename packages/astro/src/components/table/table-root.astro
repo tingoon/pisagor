@@ -16,6 +16,13 @@ interface Props extends HTMLAttributes<"table">, TableRootContract {
    * @defaultValue true
    */
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
 const {

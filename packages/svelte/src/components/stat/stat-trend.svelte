@@ -10,7 +10,9 @@
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
     icon?: import("svelte").Snippet | null;
-  } & StatTrendRootContract;
+  } & StatTrendRootContract & {
+      recipe?: typeof statTrendRecipe;
+    };
 
   let {
     trend = "neutral",

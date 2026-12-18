@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
-  } & KbdRootContract;
+  } & KbdRootContract & {
+      recipe?: typeof kbdRecipe;
+    };
 
   let {
     variant = "default",

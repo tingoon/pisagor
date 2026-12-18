@@ -3,6 +3,12 @@ import type { ComponentProps } from "react";
 
 export interface SeparatorProps extends ComponentProps<"div"> {
   /**
+   * Style recipe override.
+   *
+   * @defaultValue separatorRecipe
+   */
+  recipe?: typeof separatorRecipe;
+  /**
    * The orientation of the separator.
    *
    * @defaultValue "horizontal"

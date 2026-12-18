@@ -33,6 +33,13 @@ export interface ScrollspyProps extends ComponentProps<"div"> {
   targetRef?: RefObject<ScrollTarget>;
   /** Called when the active section changes. */
   onUpdate?: (id: string) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue scrollspyRecipe
+   */
+  recipe?: typeof scrollspyRecipe;
 }
 
 // #region Hooks

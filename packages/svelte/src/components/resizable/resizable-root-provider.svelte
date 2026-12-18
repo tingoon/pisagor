@@ -7,7 +7,9 @@
   import { cn } from "@pisagor/utils";
   import { Context } from "./resizable.context";
 
-  type Props = SplitterRootProviderProps;
+  type Props = SplitterRootProviderProps & {
+    recipe?: typeof resizableRecipe;
+  };
 
   let {
     children,

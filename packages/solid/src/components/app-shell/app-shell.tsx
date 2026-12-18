@@ -51,6 +51,13 @@ export interface AppShellRootProps
    * @defaultValue false
    */
   disableHotkey?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue appShellRecipe
+   */
+  recipe?: typeof appShellRecipe;
 }
 
 export function AppShellRoot(props: AppShellRootProps): JSX.Element {

@@ -15,7 +15,9 @@
     class?: ClassValue;
     children?: import("svelte").Snippet;
     features?: DataTableFeatures;
-  } & Omit<TableOptions<DataTableFeatures, RowData>, "features">;
+  } & Omit<TableOptions<DataTableFeatures, RowData>, "features"> & {
+      recipe?: typeof dataTableRecipe;
+    };
 
   let {
     children,

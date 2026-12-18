@@ -9,7 +9,9 @@
   type Props = HTMLAttributes<HTMLTableElement> & {
     isHoverable?: boolean;
     variant?: "plain" | "striped";
-  } & TableRootContract;
+  } & TableRootContract & {
+      recipe?: typeof tableRecipe;
+    };
 
   let {
     variant = "plain",

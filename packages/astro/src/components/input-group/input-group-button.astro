@@ -11,7 +11,9 @@ type Props = Omit<
   HTMLAttributes<"button"> & ButtonRootContract,
   "size" | "recipe"
 > &
-  InputGroupButtonRootContract;
+  InputGroupButtonRootContract & {
+    recipe?: typeof inputGroupButtonRecipe;
+  };
 
 const {
   size = "xs",

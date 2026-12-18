@@ -76,6 +76,13 @@ export interface ToggleGroupRootProps
     ToggleGroupItemOptions,
     Omit<ToggleGroupRootContract, "items"> {
   onValueChange?: (value: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue toggleGroupRecipe
+   */
+  recipe?: typeof toggleGroupRecipe;
 }
 export function Root(props: ToggleGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [

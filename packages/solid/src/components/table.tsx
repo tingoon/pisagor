@@ -14,6 +14,13 @@ const { Context: TableStylesContext, withContext } = createSlotContext({
 export interface TableProps extends ComponentProps<"table">, TableRootContract {
   variant?: "plain" | "striped";
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
 export type TableBodyProps = ComponentProps<"tbody">;

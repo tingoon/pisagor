@@ -14,7 +14,10 @@ const {
 } = createSlotContext({ name: "Item", recipe: itemRecipe });
 // #endregion
 
-export type ItemProps = HTMLArkProps<"div"> & ItemRootContract;
+export type ItemProps = HTMLArkProps<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 export type ItemMediaProps = ComponentProps<"div"> & ItemVariantProps;
 export type ItemActionsProps = ComponentProps<"div">;

@@ -10,7 +10,9 @@
 
   type Props = Omit<ArkListboxRootProps<CollectionItem>, "onValueChange"> & {
     onValueChange?: (value: string[]) => void;
-  } & Omit<"emptyText" | "items">;
+  } & Omit<"emptyText" | "items"> & {
+      recipe?: typeof listboxRecipe;
+    };
 
   let {
     recipe = listboxRecipe,

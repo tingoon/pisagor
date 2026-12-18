@@ -74,6 +74,13 @@ interface PresetItem extends Omit<BaseDataListPresetItem, "label" | "value"> {
 export interface DataListProps
   extends Omit<ComponentProps<typeof Root>, "children">, DataListContract {
   items?: PresetItem[];
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue dataListRecipe
+   */
+  recipe?: typeof dataListRecipe;
 }
 
 function DataListShorthand({ items, ...rest }: DataListProps) {

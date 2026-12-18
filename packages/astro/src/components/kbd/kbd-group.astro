@@ -2,7 +2,9 @@
 import { kbdGroupRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div">;
+type Props = HTMLAttributes<"div"> & {
+  recipe?: typeof kbdGroupRecipe;
+};
 
 const { recipe = kbdGroupRecipe, class: className, ...rest } = Astro.props;
 ---

@@ -13,6 +13,8 @@
     calendarRecipe?: typeof calendarRecipe;
     onValueChange?: (value: ArkRootProps["value"]) => void;
     variant?: FormControlVariant;
+  } & {
+    recipe?: typeof datePickerRecipe;
   };
 
   let {

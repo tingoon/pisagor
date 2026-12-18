@@ -58,6 +58,13 @@ const { SidebarStateContext, useSidebarState } =
 export interface SidebarContextProps extends SidebarState {
   /** Slot class recipes from `sidebarRecipe`. */
   readonly slots: SidebarRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sidebarRecipe
+   */
+  recipe?: typeof sidebarRecipe;
 }
 
 /** Returns the nearest sidebar styles + state (`slots` stays reactive). */

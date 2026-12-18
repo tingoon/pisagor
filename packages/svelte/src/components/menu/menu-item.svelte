@@ -10,7 +10,9 @@
   type Props = Omit<HTMLButtonAttributes, "type"> & {
     children?: Snippet;
     type?: "button" | "reset" | "submit";
-  } & MenuItemRootContract;
+  } & MenuItemRootContract & {
+      recipe?: typeof menuItemRecipe;
+    };
 
   let {
     variant = "default",

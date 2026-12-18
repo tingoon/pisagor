@@ -19,7 +19,9 @@
     spacing?: number;
     variant?: Extract<ButtonVariantProps["variant"], "outline" | "ghost">;
     style?: string | undefined;
-  } & Omit<ToggleGroupRootContract, "items">;
+  } & Omit<ToggleGroupRootContract, "items"> & {
+      recipe?: typeof toggleGroupRecipe;
+    };
 
   let {
     orientation = "horizontal",

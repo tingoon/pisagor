@@ -32,7 +32,10 @@ export function useFieldSlots(recipe: typeof fieldRecipe = fieldRecipe) {
 }
 // #endregion
 
-export type FieldRootProps = FieldRootPrimitiveProps & FieldRootContract;
+export type FieldRootProps = FieldRootPrimitiveProps &
+  FieldRootContract & {
+    recipe?: typeof fieldRecipe;
+  };
 
 export type FieldProps = FieldRootProps;
 

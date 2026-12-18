@@ -8,7 +8,10 @@
   import { useFormControlSurface } from "../surface/use-form-control-surface";
   import { Context } from "./clipboard.context";
 
-  type Props = ClipboardRootProps & ClipboardRootContract;
+  type Props = ClipboardRootProps &
+    ClipboardRootContract & {
+      recipe?: typeof clipboardRecipe;
+    };
 
   let {
     size = "md",

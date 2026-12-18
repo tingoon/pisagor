@@ -2,7 +2,9 @@
 import { inputGroupTextRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span">;
+type Props = HTMLAttributes<"span"> & {
+  recipe?: typeof inputGroupTextRecipe;
+};
 
 const {
   recipe = inputGroupTextRecipe,

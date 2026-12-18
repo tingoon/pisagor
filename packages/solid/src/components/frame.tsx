@@ -17,7 +17,9 @@ const {
 // #endregion
 
 // #region Types
-export type FramePanelProps = ComponentProps<"div">;
+export type FramePanelProps = ComponentProps<"div"> & {
+  recipe?: typeof frameRecipe;
+};
 export function Root(props: FrameRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",

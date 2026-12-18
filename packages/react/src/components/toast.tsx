@@ -19,7 +19,12 @@ import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
 
-export type ToasterRootProps = Omit<ArkToast.erProps, "toaster" | "children">;
+export type ToasterRootProps = Omit<
+  ArkToast.erProps,
+  "toaster" | "children"
+> & {
+  recipe?: typeof toastRecipe;
+};
 
 export interface ToasterProps extends ToasterRootProps {
   /** Toaster instance */

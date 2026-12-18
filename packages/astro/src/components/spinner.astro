@@ -3,7 +3,9 @@ import { spinnerRecipe } from "@pisagor/recipes";
 import { defaultMessages } from "@pisagor/utils";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"svg">;
+type Props = HTMLAttributes<"svg"> & {
+  recipe?: typeof spinnerRecipe;
+};
 
 const {
   "aria-label": ariaLabel,

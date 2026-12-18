@@ -18,6 +18,13 @@ export interface TableProps
    * @defaultValue true
    */
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
 // #region Anatomy

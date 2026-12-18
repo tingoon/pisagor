@@ -57,6 +57,13 @@ export interface ResizableEdgeHandleProps
   onResizeEnd?: () => void;
   onResizeStart?: () => void;
   onWidthChange: (width: number) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue resizableEdgeHandleRecipe
+   */
+  recipe?: typeof resizableEdgeHandleRecipe;
 }
 
 export type ResizableResizeTriggerProps = SplitterResizeTriggerProps;

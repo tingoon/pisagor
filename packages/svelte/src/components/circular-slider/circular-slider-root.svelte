@@ -22,6 +22,8 @@
      * @defaultValue 6
      */
     thickness?: number;
+  } & {
+    recipe?: typeof circularSliderRecipe;
   };
 
   let {

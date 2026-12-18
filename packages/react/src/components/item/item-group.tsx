@@ -5,7 +5,10 @@ import type { ComponentPropsWithRef } from "react";
 import { Separator, type SeparatorProps } from "../separator";
 import { ItemGroupContext } from "./item-group.context";
 
-export type ItemGroupProps = ComponentPropsWithRef<"div"> & ItemRootContract;
+export type ItemGroupProps = ComponentPropsWithRef<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 export type ItemSeparatorProps = Omit<SeparatorProps, "recipe"> &
   ItemRootContract;

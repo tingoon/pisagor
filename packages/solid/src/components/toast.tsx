@@ -38,7 +38,9 @@ const { useStyles, withProvider } = createSlotContext({
 export type ToasterRootProps = Omit<
   ToasterPrimitiveProps,
   "toaster" | "children"
->;
+> & {
+  recipe?: typeof toastRecipe;
+};
 
 export interface ToasterProps extends ToasterRootProps {
   toaster?: CreateToasterReturn<JSX.Element>;

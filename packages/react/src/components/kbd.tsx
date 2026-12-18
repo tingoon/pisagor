@@ -2,7 +2,10 @@ import type { KbdRootContract } from "@pisagor/contracts";
 import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 
-export type KbdProps = ComponentProps<"kbd"> & KbdRootContract;
+export type KbdProps = ComponentProps<"kbd"> &
+  KbdRootContract & {
+    recipe?: typeof kbdRecipe;
+  };
 
 // #region Anatomy
 function Root({

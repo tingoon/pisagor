@@ -84,6 +84,13 @@ export interface TextareaProps extends ComponentProps<typeof Root> {
   clearable?: boolean;
   /** Called with the string value when the textarea changes. */
   onValueChange?: (value: string) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue textareaRecipe
+   */
+  recipe?: typeof textareaRecipe;
 }
 
 function TextareaShorthand({

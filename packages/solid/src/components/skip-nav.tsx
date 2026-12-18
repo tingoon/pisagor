@@ -8,6 +8,13 @@ const SKIP_NAV_ID = "skip-nav-content";
 
 export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
   id?: string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skipNavRecipe
+   */
+  recipe?: typeof skipNavRecipe;
 }
 
 export interface SkipNavContentProps extends ComponentProps<"div"> {

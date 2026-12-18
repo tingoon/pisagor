@@ -8,6 +8,8 @@
   type Props = Omit<HTMLAttributes<HTMLDivElement>, "id"> & {
     children?: import("svelte").Snippet;
     id?: string;
+  } & {
+    recipe?: typeof skipNavRecipe;
   };
 
   let {

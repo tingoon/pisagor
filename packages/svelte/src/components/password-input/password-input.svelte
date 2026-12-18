@@ -43,6 +43,8 @@
         PasswordInputVisibilityTriggerProps,
         "asChild" | "class"
       >;
+    } & {
+      recipe?: typeof passwordInputRecipe;
     };
 
   let {

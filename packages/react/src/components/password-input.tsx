@@ -44,7 +44,9 @@ const Indicator = withContext(ArkPasswordInput.Indicator, "indicator");
 // #endregion
 
 export type PasswordInputVisibilityTriggerProps =
-  ArkPasswordInput.VisibilityTriggerProps;
+  ArkPasswordInput.VisibilityTriggerProps & {
+    recipe?: typeof passwordInputRecipe;
+  };
 
 // #region Shorthand
 export interface PasswordInputProps

@@ -18,7 +18,9 @@ import { Button, type ButtonProps } from "../button";
 import { useFormControlSurface } from "../surface/use-form-control-surface";
 
 export type InputGroupProps = ComponentProps<"div"> &
-  FormControlGroupShellVariantProps;
+  FormControlGroupShellVariantProps & {
+    recipe?: typeof inputGroupAddonRecipe;
+  };
 
 export type InputGroupAddonProps = ComponentProps<"div"> &
   InputGroupAddonRootContract;

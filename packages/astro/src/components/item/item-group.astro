@@ -3,7 +3,10 @@ import type { ItemRootContract } from "@pisagor/contracts";
 import { itemRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div"> & ItemRootContract;
+type Props = HTMLAttributes<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 const {
   variant = "default",

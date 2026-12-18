@@ -5,7 +5,9 @@
   import type { ClassValue } from "svelte/elements";
   import Separator from "../separator.svelte";
 
-  type Props = { class?: ClassValue } & ItemRootContract;
+  type Props = { class?: ClassValue } & ItemRootContract & {
+      recipe?: typeof itemRecipe;
+    };
 
   let { recipe = itemRecipe, class: className, ...rest }: Props = $props();
 

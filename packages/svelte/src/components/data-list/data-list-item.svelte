@@ -11,6 +11,8 @@
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: Snippet;
     value?: string | Snippet;
+  } & {
+    recipe?: typeof dataListItemRecipe;
   };
 
   let {

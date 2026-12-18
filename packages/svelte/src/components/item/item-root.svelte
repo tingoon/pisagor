@@ -10,7 +10,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & ItemRootContract;
+  } & ItemRootContract & {
+      recipe?: typeof itemRecipe;
+    };
 
   let {
     variant: variantProp,

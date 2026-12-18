@@ -30,6 +30,13 @@ export interface InputProps
    * @defaultValue inputRecipe
    */
   slotRecipe?: typeof inputRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue inputRootRecipe
+   */
+  recipe?: typeof inputRootRecipe;
 }
 
 export function Input(props: InputProps): JSX.Element {

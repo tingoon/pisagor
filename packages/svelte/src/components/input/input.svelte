@@ -25,7 +25,9 @@
      * @defaultValue inputRecipe
      */
     slotRecipe?: typeof inputRecipe;
-  } & InputRootContract;
+  } & InputRootContract & {
+      recipe?: typeof inputRootRecipe;
+    };
 
   let {
     size = "md",

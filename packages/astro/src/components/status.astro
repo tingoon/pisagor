@@ -3,7 +3,10 @@ import type { StatusRootContract } from "@pisagor/contracts";
 import { statusRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span"> & StatusRootContract;
+type Props = HTMLAttributes<"span"> &
+  StatusRootContract & {
+    recipe?: typeof statusRecipe;
+  };
 
 const {
   size,

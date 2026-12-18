@@ -74,6 +74,13 @@ export interface ClipboardProps
     ComponentProps<typeof ArkClipboard.Label>,
     "children" | "className"
   >;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue clipboardRecipe
+   */
+  recipe?: typeof clipboardRecipe;
 }
 
 function ClipboardShorthand({

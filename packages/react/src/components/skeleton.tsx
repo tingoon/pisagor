@@ -13,7 +13,9 @@ export interface SkeletonTextProps
 }
 
 export type SkeletonRootProps = ComponentPropsWithRef<"div"> &
-  SkeletonRootContract;
+  SkeletonRootContract & {
+    recipe?: typeof skeletonRecipe;
+  };
 
 export type SkeletonCircleProps = ComponentPropsWithRef<"div"> &
   SkeletonRootContract;

@@ -3,7 +3,10 @@ import type { BadgeRootContract } from "@pisagor/contracts";
 import { badgeRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span"> & BadgeRootContract;
+type Props = HTMLAttributes<"span"> &
+  BadgeRootContract & {
+    recipe?: typeof badgeRecipe;
+  };
 
 const {
   pill = false,

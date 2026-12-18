@@ -3,7 +3,10 @@ import { aspectRatioRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export type AspectRatioProps = ComponentProps<"div"> & AspectRatioContract;
+export type AspectRatioProps = ComponentProps<"div"> &
+  AspectRatioContract & {
+    recipe?: typeof aspectRatioRecipe;
+  };
 
 export function AspectRatio(props: AspectRatioProps): JSX.Element {
   const [local, rest] = splitProps(props, [

@@ -2,7 +2,10 @@ import type { StatusRootContract } from "@pisagor/contracts";
 import { statusRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-export type StatusProps = ComponentProps<"span"> & StatusRootContract;
+export type StatusProps = ComponentProps<"span"> &
+  StatusRootContract & {
+    recipe?: typeof statusRecipe;
+  };
 
 // #region Component
 export function Status({
