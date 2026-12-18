@@ -13,7 +13,9 @@
     onValueChange?: (value: string[]) => void;
     size?: "sm" | "md" | "lg";
     variant?: "primary" | "secondary";
-  } & InputOtpRootContract;
+  } & InputOtpRootContract & {
+      recipe?: typeof inputOtpRecipe;
+    };
 
   let {
     children,
@@ -50,7 +52,7 @@
 
 <PinInputPrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   onValueChange={onValueChange ? handleValueChange : undefined}
   {otp}
   placeholder={placeholder ?? ""}

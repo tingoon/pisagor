@@ -6,13 +6,13 @@ export const frameRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "relative",
       "p-1",
       "flex flex-col",
       "bg-muted/72",
       "rounded-2xl",
-      "*:[[data-scope=frame][data-part=panel]+[data-scope=frame][data-part=panel]]:mt-1",
+      "*:[[data-frame-panel]+[data-frame-panel]]:mt-1",
     ],
     panel: [
       "relative",
@@ -20,26 +20,26 @@ export const frameRecipe = tv({
       "bg-card",
       "border-border/50 rounded-xl border shadow-xs",
     ],
-    panelDescription: ["text-muted-foreground text-sm leading-relaxed"],
-    panelFooter: ["px-5 py-4"],
-    panelHeader: ["flex flex-col", "px-5 py-4"],
-    panelTitle: ["text-sm font-semibold tracking-tight"],
+    description: ["text-muted-foreground text-sm leading-relaxed"],
+    footer: ["px-5 py-4"],
+    header: ["flex flex-col", "px-5 py-4"],
+    title: ["text-sm font-semibold tracking-tight"],
   },
   variants: {
     size: {
       lg: {
-        base: "p-1.5",
+        root: "p-1.5",
         panel: "p-6",
-        panelFooter: "px-6 py-5",
-        panelHeader: "px-6 py-5",
-        panelTitle: "text-base",
+        footer: "px-6 py-5",
+        header: "px-6 py-5",
+        title: "text-base",
       },
       md: {},
       sm: {
-        base: "p-0.5",
+        root: "p-0.5",
         panel: "p-4",
-        panelFooter: "px-4 py-3",
-        panelHeader: "px-4 py-3",
+        footer: "px-4 py-3",
+        header: "px-4 py-3",
       },
     },
   },

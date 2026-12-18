@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Pagination as PaginationPrimitive } from "@ark-ui/svelte";
   import type { PaginationContract } from "@pisagor/contracts";
+  import { Pagination as PaginationPrimitive } from "@ark-ui/svelte";
   import {
     CaretLeftIcon,
     CaretRightIcon,

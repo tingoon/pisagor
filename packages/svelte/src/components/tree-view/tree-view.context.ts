@@ -3,13 +3,13 @@ import {
   treeViewItemRecipe,
   treeViewRecipe,
 } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   useStyles: useTreeViewStyles,
   withContext: withTreeViewContext,
   withProvider: withTreeViewProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "TreeView",
   recipe: treeViewRecipe,
 });
@@ -17,7 +17,7 @@ export const {
 export const {
   withContext: withTreeViewBranchContext,
   withProvider: withTreeViewBranchProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "TreeView",
   recipe: treeViewBranchRecipe,
 });
@@ -25,7 +25,7 @@ export const {
 export const {
   Context: TreeViewItemStylesContext,
   withProvider: withTreeViewItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "TreeView",
   recipe: treeViewItemRecipe,
 });

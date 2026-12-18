@@ -6,14 +6,14 @@ import type {
   QrCodePatternProps,
   QrCodeRootProps as QrCodeRootPrimitiveProps,
 } from "@ark-ui/solid";
-import type { QrCodeContract, QrCodeRootContract } from "@pisagor/contracts";
+import type { QrCodeRootContract, QrCodeContract } from "@pisagor/contracts";
 import { qrCodeRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "QrCode",
   recipe: qrCodeRecipe,
 });
@@ -21,18 +21,9 @@ const { withContext, withProvider } = createSlotRecipeContext({
 
 // #region Types
 export type QrCodeRootProps = QrCodeRootPrimitiveProps & QrCodeRootContract;
-
-export interface QrCodeProps
-  extends Omit<QrCodeRootProps, "children">, QrCodeContract {
-  /** Content centered over the code (e.g. a logo). */
-  overlay?: JSX.Element;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<QrCodeRootProps>(QrCodePrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Frame = withContext<QrCodeFrameProps>(QrCodePrimitive.Frame, {
@@ -54,7 +45,13 @@ const DownloadTrigger = withContext<QrCodeDownloadTriggerProps>(
 // #endregion
 
 // #region Shorthand
-export function QrCodeShorthand(props: QrCodeProps): JSX.Element {
+export interface QrCodeProps
+  extends Omit<QrCodeRootProps, "children">, QrCodeContract {
+  /** Content centered over the code (e.g. a logo). */
+  overlay?: JSX.Element;
+}
+
+function QrCodeShorthand(props: QrCodeProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames", "overlay"]);
 
   return (

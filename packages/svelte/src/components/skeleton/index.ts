@@ -1,8 +1,8 @@
-import SkeletonCircle from "./skeleton-circle.svelte";
-import SkeletonRoot from "./skeleton-root.svelte";
-import SkeletonText from "./skeleton-text.svelte";
+import Circle from "./skeleton-circle.svelte";
+import Root from "./skeleton-root.svelte";
+import Text from "./skeleton-text.svelte";
 
-export const Skeleton = Object.assign(SkeletonRoot, {
-  Circle: SkeletonCircle,
-  Text: SkeletonText,
+export const Skeleton = Object.assign(Root, {
+  Circle,
+  Text,
 });

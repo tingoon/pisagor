@@ -5,14 +5,14 @@ import {
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { splitProps } from "solid-js";
-import { Input, type InputProps } from "../input/input";
-import { Textarea, type TextareaProps } from "../textarea";
+import { Input as InputField, type InputProps } from "../input/input";
+import { Textarea as TextareaField, type TextareaProps } from "../textarea";
 
-export function InputGroupInput(props: InputProps): JSX.Element {
+export function Input(props: InputProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames"]);
 
   return (
-    <Input
+    <InputField
       {...rest}
       class={inputGroupControlRecipe({ class: local.class })}
       classNames={{
@@ -26,17 +26,17 @@ export function InputGroupInput(props: InputProps): JSX.Element {
   );
 }
 
-export function InputGroupTextarea(props: TextareaProps): JSX.Element {
+export function Textarea(props: TextareaProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames"]);
 
   return (
-    <Textarea
+    <TextareaField
       {...rest}
       classNames={{
         ...local.classNames,
-        rootLayout: cn(
+        clearableRoot: cn(
           inputGroupTextareaControlRecipe(),
-          local.classNames?.rootLayout,
+          local.classNames?.clearableRoot,
         ),
       }}
     />

@@ -10,7 +10,7 @@ export function ThumbnailIndicatorVertical() {
       className="h-40"
       loop
       orientation="vertical"
-      slideCount={slides.length}
+      count={slides.length}
     >
       <Carousel.Control className="relative">
         <Carousel.PrevTrigger asChild>

@@ -1,115 +1,52 @@
-import { Steps as StepsPrimitive } from "@ark-ui/react";
-import type {
-  StepsCompletedContentProps,
-  StepsContentProps,
-  StepsIndicatorProps,
-  StepsItemProps as StepsItemPrimitiveProps,
-  StepsListProps,
-  StepsNextTriggerProps,
-  StepsPrevTriggerProps,
-  StepsRootProps as StepsRootPrimitiveProps,
-  StepsSeparatorProps,
-  StepsTriggerProps,
-} from "@ark-ui/react";
+import { Steps as ArkSteps } from "@ark-ui/react/steps";
 import {
   CaretLeftIcon,
   CaretRightIcon,
   CheckIcon,
 } from "@phosphor-icons/react";
-import type {
-  StepsContract,
-  StepsItemRootContract,
-  StepsPresetItem as BaseStepsPresetItem,
-  StepsRootContract,
-} from "@pisagor/contracts";
+import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
-  useStyles: useStepsStyles,
+  useClassNames: useStepsClassNames,
+  useSlots: useStepsStyles,
   withContext: withStepsContext,
   withProvider: withStepsProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsRecipe,
 });
 
 const {
-  useStyles,
+  useSlots,
   withContext: withStepsItemContext,
   withProvider: withStepsItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsItemRecipe,
 });
-// #endregion
 
-// #region Types
-export type StepsRootProps = StepsRootPrimitiveProps & StepsRootContract;
+const Root = withStepsProvider(ArkSteps.Root, "root");
 
-export type StepsItemProps = StepsItemPrimitiveProps & StepsItemRootContract;
+const List = withStepsContext(ArkSteps.List, "list");
 
-export type StepsTitleProps = ComponentPropsWithRef<"span">;
-
-export type StepsDescriptionProps = ComponentPropsWithRef<"span">;
-
-interface StepsPresetItem extends Omit<
-  BaseStepsPresetItem,
-  "content" | "description" | "title"
-> {
-  title?: ReactNode;
-  description?: ReactNode;
-  content?: ReactNode;
-  icon?: ReactNode;
-}
-
-export interface StepsProps
-  extends Omit<StepsRootProps, "children" | "count">, StepsContract {
-  /** Steps to render; `count` is derived from the list length. */
-  items: StepsPresetItem[];
-  /** Content shown once every step is complete. */
-  completedContent?: ReactNode;
-  /**
-   * Whether to render the back / next buttons.
-   *
-   * @defaultValue true
-   */
-  showControls?: boolean;
-}
-// #endregion
-
-// #region Parts
-const Root = withStepsProvider<StepsRootProps>(StepsPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
-
-const List = withStepsContext<StepsListProps>(StepsPrimitive.List, {
-  name: "List",
-});
-
-const Item = withStepsItemProvider<StepsItemProps>(StepsPrimitive.Item, {
+const Item = withStepsItemProvider(ArkSteps.Item, {
+  slot: "item",
   name: "Item",
-  slot: "base",
 });
 
-const Trigger = withStepsItemContext<StepsTriggerProps>(
-  StepsPrimitive.Trigger,
-  { name: "Trigger" },
-);
+const Trigger = withStepsItemContext(ArkSteps.Trigger, "trigger");
 
-const Indicator = withStepsItemContext<StepsIndicatorProps>(
-  StepsPrimitive.Indicator,
-  { name: "Indicator" },
-);
+const Indicator = withStepsItemContext(ArkSteps.Indicator, "indicator");
 
 /** Shorthand indicator: shows its children until complete, then a check. */
 function ShorthandIndicator({ children }: { children: ReactNode }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <Indicator>
@@ -119,71 +56,88 @@ function ShorthandIndicator({ children }: { children: ReactNode }) {
   );
 }
 
-const Separator = withStepsItemContext<StepsSeparatorProps>(
-  StepsPrimitive.Separator,
-  { name: "Separator" },
+const Separator = withStepsItemContext(ArkSteps.Separator, "separator");
+
+const Title = withStepsItemContext("span", "title");
+
+const Description = withStepsItemContext("span", "description");
+
+const Content = withStepsContext(ArkSteps.Content, "content");
+
+const CompletedContent = withStepsContext(
+  ArkSteps.CompletedContent,
+  "completedContent",
 );
 
-const Title = withStepsItemContext<StepsTitleProps>("span", {
-  name: "Title",
-});
+const PrevTrigger = withStepsContext(ArkSteps.PrevTrigger, "prevTrigger");
 
-const Description = withStepsItemContext<StepsDescriptionProps>("span", {
-  name: "Description",
-});
-
-const Content = withStepsContext<StepsContentProps>(StepsPrimitive.Content, {
-  name: "Content",
-});
-
-const CompletedContent = withStepsContext<StepsCompletedContentProps>(
-  StepsPrimitive.CompletedContent,
-  { name: "CompletedContent" },
-);
-
-const PrevTrigger = withStepsContext<StepsPrevTriggerProps>(
-  StepsPrimitive.PrevTrigger,
-  { name: "PrevTrigger" },
-);
-
-const NextTrigger = withStepsContext<StepsNextTriggerProps>(
-  StepsPrimitive.NextTrigger,
-  { name: "NextTrigger" },
-);
+const NextTrigger = withStepsContext(ArkSteps.NextTrigger, "nextTrigger");
 // #endregion
+
+export type StepsItemProps = ArkSteps.ItemProps;
+
+interface PresetItem extends Omit<
+  BaseStepsPresetItem,
+  "content" | "description" | "title"
+> {
+  title?: ReactNode;
+  description?: ReactNode;
+  content?: ReactNode;
+  icon?: ReactNode;
+}
 
 // #region Shorthand
 /** Stacks the title and description inside the trigger. */
 function ShorthandText({ children }: { children: ReactNode }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return <div className={slots.text()}>{children}</div>;
 }
 
-function ShorthandControl({ classNames }: Pick<StepsProps, "classNames">) {
+function ShorthandControl() {
   const { m } = useLocale();
-  const { slots } = useStepsStyles();
+  const classNames = useStepsClassNames();
+  const slots = useStepsStyles();
 
   return (
     <div className={slots.control({ className: classNames?.control })}>
-      <NextTrigger asChild className={classNames?.nextTrigger}>
-        <Button>
-          {m("steps.next")}
-          <CaretRightIcon />
-        </Button>
-      </NextTrigger>
-      <PrevTrigger asChild className={classNames?.prevTrigger}>
-        <Button variant="outline">
-          <CaretLeftIcon />
-          {m("steps.previous")}
-        </Button>
-      </PrevTrigger>
+      <NextTrigger
+        render={
+          <Button>
+            {m("steps.next")}
+            <CaretRightIcon />
+          </Button>
+        }
+      />
+      <PrevTrigger
+        render={
+          <Button variant="outline">
+            <CaretLeftIcon />
+            {m("steps.previous")}
+          </Button>
+        }
+      />
     </div>
   );
 }
 
-export function StepsShorthand({
-  classNames,
+export interface StepsProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children" | "count"
+> {
+  /** Steps to render; `count` is derived from the list length. */
+  items: PresetItem[];
+  /** Content shown once every step is complete. */
+  completedContent?: ReactNode;
+  /**
+   * Whether to render the back / next buttons.
+   *
+   * @defaultValue true
+   */
+  showControls?: boolean;
+}
+
+function StepsShorthand({
   completedContent,
   items,
   showControls = true,
@@ -191,7 +145,7 @@ export function StepsShorthand({
 }: StepsProps) {
   return (
     <Root {...rest} count={items.length}>
-      <List className={classNames?.list}>
+      <List>
         {items.map((item, index) => (
           <Item index={index} key={item.value ?? index}>
             <Trigger>
@@ -213,38 +167,21 @@ export function StepsShorthand({
 
       {items.map((item, index) =>
         item.content === undefined ? null : (
-          <Content
-            className={classNames?.content}
-            index={index}
-            key={item.value ?? index}
-          >
+          <Content index={index} key={item.value ?? index}>
             {item.content}
           </Content>
         ),
       )}
 
       {completedContent !== undefined && (
-        <CompletedContent className={classNames?.completedContent}>
-          {completedContent}
-        </CompletedContent>
+        <CompletedContent>{completedContent}</CompletedContent>
       )}
 
-      {showControls && <ShorthandControl classNames={classNames} />}
+      {showControls && <ShorthandControl />}
     </Root>
   );
 }
 // #endregion
-
-export type {
-  StepsCompletedContentProps,
-  StepsContentProps,
-  StepsIndicatorProps,
-  StepsListProps,
-  StepsNextTriggerProps,
-  StepsPrevTriggerProps,
-  StepsSeparatorProps,
-  StepsTriggerProps,
-} from "@ark-ui/react";
 
 export const Steps = Object.assign(StepsShorthand, {
   CompletedContent,

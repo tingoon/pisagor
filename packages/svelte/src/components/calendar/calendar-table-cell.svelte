@@ -1,16 +1,18 @@
 <script lang="ts">
+  import type { CalendarTableCellRootContract } from "@pisagor/contracts";
   import {
     DatePicker as CalendarPrimitive,
     type DatePickerTableCellProps,
     type DatePickerTableCellTriggerProps,
   } from "@ark-ui/svelte";
-  import type { CalendarTableCellRootContract } from "@pisagor/contracts";
   import { calendarTableCellRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
   type Props = Omit<DatePickerTableCellTriggerProps, "value"> &
     Pick<DatePickerTableCellProps, "value" | "visibleRange"> &
-    CalendarTableCellRootContract;
+    CalendarTableCellRootContract & {
+      recipe?: typeof calendarTableCellRecipe;
+    };
 
   let {
     value,
@@ -24,7 +26,7 @@
   const slots = $derived(recipe());
 </script>
 
-<CalendarPrimitive.TableCell class={slots.base()} {value} {visibleRange}>
+<CalendarPrimitive.TableCell class={slots.root()} {value} {visibleRange}>
   <CalendarPrimitive.TableCellTrigger
     {...rest}
     class={slots.trigger({ class: cn(className) })}

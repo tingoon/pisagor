@@ -7,10 +7,12 @@
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-  } & AspectRatioRootContract &
-    AspectRatioContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    AspectRatioRootContract & {
+      children?: import("svelte").Snippet;
+    } & AspectRatioContract & {
+      recipe?: typeof aspectRatioRecipe;
+    };
 
   let {
     ratio,
@@ -25,8 +27,7 @@
 <div
   {...rest}
   class={recipe({ class: cn(className) })}
-  data-part="root"
-  data-scope="aspect-ratio"
+  data-aspect-ratio-root=""
   style={ratio === undefined ? style : `--ratio: ${ratio}; ${style ?? ""}`}
 >
   {@render children?.()}

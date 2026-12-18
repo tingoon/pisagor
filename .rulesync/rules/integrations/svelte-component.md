@@ -52,9 +52,9 @@ Package UI is **Svelte 5 SFCs** (`.svelte`) with runes (`$props()`, `$derived`, 
 - Alias Ark roots: `Accordion as AccordionPrimitive`. Plain nodes: prefer native tags (`<div {...part.props}>`). Use `<Ark as="tag">` from `@ark-ui/svelte` only when `asChild` / polymorphism is needed (triggers, links, morphable roots/titles) — never for Badge, table cells, Dialog Body/Header/Footer, or similar leaves.
 - Styling prop is **`class`**, not React’s `className`.
 
-### Slot recipe context (`createSlotRecipeContext`)
+### Slot recipe context (`createSlotContext`)
 
-Internal helper at `src/internal/create-slot-recipe-context.svelte.ts` (not public `utils`). Same model as React / Solid: `{ name, recipe }`, `withProvider` / `withContext`, `Context` / `useStyles`.
+Public helper at `src/utils/create-slot-context.svelte.ts`, re-exported from `@pisagor/svelte/utils`. Import from package utils or the component `.context.ts` that re-exports it. Same model as React / Solid: `{ name, recipe }`, `withProvider` / `withContext`, `Context` / `useStyles`.
 
 Svelte cannot use HOCs that return components; call the helpers **once in the part `<script>`** with a getter over `$props()` (typically after peeling `children`):
 
@@ -84,7 +84,7 @@ Svelte cannot use HOCs that return components; call the helpers **once in the pa
 </div>
 ```
 
-- Only `name` is required; `slot` / `part` derive from `name` when omitted (`ClearTrigger` → slot `clearTrigger` + part `clear-trigger`; `Root` → `base` / `root`). Pass `slot` / `part` only when they differ from those defaults.
+- Only `name` is required; `slot` / `part` derive from `name` when omitted (`ClearTrigger` → slot `clearTrigger` + part `clear-trigger`; `Root` → `root`). **Slot ≡ component name:** if you pass `slot`, it must be that camelCase (`ItemValue` → `itemValue`, not `value`). Optional `part` may differ for stable DOM attrs.
 - Emitted `data-part` / `data-scope` and variant `data-*` must match React.
 - Prefer native hosts (`<div>` / `"div"`); `<Ark as>` only when polymorphism is required; Ark machine primitives for headless parts.
 - Hand-written parts: `Context.set({ get slots() { return slots }, get variants() { return variants } })` / `useStyles()` — read getters in markup (do not destructure once).
@@ -124,16 +124,17 @@ Choose **closed**, **compound**, or **compound + shorthand** per component. Same
 | Model         | Public API                   | Barrel (`index.ts`)                             |
 | ------------- | ---------------------------- | ----------------------------------------------- |
 | **Closed**    | `Foo`                        | `export { default as Foo } from "./foo.svelte"` |
-| **Compound**  | `Foo.Root`, `Foo.Title`, …   | `Object.assign(FooRoot, { … })`                 |
+| **Compound**  | `Foo.Root`, `Foo.Title`, …   | `Object.assign(Root, { … })`                    |
 | **Shorthand** | default SFC + attached parts | `Object.assign(FooShorthand, { Root, … })`      |
 
 ### Do
 
 - Implement compound parts as separate `.svelte` files; shorthand composes them — never the reverse.
-- Export via `Object.assign(FooShorthand, { Root, Item, … })` when shorthand exists; otherwise `Object.assign(FooRoot, { … })`.
+- Barrel imports use **prefix-free** locals (`import Root from "./alert-root.svelte"`) and `Object.assign(FooShorthand, { Root, Title, … })` — no flat `AlertRoot` public exports.
 - Public surface is `Foo.Root` / `Foo.Part` only — no flat `FooPart` siblings beside the namespace.
 - Do not re-export `{name}Recipe` from the component barrel.
-- Prefer owner props / Ark-exported part props; omit `class` from sub-element bags that fight `classNames`.
+- No thin part Props aliases; omit `class` from sub-element bags that fight `classNames`. Leave `classNames` on Root via rest.
+- `createSlotContext` is created in `<name>.context.ts` (folder Anatomy equivalent) and imported by parts.
 
 ### Do not
 
@@ -154,6 +155,7 @@ Recipes (`tv()`) are owned by **`@pisagor/recipes`**. Components import them; th
 - Shared form-control shells: `import { formControlShellRecipe, … } from "@pisagor/recipes"`.
 - Pass `surfaceVariant` from `useFormControlSurface()` into shell recipes. Do **not** auto-resolve primary/secondary shell `variant` from Surface.
 - Prefer `$derived` / slot-recipe helpers so variant changes update classes.
+- **Hand-rolled hosts (no `withProvider`):** declare `recipe?: typeof fooRecipe` on `Props` and default in `$props()`: `recipe = separatorRecipe`.
 - **`cn()`:** one logical concern per string; consumer `class` last.
 - Use **semantic tokens** (`bg-muted`, `text-muted-foreground`).
 - **Root** always accepts **`class`** — never `rootClass` / React `className`.

@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 const brandCommandRecipe = tv({
   extend: commandRecipe,
   slots: {
-    base: "border-emerald-500/40",
+    root: "border-emerald-500/40",
     inputIcon: "text-emerald-600",
   },
   variants: {},

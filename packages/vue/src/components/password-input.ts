@@ -10,7 +10,7 @@ import {
   type ClearableChangeEvent,
   useClearableInput,
 } from "../hooks/use-clearable-input";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { InputGroup } from "./input-group";
 import type { InputGroupButtonProps } from "./input-group/input-group-core";
 import { useLocale } from "./provider/context";
@@ -19,7 +19,60 @@ type ArkPart = Parameters<typeof h>[0];
 
 type ClearableInputChangeHandler = (event: ClearableChangeEvent) => void;
 
-// #region Types
+// #region Parts
+const { withContext, withProvider } = createSlotContext({
+  name: "PasswordInput",
+  recipe: passwordInputRecipe,
+});
+
+const Root = withProvider<PasswordInputRootContract>(
+  PasswordInputPrimitive.Root,
+  { name: "Root", slot: "root" },
+);
+
+const Label = withContext(PasswordInputPrimitive.Label, {
+  name: "Label",
+});
+
+const Control = withContext(PasswordInputPrimitive.Control, {
+  name: "Control",
+});
+
+// Cast: Ark's Input props union is too complex for `withContext` (TS2590).
+const Input = withContext(PasswordInputPrimitive.Input as Component, {
+  name: "Input",
+});
+
+const VisibilityTriggerBase = withContext(
+  PasswordInputPrimitive.VisibilityTrigger,
+  { name: "VisibilityTrigger" },
+);
+
+/** Visibility trigger with a localized default `aria-label`. */
+export const VisibilityTrigger = defineComponent({
+  inheritAttrs: false,
+  name: "PasswordInput.VisibilityTrigger",
+  setup(_, { attrs, slots }) {
+    const { m } = useLocale();
+
+    return () =>
+      h(
+        VisibilityTriggerBase as ArkPart,
+        {
+          "aria-label": m("passwordInput.togglePasswordVisibility"),
+          ...attrs,
+        },
+        slots,
+      );
+  },
+});
+
+const Indicator = withContext(PasswordInputPrimitive.Indicator, {
+  name: "Indicator",
+});
+// #endregion
+
+// #region Shorthand
 export interface PasswordInputProps
   extends PasswordInputRootContract, PasswordInputContract {
   class?: unknown;
@@ -39,65 +92,7 @@ export interface PasswordInputProps
   visibilityTriggerProps?: Record<string, unknown>;
   visible?: boolean;
 }
-// #endregion
 
-// #region Parts
-const { withContext, withProvider } = createSlotRecipeContext({
-  name: "PasswordInput",
-  recipe: passwordInputRecipe,
-});
-
-export const PasswordInputRoot = withProvider<PasswordInputRootContract>(
-  PasswordInputPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
-
-export const PasswordInputLabel = withContext(PasswordInputPrimitive.Label, {
-  name: "Label",
-});
-
-export const PasswordInputControl = withContext(
-  PasswordInputPrimitive.Control,
-  { name: "Control" },
-);
-
-// Cast: Ark's Input props union is too complex for `withContext` (TS2590).
-export const PasswordInputInput = withContext(
-  PasswordInputPrimitive.Input as Component,
-  { name: "Input" },
-);
-
-const VisibilityTriggerBase = withContext(
-  PasswordInputPrimitive.VisibilityTrigger,
-  { name: "VisibilityTrigger" },
-);
-
-/** Visibility trigger with a localized default `aria-label`. */
-export const PasswordInputVisibilityTrigger = defineComponent({
-  inheritAttrs: false,
-  name: "PasswordInput.VisibilityTrigger",
-  setup(_, { attrs, slots }) {
-    const { m } = useLocale();
-
-    return () =>
-      h(
-        VisibilityTriggerBase as ArkPart,
-        {
-          "aria-label": m("passwordInput.togglePasswordVisibility"),
-          ...attrs,
-        },
-        slots,
-      );
-  },
-});
-
-export const PasswordInputIndicator = withContext(
-  PasswordInputPrimitive.Indicator,
-  { name: "Indicator" },
-);
-// #endregion
-
-// #region Shorthand
 const PasswordInputShorthand = defineComponent({
   inheritAttrs: false,
   name: "PasswordInput",
@@ -181,7 +176,7 @@ const PasswordInputShorthand = defineComponent({
         attrs as Record<string, unknown>;
 
       return h(
-        PasswordInputRoot as ArkPart,
+        Root as ArkPart,
         {
           class: props.class,
           "data-size": props.size,
@@ -193,7 +188,7 @@ const PasswordInputShorthand = defineComponent({
         },
         () =>
           h(
-            PasswordInputControl as ArkPart,
+            Control as ArkPart,
             { asChild: true, class: classNames?.control },
             () =>
               h(
@@ -205,7 +200,7 @@ const PasswordInputShorthand = defineComponent({
                 },
                 () => [
                   h(
-                    PasswordInputInput as ArkPart,
+                    Input as ArkPart,
                     {
                       asChild: true,
                       class: classNames?.input,
@@ -251,7 +246,7 @@ const PasswordInputShorthand = defineComponent({
                     : null,
                   h(InputGroup.Addon as ArkPart, { align: "inline-end" }, () =>
                     h(
-                      PasswordInputVisibilityTrigger as ArkPart,
+                      VisibilityTrigger as ArkPart,
                       {
                         ...props.visibilityTriggerProps,
                         asChild: true,
@@ -263,7 +258,7 @@ const PasswordInputShorthand = defineComponent({
                           { size: "icon-xs", type: "button", variant: "ghost" },
                           () =>
                             h(
-                              PasswordInputIndicator as ArkPart,
+                              Indicator as ArkPart,
                               {
                                 ...restIndicatorProps,
                                 class: classNames?.indicator,
@@ -286,10 +281,10 @@ const PasswordInputShorthand = defineComponent({
 // #endregion
 
 export const PasswordInput = Object.assign(PasswordInputShorthand, {
-  Control: PasswordInputControl,
-  Indicator: PasswordInputIndicator,
-  Input: PasswordInputInput,
-  Label: PasswordInputLabel,
-  Root: PasswordInputRoot,
-  VisibilityTrigger: PasswordInputVisibilityTrigger,
+  Control,
+  Indicator,
+  Input,
+  Label,
+  Root,
+  VisibilityTrigger,
 });

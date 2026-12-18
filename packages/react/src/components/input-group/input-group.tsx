@@ -3,17 +3,13 @@ import {
   inputGroupTextareaControlRecipe,
 } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import { Input, type InputProps } from "../input/input";
-import { Textarea, type TextareaProps } from "../textarea";
+import { Input as InputField, type InputProps } from "../input/input";
+import { Textarea as TextareaField, type TextareaProps } from "../textarea";
 
-// #region Parts
-export function InputGroupInput({
-  className,
-  classNames,
-  ...rest
-}: InputProps) {
+// #region Anatomy
+export function Input({ className, classNames, ...rest }: InputProps) {
   return (
-    <Input
+    <InputField
       {...rest}
       className={inputGroupControlRecipe({ className })}
       classNames={{
@@ -24,15 +20,15 @@ export function InputGroupInput({
   );
 }
 
-export function InputGroupTextarea({ classNames, ...rest }: TextareaProps) {
+export function Textarea({ classNames, ...rest }: TextareaProps) {
   return (
-    <Textarea
+    <TextareaField
       {...rest}
       classNames={{
         ...classNames,
-        rootLayout: cn(
+        clearableRoot: cn(
           inputGroupTextareaControlRecipe(),
-          classNames?.rootLayout,
+          classNames?.clearableRoot,
         ),
       }}
     />
@@ -41,6 +37,6 @@ export function InputGroupTextarea({ classNames, ...rest }: TextareaProps) {
 // #endregion
 
 // #region Display Names
-InputGroupInput.displayName = "InputGroup.Input";
-InputGroupTextarea.displayName = "InputGroup.Textarea";
+Input.displayName = "InputGroup.Input";
+Textarea.displayName = "InputGroup.Textarea";
 // #endregion

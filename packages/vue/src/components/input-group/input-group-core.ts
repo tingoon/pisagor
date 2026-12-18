@@ -1,7 +1,6 @@
 import type {
   InputGroupAddonRootContract,
   InputGroupButtonRootContract,
-  InputGroupTextRootContract,
 } from "@pisagor/contracts";
 import {
   type FormControlGroupShellVariantProps,
@@ -38,12 +37,13 @@ export interface InputGroupButtonProps
   size?: InputGroupButtonSize;
 }
 
-export interface InputGroupTextProps extends InputGroupTextRootContract {
+export interface InputGroupTextProps {
   class?: unknown;
 }
 // #endregion
 
 // #region Parts
+/** @internal Composed onto `InputGroup`. */
 export const InputGroupRoot = defineComponent({
   inheritAttrs: false,
   name: "InputGroupRoot",

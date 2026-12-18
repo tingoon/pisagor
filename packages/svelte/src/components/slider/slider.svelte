@@ -96,7 +96,7 @@
         <SliderLabel>{label}</SliderLabel>
       {/if}
       {#if showValue}
-        <SliderValueText {...valueTextProps} class={classNames?.value} />
+        <SliderValueText {...valueTextProps} class={classNames?.valueText} />
       {/if}
     </SliderHeader>
   {/if}

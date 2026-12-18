@@ -3,22 +3,23 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { withTimerItemGroupProvider } from "./timer.context";
 
-  type Props = HTMLAttributes<HTMLDivElement> & {
-    /**
-     * The orientation of the timer item group.
-     *
-     * @defaultValue "vertical"
-     */
-    orientation?: "horizontal" | "vertical";
-  } & TimerItemGroupRootContract;
+  type Props = HTMLAttributes<HTMLDivElement> &
+    TimerItemGroupRootContract & {
+      /**
+       * The orientation of the timer item group.
+       *
+       * @defaultValue "vertical"
+       */
+      orientation?: "horizontal" | "vertical";
+    };
 
   let { orientation = "vertical", children, ...rest }: Props = $props();
   const root = withTimerItemGroupProvider(() => rest, {
     name: "ItemGroup",
-    slot: "base",
+    slot: "itemGroup",
   });
 </script>
 
-<div {...root.props} data-orientation={orientation} data-part="item-group">
+<div {...root.props} data-orientation={orientation}>
   {@render children?.()}
 </div>

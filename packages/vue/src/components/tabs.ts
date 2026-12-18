@@ -7,10 +7,10 @@ import type {
 import { tabsRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
 // #region Slot recipe context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Tabs",
   recipe: tabsRecipe,
 });
@@ -30,23 +30,18 @@ export interface TabsPresetItem extends Omit<
 export interface TabsRootProps extends TabsRootContract {
   class?: unknown;
 }
-
-export interface TabsProps
-  extends Omit<TabsRootProps, "children">, TabsContract {
-  items?: TabsPresetItem[];
-}
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-export const TabsRoot = withProvider<TabsRootContract>(TabsPrimitive.Root, {
+const Root = withProvider<TabsRootContract>(TabsPrimitive.Root, {
   name: "Root",
 });
 
-export const TabsList = defineComponent({
+const List = defineComponent({
   inheritAttrs: false,
-  name: "TabsList",
+  name: "List",
   props: {
     class: {
       default: undefined,
@@ -86,16 +81,21 @@ export const TabsList = defineComponent({
   },
 });
 
-export const TabsTrigger = withContext(TabsPrimitive.Trigger, {
+const Trigger = withContext(TabsPrimitive.Trigger, {
   name: "Trigger",
 });
 
-export const TabsContent = withContext(TabsPrimitive.Content, {
+const Content = withContext(TabsPrimitive.Content, {
   name: "Content",
 });
 // #endregion
 
 // #region Shorthand
+export interface TabsProps
+  extends Omit<TabsRootProps, "children">, TabsContract {
+  items?: TabsPresetItem[];
+}
+
 export const TabsShorthand = defineComponent({
   inheritAttrs: false,
   name: "TabsShorthand",
@@ -116,7 +116,7 @@ export const TabsShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        TabsRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -125,23 +125,19 @@ export const TabsShorthand = defineComponent({
         },
         () => [
           h(
-            TabsList,
+            List,
             { showIndicator: props.showIndicator, variant: props.variant },
             () =>
               props.items?.map((tab) =>
                 h(
-                  TabsTrigger,
+                  Trigger,
                   { disabled: tab.disabled, key: tab.value, value: tab.value },
                   () => tab.label,
                 ),
               ),
           ),
           ...(props.items?.map((tab) =>
-            h(
-              TabsContent,
-              { key: tab.value, value: tab.value },
-              () => tab.content,
-            ),
+            h(Content, { key: tab.value, value: tab.value }, () => tab.content),
           ) ?? []),
         ],
       );
@@ -150,8 +146,8 @@ export const TabsShorthand = defineComponent({
 // #endregion
 
 export const Tabs = Object.assign(TabsShorthand, {
-  Content: TabsContent,
-  List: TabsList,
-  Root: TabsRoot,
-  Trigger: TabsTrigger,
+  Content,
+  List,
+  Root,
+  Trigger,
 });

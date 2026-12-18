@@ -20,8 +20,7 @@
 <div
   {...rest}
   class={slots.media({ class: cn(className), variant })}
-  data-part="media"
-  data-scope="file"
+  data-file-media=""
   data-variant={variant}
 >
   {#if children}

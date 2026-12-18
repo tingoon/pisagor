@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { TourRootContract } from "@pisagor/contracts";
   import {
     Ark,
     type DialogTriggerProps,
@@ -7,7 +8,6 @@
     useTour,
   } from "@ark-ui/svelte";
   import type { UseTourProps } from "@ark-ui/svelte";
-  import type { TourRootContract } from "@pisagor/contracts";
   import type { TourRecipeSlot } from "@pisagor/recipes";
   import { CaretLeftIcon, CaretRightIcon, XIcon } from "phosphor-svelte";
   import type { Snippet } from "svelte";
@@ -156,11 +156,11 @@
         </TourPrimitive.Actions>
 
         {#if showCloseButton}
-          <TourInlineCloseTrigger class={classNames?.close}>
+          <TourInlineCloseTrigger class={classNames?.inlineCloseTrigger}>
             {#snippet asChild(props)}
               <Button
                 {...props()}
-                class={classNames?.closeButton}
+                class={classNames?.inlineCloseTrigger}
                 size="icon-md"
                 variant="ghost"
               >

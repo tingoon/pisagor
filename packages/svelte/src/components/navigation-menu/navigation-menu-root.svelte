@@ -8,9 +8,10 @@
     withProvider,
   } from "./navigation-menu.context";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: Snippet;
-  } & NavigationMenuRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    NavigationMenuRootContract & {
+      children?: Snippet;
+    };
 
   let { children, ...rest }: Props = $props();
   const { m } = useLocale();

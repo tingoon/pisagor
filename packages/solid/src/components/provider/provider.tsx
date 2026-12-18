@@ -64,8 +64,7 @@ function LocaleDir(props: ParentProps): JSX.Element {
 
   return (
     <div
-      data-part="locale"
-      data-scope="provider"
+      data-provider-locale=""
       dir={locale().dir}
       style={{ display: "contents" }}
     >
@@ -88,8 +87,7 @@ export function MotionProvider(props: MotionProviderProps): JSX.Element {
     <MotionContext value={config()}>
       <div
         data-motion={config().disabled ? "disabled" : "enabled"}
-        data-part="motion"
-        data-scope="provider"
+        data-provider-motion=""
         style={{ display: "contents" }}
       >
         {local.children}
@@ -103,7 +101,7 @@ export function ToasterProvider(props: ToasterProviderProps): JSX.Element {
   return <Toaster {...props} />;
 }
 
-function ProviderRoot(props: ProviderProps): JSX.Element {
+function Root(props: ProviderProps): JSX.Element {
   const [local] = splitProps(props, [
     "children",
     "locale",
@@ -148,7 +146,7 @@ function ProviderRoot(props: ProviderProps): JSX.Element {
 }
 // #endregion
 
-export const Provider = Object.assign(ProviderRoot, {
+export const Provider = Object.assign(Root, {
   Locale: LocaleProvider,
   Motion: MotionProvider,
   Toaster: ToasterProvider,

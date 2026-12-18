@@ -7,7 +7,9 @@
   import { Context } from "./command.context";
 
   type Props = Omit<ComponentProps<typeof ComboboxRoot>, "recipe"> &
-    CommandRootContract;
+    CommandRootContract & {
+      recipe?: typeof commandRecipe;
+    };
 
   let {
     recipe = commandRecipe,
@@ -33,7 +35,7 @@
   selectionBehavior="clear"
   showIndicator={false}
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
 >
   {@render children?.()}
 </ComboboxRoot>

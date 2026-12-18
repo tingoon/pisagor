@@ -9,15 +9,16 @@ import {
   useSurface,
 } from "./surface.context";
 
-// #region Types
 const AUTO_VARIANTS = [
   "default",
   "secondary",
   "tertiary",
 ] as const satisfies readonly SurfaceVariant[];
 
-export type SurfaceProps = ComponentProps<"div"> & SurfaceRootContract;
-// #endregion
+export type SurfaceProps = ComponentProps<"div"> &
+  SurfaceRootContract & {
+    recipe?: typeof surfaceRecipe;
+  };
 
 // #region Component
 export function Surface({
@@ -54,8 +55,7 @@ export function Surface({
           variant: surface.variant,
         })}
         data-depth={surface.depth}
-        data-part="root"
-        data-scope="surface"
+        data-surface-root=""
         data-variant={surface.variant}
       >
         {children}

@@ -16,22 +16,18 @@ import type {
 } from "@ark-ui/solid";
 import type {
   CarouselPresetItem as BaseCarouselPresetItem,
-  CarouselRootContract,
   CarouselContract,
+  CarouselRootContract,
 } from "@pisagor/contracts";
 import { carouselRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  createSlotRecipeContext,
-} from "../internal";
+import { CaretLeftIcon, CaretRightIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Carousel",
   recipe: carouselRecipe,
 });
@@ -44,36 +40,27 @@ interface CarouselPresetItem extends Omit<BaseCarouselPresetItem, "content"> {
   content: JSX.Element;
 }
 
-export interface CarouselProps
-  extends
-    Omit<CarouselRootProps, "children" | "slideCount" | "recipe">,
-    CarouselRootContract,
-    CarouselContract {
-  slides?: CarouselPresetItem[];
-}
+const RootBase: Component<CarouselRootProps> = withProvider(
+  CarouselPrimitive.Root,
+  { name: "Root" },
+);
 
-const CarouselRootBase: Component<CarouselRootProps> =
-  withProvider<CarouselRootContract>(CarouselPrimitive.Root, { name: "Root" });
-
-export function CarouselRoot(props: CarouselRootProps): JSX.Element {
+function Root(props: CarouselRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "spacing"]);
 
   return (
-    <CarouselRootBase
-      {...rest}
-      spacing={local.spacing ?? "calc(var(--spacing) * 4)"}
-    >
+    <RootBase {...rest} spacing={local.spacing ?? "calc(var(--spacing) * 4)"}>
       {local.children}
-    </CarouselRootBase>
+    </RootBase>
   );
 }
 
-export const CarouselControl: Component<CarouselControlProps> = withContext(
+const Control: Component<CarouselControlProps> = withContext(
   CarouselPrimitive.Control,
   { name: "Control" },
 );
 
-const CarouselPrevTriggerBase = withContext<CarouselPrevTriggerProps>(
+const PrevTriggerBase = withContext<CarouselPrevTriggerProps>(
   CarouselPrimitive.PrevTrigger,
   { name: "PrevTrigger" },
 );
@@ -82,44 +69,36 @@ const CarouselPrevTriggerBase = withContext<CarouselPrevTriggerProps>(
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export function CarouselPrevTrigger(
-  props: CarouselPrevTriggerProps,
-): JSX.Element {
+function PrevTrigger(props: CarouselPrevTriggerProps): JSX.Element {
   const { m } = useLocale();
 
-  return (
-    <CarouselPrevTriggerBase aria-label={m("carousel.previous")} {...props} />
-  );
+  return <PrevTriggerBase aria-label={m("carousel.previous")} {...props} />;
 }
 
-const CarouselNextTriggerBase = withContext<CarouselNextTriggerProps>(
+const NextTriggerBase = withContext<CarouselNextTriggerProps>(
   CarouselPrimitive.NextTrigger,
   { name: "NextTrigger" },
 );
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export function CarouselNextTrigger(
-  props: CarouselNextTriggerProps,
-): JSX.Element {
+function NextTrigger(props: CarouselNextTriggerProps): JSX.Element {
   const { m } = useLocale();
 
-  return <CarouselNextTriggerBase aria-label={m("carousel.next")} {...props} />;
+  return <NextTriggerBase aria-label={m("carousel.next")} {...props} />;
 }
 
-const CarouselAutoplayTriggerBase = withContext<CarouselAutoplayTriggerProps>(
+const AutoplayTriggerBase = withContext<CarouselAutoplayTriggerProps>(
   CarouselPrimitive.AutoplayTrigger,
   { name: "AutoplayTrigger" },
 );
 
 /** Autoplay trigger with a localized play / pause `aria-label`. */
-export function CarouselAutoplayTrigger(
-  props: CarouselAutoplayTriggerProps,
-): JSX.Element {
+function AutoplayTrigger(props: CarouselAutoplayTriggerProps): JSX.Element {
   const { m } = useLocale();
   const carousel = useCarouselContext();
 
   return (
-    <CarouselAutoplayTriggerBase
+    <AutoplayTriggerBase
       aria-label={m(carousel().isPlaying ? "carousel.pause" : "carousel.play")}
       {...props}
     />
@@ -127,42 +106,50 @@ export function CarouselAutoplayTrigger(
 }
 
 /** Shows `children` while playing and `fallback` while paused. */
-export const CarouselAutoplayIndicator =
-  withContext<CarouselAutoplayIndicatorProps>(
-    CarouselPrimitive.AutoplayIndicator,
-    { name: "AutoplayIndicator" },
-  );
+const AutoplayIndicator = withContext<CarouselAutoplayIndicatorProps>(
+  CarouselPrimitive.AutoplayIndicator,
+  { name: "AutoplayIndicator" },
+);
 
-export const CarouselProgressText: Component<
+const ProgressText: Component<
   ComponentProps<typeof CarouselPrimitive.ProgressText>
 > = withContext(CarouselPrimitive.ProgressText, { name: "ProgressText" });
 
-export const CarouselIndicatorGroup: Component<CarouselIndicatorGroupProps> =
-  withContext(CarouselPrimitive.IndicatorGroup, { name: "IndicatorGroup" });
+const IndicatorGroup: Component<CarouselIndicatorGroupProps> = withContext(
+  CarouselPrimitive.IndicatorGroup,
+  { name: "IndicatorGroup" },
+);
 
-export const CarouselIndicator: Component<CarouselIndicatorProps> = withContext(
+const Indicator: Component<CarouselIndicatorProps> = withContext(
   CarouselPrimitive.Indicator,
   { name: "Indicator" },
 );
 
-export const CarouselItemGroup: Component<CarouselItemGroupProps> = withContext(
+const ItemGroup: Component<CarouselItemGroupProps> = withContext(
   CarouselPrimitive.ItemGroup,
   { name: "ItemGroup" },
 );
 
-export const CarouselItem: Component<CarouselItemProps> = withContext(
-  CarouselPrimitive.Item,
-  { name: "Item" },
-);
+const Item: Component<CarouselItemProps> = withContext(CarouselPrimitive.Item, {
+  name: "Item",
+});
 
-export function CarouselShorthand(props: CarouselProps): JSX.Element {
+export interface CarouselProps
+  extends
+    Omit<CarouselRootProps, "children" | "slideCount" | "recipe">,
+    CarouselRootContract,
+    CarouselContract {
+  slides?: CarouselPresetItem[];
+}
+
+function CarouselShorthand(props: CarouselProps): JSX.Element {
   const [local, rest] = splitProps(props, ["slides"]);
   const slides = () => local.slides ?? [];
 
   return (
-    <CarouselRoot {...rest} slideCount={slides().length}>
-      <CarouselControl>
-        <CarouselPrevTrigger
+    <Root {...rest} slideCount={slides().length}>
+      <Control>
+        <PrevTrigger
           asChild={(triggerProps) => (
             <Button
               {...triggerProps()}
@@ -175,7 +162,7 @@ export function CarouselShorthand(props: CarouselProps): JSX.Element {
             </Button>
           )}
         />
-        <CarouselNextTrigger
+        <NextTrigger
           asChild={(triggerProps) => (
             <Button
               {...triggerProps()}
@@ -188,20 +175,16 @@ export function CarouselShorthand(props: CarouselProps): JSX.Element {
             </Button>
           )}
         />
-      </CarouselControl>
-      <CarouselItemGroup>
+      </Control>
+      <ItemGroup>
         <For each={slides()}>
-          {(slide, index) => (
-            <CarouselItem index={index()}>{slide.content}</CarouselItem>
-          )}
+          {(slide, index) => <Item index={index()}>{slide.content}</Item>}
         </For>
-      </CarouselItemGroup>
-      <CarouselIndicatorGroup>
-        <For each={slides()}>
-          {(_, index) => <CarouselIndicator index={index()} />}
-        </For>
-      </CarouselIndicatorGroup>
-    </CarouselRoot>
+      </ItemGroup>
+      <IndicatorGroup>
+        <For each={slides()}>{(_, index) => <Indicator index={index()} />}</For>
+      </IndicatorGroup>
+    </Root>
   );
 }
 
@@ -218,15 +201,15 @@ export type {
 } from "@ark-ui/solid";
 
 export const Carousel = Object.assign(CarouselShorthand, {
-  AutoplayIndicator: CarouselAutoplayIndicator,
-  AutoplayTrigger: CarouselAutoplayTrigger,
-  Control: CarouselControl,
-  Indicator: CarouselIndicator,
-  IndicatorGroup: CarouselIndicatorGroup,
-  Item: CarouselItem,
-  ItemGroup: CarouselItemGroup,
-  NextTrigger: CarouselNextTrigger,
-  PrevTrigger: CarouselPrevTrigger,
-  ProgressText: CarouselProgressText,
-  Root: CarouselRoot,
+  AutoplayIndicator,
+  AutoplayTrigger,
+  Control,
+  Indicator,
+  IndicatorGroup,
+  Item,
+  ItemGroup,
+  NextTrigger,
+  PrevTrigger,
+  ProgressText,
+  Root,
 });

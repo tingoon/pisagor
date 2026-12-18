@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & SkeletonRootContract;
+  } & SkeletonRootContract & {
+      recipe?: typeof skeletonRecipe;
+    };
 
   let {
     size = "md",
@@ -21,9 +23,8 @@
 
 <div
   {...rest}
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
-  data-scope="skeleton"
+  class={slots.root({ class: cn(className) })}
+  data-skeleton-root=""
 >
   {@render children?.()}
 </div>

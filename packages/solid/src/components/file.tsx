@@ -2,17 +2,17 @@ import type { FileContract, FileRootContract } from "@pisagor/contracts";
 import { type FileVariantProps, fileRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { FileIcon, createSlotRecipeContext } from "../internal";
+import { FileIcon, createSlotContext } from "../internal";
 import { Format } from "./format";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+export type FileContentProps = ComponentProps<"div">;
+export type FileRootProps = ComponentProps<"div"> & FileRootContract;
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "File",
   recipe: fileRecipe,
 });
 // #endregion
-
-export type FileRootProps = ComponentProps<"div"> & FileRootContract;
 
 export type FileMediaProps = ComponentProps<"div"> & FileVariantProps;
 export type FileNameProps = ComponentProps<"div">;
@@ -23,7 +23,69 @@ export interface FileSizeProps extends Omit<ComponentProps<"div">, "children"> {
 }
 
 export type FileActionsProps = ComponentProps<"div">;
-export type FileContentProps = ComponentProps<"div">;
+const Root: Component<FileRootProps> = withProvider<
+  ComponentProps<"div"> & FileRootContract
+>("div", { name: "Root" });
+
+function Media(props: FileMediaProps): JSX.Element {
+  const [local, rest] = splitProps(props, ["variant", "children", "class"]);
+  const styles = useStyles();
+  const variant = () => local.variant ?? "icon";
+
+  return (
+    <div
+      {...rest}
+      class={styles.slots.media({ class: local.class, variant: variant() })}
+      data-file-media=""
+      data-variant={variant()}
+    >
+      {local.children ?? <FileIcon />}
+    </div>
+  );
+}
+
+const Content: Component<FileContentProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Content",
+  },
+);
+
+const Name: Component<FileNameProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Name",
+  },
+);
+
+const Meta: Component<FileMetaProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Meta",
+  },
+);
+
+function Size(props: FileSizeProps): JSX.Element {
+  const [local, rest] = splitProps(props, ["value", "class"]);
+  const styles = useStyles();
+
+  return (
+    <div
+      {...rest}
+      class={styles.slots.size({ class: local.class })}
+      data-file-size=""
+    >
+      <Format.Byte value={local.value} />
+    </div>
+  );
+}
+
+const Actions: Component<FileActionsProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Actions",
+  },
+);
 
 export interface FileProps
   extends Omit<FileRootProps, "children">, FileContract {
@@ -34,69 +96,7 @@ export interface FileProps
   media?: JSX.Element;
 }
 
-export const FileRoot: Component<FileRootProps> = withProvider<
-  ComponentProps<"div"> & FileRootContract
->("div", { name: "Root" });
-
-export function FileMedia(props: FileMediaProps): JSX.Element {
-  const [local, rest] = splitProps(props, ["variant", "children", "class"]);
-  const styles = useStyles();
-  const variant = () => local.variant ?? "icon";
-
-  return (
-    <div
-      {...rest}
-      class={styles.slots.media({ class: local.class, variant: variant() })}
-      data-part="media"
-      data-scope="file"
-      data-variant={variant()}
-    >
-      {local.children ?? <FileIcon />}
-    </div>
-  );
-}
-
-export const FileContent: Component<FileContentProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Content",
-});
-
-export const FileName: Component<FileNameProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Name",
-});
-
-export const FileMeta: Component<FileMetaProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Meta",
-});
-
-export function FileSize(props: FileSizeProps): JSX.Element {
-  const [local, rest] = splitProps(props, ["value", "class"]);
-  const styles = useStyles();
-
-  return (
-    <div
-      {...rest}
-      class={styles.slots.size({ class: local.class })}
-      data-part="size"
-      data-scope="file"
-    >
-      <Format.Byte value={local.value} />
-    </div>
-  );
-}
-
-export const FileActions: Component<FileActionsProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Actions",
-});
-
-export function FileShorthand(props: FileProps): JSX.Element {
+function FileShorthand(props: FileProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "name",
@@ -106,30 +106,30 @@ export function FileShorthand(props: FileProps): JSX.Element {
   ]);
 
   return (
-    <FileRoot {...rest}>
-      <FileMedia>{local.media}</FileMedia>
-      <FileContent>
-        <FileName>{local.name}</FileName>
+    <Root {...rest}>
+      <Media>{local.media}</Media>
+      <Content>
+        <Name>{local.name}</Name>
         <Show when={local.meta}>
-          <FileMeta>{local.meta}</FileMeta>
+          <Meta>{local.meta}</Meta>
         </Show>
         <Show when={local.size !== undefined}>
-          <FileSize value={local.size!} />
+          <Size value={local.size!} />
         </Show>
-      </FileContent>
+      </Content>
       <Show when={local.actions}>
-        <FileActions>{local.actions}</FileActions>
+        <Actions>{local.actions}</Actions>
       </Show>
-    </FileRoot>
+    </Root>
   );
 }
 
 export const File = Object.assign(FileShorthand, {
-  Actions: FileActions,
-  Content: FileContent,
-  Media: FileMedia,
-  Meta: FileMeta,
-  Name: FileName,
-  Root: FileRoot,
-  Size: FileSize,
+  Actions,
+  Content,
+  Media,
+  Meta,
+  Name,
+  Root,
+  Size,
 });

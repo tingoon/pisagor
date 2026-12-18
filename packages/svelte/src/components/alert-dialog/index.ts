@@ -1,17 +1,17 @@
 import AlertDialogShorthand from "./alert-dialog.svelte";
-import AlertDialogAction from "./alert-dialog-action.svelte";
-import AlertDialogBackdrop from "./alert-dialog-backdrop.svelte";
-import AlertDialogBody from "./alert-dialog-body.svelte";
-import AlertDialogCancel from "./alert-dialog-cancel.svelte";
-import AlertDialogCloseTrigger from "./alert-dialog-close-trigger.svelte";
-import AlertDialogContent from "./alert-dialog-content.svelte";
-import AlertDialogDescription from "./alert-dialog-description.svelte";
-import AlertDialogFooter from "./alert-dialog-footer.svelte";
-import AlertDialogHeader from "./alert-dialog-header.svelte";
-import AlertDialogPositioner from "./alert-dialog-positioner.svelte";
-import AlertDialogRoot from "./alert-dialog-root.svelte";
-import AlertDialogTitle from "./alert-dialog-title.svelte";
-import AlertDialogTrigger from "./alert-dialog-trigger.svelte";
+import Action from "./alert-dialog-action.svelte";
+import Backdrop from "./alert-dialog-backdrop.svelte";
+import Body from "./alert-dialog-body.svelte";
+import Cancel from "./alert-dialog-cancel.svelte";
+import CloseTrigger from "./alert-dialog-close-trigger.svelte";
+import Content from "./alert-dialog-content.svelte";
+import Description from "./alert-dialog-description.svelte";
+import Footer from "./alert-dialog-footer.svelte";
+import Header from "./alert-dialog-header.svelte";
+import Positioner from "./alert-dialog-positioner.svelte";
+import Root from "./alert-dialog-root.svelte";
+import Title from "./alert-dialog-title.svelte";
+import Trigger from "./alert-dialog-trigger.svelte";
 
 export type {
   DialogBackdropProps as AlertDialogBackdropProps,
@@ -24,17 +24,17 @@ export type {
 } from "@ark-ui/svelte";
 
 export const AlertDialog = Object.assign(AlertDialogShorthand, {
-  Action: AlertDialogAction,
-  Backdrop: AlertDialogBackdrop,
-  Body: AlertDialogBody,
-  Cancel: AlertDialogCancel,
-  CloseTrigger: AlertDialogCloseTrigger,
-  Content: AlertDialogContent,
-  Description: AlertDialogDescription,
-  Footer: AlertDialogFooter,
-  Header: AlertDialogHeader,
-  Positioner: AlertDialogPositioner,
-  Root: AlertDialogRoot,
-  Title: AlertDialogTitle,
-  Trigger: AlertDialogTrigger,
+  Action,
+  Backdrop,
+  Body,
+  Cancel,
+  CloseTrigger,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Positioner,
+  Root,
+  Title,
+  Trigger,
 });

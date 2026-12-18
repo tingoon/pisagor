@@ -1,9 +1,7 @@
 import { signaturePadRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { useStyles, withContext, withProvider } = createSlotRecipeContext(
-  {
-    name: "SignaturePad",
-    recipe: signaturePadRecipe,
-  },
-);
+export const { useStyles, withContext, withProvider } = createSlotContext({
+  name: "SignaturePad",
+  recipe: signaturePadRecipe,
+});

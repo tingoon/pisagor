@@ -6,7 +6,7 @@ export const qrCodeRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "[--qr-code-overlay-size:calc(var(--qr-code-size)/4)] [--qr-code-size:--spacing(32)]",
       "relative",
       "w-fit",
@@ -35,11 +35,11 @@ export const qrCodeRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "[--qr-code-size:--spacing(48)]",
+        root: "[--qr-code-size:--spacing(48)]",
       },
       md: {},
       sm: {
-        base: "[--qr-code-size:--spacing(24)]",
+        root: "[--qr-code-size:--spacing(24)]",
       },
     },
   },

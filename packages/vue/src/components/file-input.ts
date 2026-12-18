@@ -1,7 +1,7 @@
 import type { FileInputRootContract } from "@pisagor/contracts";
 import { fileInputRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, ref } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import {
   InputGroupAddon,
   InputGroupButton,
@@ -10,8 +10,8 @@ import {
 } from "./input-group/input-group-core";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "FileInput",
   recipe: fileInputRecipe,
 });
@@ -23,26 +23,6 @@ type FileInputRootProps = FileInputRootContract & {
   /** Disables the control and sets `data-disabled` on the root. */
   disabled?: boolean;
 };
-
-export interface FileInputProps extends FileInputRootContract {
-  accept?: string;
-  /** Label for the browse button. */
-  browseLabel?: string;
-  capture?: "environment" | "user";
-  class?: unknown;
-  disabled?: boolean;
-  id?: string;
-  /** Marks the control invalid for styling and assistive tech. */
-  invalid?: boolean;
-  multiple?: boolean;
-  name?: string;
-  onChange?: (event: Event) => void;
-  /** Called with accepted files when the selection changes. */
-  onFilesChange?: (files: File[]) => void;
-  /** Text shown when no file is selected. */
-  placeholder?: string;
-  required?: boolean;
-}
 
 type FileInputControlProps = {
   class?: unknown;
@@ -69,9 +49,6 @@ function formatFileLabel(files: File[]): string | undefined {
 
   return `${files.length} files selected`;
 }
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<FileInputRootProps>("div", {
   defaultProps: {
     role: "group",
@@ -139,6 +116,26 @@ const Label = defineComponent({
 // #endregion
 
 // #region Closed
+export interface FileInputProps extends FileInputRootContract {
+  accept?: string;
+  /** Label for the browse button. */
+  browseLabel?: string;
+  capture?: "environment" | "user";
+  class?: unknown;
+  disabled?: boolean;
+  id?: string;
+  /** Marks the control invalid for styling and assistive tech. */
+  invalid?: boolean;
+  multiple?: boolean;
+  name?: string;
+  onChange?: (event: Event) => void;
+  /** Called with accepted files when the selection changes. */
+  onFilesChange?: (files: File[]) => void;
+  /** Text shown when no file is selected. */
+  placeholder?: string;
+  required?: boolean;
+}
+
 const FileInputShorthand = defineComponent({
   inheritAttrs: false,
   name: "FileInput",

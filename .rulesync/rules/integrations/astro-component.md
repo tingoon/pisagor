@@ -84,8 +84,8 @@ const title = withContext(Astro.props, { name: "Title" });
 <div {...title.props}><slot /></div>
 ```
 
-- Only `name` is required; `slot` / `part` derive from `name` when omitted (`ClearTrigger` → slot `clearTrigger` + part `clear-trigger`; `Root` → `base` / `root`).
-- Pass `slot` / `part` only when they differ from those defaults (e.g. `Header` → `slot: "panelHeader", part: "panel-header"`; `Indicator` → `part: "item-indicator"`).
+- Only `name` is required; `slot` / `part` derive from `name` when omitted (`ClearTrigger` → slot `clearTrigger` + part `clear-trigger`; `Root` → `root`).
+- **Slot ≡ component name:** if you pass `slot`, it must be that camelCase (`ItemValue` → `itemValue`, not `value`). Optional `part` may differ for stable DOM attrs (e.g. `part: "panel-header"`).
 - `defaultProps` go before consumer props (consumer wins); `class` merges.
 - Dual scopes mirror React (e.g. `breadcrumb` + `breadcrumb-item` get two helper instances in one context file).
 - Single-file components may call the helper in-file (`avatar.astro`) or use the recipe directly when there is one element.
@@ -99,7 +99,7 @@ One per foldered compound. Export only the helper bindings the parts use. No run
 ## Styling
 
 - Import recipes from `@pisagor/recipes`; never call `tv()` in the package.
-- Every component accepts **`recipe`** (default `fooRecipe`) and **consumes** it — it must never leak to the DOM.
+- Every component accepts **`recipe`** (default `fooRecipe`) and **consumes** it — it must never leak to the DOM. Hand-rolled hosts (no `withProvider`) must declare `recipe?: typeof fooRecipe` on `Props` and default in the frontmatter: `recipe = separatorRecipe`.
 - Styling prop is **`class`** (Astro), never `className`.
 - **Single-element recipes:** `recipe({ …variants, class })` — no `classNames`.
 - **Multi-slot shorthands:** accept `classNames?: VariantClassNames<FooRecipeSlot>` from `src/internal/types` and pass `classNames.part` to the matching part; root stays `class`.

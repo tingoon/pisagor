@@ -5,22 +5,22 @@ import DialogHeader from "../dialog/dialog-header.svelte";
 import DialogTitle from "../dialog/dialog-title.svelte";
 import DialogTrigger from "../dialog/dialog-trigger.svelte";
 import SheetShorthand from "./sheet.svelte";
-import SheetBody from "./sheet-body.svelte";
-import SheetContent from "./sheet-content.svelte";
-import SheetFooter from "./sheet-footer.svelte";
-import SheetPositioner from "./sheet-positioner.svelte";
-import SheetRoot from "./sheet-root.svelte";
+import Body from "./sheet-body.svelte";
+import Content from "./sheet-content.svelte";
+import Footer from "./sheet-footer.svelte";
+import Positioner from "./sheet-positioner.svelte";
+import Root from "./sheet-root.svelte";
 
 export const Sheet = Object.assign(SheetShorthand, {
   Backdrop: DialogBackdrop,
-  Body: SheetBody,
+  Body,
   CloseTrigger: DialogCloseTrigger,
-  Content: SheetContent,
+  Content,
   Description: DialogDescription,
-  Footer: SheetFooter,
+  Footer,
   Header: DialogHeader,
-  Positioner: SheetPositioner,
-  Root: SheetRoot,
+  Positioner,
+  Root,
   Title: DialogTitle,
   Trigger: DialogTrigger,
 });

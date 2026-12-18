@@ -12,7 +12,6 @@
 <Separator
   {...rest}
   class={ctx.slots.separator({ class: cn(className) })}
-  data-part="separator"
-  data-scope="sidebar"
+  data-sidebar-separator=""
   data-sidebar="separator"
 />

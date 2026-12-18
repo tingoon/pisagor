@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
-  } & StatusRootContract;
+  } & StatusRootContract & {
+      recipe?: typeof statusRecipe;
+    };
 
   let {
     recipe = statusRecipe,
@@ -21,8 +23,7 @@
 <span
   {...rest}
   class={recipe({ class: cn(className), size, variant })}
-  data-part="indicator"
-  data-scope="status"
+  data-status-indicator=""
   data-size={size}
 >
   {@render children?.()}

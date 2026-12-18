@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const bottomNavigationRecipe = tv({
   slots: {
-    base: [
+    root: [
       "w-full",
       "min-h-[calc(var(--spacing)*14+env(safe-area-inset-bottom,0))]",
     ],
@@ -22,7 +22,7 @@ export const bottomNavigationRecipe = tv({
 
 export const bottomNavigationItemRecipe = tv({
   slots: {
-    base: [
+    item: [
       "relative",
       "min-w-0",
       "flex flex-1 flex-col items-center justify-center gap-0.5",
@@ -37,12 +37,12 @@ export const bottomNavigationItemRecipe = tv({
       "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
-      "has-[[data-scope=bottom-navigation][data-part=item-label]]:**:[svg]:size-4",
+      "has-[[data-bottom-navigation-item-label]]:**:[svg]:size-4",
       "pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11",
       "motion-reduce:transition-none! motion-reduce:active:scale-100",
     ],
-    icon: ["flex items-center justify-center"],
-    label: ["truncate text-xs font-medium tracking-wide"],
+    itemIcon: ["flex items-center justify-center"],
+    itemLabel: ["truncate text-xs font-medium tracking-wide"],
   },
 });
 

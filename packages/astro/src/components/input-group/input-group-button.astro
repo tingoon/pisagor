@@ -11,7 +11,9 @@ type Props = Omit<
   HTMLAttributes<"button"> & ButtonRootContract,
   "size" | "recipe"
 > &
-  InputGroupButtonRootContract;
+  InputGroupButtonRootContract & {
+    recipe?: typeof inputGroupButtonRecipe;
+  };
 
 const {
   size = "xs",
@@ -25,10 +27,9 @@ const {
 <Button
   {...rest}
   class={recipe({ className, size })}
-  data-part="button"
-  data-scope="input-group"
   data-size={size}
   variant={variant}
+  data-input-group-button=""
 >
   <slot />
 </Button>

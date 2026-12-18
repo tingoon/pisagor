@@ -16,13 +16,13 @@ import type {
 import { comboboxRecipe } from "@pisagor/recipes";
 import { defineComponent, h, Teleport } from "vue";
 import type { Component, PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Combobox",
   recipe: comboboxRecipe,
 });
@@ -38,34 +38,6 @@ interface ComboboxPresetItem extends Omit<BaseComboboxPresetItem, "label"> {
 
 export type ComboboxRootProps<T extends CollectionItem = CollectionItem> =
   ArkComboboxRootProps<T> & ComboboxRootContract;
-
-export interface ComboboxProps
-  extends
-    Omit<ComboboxRootProps, "children" | "collection" | "onValueChange">,
-    Omit<ComboboxContract, "items" | "placeholder"> {
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Input id forwarded to the shorthand field. */
-  id?: string;
-  items?: Array<ComboboxPresetItem | string>;
-  /** Placeholder for the shorthand field. */
-  placeholder?: string;
-  /**
-   * Whether to show the toggle trigger.
-   *
-   * @defaultValue true
-   */
-  showTrigger?: boolean;
-  /** Input size. Defaults to `md`. */
-  size?: "sm" | "md" | "lg";
-  /** Visual shell variant. Defaults to `primary`. */
-  variant?: FormControlVariant;
-  onValueChange?: (value: string[]) => void;
-}
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
@@ -76,7 +48,7 @@ const Root = withProvider<ComboboxRootContract>(
   ComboboxPrimitive.Root as ArkHost,
   {
     name: "Root",
-    slot: "base",
+    slot: "root",
   },
 );
 
@@ -133,8 +105,8 @@ const List = withContext(ComboboxPrimitive.List as ArkHost, {
 // #endregion
 
 // #region Shorthand
-const ComboboxClearButton = defineComponent({
-  name: "ComboboxClearButton",
+const ClearButton = defineComponent({
+  name: "ClearButton",
   setup() {
     const { m } = useLocale();
     const api = useComboboxContext();
@@ -156,6 +128,34 @@ const ComboboxClearButton = defineComponent({
     };
   },
 });
+
+export interface ComboboxProps
+  extends
+    Omit<ComboboxRootProps, "children" | "collection" | "onValueChange">,
+    Omit<ComboboxContract, "items" | "placeholder"> {
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Input id forwarded to the shorthand field. */
+  id?: string;
+  items?: Array<ComboboxPresetItem | string>;
+  /** Placeholder for the shorthand field. */
+  placeholder?: string;
+  /**
+   * Whether to show the toggle trigger.
+   *
+   * @defaultValue true
+   */
+  showTrigger?: boolean;
+  /** Input size. Defaults to `md`. */
+  size?: "sm" | "md" | "lg";
+  /** Visual shell variant. Defaults to `primary`. */
+  variant?: FormControlVariant;
+  onValueChange?: (value: string[]) => void;
+}
 
 const ComboboxShorthand = defineComponent({
   inheritAttrs: false,
@@ -251,7 +251,7 @@ const ComboboxShorthand = defineComponent({
                           ),
                       )
                     : null,
-                  props.clearable ? h(ComboboxClearButton) : null,
+                  props.clearable ? h(ClearButton) : null,
                 ]),
               ],
             ),

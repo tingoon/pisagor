@@ -47,6 +47,8 @@
         PasswordInputVisibilityTriggerProps,
         "asChild" | "class"
       >;
+    } & {
+      recipe?: typeof passwordInputRecipe;
     };
 
   let {
@@ -125,8 +127,7 @@
           >
             <InputGroupButton
               aria-label={m("passwordInput.clear")}
-              data-part="clear-trigger"
-              data-scope="password-input"
+              data-password-input-clear-trigger=""
               onclick={handleClear}
               size="icon-xs"
               type="button"

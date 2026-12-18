@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { AccordionRootContract } from "@pisagor/contracts";
   import {
     Accordion as AccordionPrimitive,
     type AccordionRootProps as ArkAccordionRootProps,
   } from "@ark-ui/svelte";
-  import type { AccordionRootContract } from "@pisagor/contracts";
   import { withAccordionProvider } from "./accordion.context";
 
   type Props = ArkAccordionRootProps & AccordionRootContract;
@@ -12,7 +12,7 @@
 
   const root = withAccordionProvider(() => ({ ...rest, collapsible }), {
     name: "Root",
-    slot: "base",
+    slot: "root",
   });
 </script>
 

@@ -5,7 +5,9 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLOListElement> &
-    Omit<TimelineRootContract, "items">;
+    Omit<TimelineRootContract, "items"> & {
+      recipe?: typeof timelineRecipe;
+    };
 
   let {
     orientation = "vertical",
@@ -20,8 +22,7 @@
   {...rest}
   class={recipe({ class: cn(className), orientation })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="timeline"
+  data-timeline-root=""
 >
   {@render children?.()}
 </ol>

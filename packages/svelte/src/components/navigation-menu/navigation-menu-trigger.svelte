@@ -52,8 +52,7 @@
   aria-controls={item.contentId}
   aria-expanded={item.open}
   class={styles.slots.trigger({ class: className as string | undefined })}
-  data-part="trigger"
-  data-scope="navigation-menu"
+  data-navigation-menu-trigger=""
   onclick={handleClick}
   onkeydown={handleKeyDown}
   type="button"

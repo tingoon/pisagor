@@ -6,7 +6,7 @@ export const toggleGroupRecipe = tv({
     orientation: "horizontal",
   },
   slots: {
-    base: [
+    root: [
       "w-fit",
       "flex items-center gap-[--spacing(var(--gap))]",
       "rounded-lg",
@@ -27,10 +27,10 @@ export const toggleGroupRecipe = tv({
   variants: {
     orientation: {
       horizontal: {
-        base: "flex-row pointer-coarse:*:after:min-w-auto",
+        root: "flex-row pointer-coarse:*:after:min-w-auto",
       },
       vertical: {
-        base: "flex-col items-stretch pointer-coarse:*:after:min-h-auto",
+        root: "flex-col items-stretch pointer-coarse:*:after:min-h-auto",
       },
     },
   },

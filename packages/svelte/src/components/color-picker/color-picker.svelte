@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Portal, useColorPickerContext } from "@ark-ui/svelte";
   import type { ColorPickerContract } from "@pisagor/contracts";
+  import { Portal, useColorPickerContext } from "@ark-ui/svelte";
   import { EyedropperIcon, XIcon } from "phosphor-svelte";
   import type { ComponentProps, Snippet } from "svelte";
   import Button from "../button.svelte";

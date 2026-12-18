@@ -4,9 +4,12 @@
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-  } & KbdGroupRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    KbdGroupRootContract & {
+      children?: import("svelte").Snippet;
+    } & {
+      recipe?: typeof kbdGroupRecipe;
+    };
 
   let {
     recipe = kbdGroupRecipe,
@@ -16,11 +19,6 @@
   }: Props = $props();
 </script>
 
-<div
-  {...rest}
-  class={recipe({ class: cn(className) })}
-  data-part="group"
-  data-scope="kbd"
->
+<div {...rest} class={recipe({ class: cn(className) })} data-kbd-group="">
   {@render children?.()}
 </div>

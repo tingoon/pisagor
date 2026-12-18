@@ -10,7 +10,9 @@
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
     icon?: import("svelte").Snippet | null;
-  } & StatTrendRootContract;
+  } & StatTrendRootContract & {
+      recipe?: typeof statTrendRecipe;
+    };
 
   let {
     trend = "neutral",
@@ -26,8 +28,7 @@
 <div
   {...rest}
   class={recipe({ class: cn(className), trend })}
-  data-part="trend"
-  data-scope="stat"
+  data-stat-trend=""
   data-trend={trend}
 >
   {#if icon === undefined}

@@ -4,15 +4,18 @@
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-    html?: string;
-    /**
-     * Sanitizer applied to `html` before injection, e.g. `(html) =>
-     * DOMPurify.sanitize(html)`. Recommended for user-generated content.
-     */
-    sanitize?: (html: string) => string;
-  } & ProseRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    ProseRootContract & {
+      children?: import("svelte").Snippet;
+      html?: string;
+      /**
+       * Sanitizer applied to `html` before injection, e.g. `(html) =>
+       * DOMPurify.sanitize(html)`. Recommended for user-generated content.
+       */
+      sanitize?: (html: string) => string;
+    } & {
+      recipe?: typeof proseRecipe;
+    };
 
   let {
     html,
@@ -25,19 +28,9 @@
 </script>
 
 {#if html}
-  <div
-    {...rest}
-    class={recipe({ class: cn(className) })}
-    data-part="root"
-    data-scope="prose"
-  >
+  <div {...rest} class={recipe({ class: cn(className) })} data-prose-root="">
     {@html sanitize ? sanitize(html) : html}
   </div>{:else}
-  <div
-    {...rest}
-    class={recipe({ class: cn(className) })}
-    data-part="root"
-    data-scope="prose"
-  >
+  <div {...rest} class={recipe({ class: cn(className) })} data-prose-root="">
     {@render children?.()}
   </div>{/if}

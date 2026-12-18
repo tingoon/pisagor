@@ -1,44 +1,46 @@
-import { Tabs as TabsPrimitive } from "@ark-ui/react";
-import type {
-  TabContentProps,
-  TabIndicatorProps,
-  TabListProps,
-  TabTriggerProps,
-  TabsRootProps as TabsRootPrimitiveProps,
-} from "@ark-ui/react";
+import { Tabs as ArkTabs } from "@ark-ui/react/tabs";
 import type {
   TabsPresetItem as BaseTabsPresetItem,
-  TabsRootContract,
   TabsContract,
 } from "@pisagor/contracts";
 import { tabsRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode, ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Tabs",
   recipe: tabsRecipe,
 });
+
+const Root = withProvider(ArkTabs.Root, "root");
+
+const List = withContext(ArkTabs.List, "list");
+
+const Indicator = withContext(ArkTabs.Indicator, "indicator");
+
+const Trigger = withContext(ArkTabs.Trigger, "trigger");
+
+const Content = withContext(ArkTabs.Content, "content");
 // #endregion
 
-// #region Types
-export type TabsRootProps = TabsRootPrimitiveProps & TabsRootContract;
-
-interface TabsPresetItem extends Omit<BaseTabsPresetItem, "label" | "content"> {
+interface PresetItem extends Omit<BaseTabsPresetItem, "label" | "content"> {
   label: ReactNode;
   content: ReactNode;
 }
 
-export type TabsListProps = TabListProps;
+export type TabsListProps = ArkTabs.ListProps;
 
-export type TabsTriggerProps = TabTriggerProps;
+export type TabsTriggerProps = ArkTabs.TriggerProps;
 
-export type TabsContentProps = TabContentProps;
+export type TabsContentProps = ArkTabs.ContentProps;
 
+// #region Shorthand
 export interface TabsProps
-  extends Omit<TabsRootProps, "children">, TabsContract {
-  items?: TabsPresetItem[];
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    TabsContract {
+  items?: PresetItem[];
   /**
    * Whether to render the animated active-tab indicator.
    *
@@ -46,71 +48,38 @@ export interface TabsProps
    */
   showIndicator?: boolean;
 }
-// #endregion
 
-// #region Parts
-export const TabsRoot = withProvider<
-  ComponentProps<typeof TabsPrimitive.Root> & TabsRootContract
->(TabsPrimitive.Root, { name: "Root" }) as FunctionComponent<TabsRootProps>;
-
-export const TabsList = withContext<TabsListProps>(TabsPrimitive.List, {
-  name: "List",
-});
-
-export const TabsIndicator = withContext<TabIndicatorProps>(
-  TabsPrimitive.Indicator,
-  { name: "Indicator" },
-);
-
-export const TabsTrigger = withContext<
-  ComponentProps<typeof TabsPrimitive.Trigger>
->(TabsPrimitive.Trigger, {
-  name: "Trigger",
-});
-
-export const TabsContent = withContext<
-  ComponentProps<typeof TabsPrimitive.Content>
->(TabsPrimitive.Content, {
-  name: "Content",
-});
-// #endregion
-
-// #region Shorthand
-export function TabsShorthand({
+function TabsShorthand({
   variant,
   items,
   showIndicator = true,
   ...rest
 }: TabsProps) {
   return (
-    <TabsRoot {...rest} variant={variant}>
-      <TabsList>
+    <Root {...rest} variant={variant}>
+      <List>
         {items?.map((tab) => (
-          <TabsTrigger
-            disabled={tab.disabled}
-            key={tab.value}
-            value={tab.value}
-          >
+          <Trigger disabled={tab.disabled} key={tab.value} value={tab.value}>
             {tab.label}
-          </TabsTrigger>
+          </Trigger>
         ))}
-        {showIndicator ? <TabsIndicator /> : null}
-      </TabsList>
+        {showIndicator ? <Indicator /> : null}
+      </List>
 
       {items?.map((tab) => (
-        <TabsContent key={tab.value} value={tab.value}>
+        <Content key={tab.value} value={tab.value}>
           {tab.content}
-        </TabsContent>
+        </Content>
       ))}
-    </TabsRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Tabs = Object.assign(TabsShorthand, {
-  Content: TabsContent,
-  Indicator: TabsIndicator,
-  List: TabsList,
-  Root: TabsRoot,
-  Trigger: TabsTrigger,
+  Content,
+  Indicator,
+  List,
+  Root,
+  Trigger,
 });

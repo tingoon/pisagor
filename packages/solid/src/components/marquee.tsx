@@ -6,14 +6,14 @@ import type {
   MarqueeRootProps as MarqueeRootPrimitiveProps,
   MarqueeViewportProps,
 } from "@ark-ui/solid";
-import type { MarqueeRootContract, MarqueeContract } from "@pisagor/contracts";
+import type { MarqueeContract, MarqueeRootContract } from "@pisagor/contracts";
 import { marqueeRecipe } from "@pisagor/recipes";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Marquee",
   recipe: marqueeRecipe,
 });
@@ -27,7 +27,47 @@ export interface MarqueeRootProps
   /** @defaultValue "horizontal" */
   orientation?: "horizontal" | "vertical";
 }
+const RootBase: Component<
+  MarqueeRootPrimitiveProps & Omit<MarqueeRootContract, "items">
+> = withProvider<ComponentProps<typeof MarqueePrimitive.Root>>(
+  MarqueePrimitive.Root,
+  { name: "Root" },
+);
 
+/** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
+function Root(props: MarqueeRootProps): JSX.Element {
+  const [local, rest] = splitProps(props, ["orientation"]);
+  const horizontal = () => (local.orientation ?? "horizontal") === "horizontal";
+
+  return (
+    <RootBase
+      spacing="calc(var(--spacing) * 4)"
+      speed={50}
+      {...rest}
+      data-orientation={horizontal() ? "horizontal" : "vertical"}
+      side={horizontal() ? "start" : "bottom"}
+    />
+  );
+}
+
+const Viewport = withContext<MarqueeViewportProps>(MarqueePrimitive.Viewport, {
+  name: "Viewport",
+});
+
+const Content = withContext<MarqueeContentProps>(MarqueePrimitive.Content, {
+  name: "Content",
+});
+
+const Item = withContext<MarqueeItemProps>(MarqueePrimitive.Item, {
+  name: "Item",
+});
+
+const Edge = withContext<MarqueeEdgeProps>(MarqueePrimitive.Edge, {
+  name: "Edge",
+});
+// #endregion
+
+// #region Shorthand
 export interface MarqueeProps
   extends
     Omit<MarqueeRootProps, "children" | "recipe">,
@@ -41,52 +81,8 @@ export interface MarqueeProps
    */
   showEdges?: boolean;
 }
-// #endregion
 
-// #region Parts
-const MarqueeRootBase: Component<
-  MarqueeRootPrimitiveProps & Omit<MarqueeRootContract, "items">
-> = withProvider<
-  ComponentProps<typeof MarqueePrimitive.Root> & MarqueeRootContract
->(MarqueePrimitive.Root, { name: "Root" });
-
-/** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
-function MarqueeRoot(props: MarqueeRootProps): JSX.Element {
-  const [local, rest] = splitProps(props, ["orientation"]);
-  const horizontal = () => (local.orientation ?? "horizontal") === "horizontal";
-
-  return (
-    <MarqueeRootBase
-      spacing="calc(var(--spacing) * 4)"
-      speed={50}
-      {...rest}
-      data-orientation={horizontal() ? "horizontal" : "vertical"}
-      side={horizontal() ? "start" : "bottom"}
-    />
-  );
-}
-
-const MarqueeViewport = withContext<MarqueeViewportProps>(
-  MarqueePrimitive.Viewport,
-  { name: "Viewport" },
-);
-
-const MarqueeContent = withContext<MarqueeContentProps>(
-  MarqueePrimitive.Content,
-  { name: "Content" },
-);
-
-const MarqueeItem = withContext<MarqueeItemProps>(MarqueePrimitive.Item, {
-  name: "Item",
-});
-
-const MarqueeEdge = withContext<MarqueeEdgeProps>(MarqueePrimitive.Edge, {
-  name: "Edge",
-});
-// #endregion
-
-// #region Shorthand
-export function MarqueeShorthand(props: MarqueeProps): JSX.Element {
+function MarqueeShorthand(props: MarqueeProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "items",
@@ -96,27 +92,25 @@ export function MarqueeShorthand(props: MarqueeProps): JSX.Element {
   const horizontal = () => (local.orientation ?? "horizontal") === "horizontal";
 
   return (
-    <MarqueeRoot {...rest} orientation={local.orientation ?? "horizontal"}>
-      <MarqueeViewport class={local.classNames?.viewport}>
-        <MarqueeContent class={local.classNames?.content}>
+    <Root {...rest} orientation={local.orientation ?? "horizontal"}>
+      <Viewport class={local.classNames?.viewport}>
+        <Content class={local.classNames?.content}>
           <For each={local.items}>
-            {(item) => (
-              <MarqueeItem class={local.classNames?.item}>{item}</MarqueeItem>
-            )}
+            {(item) => <Item class={local.classNames?.item}>{item}</Item>}
           </For>
-        </MarqueeContent>
-      </MarqueeViewport>
+        </Content>
+      </Viewport>
       <Show when={local.showEdges ?? true}>
-        <MarqueeEdge
+        <Edge
           class={local.classNames?.edge}
           side={horizontal() ? "start" : "top"}
         />
-        <MarqueeEdge
+        <Edge
           class={local.classNames?.edge}
           side={horizontal() ? "end" : "bottom"}
         />
       </Show>
-    </MarqueeRoot>
+    </Root>
   );
 }
 // #endregion
@@ -129,9 +123,9 @@ export type {
 } from "@ark-ui/solid";
 
 export const Marquee = Object.assign(MarqueeShorthand, {
-  Content: MarqueeContent,
-  Edge: MarqueeEdge,
-  Item: MarqueeItem,
-  Root: MarqueeRoot,
-  Viewport: MarqueeViewport,
+  Content,
+  Edge,
+  Item,
+  Root,
+  Viewport,
 });

@@ -15,8 +15,7 @@
 <main
   {...rest}
   class={ctx.slots.main({ class: cn(className) })}
-  data-part="main"
-  data-scope="app-shell"
+  data-app-shell-main=""
   style={`grid-area: main; ${style ?? ""}`}
 >
   {@render children?.()}

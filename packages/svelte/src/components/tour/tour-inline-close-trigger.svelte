@@ -6,7 +6,10 @@
   import { withContext } from "./tour.context";
 
   let { children, ...rest }: TourCloseTriggerProps = $props();
-  const part = withContext(() => rest, { name: "CloseTrigger", slot: "close" });
+  const part = withContext(() => rest, {
+    name: "CloseTrigger",
+    slot: "closeTrigger",
+  });
 </script>
 
 <TourPrimitive.CloseTrigger {...part.props}>

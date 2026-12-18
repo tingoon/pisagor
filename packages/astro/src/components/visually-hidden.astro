@@ -1,9 +1,10 @@
 ---
-import type { VisuallyHiddenRootContract } from "@pisagor/contracts";
 import { visuallyHiddenRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span"> & VisuallyHiddenRootContract;
+type Props = HTMLAttributes<"span"> & {
+  recipe?: typeof visuallyHiddenRecipe;
+};
 
 const {
   recipe = visuallyHiddenRecipe,
@@ -12,11 +13,6 @@ const {
 } = Astro.props;
 ---
 
-<span
-  {...rest}
-  class={recipe({ className })}
-  data-part="root"
-  data-scope="visually-hidden"
->
+<span {...rest} class={recipe({ className })} data-visually-hidden-root="">
   <slot />
 </span>

@@ -9,35 +9,29 @@ import type {
 import { PhCheck, PhMinus } from "@phosphor-icons/vue";
 import type {
   CheckboxContract,
-  CheckboxGroupRootContract,
   CheckboxRootContract,
 } from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { contentProp, slotOrProp } from "../internal/shorthand";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Checkbox",
   recipe: checkboxRecipe,
 });
 // #endregion
 
 // #region Types
-export interface CheckboxGroupProps
-  extends
-    Omit<CheckboxGroupPrimitiveProps, "onValueChange">,
-    CheckboxGroupRootContract {
+export interface CheckboxGroupProps extends Omit<
+  CheckboxGroupPrimitiveProps,
+  "onValueChange"
+> {
   onValueChange?: (value: string[]) => void;
 }
 
 type CheckboxRootProps = CheckboxRootPrimitiveProps & CheckboxRootContract;
-
-export interface CheckboxProps extends CheckboxRootProps, CheckboxContract {
-  /** Visible label rendered next to the control; also the `label` slot. */
-  label?: string;
-}
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
@@ -86,7 +80,7 @@ const ControlBase = withContext<CheckboxControlProps>(
   CheckboxPrimitive.Control,
   {
     name: "Control",
-    slot: "base",
+    slot: "control",
   },
 );
 
@@ -126,6 +120,11 @@ const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
 // #endregion
 
 // #region Shorthand
+export interface CheckboxProps extends CheckboxRootProps, CheckboxContract {
+  /** Visible label rendered next to the control; also the `label` slot. */
+  label?: string;
+}
+
 const CheckboxShorthand = defineComponent({
   inheritAttrs: false,
   name: "Checkbox",
@@ -143,7 +142,7 @@ const CheckboxShorthand = defineComponent({
       const label = slotOrProp(slots.label, props.label);
 
       return h(Root, attrs, () => [
-        h(Control, { class: classNames?.base }, () => [
+        h(Control, { class: classNames?.root }, () => [
           h(Indicator, { class: classNames?.indicator }, () => h(PhCheck)),
           h(
             Indicator,

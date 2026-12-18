@@ -7,17 +7,17 @@ import type {
   ImageCropperSelectionProps,
   ImageCropperViewportProps,
 } from "@ark-ui/solid";
+import { imageCropperRecipe } from "@pisagor/recipes";
+import type { JSX } from "solid-js";
+import { For, Show, splitProps } from "solid-js";
+import { createSlotContext } from "../internal";
 import type {
   ImageCropperContract,
   ImageCropperRootContract,
 } from "@pisagor/contracts";
-import { imageCropperRecipe } from "@pisagor/recipes";
-import type { JSX } from "solid-js";
-import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "ImageCropper",
   recipe: imageCropperRecipe,
 });
@@ -28,26 +28,9 @@ export type ImageCropperRootProps = ImageCropperRootPrimitiveProps &
   ImageCropperRootContract;
 
 const handlePositions = ["n", "e", "s", "w", "ne", "se", "sw", "nw"] as const;
-
-export interface ImageCropperProps
-  extends Omit<ImageCropperRootProps, "children">, ImageCropperContract {
-  /** Image URL. */
-  src: string;
-  /** Image alt text. */
-  alt?: string;
-  /**
-   * Which grid lines to show inside the selection.
-   *
-   * @defaultValue "both"
-   */
-  axis?: "horizontal" | "vertical" | "both" | "none";
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<ImageCropperRootProps>(ImageCropperPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Viewport = withContext<ImageCropperViewportProps>(
@@ -90,7 +73,21 @@ const Grid = withContext<ImageCropperGridProps>(ImageCropperPrimitive.Grid, {
 // #endregion
 
 // #region Shorthand
-export function ImageCropperShorthand(props: ImageCropperProps): JSX.Element {
+export interface ImageCropperProps
+  extends Omit<ImageCropperRootProps, "children">, ImageCropperContract {
+  /** Image URL. */
+  src: string;
+  /** Image alt text. */
+  alt?: string;
+  /**
+   * Which grid lines to show inside the selection.
+   *
+   * @defaultValue "both"
+   */
+  axis?: "horizontal" | "vertical" | "both" | "none";
+}
+
+function ImageCropperShorthand(props: ImageCropperProps): JSX.Element {
   const [local, rest] = splitProps(props, ["alt", "axis", "classNames", "src"]);
   const axis = () => local.axis ?? "both";
 

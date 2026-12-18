@@ -7,17 +7,17 @@ import type {
   CheckboxRootProps as CheckboxRootPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
+  CheckboxRootContract,
   CheckboxContract,
   CheckboxGroupRootContract,
-  CheckboxRootContract,
 } from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { CheckIcon, MinusIcon, createSlotRecipeContext } from "../internal";
+import { CheckIcon, MinusIcon, createSlotContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Checkbox",
   recipe: checkboxRecipe,
 });
@@ -29,18 +29,16 @@ export interface CheckboxGroupProps
     Omit<CheckboxGroupPrimitiveProps, "onValueChange">,
     CheckboxGroupRootContract {
   onValueChange?: (value: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue checkboxGroupRecipe
+   */
+  recipe?: typeof checkboxGroupRecipe;
 }
 
 type CheckboxRootProps = CheckboxRootPrimitiveProps & CheckboxRootContract;
-
-export interface CheckboxProps
-  extends Omit<CheckboxRootProps, "children">, CheckboxContract {
-  /** Visible label rendered next to the control. */
-  label?: JSX.Element;
-}
-// #endregion
-
-// #region Parts
 function Group(props: CheckboxGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["onValueChange", "recipe", "class"]);
 
@@ -62,7 +60,7 @@ const ControlBase = withContext<CheckboxControlProps>(
   CheckboxPrimitive.Control,
   {
     name: "Control",
-    slot: "base",
+    slot: "control",
   },
 );
 
@@ -91,12 +89,18 @@ const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
 // #endregion
 
 // #region Shorthand
-export function CheckboxShorthand(props: CheckboxProps): JSX.Element {
+export interface CheckboxProps
+  extends Omit<CheckboxRootProps, "children">, CheckboxContract {
+  /** Visible label rendered next to the control. */
+  label?: JSX.Element;
+}
+
+function CheckboxShorthand(props: CheckboxProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames", "label", "tabIndex"]);
 
   return (
     <Root {...rest}>
-      <Control class={local.classNames?.base}>
+      <Control class={local.classNames?.control}>
         <Indicator class={local.classNames?.indicator}>
           <CheckIcon />
         </Indicator>

@@ -1,14 +1,14 @@
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "DropdownMenu",
     recipe: dropdownMenuRecipe,
   });
 
 export const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "DropdownMenu",
     recipe: dropdownMenuItemRecipe,
   });

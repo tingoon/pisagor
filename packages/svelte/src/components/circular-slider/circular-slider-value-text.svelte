@@ -8,7 +8,10 @@
 
   let { children, ...rest }: AngleSliderValueTextProps = $props();
   const api = useAngleSliderContext();
-  const part = withContext(() => rest, { name: "ValueText", slot: "value" });
+  const part = withContext(() => rest, {
+    name: "ValueText",
+    slot: "valueText",
+  });
 </script>
 
 <!-- Renders the numeric angle when no children are given. -->

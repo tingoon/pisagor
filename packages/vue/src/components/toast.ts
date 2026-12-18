@@ -3,6 +3,10 @@ import {
   Toaster as ToasterPrimitive,
   createToaster,
 } from "@ark-ui/vue";
+import type {
+  ToastItemContract,
+  ToastItemRootContract,
+} from "@pisagor/contracts";
 import {
   PhCheckCircle,
   PhInfo,
@@ -10,23 +14,18 @@ import {
   PhWarningCircle,
   PhX,
 } from "@phosphor-icons/vue";
-import type {
-  ToastItemContract,
-  ToastItemRootContract,
-  ToastRootContract,
-} from "@pisagor/contracts";
 import { toastItemRecipe, toastRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, Teleport } from "vue";
-import { type LoosePropValue, createSlotRecipeContext } from "../internal";
+import { type LoosePropValue, createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
 
 type ClassValue = Parameters<typeof cn>[0];
 
-// #region Context
-const { useStyles, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withProvider } = createSlotContext({
   name: "Toast",
   recipe: toastItemRecipe,
 });
@@ -49,7 +48,7 @@ type ToastData = {
   action?: ToastAction;
 };
 
-export interface ToasterProps extends ToastRootContract {
+export interface ToasterProps {
   toaster?: unknown;
   class?: ClassValue;
   style?: Record<string, unknown>;
@@ -82,12 +81,10 @@ const TOAST_ICONS = {
   success: h(PhCheckCircle),
   warning: h(PhWarning),
 } as const;
-// #endregion
-
-// #region Parts
 type ArkPart = Parameters<typeof h>[0];
 
-export const ToasterRoot = defineComponent({
+/** @internal Composed onto `Toaster`. */
+const ToasterRoot = defineComponent({
   inheritAttrs: false,
   name: "Toaster",
   props: {
@@ -121,16 +118,16 @@ export const ToasterRoot = defineComponent({
           },
           {
             default: ({ toastItem }: { toastItem: ToastData }) =>
-              h(ToastItem, { toast: toastItem }),
+              h(Item, { toast: toastItem }),
           },
         ),
       ]);
   },
 });
 
-const ToastItemRoot = withProvider<ToastItemRootContract>(ToastPrimitive.Root, {
+const ItemRoot = withProvider(ToastPrimitive.Root, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
 const itemBagProps = {
@@ -165,7 +162,7 @@ const itemBagProps = {
   toast: { required: true, type: Object as PropType<ToastData> },
 } as const;
 
-const ToastItemContent = defineComponent({
+const ItemContent = defineComponent({
   name: "Toaster.ItemContent",
   props: itemBagProps,
   setup(props) {
@@ -293,7 +290,7 @@ const ToastItemContent = defineComponent({
   },
 });
 
-export const ToastItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "Toaster.Item",
   props: {
@@ -305,8 +302,8 @@ export const ToastItem = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(ToastItemRoot, { ...attrs, class: props.class }, () =>
-        h(ToastItemContent, {
+      h(ItemRoot, { ...attrs, class: props.class }, () =>
+        h(ItemContent, {
           actionsProps: props.actionsProps,
           actionTriggerProps: props.actionTriggerProps,
           classNames: props.classNames,
@@ -322,5 +319,5 @@ export const ToastItem = defineComponent({
 // #endregion
 
 export const Toaster = Object.assign(ToasterRoot, {
-  Item: ToastItem,
+  Item,
 });

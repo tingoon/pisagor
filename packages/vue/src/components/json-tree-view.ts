@@ -1,24 +1,30 @@
 import { JsonTreeView as JsonTreeViewPrimitive } from "@ark-ui/vue";
 import { PhCaretRight } from "@phosphor-icons/vue";
+import { jsonTreeViewRecipe } from "@pisagor/recipes";
+import { defineComponent, h, type PropType } from "vue";
+import { type ClassValue, createSlotContext } from "../internal";
 import type {
   JsonTreeViewContract,
   JsonTreeViewRootContract,
 } from "@pisagor/contracts";
-import { jsonTreeViewRecipe } from "@pisagor/recipes";
-import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "JsonTreeView",
   recipe: jsonTreeViewRecipe,
 });
 // #endregion
 
 // #region Types
-
 type JsonTreeViewRenderValue = (props: { node: unknown }) => unknown;
+const Root = withProvider(JsonTreeViewPrimitive.Root, { name: "Root" });
 
+const Tree = withContext(JsonTreeViewPrimitive.Tree, {
+  name: "Tree",
+});
+// #endregion
+
+// #region Closed
 export interface JsonTreeViewProps
   extends JsonTreeViewRootContract, JsonTreeViewContract {
   class?: unknown;
@@ -30,20 +36,7 @@ export interface JsonTreeViewProps
   treeProps?: Record<string, unknown>;
   unmountOnExit?: boolean;
 }
-// #endregion
 
-// #region Parts
-const JsonTreeViewRoot = withProvider<JsonTreeViewRootContract>(
-  JsonTreeViewPrimitive.Root,
-  { name: "Root" },
-);
-
-const JsonTreeViewTree = withContext(JsonTreeViewPrimitive.Tree, {
-  name: "Tree",
-});
-// #endregion
-
-// #region Closed
 const JsonTreeViewShorthand = defineComponent({
   inheritAttrs: false,
   name: "JsonTreeView",
@@ -76,7 +69,7 @@ const JsonTreeViewShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        JsonTreeViewRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -88,7 +81,7 @@ const JsonTreeViewShorthand = defineComponent({
         },
         () =>
           h(
-            JsonTreeViewTree,
+            Tree,
             { ...props.treeProps, class: props.classNames?.tree },
             {
               arrow: () => h(PhCaretRight),
@@ -101,6 +94,6 @@ const JsonTreeViewShorthand = defineComponent({
 // #endregion
 
 export const JsonTreeView = Object.assign(JsonTreeViewShorthand, {
-  Root: JsonTreeViewRoot,
-  Tree: JsonTreeViewTree,
+  Root,
+  Tree,
 });

@@ -1,11 +1,8 @@
 ---
-import type { BreadcrumbRootContract } from "@pisagor/contracts";
 import { defaultMessages } from "@pisagor/utils";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props
-  extends HTMLAttributes<"nav">,
-    Omit<BreadcrumbRootContract, "items"> {
+interface Props extends HTMLAttributes<"nav">, Omit<"items"> {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *
@@ -21,6 +18,6 @@ const {
 } = Astro.props;
 ---
 
-<nav {...rest} aria-label={ariaLabel} data-part="root" data-scope="breadcrumb">
+<nav {...rest} aria-label={ariaLabel} data-breadcrumb-root="">
   <slot />
 </nav>

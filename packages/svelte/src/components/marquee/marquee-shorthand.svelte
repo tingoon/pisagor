@@ -1,7 +1,7 @@
 <script lang="ts">
   import type {
-    MarqueeContract,
     MarqueeRootContract,
+    MarqueeContract,
   } from "@pisagor/contracts";
   import type { ComponentProps, Snippet } from "svelte";
   import MarqueeContent from "./marquee-content.svelte";
@@ -10,16 +10,16 @@
   import MarqueeRoot from "./marquee-root.svelte";
   import MarqueeViewport from "./marquee-viewport.svelte";
 
-  type Props = Omit<ComponentProps<typeof MarqueeRoot>, "children"> & {
-    items?: Array<string | Snippet>;
-    /**
-     * Whether to show the fading edges.
-     *
-     * @defaultValue true
-     */
-    showEdges?: boolean;
-  } & MarqueeRootContract &
-    MarqueeContract;
+  type Props = Omit<ComponentProps<typeof MarqueeRoot>, "children"> &
+    MarqueeRootContract & {
+      items?: Array<string | Snippet>;
+      /**
+       * Whether to show the fading edges.
+       *
+       * @defaultValue true
+       */
+      showEdges?: boolean;
+    } & MarqueeContract;
 
   let {
     classNames,

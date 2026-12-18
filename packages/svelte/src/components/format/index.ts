@@ -1,6 +1,6 @@
-import FormatByte from "./format-byte.svelte";
-import FormatNumber from "./format-number.svelte";
-import FormatRelativeTime from "./format-relative-time.svelte";
+import Byte from "./format-byte.svelte";
+import Number from "./format-number.svelte";
+import RelativeTime from "./format-relative-time.svelte";
 
 export type {
   FormatByteProps,
@@ -9,7 +9,7 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Format = {
-  Byte: FormatByte,
-  Number: FormatNumber,
-  RelativeTime: FormatRelativeTime,
+  Byte,
+  Number,
+  RelativeTime,
 };

@@ -1,10 +1,10 @@
-import SortableHandle from "./sortable-handle.svelte";
-import SortableItem from "./sortable-item.svelte";
-import SortableItemContent from "./sortable-item-content.svelte";
-import SortableRoot from "./sortable-root.svelte";
+import Handle from "./sortable-handle.svelte";
+import Item from "./sortable-item.svelte";
+import ItemContent from "./sortable-item-content.svelte";
+import Root from "./sortable-root.svelte";
 
-export const Sortable = Object.assign(SortableRoot, {
-  Handle: SortableHandle,
-  Item: SortableItem,
-  ItemContent: SortableItemContent,
+export const Sortable = Object.assign(Root, {
+  Handle,
+  Item,
+  ItemContent,
 });

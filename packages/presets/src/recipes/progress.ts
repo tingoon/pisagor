@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const progressRecipe = tv({
   slots: {
-    base: ["flex flex-wrap gap-3", "data-[orientation=horizontal]:w-full"],
+    root: ["flex flex-wrap gap-3", "data-[orientation=horizontal]:w-full"],
     header: ["flex w-full items-center justify-between"],
     range: [
       "bg-primary",

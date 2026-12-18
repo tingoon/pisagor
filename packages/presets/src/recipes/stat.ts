@@ -6,7 +6,7 @@ export const statRecipe = tv({
     variant: "outline",
   },
   slots: {
-    base: [
+    root: [
       "group/stat",
       "flex w-full flex-col gap-1.5",
       "border-border/50 rounded-2xl border p-4",
@@ -20,13 +20,13 @@ export const statRecipe = tv({
   variants: {
     variant: {
       default: {
-        base: "border-transparent bg-transparent p-0 shadow-none",
+        root: "border-transparent bg-transparent p-0 shadow-none",
       },
       muted: {
-        base: "bg-muted/48 border-transparent",
+        root: "bg-muted/48 border-transparent",
       },
       outline: {
-        base: "border-border bg-card",
+        root: "border-border bg-card",
       },
     },
   },

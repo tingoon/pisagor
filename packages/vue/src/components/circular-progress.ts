@@ -5,30 +5,24 @@ import {
   useProgressContext,
 } from "@ark-ui/vue";
 import type {
+  CircularProgressContract,
+  CircularProgressRootContract,
+} from "@pisagor/contracts";
+import type {
   ProgressRootProps,
   ProgressValueChangeDetails,
   UseProgressReturn,
 } from "@ark-ui/vue";
-import type {
-  CircularProgressContract,
-  CircularProgressRootContract,
-} from "@pisagor/contracts";
 import { circularProgressRecipe } from "@pisagor/recipes";
 import { computed, defineComponent, h, type PropType, type VNode } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "CircularProgress",
   recipe: circularProgressRecipe,
 });
-// #endregion
-
-// #region Parts
-const CircularProgressRoot = withProvider<CircularProgressRootContract>(
-  ProgressRootProvider,
-  { name: "Root" },
-);
+const Root = withProvider(ProgressRootProvider, { name: "Root" });
 
 /**
  * Progressbar semantics for the root. Ark only exposes them on `Track` /
@@ -46,15 +40,15 @@ function getProgressbarProps(progress: UseProgressReturn["value"]) {
   } as const;
 }
 
-const CircularProgressValueWrapper = withContext("span", {
+const ValueWrapper = withContext("span", {
   name: "ValueWrapper",
 });
 
-const CircularProgressValueText = withContext(ProgressValueText, {
+const ValueText = withContext(ProgressValueText, {
   name: "ValueText",
 });
 
-const CircularProgressTrack = defineComponent({
+const Track = defineComponent({
   inheritAttrs: false,
   name: "CircularProgress.Track",
   props: {
@@ -227,14 +221,11 @@ export const CircularProgress = defineComponent({
 
       if (props.isValueVisible) {
         children.push(
-          h(
-            CircularProgressValueWrapper,
-            { class: props.classNames?.valueWrapper },
-            () =>
-              h(CircularProgressValueText, {
-                ...props.valueProps,
-                class: props.classNames?.valueText,
-              }),
+          h(ValueWrapper, { class: props.classNames?.valueWrapper }, () =>
+            h(ValueText, {
+              ...props.valueProps,
+              class: props.classNames?.valueText,
+            }),
           ),
         );
       }
@@ -247,7 +238,7 @@ export const CircularProgress = defineComponent({
       }
 
       children.push(
-        h(CircularProgressTrack, {
+        h(Track, {
           class: props.classNames?.track,
           rangeClassName: props.classNames?.range,
           size: props.size,
@@ -257,7 +248,7 @@ export const CircularProgress = defineComponent({
       );
 
       return h(
-        CircularProgressRoot,
+        Root,
         {
           ...attrs,
           ...getProgressbarProps(progress.value),

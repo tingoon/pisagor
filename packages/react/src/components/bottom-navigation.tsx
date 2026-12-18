@@ -1,22 +1,19 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
-import type {
-  BottomNavigationItemRootContract,
-  BottomNavigationRootContract,
-} from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
 import {
   bottomNavigationItemRecipe,
   bottomNavigationRecipe,
 } from "@pisagor/recipes";
 import { createContext, use } from "react";
 import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   withContext: withBottomNavigationContext,
   withProvider: withBottomNavigationProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationRecipe,
 });
@@ -24,93 +21,56 @@ const {
 const {
   withContext: withBottomNavigationItemContext,
   withProvider: withBottomNavigationItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationItemRecipe,
 });
 
-const BottomNavigationValueContext = createContext<string | undefined>(
-  undefined,
-);
-// #endregion
+const ValueContext = createContext<string | undefined>(undefined);
 
-// #region Types
-export interface BottomNavigationRootProps
-  extends ComponentProps<"nav">, BottomNavigationRootContract {
+const Nav = withBottomNavigationProvider("nav", "root");
+
+function Root({
+  value,
+  "aria-label": ariaLabel,
+  ...rest
+}: ComponentProps<typeof Nav> & {
   /**
    * Value of the item for the current page; that item gets
    * `aria-current="page"`.
    */
   value?: string;
-}
-
-export type BottomNavigationProps = BottomNavigationRootProps;
-
-export type BottomNavigationListProps = ComponentProps<"div">;
-
-export interface BottomNavigationItemProps
-  extends HTMLArkProps<"a">, BottomNavigationItemRootContract {
-  /** Marks the item as the current page. Defaults to `value === root value`. */
-  current?: boolean;
-  /** Whether the item is disabled. */
-  disabled?: boolean;
-  /** Identifier compared with the root `value`. */
-  value?: string;
-}
-
-export type BottomNavigationItemIconProps = ComponentProps<"span">;
-
-export type BottomNavigationItemLabelProps = ComponentProps<"span">;
-// #endregion
-
-// #region Parts
-const BottomNavigationNav = withBottomNavigationProvider<
-  ComponentProps<"nav"> & BottomNavigationRootContract
->("nav", { name: "Root" }) as FunctionComponent<ComponentProps<"nav">>;
-
-export function BottomNavigationRoot({
-  value,
-  "aria-label": ariaLabel,
-  ...rest
-}: BottomNavigationRootProps) {
+}) {
   const { m } = useLocale();
 
   return (
-    <BottomNavigationValueContext value={value}>
-      <BottomNavigationNav
-        {...rest}
-        aria-label={m("bottomNavigation.label", ariaLabel)}
-      />
-    </BottomNavigationValueContext>
+    <ValueContext value={value}>
+      <Nav {...rest} aria-label={m("bottomNavigation.label", ariaLabel)} />
+    </ValueContext>
   );
 }
 
-export const BottomNavigationList = withBottomNavigationContext<
-  ComponentProps<"div">
->("div", {
-  name: "List",
-});
+const List = withBottomNavigationContext("div", "list");
 
-const BottomNavigationItemBase = withBottomNavigationItemProvider<
-  ComponentProps<typeof ark.a> & BottomNavigationItemRootContract
->(ark.a, {
+const ItemBase = withBottomNavigationItemProvider(ark.a, {
+  slot: "item",
   name: "Item",
-  slot: "base",
+  defaultProps: { "data-bottom-navigation-item": "" },
 }) as FunctionComponent<HTMLArkProps<"a">>;
 
-export function BottomNavigationItem({
+function Item({
   current,
   disabled,
   value,
   ...rest
 }: BottomNavigationItemProps) {
-  const rootValue = use(BottomNavigationValueContext);
+  const rootValue = use(ValueContext);
   const isCurrent =
     current ??
     (value !== undefined && rootValue !== undefined && value === rootValue);
 
   return (
-    <BottomNavigationItemBase
+    <ItemBase
       {...rest}
       aria-current={isCurrent ? "page" : undefined}
       aria-disabled={disabled || undefined}
@@ -121,30 +81,35 @@ export function BottomNavigationItem({
   );
 }
 
-export const BottomNavigationItemIcon = withBottomNavigationItemContext<
-  ComponentProps<"span">
->("span", {
-  defaultProps: { "aria-hidden": true },
+const ItemIcon = withBottomNavigationItemContext("span", {
+  slot: "itemIcon",
   name: "ItemIcon",
-  slot: "icon",
+  defaultProps: { "aria-hidden": true },
 });
 
-export const BottomNavigationItemLabel = withBottomNavigationItemContext<
-  ComponentProps<"span">
->("span", {
+const ItemLabel = withBottomNavigationItemContext("span", {
+  slot: "itemLabel",
   name: "ItemLabel",
-  slot: "label",
 });
 // #endregion
+
+export interface BottomNavigationItemProps extends HTMLArkProps<"a"> {
+  /** Marks the item as the current page. Defaults to `value === root value`. */
+  current?: boolean;
+  /** Whether the item is disabled. */
+  disabled?: boolean;
+  /** Identifier compared with the root `value`. */
+  value?: string;
+}
 
 // #region Display Names
-BottomNavigationRoot.displayName = "BottomNavigation";
-BottomNavigationItem.displayName = "BottomNavigation.Item";
+Root.displayName = "BottomNavigation";
+Item.displayName = "BottomNavigation.Item";
 // #endregion
 
-export const BottomNavigation = Object.assign(BottomNavigationRoot, {
-  Item: BottomNavigationItem,
-  ItemIcon: BottomNavigationItemIcon,
-  ItemLabel: BottomNavigationItemLabel,
-  List: BottomNavigationList,
+export const BottomNavigation = Object.assign(Root, {
+  Item,
+  ItemIcon,
+  ItemLabel,
+  List,
 });

@@ -1,20 +1,20 @@
 <script lang="ts">
   import type {
-    TimelineItemRootContract,
     TimelineItemContract,
+    TimelineItemRootContract,
   } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { withProvider } from "./timeline.context";
 
   type Props = HTMLAttributes<HTMLLIElement> &
-    TimelineItemRootContract &
-    TimelineItemContract;
+    TimelineItemContract &
+    TimelineItemRootContract;
 
   let { children, ...rest }: Props = $props();
 
   const root = withProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "item",
   });
 </script>
 

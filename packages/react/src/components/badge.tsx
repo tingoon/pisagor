@@ -2,9 +2,10 @@ import type { BadgeRootContract } from "@pisagor/contracts";
 import { badgeRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-// #region Types
-export type BadgeProps = ComponentProps<"span"> & BadgeRootContract;
-// #endregion
+export type BadgeProps = ComponentProps<"span"> &
+  BadgeRootContract & {
+    recipe?: typeof badgeRecipe;
+  };
 
 // #region Component
 export function Badge({
@@ -19,8 +20,7 @@ export function Badge({
     <span
       {...rest}
       className={recipe({ className, pill, size, variant })}
-      data-part="root"
-      data-scope="badge"
+      data-badge-root=""
       data-size={size}
       data-variant={variant}
     />

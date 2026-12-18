@@ -1,7 +1,4 @@
-import {
-  Clipboard as ClipboardPrimitive,
-  type ClipboardRootProps as ClipboardRootPrimitiveProps,
-} from "@ark-ui/react";
+import { Clipboard as ArkClipboard } from "@ark-ui/react/clipboard";
 import { CheckIcon, ClipboardIcon } from "@phosphor-icons/react";
 import type {
   ClipboardContract,
@@ -9,38 +6,19 @@ import type {
 } from "@pisagor/contracts";
 import { clipboardRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { Context, withContext } = createSlotRecipeContext({
+type ClipboardRootProps = ArkClipboard.RootProps & ClipboardRootContract;
+
+// #region Anatomy
+const { Context, withContext } = createSlotContext({
   name: "Clipboard",
   recipe: clipboardRecipe,
 });
-// #endregion
 
-// #region Types
-type ClipboardRootProps = ClipboardRootPrimitiveProps & ClipboardRootContract;
-
-export interface ClipboardProps
-  extends
-    Omit<ClipboardRootProps, "children" | "variant">,
-    Omit<ClipboardRootContract, "variant">,
-    ClipboardContract {
-  copiedIcon?: ReactNode;
-  copyIcon?: ReactNode;
-  label?: ReactNode;
-  /** Extra props forwarded to the label element */
-  labelProps?: Omit<
-    ComponentProps<typeof ClipboardPrimitive.Label>,
-    "children" | "className"
-  >;
-}
-// #endregion
-
-// #region Parts
 function Root({
   size = "md",
   valueSize,
@@ -62,50 +40,49 @@ function Root({
 
   return (
     <Context value={{ slots, variants: resolved as never }}>
-      <ClipboardPrimitive.Root {...rest} className={className}>
+      <ArkClipboard.Root {...rest} className={className}>
         {children}
-      </ClipboardPrimitive.Root>
+      </ArkClipboard.Root>
     </Context>
   );
 }
 
-const Control = withContext<ComponentProps<typeof ClipboardPrimitive.Control>>(
-  ClipboardPrimitive.Control,
-  {
-    name: "Control",
-  },
-);
+const Control = withContext(ArkClipboard.Control, "control");
 
-const Input = withContext<ComponentProps<typeof ClipboardPrimitive.Input>>(
-  ClipboardPrimitive.Input,
-  {
-    name: "Input",
-  },
-);
+const Input = withContext(ArkClipboard.Input, "input");
 
-const ValueText = withContext<
-  ComponentProps<typeof ClipboardPrimitive.ValueText>
->(ClipboardPrimitive.ValueText, { name: "ValueText" });
+const ValueText = withContext(ArkClipboard.ValueText, "valueText");
 
-const Indicator = withContext<
-  ComponentProps<typeof ClipboardPrimitive.Indicator>
->(ClipboardPrimitive.Indicator, {
-  name: "Indicator",
-});
+const Indicator = withContext(ArkClipboard.Indicator, "indicator");
 
-const Field = withContext<ComponentProps<"div">>("div", {
-  name: "Field",
-});
+const Field = withContext("div", "field");
 
-const Label = withContext<ComponentProps<typeof ClipboardPrimitive.Label>>(
-  ClipboardPrimitive.Label,
-  {
-    name: "Label",
-  },
-);
+const Label = withContext(ArkClipboard.Label, "label");
 // #endregion
 
 // #region Closed
+export interface ClipboardProps
+  extends
+    Omit<ClipboardRootProps, "children" | "variant">,
+    Omit<ClipboardRootContract, "variant">,
+    ClipboardContract {
+  copiedIcon?: ReactNode;
+  copyIcon?: ReactNode;
+  label?: ReactNode;
+  /** Extra props forwarded to the label element */
+  labelProps?: Omit<
+    ComponentProps<typeof ArkClipboard.Label>,
+    "children" | "className"
+  >;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue clipboardRecipe
+   */
+  recipe?: typeof clipboardRecipe;
+}
+
 function ClipboardShorthand({
   size = "md",
   buttonSize = `icon-${size ?? "md"}` as ButtonProps["size"],
@@ -120,34 +97,29 @@ function ClipboardShorthand({
   labelProps,
   recipe,
   className,
-  classNames,
   ...rest
 }: ClipboardProps) {
   const { m } = useLocale();
   const buttonAriaLabel = m("clipboard.copy", buttonAriaLabelProp);
 
   const control = (
-    <Control className={classNames?.control}>
-      {displayVariant === "input" && (
-        <Input className={classNames?.input} readOnly />
-      )}
+    <Control>
+      {displayVariant === "input" && <Input readOnly />}
 
-      {displayVariant === "value" && (
-        <ValueText className={classNames?.valueText} />
-      )}
+      {displayVariant === "value" && <ValueText />}
 
-      <ClipboardPrimitive.Trigger asChild>
-        <Button
-          aria-label={buttonAriaLabel}
-          size={buttonSize}
-          type="button"
-          variant={buttonVariant}
-        >
-          <Indicator className={classNames?.indicator} copied={copiedIcon}>
-            {copyIcon}
-          </Indicator>
-        </Button>
-      </ClipboardPrimitive.Trigger>
+      <ArkClipboard.Trigger
+        render={
+          <Button
+            aria-label={buttonAriaLabel}
+            size={buttonSize}
+            type="button"
+            variant={buttonVariant}
+          >
+            <Indicator copied={copiedIcon}>{copyIcon}</Indicator>
+          </Button>
+        }
+      />
     </Control>
   );
 
@@ -161,10 +133,8 @@ function ClipboardShorthand({
       variant={controlVariant}
     >
       {label ? (
-        <Field className={classNames?.field}>
-          <Label {...labelProps} className={classNames?.label}>
-            {label}
-          </Label>
+        <Field>
+          <Label {...labelProps}>{label}</Label>
           {control}
         </Field>
       ) : (

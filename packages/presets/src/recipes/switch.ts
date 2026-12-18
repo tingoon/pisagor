@@ -18,42 +18,42 @@ export const switchRecipe = tv({
   compoundVariants: [
     {
       class: {
-        base: "data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input",
+        root: "data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input",
       },
       surfaceVariant: undefined,
       variant: "primary",
     },
     {
       class: {
-        base: "data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input",
+        root: "data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input",
       },
       surfaceVariant: ["default", "transparent"],
       variant: "primary",
     },
     {
       class: {
-        base: "data-[state=unchecked]:bg-card dark:data-[state=unchecked]:bg-input",
+        root: "data-[state=unchecked]:bg-card dark:data-[state=unchecked]:bg-input",
       },
       surfaceVariant: mutedSurfaces,
       variant: "primary",
     },
     {
       class: {
-        base: "data-[state=unchecked]:bg-muted",
+        root: "data-[state=unchecked]:bg-muted",
       },
       surfaceVariant: undefined,
       variant: "secondary",
     },
     {
       class: {
-        base: "data-[state=unchecked]:bg-muted",
+        root: "data-[state=unchecked]:bg-muted",
       },
       surfaceVariant: ["default", "transparent"],
       variant: "secondary",
     },
     {
       class: {
-        base: "data-[state=unchecked]:bg-card dark:data-[state=unchecked]:bg-input",
+        root: "data-[state=unchecked]:bg-card dark:data-[state=unchecked]:bg-input",
       },
       surfaceVariant: mutedSurfaces,
       variant: "secondary",
@@ -68,7 +68,7 @@ export const switchRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: [
+    root: [
       "group/switch",
       "h-[calc(var(--thumb-size)+2px)] w-[calc(var(--thumb-size)*2-2px)]",
       "p-px",
@@ -101,9 +101,9 @@ export const switchRecipe = tv({
   },
   variants: {
     size: {
-      lg: { base: "[--thumb-size:--spacing(6)]" },
-      md: { base: "[--thumb-size:--spacing(4)]" },
-      sm: { base: "[--thumb-size:--spacing(3)]" },
+      lg: { root: "[--thumb-size:--spacing(6)]" },
+      md: { root: "[--thumb-size:--spacing(4)]" },
+      sm: { root: "[--thumb-size:--spacing(3)]" },
     },
     surfaceVariant: surfaceVariantOptions,
     variant: {

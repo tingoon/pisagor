@@ -6,7 +6,7 @@ export const skeletonRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "bg-muted rounded-md",
       "animate-pulse",
       "motion-reduce:animate-none!",

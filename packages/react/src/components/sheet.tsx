@@ -1,40 +1,49 @@
-import { Dialog as DialogPrimitive, Portal } from "@ark-ui/react";
-import type {
-  DialogCloseTriggerProps,
-  DialogContentProps,
-  DialogPositionerProps,
-  DialogRootProps,
-} from "@ark-ui/react";
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
 import { XIcon } from "@phosphor-icons/react";
-import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
-import type { DialogBodyProps, DialogFooterProps } from "./dialog";
 import { Dialog } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Sheet",
   recipe: sheetRecipe,
 });
+
+// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
+// context, so shared parts (header, title, …) are Dialog's own and the
+// sheet-specific slots layer on top of them.
+const Root = withProvider(Dialog.Root, "root");
+
+const Positioner = withContext(ArkDialog.Positioner, {
+  slot: "positioner",
+  defaultProps: { "data-scope": "dialog" },
+});
+
+const Content = withContext(ArkDialog.Content, {
+  slot: "content",
+  defaultProps: { "data-scope": "dialog" },
+});
+
+const Body = withContext(Dialog.Body, "body");
+
+const Footer = withContext(Dialog.Footer, "footer");
+
+/** Corner close button placement used by the shorthand. */
+const InlineCloseTrigger = withContext(ArkDialog.CloseTrigger, {
+  slot: "inlineCloseTrigger",
+  name: "InlineCloseTrigger",
+  defaultProps: { "data-scope": "dialog" },
+});
 // #endregion
 
-// #region Types
-export type SheetRootProps = DialogRootProps & SheetRootContract;
-
-export type SheetPositionerProps = DialogPositionerProps;
-
-export type SheetContentProps = DialogContentProps;
-
-export type SheetBodyProps = DialogBodyProps;
-
-export type SheetFooterProps = DialogFooterProps;
-
-export interface SheetProps extends SheetRootProps, SheetContract {
+// #region Shorthand
+export interface SheetProps extends ComponentProps<typeof Root> {
   /** Footer action area. */
   actions?: ReactNode;
   /** Supporting copy in the header. */
@@ -54,60 +63,12 @@ export interface SheetProps extends SheetRootProps, SheetContract {
   /** Sheet title. */
   title?: ReactNode;
   /** Trigger content that opens the sheet. */
-  trigger?: ReactNode;
+  trigger?: ReactElement;
 }
 
-export type {
-  DialogBackdropProps as SheetBackdropProps,
-  DialogCloseTriggerProps as SheetCloseTriggerProps,
-  DialogDescriptionProps as SheetDescriptionProps,
-  DialogHeaderProps as SheetHeaderProps,
-  DialogTitleProps as SheetTitleProps,
-  DialogTriggerProps as SheetTriggerProps,
-} from "./dialog";
-// #endregion
-
-// #region Parts
-// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
-// context, so shared parts (header, title, …) are Dialog's own and the
-// sheet-specific slots layer on top of them.
-const Root = withProvider<SheetRootProps>(Dialog.Root, {
-  name: "Root",
-  slot: "base",
-});
-
-const Positioner = withContext<SheetPositionerProps>(
-  DialogPrimitive.Positioner,
-  { defaultProps: { "data-scope": "dialog" }, name: "Positioner" },
-);
-
-const Content = withContext<SheetContentProps>(DialogPrimitive.Content, {
-  defaultProps: { "data-scope": "dialog" },
-  name: "Content",
-});
-
-const Body = withContext<SheetBodyProps>(Dialog.Body, { name: "Body" });
-
-const Footer = withContext<SheetFooterProps>(Dialog.Footer, {
-  name: "Footer",
-});
-
-/** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
-  DialogPrimitive.CloseTrigger,
-  {
-    defaultProps: { "data-scope": "dialog" },
-    name: "CloseTrigger",
-    slot: "inline",
-  },
-);
-// #endregion
-
-// #region Shorthand
-export function SheetShorthand({
+function SheetShorthand({
   actions,
   children,
-  classNames,
   description,
   modal = true,
   scrollFade = false,
@@ -121,15 +82,13 @@ export function SheetShorthand({
 
   return (
     <Root {...rest} modal={modal}>
-      {trigger !== undefined && (
-        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
-      )}
+      {trigger !== undefined && <Dialog.Trigger render={trigger} />}
 
       <Portal>
         {modal && <Dialog.Backdrop />}
 
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
+        <Positioner>
+          <Content>
             {hasHeader && (
               <Dialog.Header>
                 {title !== undefined && <Dialog.Title>{title}</Dialog.Title>}
@@ -142,24 +101,24 @@ export function SheetShorthand({
 
             {children !== undefined && (
               <ScrollArea scrollFade={scrollFade}>
-                <Body className={classNames?.body}>{children}</Body>
+                <Body>{children}</Body>
               </ScrollArea>
             )}
 
-            {actions !== undefined && (
-              <Footer className={classNames?.footer}>{actions}</Footer>
-            )}
+            {actions !== undefined && <Footer>{actions}</Footer>}
 
             {showCloseButton && (
-              <InlineCloseTrigger asChild className={classNames?.inline}>
-                <Button
-                  aria-label={m("sheet.close")}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  <XIcon />
-                </Button>
-              </InlineCloseTrigger>
+              <InlineCloseTrigger
+                render={
+                  <Button
+                    aria-label={m("sheet.close")}
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <XIcon />
+                  </Button>
+                }
+              />
             )}
           </Content>
         </Positioner>

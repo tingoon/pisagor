@@ -11,6 +11,8 @@
       children?: import("svelte").Snippet;
       disabled?: boolean | null;
       type?: "button" | "reset" | "submit" | null;
+    } & {
+      recipe?: typeof buttonRecipe;
     };
 
   let {
@@ -34,9 +36,8 @@
   as="button"
   {...rest}
   aria-busy={loading || undefined}
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
-  data-scope="button"
+  class={slots.root({ class: cn(className) })}
+  data-button-root=""
   data-size={size}
   data-state={loading ? "loading" : "idle"}
   data-variant={variant}

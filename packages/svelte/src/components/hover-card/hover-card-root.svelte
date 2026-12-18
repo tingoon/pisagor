@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { HoverCardRootContract } from "@pisagor/contracts";
   import {
     HoverCard as HoverCardPrimitive,
     type HoverCardRootProps,
   } from "@ark-ui/svelte";
-  import type { HoverCardRootContract } from "@pisagor/contracts";
   import { withProvider } from "./hover-card.context";
 
   type Props = HoverCardRootProps & HoverCardRootContract;

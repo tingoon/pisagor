@@ -3,7 +3,10 @@ import type { SkeletonRootContract } from "@pisagor/contracts";
 import { skeletonRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div"> & SkeletonRootContract;
+type Props = HTMLAttributes<"div"> &
+  SkeletonRootContract & {
+    recipe?: typeof skeletonRecipe;
+  };
 
 const {
   size = "md",
@@ -14,11 +17,6 @@ const {
 const slots = recipe({ size });
 ---
 
-<div
-  {...rest}
-  class={slots.base({ className })}
-  data-part="root"
-  data-scope="skeleton"
->
+<div {...rest} class={slots.base({ className })} data-skeleton-root="">
   <slot />
 </div>

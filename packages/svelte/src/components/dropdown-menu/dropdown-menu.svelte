@@ -1,13 +1,13 @@
 <script lang="ts">
+  import type {
+    DropdownMenuContract,
+    DropdownMenuRootContract,
+  } from "@pisagor/contracts";
   import {
     type MenuRootProps,
     type MenuTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type {
-    DropdownMenuContract,
-    DropdownMenuRootContract,
-  } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import DropdownMenuArrow from "./dropdown-menu-arrow.svelte";
   import DropdownMenuArrowTip from "./dropdown-menu-arrow-tip.svelte";
@@ -17,8 +17,8 @@
   import DropdownMenuTrigger from "./dropdown-menu-trigger.svelte";
 
   type Props = Omit<MenuRootProps, "children"> &
-    DropdownMenuRootContract &
-    DropdownMenuContract & {
+    DropdownMenuContract &
+    DropdownMenuRootContract & {
       /** Menu items. */
       children?: Snippet;
       /**

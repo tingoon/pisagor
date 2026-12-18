@@ -68,6 +68,7 @@ export function OtpField({
         {...(value !== undefined
           ? { value: value ? value.split("") : [] }
           : {})}
+        count={inputOtpProps.count ?? length}
         id={id}
         invalid={invalid}
         name={name}

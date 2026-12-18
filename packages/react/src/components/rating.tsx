@@ -1,34 +1,41 @@
-import { RatingGroup as RatingGroupPrimitive } from "@ark-ui/react";
-import type {
-  RatingGroupControlProps,
-  RatingGroupItemProps,
-  RatingGroupRootProps,
-} from "@ark-ui/react";
+import { RatingGroup as ArkRatingGroup } from "@ark-ui/react/rating-group";
 import { StarIcon } from "@phosphor-icons/react";
-import type { RatingContract, RatingRootContract } from "@pisagor/contracts";
+import type { RatingContract } from "@pisagor/contracts";
 import { ratingRecipe } from "@pisagor/recipes";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { cloneElement } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Rating",
   recipe: ratingRecipe,
 });
+
+const Root = withProvider(ArkRatingGroup.Root, "root");
+
+const Control = withContext(ArkRatingGroup.Control, "control");
+
+const Item = withContext(ArkRatingGroup.Item, "item");
+
+const Indicator = withContext("span", {
+  slot: "indicator",
+  part: "item-indicator",
+});
 // #endregion
 
-// #region Types
-type RatingControlProps = RatingGroupControlProps;
+type RatingControlProps = ArkRatingGroup.ControlProps;
 
-type RatingItemProps = RatingGroupItemProps;
+type RatingItemProps = ArkRatingGroup.ItemProps;
 
-type RatingIndicatorProps = ComponentProps<"span">;
-
-type RatingRootProps = RatingGroupRootProps & RatingRootContract;
-
+// #region Closed
 export interface RatingProps
-  extends Omit<RatingRootProps, "children" | "onValueChange">, RatingContract {
+  extends
+    Omit<
+      ComponentProps<typeof Root>,
+      "children" | "onValueChange" | "classNames"
+    >,
+    RatingContract {
   /**
    * Initial rating value when uncontrolled.
    *
@@ -44,7 +51,7 @@ export interface RatingProps
    *   updates.
    */
   value?: number;
-  icon?: ReactNode;
+  icon?: ReactElement;
   /**
    * Called when the rating value changes.
    *
@@ -55,32 +62,14 @@ export interface RatingProps
   /** Extra props forwarded to the rating control element */
   controlProps?: Omit<RatingControlProps, "children" | "className">;
   /** Extra props forwarded to each rating item indicator element */
-  indicatorProps?: Omit<RatingIndicatorProps, "children" | "className">;
+  indicatorProps?: Omit<
+    ComponentProps<typeof Indicator>,
+    "children" | "className"
+  >;
   /** Extra props forwarded to each rating item element */
   itemProps?: Omit<RatingItemProps, "children" | "index" | "className">;
 }
-// #endregion
 
-// #region Parts
-const Root = withProvider<RatingRootProps>(RatingGroupPrimitive.Root, {
-  name: "Root",
-});
-
-const Control = withContext<RatingControlProps>(RatingGroupPrimitive.Control, {
-  name: "Control",
-});
-
-const Item = withContext<RatingItemProps>(RatingGroupPrimitive.Item, {
-  name: "Item",
-});
-
-const Indicator = withContext<RatingIndicatorProps>("span", {
-  name: "Indicator",
-  part: "item-indicator",
-});
-// #endregion
-
-// #region Closed
 function RatingShorthand({
   allowHalf = false,
   count = 5,
@@ -90,7 +79,6 @@ function RatingShorthand({
   itemProps,
   onValueChange,
   className,
-  classNames,
   ...rest
 }: RatingProps) {
   return (
@@ -103,47 +91,35 @@ function RatingShorthand({
         onValueChange ? (details) => onValueChange(details.value) : undefined
       }
     >
-      <Control {...controlProps} className={classNames?.control}>
-        <RatingGroupPrimitive.Context>
+      <Control {...controlProps}>
+        <ArkRatingGroup.Context>
           {({ items }) =>
             items.map((item) => (
-              <Item
-                {...itemProps}
-                className={classNames?.item}
-                index={item}
-                key={item}
-              >
-                <RatingGroupPrimitive.ItemContext>
+              <Item {...itemProps} index={item} key={item}>
+                <ArkRatingGroup.ItemContext>
                   {({ half, highlighted }) => (
                     <Indicator
                       {...indicatorProps}
-                      className={classNames?.indicator}
                       data-half={half ? "" : undefined}
                       data-highlighted={highlighted ? "" : undefined}
                     >
-                      {cloneElement(
-                        icon as ReactElement,
-                        {
-                          "data-bg": "",
-                        } as ComponentProps<"svg">,
-                      )}
+                      {cloneElement(icon, {
+                        "data-bg": "",
+                      } as ComponentProps<"svg">)}
 
-                      {cloneElement(
-                        icon as ReactElement,
-                        {
-                          "data-fg": "",
-                          weight: "fill",
-                        } as ComponentProps<"svg">,
-                      )}
+                      {cloneElement(icon, {
+                        "data-fg": "",
+                        weight: "fill",
+                      } as ComponentProps<"svg">)}
                     </Indicator>
                   )}
-                </RatingGroupPrimitive.ItemContext>
+                </ArkRatingGroup.ItemContext>
               </Item>
             ))
           }
-        </RatingGroupPrimitive.Context>
+        </ArkRatingGroup.Context>
 
-        <RatingGroupPrimitive.HiddenInput />
+        <ArkRatingGroup.HiddenInput />
       </Control>
     </Root>
   );
@@ -151,11 +127,11 @@ function RatingShorthand({
 // #endregion
 
 export const Rating = Object.assign(RatingShorthand, {
-  Context: RatingGroupPrimitive.Context,
+  Context: ArkRatingGroup.Context,
   Control,
-  HiddenInput: RatingGroupPrimitive.HiddenInput,
+  HiddenInput: ArkRatingGroup.HiddenInput,
   Indicator,
   Item,
-  ItemContext: RatingGroupPrimitive.ItemContext,
+  ItemContext: ArkRatingGroup.ItemContext,
   Root,
 });

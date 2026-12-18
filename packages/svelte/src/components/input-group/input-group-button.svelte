@@ -8,7 +8,9 @@
     import("svelte").ComponentProps<typeof Button>,
     "size" | "recipe"
   > &
-    InputGroupButtonRootContract;
+    InputGroupButtonRootContract & {
+      recipe?: typeof inputGroupButtonRecipe;
+    };
 
   let {
     size = "xs",
@@ -23,8 +25,7 @@
 <Button
   {...rest}
   class={recipe({ class: cn(className), size })}
-  data-part="button"
-  data-scope="input-group"
+  data-input-group-button=""
   data-size={size}
   {variant}
 >

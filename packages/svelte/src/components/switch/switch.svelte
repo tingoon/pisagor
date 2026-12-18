@@ -12,16 +12,16 @@
   import SwitchRoot from "./switch-root.svelte";
   import SwitchThumb from "./switch-thumb.svelte";
 
-  type Props = Omit<SwitchRootProps, "children"> & {
-    /** Extra props forwarded to the switch control element */
-    controlProps?: Omit<SwitchControlProps, "children" | "class">;
-    /** Extra props forwarded to the hidden input element (e.g. tabindex) */
-    hiddenInputProps?: Omit<SwitchHiddenInputProps, "class">;
-    onValueChange?: (value: boolean) => void;
-    /** Extra props forwarded to the switch thumb element */
-    thumbProps?: Omit<SwitchThumbProps, "children" | "class">;
-  } & SwitchRootContract &
-    SwitchContract;
+  type Props = Omit<SwitchRootProps, "children"> &
+    SwitchContract & {
+      /** Extra props forwarded to the switch control element */
+      controlProps?: Omit<SwitchControlProps, "children" | "class">;
+      /** Extra props forwarded to the hidden input element (e.g. tabindex) */
+      hiddenInputProps?: Omit<SwitchHiddenInputProps, "class">;
+      onValueChange?: (value: boolean) => void;
+      /** Extra props forwarded to the switch thumb element */
+      thumbProps?: Omit<SwitchThumbProps, "children" | "class">;
+    } & SwitchRootContract;
 
   let {
     controlProps,

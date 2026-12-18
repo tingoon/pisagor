@@ -20,23 +20,23 @@ import {
   splitProps,
 } from "solid-js";
 import { useIsMobile } from "../hooks";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { createContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
-import { Input, type InputProps } from "./input";
+import { Input as InputField, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
-import { Separator, type SeparatorProps } from "./separator";
+import { Separator as SeparatorLine, type SeparatorProps } from "./separator";
 import { Sheet } from "./sheet";
 import { Skeleton } from "./skeleton";
 import { Tooltip, type TooltipProps } from "./tooltip";
 
-// #region Context
+// #region Anatomy
 const {
   Context: SidebarStylesContext,
   useStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sidebar",
   recipe: sidebarRecipe,
 });
@@ -58,6 +58,13 @@ const { SidebarStateContext, useSidebarState } =
 export interface SidebarContextProps extends SidebarState {
   /** Slot class recipes from `sidebarRecipe`. */
   readonly slots: SidebarRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sidebarRecipe
+   */
+  recipe?: typeof sidebarRecipe;
 }
 
 /** Returns the nearest sidebar styles + state (`slots` stays reactive). */
@@ -147,7 +154,7 @@ const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 
-export function SidebarProvider(props: SidebarProviderProps): JSX.Element {
+function SidebarProvider(props: SidebarProviderProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "defaultOpen",
     "disableHotkey",
@@ -252,8 +259,7 @@ export function SidebarProvider(props: SidebarProviderProps): JSX.Element {
         <div
           {...rest}
           class={slots().wrapper({ class: local.class })}
-          data-part="wrapper"
-          data-scope="sidebar"
+          data-sidebar-wrapper=""
           style={style()}
         >
           {local.children}
@@ -263,7 +269,7 @@ export function SidebarProvider(props: SidebarProviderProps): JSX.Element {
   );
 }
 
-export function SidebarRoot(props: SidebarProps): JSX.Element {
+function Root(props: SidebarProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "collapsible",
@@ -288,19 +294,17 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
               {...rest}
               class={styles.slots.peer({ class: local.class })}
               data-collapsible={state() === "collapsed" ? collapsible() : ""}
-              data-part="root"
               data-placement={placement()}
-              data-scope="sidebar"
               data-state={state()}
               data-variant={variant()}
+              data-sidebar-root=""
             >
               <div
                 class={styles.slots.gap({
                   padded: padded(),
                   placement: placement(),
                 })}
-                data-part="gap"
-                data-scope="sidebar"
+                data-sidebar-gap=""
               />
               <div
                 class={styles.slots.container({
@@ -308,13 +312,11 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
                   padded: padded(),
                   placement: placement(),
                 })}
-                data-part="container"
-                data-scope="sidebar"
+                data-sidebar-container=""
               >
                 <div
                   class={styles.slots.inner()}
-                  data-part="inner"
-                  data-scope="sidebar"
+                  data-sidebar-inner=""
                   data-sidebar="sidebar"
                 >
                   {local.children}
@@ -352,7 +354,7 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
                       <Button
                         {...triggerProps()}
                         aria-label={m("sheet.close")}
-                        class={sheetRecipe().inline()}
+                        class={sheetRecipe().inlineCloseTrigger()}
                         size="icon-sm"
                         variant="ghost"
                       >
@@ -370,9 +372,8 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
     >
       <div
         {...rest}
-        class={styles.slots.base({ class: local.class })}
-        data-part="root"
-        data-scope="sidebar"
+        class={styles.slots.root({ class: local.class })}
+        data-sidebar-root=""
       >
         {local.children}
       </div>
@@ -384,7 +385,7 @@ export function SidebarRoot(props: SidebarProps): JSX.Element {
  * Toggles the sidebar; localized default `aria-label`. Pass your own icon as
  * children.
  */
-export function SidebarTrigger(props: ButtonProps): JSX.Element {
+function Trigger(props: ButtonProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["onClick", "class"]);
   const styles = useStyles();
@@ -397,8 +398,7 @@ export function SidebarTrigger(props: ButtonProps): JSX.Element {
       variant="ghost"
       {...rest}
       class={styles.slots.trigger({ class: local.class })}
-      data-part="trigger"
-      data-scope="sidebar"
+      data-sidebar-trigger=""
       data-sidebar="trigger"
       onClick={(event) => {
         if (typeof local.onClick === "function") local.onClick(event);
@@ -408,7 +408,7 @@ export function SidebarTrigger(props: ButtonProps): JSX.Element {
   );
 }
 
-export function SidebarRail(props: SidebarRailProps): JSX.Element {
+function Rail(props: SidebarRailProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
@@ -419,8 +419,7 @@ export function SidebarRail(props: SidebarRailProps): JSX.Element {
       aria-label={m("sidebar.toggle")}
       {...rest}
       class={styles.slots.rail({ class: local.class })}
-      data-part="rail"
-      data-scope="sidebar"
+      data-sidebar-rail=""
       data-sidebar="rail"
       onClick={toggleSidebar}
       tabIndex={-1}
@@ -430,16 +429,16 @@ export function SidebarRail(props: SidebarRailProps): JSX.Element {
   );
 }
 
-export const SidebarInset = withContext<SidebarInsetProps>(ark.main, {
+const Inset = withContext<SidebarInsetProps>(ark.main, {
   name: "Inset",
 });
 
-export function SidebarInput(props: InputProps): JSX.Element {
+function Input(props: InputProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames"]);
   const styles = useStyles();
 
   return (
-    <Input
+    <InputField
       {...rest}
       class={styles.slots.input({ class: local.class })}
       classNames={local.classNames}
@@ -448,32 +447,31 @@ export function SidebarInput(props: InputProps): JSX.Element {
   );
 }
 
-export const SidebarHeader = withContext<SidebarHeaderProps>(ark.div, {
+const Header = withContext<SidebarHeaderProps>(ark.div, {
   defaultProps: { "data-sidebar": "header" },
   name: "Header",
 });
 
-export const SidebarFooter = withContext<SidebarFooterProps>(ark.div, {
+const Footer = withContext<SidebarFooterProps>(ark.div, {
   defaultProps: { "data-sidebar": "footer" },
   name: "Footer",
 });
 
-export function SidebarSeparator(props: SeparatorProps): JSX.Element {
+function Separator(props: SeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
   return (
-    <Separator
+    <SeparatorLine
       {...rest}
       class={styles.slots.separator({ class: local.class })}
-      data-part="separator"
-      data-scope="sidebar"
+      data-sidebar-separator=""
       data-sidebar="separator"
     />
   );
 }
 
-export function SidebarContent(props: SidebarContentProps): JSX.Element {
+function Content(props: SidebarContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["scrollFade", "class"]);
   const styles = useStyles();
 
@@ -485,27 +483,24 @@ export function SidebarContent(props: SidebarContentProps): JSX.Element {
       <div
         {...rest}
         class={styles.slots.content({ class: local.class })}
-        data-part="content"
-        data-scope="sidebar"
+        data-sidebar-content=""
         data-sidebar="content"
       />
     </ScrollArea>
   );
 }
 
-export const SidebarGroup = withContext<SidebarGroupProps>(ark.div, {
+const Group = withContext<SidebarGroupProps>(ark.div, {
   defaultProps: { "data-sidebar": "group" },
   name: "Group",
 });
 
-export const SidebarGroupLabel = withContext<SidebarGroupLabelProps>(ark.div, {
+const GroupLabel = withContext<SidebarGroupLabelProps>(ark.div, {
   defaultProps: { "data-sidebar": "group-label" },
   name: "GroupLabel",
 });
 
-export function SidebarGroupAction(
-  props: SidebarGroupActionProps,
-): JSX.Element {
+function GroupAction(props: SidebarGroupActionProps): JSX.Element {
   const [local, rest] = splitProps(props, ["buttonRecipe", "class"]);
   const styles = useStyles();
   const recipe = () => local.buttonRecipe ?? buttonRecipe;
@@ -522,33 +517,29 @@ export function SidebarGroupAction(
         styles.slots.groupAction(),
         local.class,
       )}
-      data-part="group-action"
-      data-scope="sidebar"
+      data-sidebar-group-action=""
       data-sidebar="group-action"
       type="button"
     />
   );
 }
 
-export const SidebarGroupContent = withContext<SidebarGroupContentProps>(
-  ark.div,
-  {
-    defaultProps: { "data-sidebar": "group-content" },
-    name: "GroupContent",
-  },
-);
+const GroupContent = withContext<SidebarGroupContentProps>(ark.div, {
+  defaultProps: { "data-sidebar": "group-content" },
+  name: "GroupContent",
+});
 
-export const SidebarMenu = withContext<SidebarMenuProps>(ark.ul, {
+const Menu = withContext<SidebarMenuProps>(ark.ul, {
   defaultProps: { "data-sidebar": "menu" },
   name: "Menu",
 });
 
-export const SidebarMenuItem = withContext<SidebarMenuItemProps>(ark.li, {
+const MenuItem = withContext<SidebarMenuItemProps>(ark.li, {
   defaultProps: { "data-sidebar": "menu-item" },
   name: "MenuItem",
 });
 
-export function SidebarMenuButton(props: SidebarMenuButtonProps): JSX.Element {
+function MenuButton(props: SidebarMenuButtonProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "variant",
@@ -568,8 +559,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps): JSX.Element {
       class={styles.slots.menuButton({ class: local.class })}
       clickEffect={false}
       data-active={local.isActive ?? false}
-      data-part="menu-button"
-      data-scope="sidebar"
+      data-sidebar-menu-button=""
       data-sidebar="menu-button"
       data-size={size()}
       size={size()}
@@ -604,7 +594,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps): JSX.Element {
   );
 }
 
-export function SidebarMenuAction(props: SidebarMenuActionProps): JSX.Element {
+function MenuAction(props: SidebarMenuActionProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "showOnHover",
     "buttonRecipe",
@@ -628,22 +618,19 @@ export function SidebarMenuAction(props: SidebarMenuActionProps): JSX.Element {
           "peer-data-[active=true]/menu-button:text-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0",
         local.class,
       )}
-      data-part="menu-action"
-      data-scope="sidebar"
+      data-sidebar-menu-action=""
       data-sidebar="menu-action"
       type="button"
     />
   );
 }
 
-export const SidebarMenuBadge = withContext<SidebarMenuBadgeProps>(ark.div, {
+const MenuBadge = withContext<SidebarMenuBadgeProps>(ark.div, {
   defaultProps: { "data-sidebar": "menu-badge" },
   name: "MenuBadge",
 });
 
-export function SidebarMenuSkeleton(
-  props: SidebarMenuSkeletonProps,
-): JSX.Element {
+function MenuSkeleton(props: SidebarMenuSkeletonProps): JSX.Element {
   const [local, rest] = splitProps(props, ["showIcon", "class"]);
   const styles = useStyles();
 
@@ -651,8 +638,7 @@ export function SidebarMenuSkeleton(
     <div
       {...rest}
       class={styles.slots.menuSkeleton({ class: local.class })}
-      data-part="menu-skeleton"
-      data-scope="sidebar"
+      data-sidebar-menu-skeleton=""
       data-sidebar="menu-skeleton"
     >
       <Show when={local.showIcon}>
@@ -670,19 +656,17 @@ export function SidebarMenuSkeleton(
   );
 }
 
-export const SidebarMenuSub = withContext<SidebarMenuSubProps>(ark.ul, {
+const MenuSub = withContext<SidebarMenuSubProps>(ark.ul, {
   defaultProps: { "data-sidebar": "menu-sub" },
   name: "MenuSub",
 });
 
-export const SidebarMenuSubItem = withContext<SidebarMenuSubItemProps>(ark.li, {
+const MenuSubItem = withContext<SidebarMenuSubItemProps>(ark.li, {
   defaultProps: { "data-sidebar": "menu-sub-item" },
   name: "MenuSubItem",
 });
 
-export function SidebarMenuSubButton(
-  props: SidebarMenuSubButtonProps,
-): JSX.Element {
+function MenuSubButton(props: SidebarMenuSubButtonProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "isActive",
@@ -702,35 +686,34 @@ export function SidebarMenuSubButton(
         local.class,
       )}
       data-active={local.isActive ?? false}
-      data-part="menu-sub-button"
-      data-scope="sidebar"
+      data-sidebar-menu-sub-button=""
       data-sidebar="menu-sub-button"
       data-size={size()}
     />
   );
 }
 
-export const Sidebar = Object.assign(SidebarRoot, {
-  Content: SidebarContent,
-  Footer: SidebarFooter,
-  Group: SidebarGroup,
-  GroupAction: SidebarGroupAction,
-  GroupContent: SidebarGroupContent,
-  GroupLabel: SidebarGroupLabel,
-  Header: SidebarHeader,
-  Input: SidebarInput,
-  Inset: SidebarInset,
-  Menu: SidebarMenu,
-  MenuAction: SidebarMenuAction,
-  MenuBadge: SidebarMenuBadge,
-  MenuButton: SidebarMenuButton,
-  MenuItem: SidebarMenuItem,
-  MenuSkeleton: SidebarMenuSkeleton,
-  MenuSub: SidebarMenuSub,
-  MenuSubButton: SidebarMenuSubButton,
-  MenuSubItem: SidebarMenuSubItem,
+export const Sidebar = Object.assign(Root, {
+  Content,
+  Footer,
+  Group,
+  GroupAction,
+  GroupContent,
+  GroupLabel,
+  Header,
+  Input,
+  Inset,
+  Menu,
+  MenuAction,
+  MenuBadge,
+  MenuButton,
+  MenuItem,
+  MenuSkeleton,
+  MenuSub,
+  MenuSubButton,
+  MenuSubItem,
   Provider: SidebarProvider,
-  Rail: SidebarRail,
-  Separator: SidebarSeparator,
-  Trigger: SidebarTrigger,
+  Rail,
+  Separator,
+  Trigger,
 });

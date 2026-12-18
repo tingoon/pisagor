@@ -15,14 +15,14 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button } from "./button";
 import { Dialog, type DialogBodyProps, type DialogFooterProps } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Sheet",
   recipe: sheetRecipe,
 });
@@ -38,6 +38,54 @@ export type SheetContentProps = DialogContentProps;
 export type SheetBodyProps = DialogBodyProps;
 
 export type SheetFooterProps = DialogFooterProps;
+
+export type {
+  DialogBackdropProps as SheetBackdropProps,
+  DialogCloseTriggerProps as SheetCloseTriggerProps,
+  DialogDescriptionProps as SheetDescriptionProps,
+  DialogHeaderProps as SheetHeaderProps,
+  DialogTitleProps as SheetTitleProps,
+  DialogTriggerProps as SheetTriggerProps,
+} from "./dialog";
+// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
+// context, so shared parts (header, title, …) are Dialog's own and the
+// sheet-specific slots layer on top of them.
+const Root = withProvider<SheetRootProps>(Dialog.Root, {
+  name: "Root",
+  renderless: true,
+  slot: "root",
+});
+
+const Positioner = withContext<SheetPositionerProps>(
+  DialogPrimitive.Positioner,
+  { defaultProps: { "data-scope": "dialog" }, name: "Positioner" },
+);
+
+const Content = withContext<SheetContentProps>(DialogPrimitive.Content, {
+  defaultProps: { "data-scope": "dialog" },
+  name: "Content",
+});
+
+const Body = withContext(Dialog.Body, { name: "Body" });
+
+const Footer = withContext(Dialog.Footer, { name: "Footer" });
+
+/** Corner close button placement used by the shorthand. */
+const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
+  DialogPrimitive.CloseTrigger,
+  {
+    defaultProps: { "data-scope": "dialog" },
+    name: "InlineCloseTrigger",
+    slot: "inlineCloseTrigger",
+  },
+);
+// #endregion
+
+// #region Shorthand
+/**
+ * Slots: `trigger` (single element, rendered `as-child`), `title`,
+ * `description`, `default` (scrollable body) and `actions` (footer).
+ */
 
 export interface SheetProps
   extends Omit<SheetRootProps, "title">, SheetContract {
@@ -61,56 +109,6 @@ export interface SheetProps
   title?: VNodeChild;
 }
 
-export type {
-  DialogBackdropProps as SheetBackdropProps,
-  DialogCloseTriggerProps as SheetCloseTriggerProps,
-  DialogDescriptionProps as SheetDescriptionProps,
-  DialogHeaderProps as SheetHeaderProps,
-  DialogTitleProps as SheetTitleProps,
-  DialogTriggerProps as SheetTriggerProps,
-} from "./dialog";
-// #endregion
-
-// #region Parts
-// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
-// context, so shared parts (header, title, …) are Dialog's own and the
-// sheet-specific slots layer on top of them.
-const Root = withProvider<SheetRootProps>(Dialog.Root, {
-  name: "Root",
-  renderless: true,
-  slot: "base",
-});
-
-const Positioner = withContext<SheetPositionerProps>(
-  DialogPrimitive.Positioner,
-  { defaultProps: { "data-scope": "dialog" }, name: "Positioner" },
-);
-
-const Content = withContext<SheetContentProps>(DialogPrimitive.Content, {
-  defaultProps: { "data-scope": "dialog" },
-  name: "Content",
-});
-
-const Body = withContext(Dialog.Body, { name: "Body" });
-
-const Footer = withContext(Dialog.Footer, { name: "Footer" });
-
-/** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
-  DialogPrimitive.CloseTrigger,
-  {
-    defaultProps: { "data-scope": "dialog" },
-    name: "CloseTrigger",
-    slot: "inline",
-  },
-);
-// #endregion
-
-// #region Shorthand
-/**
- * Slots: `trigger` (single element, rendered `as-child`), `title`,
- * `description`, `default` (scrollable body) and `actions` (footer).
- */
 export const SheetShorthand = defineComponent({
   inheritAttrs: false,
   name: "Sheet",
@@ -167,7 +165,7 @@ export const SheetShorthand = defineComponent({
               props.showCloseButton
                 ? h(
                     InlineCloseTrigger,
-                    { asChild: true, class: classNames?.inline },
+                    { asChild: true, class: classNames?.inlineCloseTrigger },
                     () =>
                       h(
                         Button,

@@ -8,17 +8,17 @@ import type {
   CollapsibleRootProps as CollapsibleRootPrimitiveProps,
   CollapsibleTriggerProps,
 } from "@ark-ui/solid";
+import { collapsibleRecipe } from "@pisagor/recipes";
+import type { JSX } from "solid-js";
+import { Show, splitProps } from "solid-js";
+import { CaretDownIcon, createSlotContext } from "../internal";
 import type {
   CollapsibleContract,
   CollapsibleRootContract,
 } from "@pisagor/contracts";
-import { collapsibleRecipe } from "@pisagor/recipes";
-import type { JSX } from "solid-js";
-import { Show, splitProps } from "solid-js";
-import { CaretDownIcon, createSlotRecipeContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Collapsible",
   recipe: collapsibleRecipe,
 });
@@ -29,26 +29,9 @@ export type CollapsibleRootProps = CollapsibleRootPrimitiveProps &
   CollapsibleRootContract;
 
 export type CollapsibleBodyProps = HTMLArkProps<"div">;
-
-export interface CollapsibleProps
-  extends Omit<CollapsibleRootProps, "children">, CollapsibleContract {
-  /** Content revealed when open. */
-  children?: JSX.Element;
-  /** Trigger label. */
-  trigger?: JSX.Element;
-  /**
-   * Whether to render the caret indicator inside the trigger.
-   *
-   * @defaultValue true
-   */
-  showIndicator?: boolean;
-}
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<CollapsibleRootProps>(CollapsiblePrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; `collapsedHeight` keeps content mounted for partial collapse. */
@@ -90,7 +73,21 @@ const Body = withContext<CollapsibleBodyProps>("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
-export function CollapsibleShorthand(props: CollapsibleProps): JSX.Element {
+export interface CollapsibleProps
+  extends Omit<CollapsibleRootProps, "children">, CollapsibleContract {
+  /** Content revealed when open. */
+  children?: JSX.Element;
+  /** Trigger label. */
+  trigger?: JSX.Element;
+  /**
+   * Whether to render the caret indicator inside the trigger.
+   *
+   * @defaultValue true
+   */
+  showIndicator?: boolean;
+}
+
+function CollapsibleShorthand(props: CollapsibleProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

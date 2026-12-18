@@ -1,15 +1,11 @@
-import type {
-  AspectRatioRootContract,
-  AspectRatioContract,
-} from "@pisagor/contracts";
+import type { AspectRatioContract } from "@pisagor/contracts";
 import { aspectRatioRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-// #region Types
 export type AspectRatioProps = ComponentProps<"div"> &
-  AspectRatioRootContract &
-  AspectRatioContract;
-// #endregion
+  AspectRatioContract & {
+    recipe?: typeof aspectRatioRecipe;
+  };
 
 // #region Component
 export function AspectRatio({
@@ -23,8 +19,7 @@ export function AspectRatio({
     <div
       {...rest}
       className={recipe({ className })}
-      data-part="root"
-      data-scope="aspect-ratio"
+      data-aspect-ratio-root=""
       style={ratio === undefined ? style : { "--ratio": ratio, ...style }}
     />
   );

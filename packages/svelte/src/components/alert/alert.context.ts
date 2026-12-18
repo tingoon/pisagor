@@ -1,9 +1,7 @@
 import { alertRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { useStyles, withContext, withProvider } = createSlotRecipeContext(
-  {
-    name: "Alert",
-    recipe: alertRecipe,
-  },
-);
+export const { useStyles, withContext, withProvider } = createSlotContext({
+  name: "Alert",
+  recipe: alertRecipe,
+});

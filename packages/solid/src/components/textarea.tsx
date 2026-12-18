@@ -3,14 +3,14 @@ import {
   type FieldTextareaProps,
 } from "@ark-ui/solid";
 import type {
-  TextareaContract,
   TextareaRootContract,
+  TextareaContract,
 } from "@pisagor/contracts";
 import { textareaRecipe } from "@pisagor/recipes";
 import type { JSX, ParentProps } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { useClearableInput } from "../hooks";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { callEventHandler } from "../utils";
 import { Input } from "./input";
 import {
@@ -18,12 +18,11 @@ import {
   InputGroupRoot,
 } from "./input-group/input-group-core";
 
-// #region Context
-const { Context, withContext, withProvider, useStyles } =
-  createSlotRecipeContext({
-    name: "Textarea",
-    recipe: textareaRecipe,
-  });
+// #region Anatomy
+const { Context, withContext, withProvider, useStyles } = createSlotContext({
+  name: "Textarea",
+  recipe: textareaRecipe,
+});
 // #endregion
 
 // #region Types
@@ -36,27 +35,13 @@ type TextareaRootProps = FieldTextareaProps &
     defaultValue?: string | number | readonly string[];
   };
 
-export interface TextareaProps extends TextareaRootProps, TextareaContract {
-  /**
-   * Whether to show a clear button when the textarea has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Called with the string value when the textarea changes. */
-  onValueChange?: (value: string) => void;
-}
-
 type TextareaGroupProps = ParentProps<{
   class?: string;
   variant?: TextareaRootContract["variant"];
 }>;
-// #endregion
-
-// #region Parts
 const Root = withProvider<TextareaRootProps>(FieldPrimitive.Textarea, {
   name: "Root",
-  slot: "rootLayout",
+  slot: "root",
 });
 
 function ClearableRoot(
@@ -90,8 +75,7 @@ function ClearableRoot(
         class: local.class,
         clearable: local.clearable,
       })}
-      data-part="clearable-root"
-      data-scope="textarea"
+      data-textarea-clearable-root=""
       ref={applyDefaultValueRef}
     />
   );
@@ -161,6 +145,24 @@ function Provider(
 // #endregion
 
 // #region Closed
+export interface TextareaProps extends TextareaRootProps, TextareaContract {
+  /**
+   * Whether to show a clear button when the textarea has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Called with the string value when the textarea changes. */
+  onValueChange?: (value: string) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue textareaRecipe
+   */
+  recipe?: typeof textareaRecipe;
+}
+
 function TextareaShorthand(props: TextareaProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",

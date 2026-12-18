@@ -1,4 +1,4 @@
-import { Toggle as TogglePrimitive, type ToggleRootProps } from "@ark-ui/react";
+import { Toggle as ArkToggle } from "@ark-ui/react/toggle";
 import type { ToggleRootContract } from "@pisagor/contracts";
 import {
   type ButtonVariantProps,
@@ -8,8 +8,7 @@ import {
 
 import { cn } from "@pisagor/utils";
 
-// #region Types
-export interface ToggleProps extends ToggleRootProps, ToggleRootContract {
+export interface ToggleProps extends ArkToggle.RootProps, ToggleRootContract {
   /**
    * The variant of the toggle
    *
@@ -23,8 +22,14 @@ export interface ToggleProps extends ToggleRootProps, ToggleRootContract {
    * @defaultValue buttonRecipe
    */
   buttonRecipe?: typeof buttonRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue toggleRecipe
+   */
+  recipe?: typeof toggleRecipe;
 }
-// #endregion
 
 // #region Component
 export function Toggle({
@@ -36,7 +41,7 @@ export function Toggle({
   ...rest
 }: ToggleProps) {
   return (
-    <TogglePrimitive.Root
+    <ArkToggle.Root
       {...rest}
       className={cn(
         buttonRecipeProp({ clickEffect: false, variant }).base(),

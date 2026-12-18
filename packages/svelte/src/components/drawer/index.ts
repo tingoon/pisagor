@@ -1,18 +1,18 @@
 import DrawerShorthand from "./drawer.svelte";
-import DrawerBackdrop from "./drawer-backdrop.svelte";
-import DrawerBody from "./drawer-body.svelte";
-import DrawerCloseTrigger from "./drawer-close-trigger.svelte";
-import DrawerContent from "./drawer-content.svelte";
-import DrawerContentInner from "./drawer-content-inner.svelte";
-import DrawerDescription from "./drawer-description.svelte";
-import DrawerFooter from "./drawer-footer.svelte";
-import DrawerGrabber from "./drawer-grabber.svelte";
-import DrawerGrabberIndicator from "./drawer-grabber-indicator.svelte";
-import DrawerHeader from "./drawer-header.svelte";
-import DrawerPositioner from "./drawer-positioner.svelte";
-import DrawerRoot from "./drawer-root.svelte";
-import DrawerTitle from "./drawer-title.svelte";
-import DrawerTrigger from "./drawer-trigger.svelte";
+import Backdrop from "./drawer-backdrop.svelte";
+import Body from "./drawer-body.svelte";
+import CloseTrigger from "./drawer-close-trigger.svelte";
+import Content from "./drawer-content.svelte";
+import ContentInner from "./drawer-content-inner.svelte";
+import Description from "./drawer-description.svelte";
+import Footer from "./drawer-footer.svelte";
+import Grabber from "./drawer-grabber.svelte";
+import GrabberIndicator from "./drawer-grabber-indicator.svelte";
+import Header from "./drawer-header.svelte";
+import Positioner from "./drawer-positioner.svelte";
+import Root from "./drawer-root.svelte";
+import Title from "./drawer-title.svelte";
+import Trigger from "./drawer-trigger.svelte";
 
 export type {
   DrawerBackdropProps,
@@ -27,18 +27,18 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Drawer = Object.assign(DrawerShorthand, {
-  Backdrop: DrawerBackdrop,
-  Body: DrawerBody,
-  CloseTrigger: DrawerCloseTrigger,
-  Content: DrawerContent,
-  ContentInner: DrawerContentInner,
-  Description: DrawerDescription,
-  Footer: DrawerFooter,
-  Grabber: DrawerGrabber,
-  GrabberIndicator: DrawerGrabberIndicator,
-  Header: DrawerHeader,
-  Positioner: DrawerPositioner,
-  Root: DrawerRoot,
-  Title: DrawerTitle,
-  Trigger: DrawerTrigger,
+  Backdrop,
+  Body,
+  CloseTrigger,
+  Content,
+  ContentInner,
+  Description,
+  Footer,
+  Grabber,
+  GrabberIndicator,
+  Header,
+  Positioner,
+  Root,
+  Title,
+  Trigger,
 });

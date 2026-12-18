@@ -1,13 +1,13 @@
 <script lang="ts">
+  import type {
+    PopoverContract,
+    PopoverRootContract,
+  } from "@pisagor/contracts";
   import {
     type PopoverRootProps,
     type PopoverTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type {
-    PopoverContract,
-    PopoverRootContract,
-  } from "@pisagor/contracts";
   import { cn } from "@pisagor/utils";
   import { XIcon } from "phosphor-svelte";
   import type { Snippet } from "svelte";
@@ -28,8 +28,8 @@
   import PopoverTrigger from "./popover-trigger.svelte";
 
   type Props = Omit<PopoverRootProps, "children"> &
-    PopoverRootContract &
-    PopoverContract & {
+    PopoverContract &
+    PopoverRootContract & {
       /** Footer action area. */
       actions?: Snippet;
       /** Body content. */
@@ -79,7 +79,7 @@
 
   <Portal>
     <PopoverPositioner class={classNames?.positioner}>
-      <PopoverContent class={classNames?.base}>
+      <PopoverContent class={classNames?.root}>
         {#if showArrow}
           <PopoverArrow class={classNames?.arrow}>
             <PopoverArrowTip class={classNames?.arrowTip} />
@@ -125,7 +125,7 @@
         {/if}
 
         {#if showCloseButton}
-          <PopoverInlineCloseTrigger class={classNames?.close}>
+          <PopoverInlineCloseTrigger class={classNames?.inlineCloseTrigger}>
             {#snippet asChild(props)}
               <Button
                 {...props()}

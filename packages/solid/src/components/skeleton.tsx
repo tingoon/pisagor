@@ -3,16 +3,22 @@ import { skeletonRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
 
+export type SkeletonRootProps = ComponentProps<"div"> & SkeletonRootContract;
 export interface SkeletonTextProps
   extends ComponentProps<"div">, SkeletonRootContract {
   lines?: number;
-}
 
-export type SkeletonRootProps = ComponentProps<"div"> & SkeletonRootContract;
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skeletonRecipe
+   */
+  recipe?: typeof skeletonRecipe;
+}
 
 export type SkeletonCircleProps = ComponentProps<"div"> & SkeletonRootContract;
 
-export function SkeletonRoot(props: SkeletonRootProps): JSX.Element {
+function Root(props: SkeletonRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });
@@ -21,13 +27,12 @@ export function SkeletonRoot(props: SkeletonRootProps): JSX.Element {
     <div
       {...rest}
       class={slots().base({ class: local.class })}
-      data-part="root"
-      data-scope="skeleton"
+      data-skeleton-root=""
     />
   );
 }
 
-export function SkeletonCircle(props: SkeletonCircleProps): JSX.Element {
+function Circle(props: SkeletonCircleProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });
@@ -36,13 +41,12 @@ export function SkeletonCircle(props: SkeletonCircleProps): JSX.Element {
     <div
       {...rest}
       class={slots().circle({ class: local.class })}
-      data-part="circle"
-      data-scope="skeleton"
+      data-skeleton-circle=""
     />
   );
 }
 
-export function SkeletonText(props: SkeletonTextProps): JSX.Element {
+function Text(props: SkeletonTextProps): JSX.Element {
   const [local, rest] = splitProps(props, ["lines", "recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });
@@ -52,8 +56,7 @@ export function SkeletonText(props: SkeletonTextProps): JSX.Element {
     <div
       {...rest}
       class={slots().text({ class: local.class })}
-      data-part="text"
-      data-scope="skeleton"
+      data-skeleton-text=""
     >
       <For each={Array.from({ length: lines() }, (_, index) => index)}>
         {(index) => <div class={slots().line()} data-index={index} />}
@@ -62,7 +65,7 @@ export function SkeletonText(props: SkeletonTextProps): JSX.Element {
   );
 }
 
-export const Skeleton = Object.assign(SkeletonRoot, {
-  Circle: SkeletonCircle,
-  Text: SkeletonText,
+export const Skeleton = Object.assign(Root, {
+  Circle,
+  Text,
 });

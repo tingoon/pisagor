@@ -13,10 +13,10 @@ import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Tooltip",
   recipe: tooltipRecipe,
 });
@@ -29,7 +29,39 @@ export type TooltipTriggerHandleProps =
 export type TooltipTriggerHandle = (
   props: TooltipTriggerHandleProps,
 ) => JSX.Element;
+const Root = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
+  defaultProps: {
+    closeDelay: 150,
+    openDelay: 400,
+    positioning: { placement: "top" },
+  },
+  name: "Root",
+  slot: "root",
+});
 
+const Trigger = withContext<TooltipTriggerProps>(TooltipPrimitive.Trigger, {
+  name: "Trigger",
+});
+
+const Positioner = withContext<TooltipPositionerProps>(
+  TooltipPrimitive.Positioner,
+  { name: "Positioner" },
+);
+
+const Content = withContext<TooltipContentProps>(TooltipPrimitive.Content, {
+  name: "Content",
+});
+
+const Arrow = withContext<TooltipArrowProps>(TooltipPrimitive.Arrow, {
+  name: "Arrow",
+});
+
+const ArrowTip = withContext<TooltipArrowTipProps>(TooltipPrimitive.ArrowTip, {
+  name: "ArrowTip",
+});
+// #endregion
+
+// #region Shorthand
 export interface TooltipProps
   extends Omit<TooltipRootProps, "children">, TooltipContract {
   children: JSX.Element | TooltipTriggerHandle;
@@ -47,46 +79,7 @@ export interface TooltipProps
   positionerProps?: Omit<TooltipPositionerProps, "children" | "class">;
   triggerProps?: Omit<TooltipTriggerProps, "asChild" | "children" | "class">;
 }
-// #endregion
 
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
-  defaultProps: {
-    closeDelay: 150,
-    openDelay: 400,
-    positioning: { placement: "top" },
-  },
-  name: "Root",
-  slot: "base",
-});
-
-const TooltipTrigger = withContext<TooltipTriggerProps>(
-  TooltipPrimitive.Trigger,
-  { name: "Trigger" },
-);
-
-const TooltipPositioner = withContext<TooltipPositionerProps>(
-  TooltipPrimitive.Positioner,
-  { name: "Positioner" },
-);
-
-const TooltipContent = withContext<TooltipContentProps>(
-  TooltipPrimitive.Content,
-  { name: "Content" },
-);
-
-const TooltipArrow = withContext<TooltipArrowProps>(TooltipPrimitive.Arrow, {
-  name: "Arrow",
-});
-
-const TooltipArrowTip = withContext<TooltipArrowTipProps>(
-  TooltipPrimitive.ArrowTip,
-  { name: "ArrowTip" },
-);
-// #endregion
-
-// #region Shorthand
 function TooltipShorthand(props: TooltipProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "arrowProps",
@@ -103,15 +96,12 @@ function TooltipShorthand(props: TooltipProps): JSX.Element {
   const isHandle = () => typeof local.children === "function";
 
   return (
-    <TooltipRoot {...rest}>
+    <Root {...rest}>
       <Show
         fallback={
-          <TooltipTrigger
-            {...local.triggerProps}
-            class={local.classNames?.trigger}
-          >
+          <Trigger {...local.triggerProps} class={local.classNames?.trigger}>
             {local.children as JSX.Element}
-          </TooltipTrigger>
+          </Trigger>
         }
         when={isHandle()}
       >
@@ -123,38 +113,35 @@ function TooltipShorthand(props: TooltipProps): JSX.Element {
       </Show>
 
       <Portal>
-        <TooltipPositioner
+        <Positioner
           {...local.positionerProps}
           class={local.classNames?.positioner}
         >
-          <TooltipContent
+          <Content
             {...local.contentProps}
             class={cn(local.class, local.classNames?.content)}
           >
             <Show when={local.showArrow ?? true}>
-              <TooltipArrow
-                {...local.arrowProps}
-                class={local.classNames?.arrow}
-              >
-                <TooltipArrowTip class={local.classNames?.arrowTip} />
-              </TooltipArrow>
+              <Arrow {...local.arrowProps} class={local.classNames?.arrow}>
+                <ArrowTip class={local.classNames?.arrowTip} />
+              </Arrow>
             </Show>
             {local.content}
-          </TooltipContent>
-        </TooltipPositioner>
+          </Content>
+        </Positioner>
       </Portal>
-    </TooltipRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Tooltip = Object.assign(TooltipShorthand, {
-  Arrow: TooltipArrow,
-  ArrowTip: TooltipArrowTip,
-  Content: TooltipContent,
-  Positioner: TooltipPositioner,
-  Root: TooltipRoot,
-  Trigger: TooltipTrigger,
+  Arrow,
+  ArrowTip,
+  Content,
+  Positioner,
+  Root,
+  Trigger,
 });
 
 export type {

@@ -7,7 +7,7 @@ const brandButtonRecipe = tv({
   variants: {
     variant: {
       default: {
-        base: [
+        root: [
           "bg-emerald-600",
           "border border-transparent shadow-xs",
           "text-white",

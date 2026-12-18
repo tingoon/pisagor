@@ -3,7 +3,10 @@ import type { StatusRootContract } from "@pisagor/contracts";
 import { statusRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span"> & StatusRootContract;
+type Props = HTMLAttributes<"span"> &
+  StatusRootContract & {
+    recipe?: typeof statusRecipe;
+  };
 
 const {
   size,
@@ -17,9 +20,8 @@ const {
 <span
   {...rest}
   class={recipe({ className, size, variant })}
-  data-part="indicator"
-  data-scope="status"
   data-size={size}
+  data-status-indicator=""
 >
   <slot />
 </span>

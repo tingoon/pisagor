@@ -54,15 +54,19 @@ export function Links() {
     return (
       <TreeView.NodeProvider indexPath={indexPath} node={node}>
         {node.children ? (
-          <TreeView.Branch>
-            <TreeView.BranchControl>
-              <TreeView.BranchIndicator>
-                <CaretRightIcon />
-              </TreeView.BranchIndicator>
-              <TreeView.BranchText>{node.name}</TreeView.BranchText>
-            </TreeView.BranchControl>
-            <TreeView.BranchContent>
-              <TreeView.BranchIndentGuide />
+          <TreeView.NodeGroup>
+            <TreeView.Node>
+              <TreeView.Cell>
+                <TreeView.NodeExpandTrigger>
+                  <TreeView.NodeIndicator type="expanded">
+                    <CaretRightIcon />
+                  </TreeView.NodeIndicator>
+                </TreeView.NodeExpandTrigger>
+                <TreeView.NodeText>{node.name}</TreeView.NodeText>
+              </TreeView.Cell>
+            </TreeView.Node>
+            <TreeView.NodeGroupContent>
+              <TreeView.IndentGuide />
               {node.children.map((child, index) => (
                 <TreeNode
                   indexPath={[...indexPath, index]}
@@ -70,26 +74,30 @@ export function Links() {
                   node={child}
                 />
               ))}
-            </TreeView.BranchContent>
-          </TreeView.Branch>
+            </TreeView.NodeGroupContent>
+          </TreeView.NodeGroup>
         ) : (
-          <TreeView.Item asChild>
-            <a
-              href={node.href ?? "#"}
-              rel={
-                node.href?.startsWith("http")
-                  ? "noopener noreferrer"
-                  : undefined
-              }
-              target={node.href?.startsWith("http") ? "_blank" : undefined}
-            >
-              <LinkIcon />
-              <TreeView.ItemText>
-                {node.name}
-                {node.href?.startsWith("http") && <ArrowSquareOutIcon />}
-              </TreeView.ItemText>
-            </a>
-          </TreeView.Item>
+          <TreeView.Node
+            render={
+              <a
+                href={node.href ?? "#"}
+                rel={
+                  node.href?.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                target={node.href?.startsWith("http") ? "_blank" : undefined}
+              >
+                <TreeView.Cell>
+                  <LinkIcon />
+                  <TreeView.NodeText>
+                    {node.name}
+                    {node.href?.startsWith("http") && <ArrowSquareOutIcon />}
+                  </TreeView.NodeText>
+                </TreeView.Cell>
+              </a>
+            }
+          />
         )}
       </TreeView.NodeProvider>
     );

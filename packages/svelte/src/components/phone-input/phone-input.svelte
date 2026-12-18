@@ -54,7 +54,9 @@
       "class" | "children"
     >;
   } & PhoneInputRootContract &
-    PhoneInputContract;
+    PhoneInputContract & {
+      recipe?: typeof phoneInputRecipe;
+    };
 
   let {
     size = "md",
@@ -189,8 +191,7 @@
 <InputGroup
   class={className}
   data-disabled={disabled || undefined}
-  data-part="root"
-  data-scope="phone-input"
+  data-phone-input-root=""
   data-size={size}
   {size}
   {variant}
@@ -206,8 +207,7 @@
     <InputGroup.Addon
       align="inline-start"
       class={slots.countryTrigger({ class: classNames?.countryTrigger })}
-      data-part="country-trigger"
-      data-scope="phone-input"
+      data-phone-input-country-trigger=""
     >
       <Combobox.Control class={slots.countryControl()}>
         <Combobox.Trigger

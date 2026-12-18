@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { useHotkey } from "@ark-ui/svelte";
   import type { AppShellRootContract } from "@pisagor/contracts";
+  import { useHotkey } from "@ark-ui/svelte";
   import { appShellRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { untrack } from "svelte";
@@ -20,16 +20,19 @@
     AppShellSideState,
   } from "./app-shell.context";
 
-  type Props = Omit<HTMLAttributes<HTMLDivElement>, "style"> & {
-    children?: import("svelte").Snippet;
-    style?: string | undefined;
-    /**
-     * Whether to disable the `mod+\\` hotkey that toggles the start panel.
-     *
-     * @defaultValue false
-     */
-    disableHotkey?: boolean;
-  } & AppShellRootContract;
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "style"> &
+    AppShellRootContract & {
+      children?: import("svelte").Snippet;
+      style?: string | undefined;
+      /**
+       * Whether to disable the `mod+\\` hotkey that toggles the start panel.
+       *
+       * @defaultValue false
+       */
+      disableHotkey?: boolean;
+    } & {
+      recipe?: typeof appShellRecipe;
+    };
 
   let {
     disableHotkey = false,
@@ -194,12 +197,11 @@
 
 <div
   {...rest}
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
+  class={slots.root({ class: cn(className) })}
   data-resizing={regionResizing ? "" : undefined}
-  data-scope="app-shell"
   style={shellStyle}
   bind:this={shellElement}
+  data-app-shell-root=""
 >
   {@render children?.()}
 </div>

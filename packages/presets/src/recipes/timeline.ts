@@ -16,7 +16,7 @@ export const timelineRecipe = tv({
 
 export const timelineItemRecipe = tv({
   slots: {
-    base: [
+    item: [
       "group/timeline-item",
       "relative flex gap-3",
       "group-data-[orientation=vertical]/timeline:pb-6 group-data-[orientation=vertical]/timeline:last:pb-0",

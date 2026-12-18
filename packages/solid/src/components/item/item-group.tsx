@@ -5,7 +5,10 @@ import { splitProps } from "solid-js";
 import { Separator, type SeparatorProps } from "../separator";
 import { ItemGroupContext } from "./item-group.context";
 
-export type ItemGroupProps = ComponentProps<"div"> & ItemRootContract;
+export type ItemGroupProps = ComponentProps<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 export type ItemSeparatorProps = Omit<SeparatorProps, "recipe"> &
   ItemRootContract;
@@ -25,8 +28,7 @@ export function ItemGroup(props: ItemGroupProps): JSX.Element {
       <div
         {...rest}
         class={slots().group({ class: local.class })}
-        data-part="group"
-        data-scope="item"
+        data-item-group=""
         data-variant={variant()}
         role="list"
       >
@@ -44,8 +46,7 @@ export function ItemSeparator(props: ItemSeparatorProps): JSX.Element {
     <Separator
       {...rest}
       class={slots().separator({ class: local.class })}
-      data-part="separator"
-      data-scope="item"
+      data-item-separator=""
       orientation="horizontal"
     />
   );

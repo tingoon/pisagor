@@ -16,8 +16,7 @@
   <div
     {...rest}
     class={ctx.slots.inspectorContent({ class: cn(className) })}
-    data-part="inspector-content"
-    data-scope="app-shell"
+    data-app-shell-inspector-content=""
   >
     {@render children?.()}
   </div>

@@ -86,12 +86,11 @@
       class={ctx.slots.railItem({ class: cn(className) })}
       {clickEffect}
       data-active={active}
-      data-part="rail-item"
       data-rail-id={railId}
-      data-scope="app-shell"
       onclick={handleClick}
       {size}
       {variant}
+      data-app-shell-rail-item=""
     >
       {@render children?.()}
     </Button>
@@ -103,12 +102,11 @@
     class={ctx.slots.railItem({ class: cn(className) })}
     {clickEffect}
     data-active={active}
-    data-part="rail-item"
     data-rail-id={railId}
-    data-scope="app-shell"
     onclick={handleClick}
     {size}
     {variant}
+    data-app-shell-rail-item=""
   >
     {@render children?.()}
   </Button>

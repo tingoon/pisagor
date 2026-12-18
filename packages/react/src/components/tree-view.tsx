@@ -1,26 +1,9 @@
 import {
-  TreeView as TreeViewPrimitive,
-  createTreeCollection as arkCreateTreeCollection,
+  TreeView as ArkTreeView,
   useTreeViewNodeContext,
-} from "@ark-ui/react";
-import type {
-  TreeCollection as ArkTreeCollection,
-  TreeViewBranchContentProps,
-  TreeViewBranchControlProps,
-  TreeViewBranchIndentGuideProps,
-  TreeViewBranchIndicatorProps,
-  TreeViewBranchProps as TreeViewBranchPrimitiveProps,
-  TreeViewBranchTextProps,
-  TreeViewBranchTriggerProps,
-  TreeViewItemProps as TreeViewItemPrimitiveProps,
-  TreeViewItemTextProps,
-  TreeViewLabelProps,
-  TreeViewNodeCheckboxIndicatorProps,
-  TreeViewNodeCheckboxProps,
-  TreeViewNodeRenameInputProps,
-  TreeViewRootProps as TreeViewRootPrimitiveProps,
-  TreeViewTreeProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/tree-view";
+import { createTreeCollection as arkCreateTreeCollection } from "@ark-ui/react/collection";
+import type { TreeCollection as ArkTreeCollection } from "@ark-ui/react/collection";
 import {
   CaretRightIcon,
   CheckIcon,
@@ -29,12 +12,7 @@ import {
   FolderOpenIcon,
   MinusIcon,
 } from "@phosphor-icons/react";
-import type {
-  TreeViewBranchRootContract,
-  TreeViewContract,
-  TreeViewItemRootContract,
-  TreeViewRootContract,
-} from "@pisagor/contracts";
+import type { TreeViewContract } from "@pisagor/contracts";
 import {
   formControlToggleRecipe,
   treeViewBranchRecipe,
@@ -42,38 +20,16 @@ import {
   treeViewRecipe,
 } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentPropsWithRef, JSX, ReactNode } from "react";
+import type {
+  ComponentProps,
+  ComponentPropsWithRef,
+  JSX,
+  ReactNode,
+} from "react";
 import { use } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
-  name: "TreeView",
-  recipe: treeViewRecipe,
-});
-
-const { withContext: withBranchContext, withProvider: withBranchProvider } =
-  createSlotRecipeContext({
-    name: "TreeView",
-    recipe: treeViewBranchRecipe,
-  });
-
-const { Context: TreeViewItemStylesContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
-    name: "TreeView",
-    recipe: treeViewItemRecipe,
-  });
-
-/** Item styles when inside `Item`, default item styles otherwise (branches). */
-function useItemSlots() {
-  const item = use(TreeViewItemStylesContext);
-
-  return item?.slots ?? treeViewItemRecipe();
-}
-// #endregion
-
-// #region Types
 export interface TreeNodeType<T = unknown> {
   children?: TreeNodeType<T>[] | undefined;
   expandedIcon?: JSX.ElementType | null;
@@ -84,8 +40,317 @@ export interface TreeNodeType<T = unknown> {
 
 export type TreeCollection = ArkTreeCollection;
 
-export type TreeViewRootProps<T extends TreeNodeType = TreeNodeType> =
-  TreeViewRootPrimitiveProps<T> & TreeViewRootContract;
+export type TreeViewNodeGroupProps = ArkTreeView.NodeGroupProps;
+
+export type TreeViewNodeProps = ArkTreeView.NodeProps;
+
+export type NodeProviderProps<T extends TreeNodeType = TreeNodeType> =
+  ArkTreeView.NodeProviderProps<T>;
+
+// #region Anatomy
+const { withContext, withProvider, useSlots } = createSlotContext({
+  name: "TreeView",
+  recipe: treeViewRecipe,
+});
+
+const { withContext: withBranchContext, withProvider: withBranchProvider } =
+  createSlotContext({
+    name: "TreeView",
+    recipe: treeViewBranchRecipe,
+  });
+
+const { Context: TreeViewItemStylesContext, withProvider: withItemProvider } =
+  createSlotContext({
+    name: "TreeView",
+    recipe: treeViewItemRecipe,
+  });
+
+/** Item styles when inside a leaf `Node`, default item styles otherwise. */
+function useItemSlots() {
+  const item = use(TreeViewItemStylesContext);
+
+  return item?.slots ?? treeViewItemRecipe();
+}
+
+export const createTreeCollection = <T extends TreeNodeType>(
+  options: Parameters<typeof arkCreateTreeCollection<T>>[0],
+) =>
+  arkCreateTreeCollection<T>({
+    nodeToString: (node) => node.name,
+    nodeToValue: (node) => node.id,
+    ...options,
+  });
+
+type CreateFileIconsArgs = Record<`.${string}`, JSX.ElementType | null>;
+
+export const createFileIcons = (args: CreateFileIconsArgs) => ({ ...args });
+
+const Root = withProvider(
+  ArkTreeView.Root,
+  "root",
+) as ArkTreeView.RootComponent;
+
+export type TreeViewRootProps<T extends TreeNodeType = TreeNodeType> = Omit<
+  ComponentProps<typeof Root>,
+  "collection"
+> &
+  Pick<ArkTreeView.RootProps<T>, "collection">;
+
+const Label = withContext(ArkTreeView.Label, "label");
+
+const Tree = withContext(ArkTreeView.Tree, "tree");
+
+const NodeProvider = <T extends TreeNodeType>(props: NodeProviderProps<T>) => (
+  <ArkTreeView.NodeProvider {...props} />
+);
+
+const NodeGroup = withBranchProvider(ArkTreeView.NodeGroup, {
+  slot: "nodeGroup",
+  name: "NodeGroup",
+});
+
+const NodeBase = withItemProvider(ArkTreeView.Node, {
+  slot: "node",
+  name: "Node",
+});
+
+/** Node row; shares the row (`control`) styles from the root recipe. */
+function Node({ className, ...props }: TreeViewNodeProps) {
+  const slots = useSlots();
+
+  return <NodeBase {...props} className={slots.control({ className })} />;
+}
+
+const Cell = withContext(ArkTreeView.Cell, "cell");
+
+const NodeExpandTrigger = withBranchContext(ArkTreeView.NodeExpandTrigger, {
+  slot: "nodeExpandTrigger",
+  name: "NodeExpandTrigger",
+});
+
+const NodeIndicator = withBranchContext(ArkTreeView.NodeIndicator, {
+  slot: "nodeIndicator",
+  name: "NodeIndicator",
+});
+
+const NodeText = withBranchContext(ArkTreeView.NodeText, {
+  slot: "nodeText",
+  name: "NodeText",
+});
+
+const NodeGroupContent = withBranchContext(ArkTreeView.NodeGroupContent, {
+  slot: "nodeGroupContent",
+  name: "NodeGroupContent",
+});
+
+const IndentGuide = withBranchContext(ArkTreeView.IndentGuide, "indentGuide");
+
+/** Node checkbox; render checked / indeterminate `NodeIndicator`s inside. */
+function NodeCheckbox({ className, ...props }: ArkTreeView.NodeCheckboxProps) {
+  const slots = useItemSlots();
+  const surfaceVariant = useFormControlSurface();
+
+  return (
+    <ArkTreeView.NodeCheckbox
+      {...props}
+      className={cn(
+        formControlToggleRecipe({ surfaceVariant }),
+        slots.checkbox(),
+        className,
+      )}
+    />
+  );
+}
+
+/** Rename input; styled by the item recipe `renameInput` slot. */
+function NodeRenameInput({
+  className,
+  ...props
+}: ArkTreeView.NodeRenameInputProps) {
+  const slots = useItemSlots();
+
+  return (
+    <ArkTreeView.NodeRenameInput
+      {...props}
+      className={slots.renameInput({ className })}
+    />
+  );
+}
+// #endregion
+
+// #region Shorthand
+const getFileExtension = (file: string) => {
+  const name = file.includes(".")
+    ? file.split(".").at(-1)?.toLowerCase()
+    : null;
+
+  return name ? `.${name}` : null;
+};
+
+function NodeIcon({
+  className,
+  icon: Icon,
+  ...props
+}: ComponentPropsWithRef<"span"> & { icon: JSX.ElementType | null }) {
+  const slots = useItemSlots();
+
+  if (!Icon) {
+    return null;
+  }
+
+  return (
+    <span
+      {...props}
+      className={slots.icon({ className })}
+      data-tree-view-item-icon=""
+    >
+      <Icon />
+    </span>
+  );
+}
+
+type ShorthandOptions = Pick<
+  TreeViewProps,
+  | "branchClassNames"
+  | "branchExpandedIcon"
+  | "branchIcon"
+  | "checkbox"
+  | "classNames"
+  | "fileIcons"
+  | "itemClassNames"
+  | "itemIcon"
+>;
+
+function ShorthandCheckbox({ options }: { options: ShorthandOptions }) {
+  if (!options.checkbox) {
+    return null;
+  }
+
+  return (
+    <NodeCheckbox className={options.itemClassNames?.checkbox}>
+      <NodeIndicator type="checked">
+        <CheckIcon />
+      </NodeIndicator>
+      <NodeIndicator type="indeterminate">
+        <MinusIcon />
+      </NodeIndicator>
+    </NodeCheckbox>
+  );
+}
+
+function ShorthandNode({
+  indexPath,
+  node,
+  options,
+}: {
+  indexPath: number[];
+  node: TreeNodeType;
+  options: ShorthandOptions;
+}) {
+  return (
+    <NodeProvider indexPath={indexPath} node={node}>
+      {node.children ? (
+        <NodeGroup className={options.branchClassNames?.base}>
+          <Node className={options.classNames?.control}>
+            <Cell>
+              <NodeExpandTrigger>
+                <NodeIndicator
+                  className={options.branchClassNames?.branchIndicator}
+                  type="expanded"
+                >
+                  <CaretRightIcon />
+                </NodeIndicator>
+              </NodeExpandTrigger>
+              <ShorthandBranchLabel node={node} options={options} />
+            </Cell>
+          </Node>
+          <NodeGroupContent className={options.branchClassNames?.branchContent}>
+            <IndentGuide className={options.branchClassNames?.indentGuide} />
+            {node.children.map((child, index) => (
+              <ShorthandNode
+                indexPath={[...indexPath, index]}
+                key={child.id}
+                node={child}
+                options={options}
+              />
+            ))}
+          </NodeGroupContent>
+        </NodeGroup>
+      ) : (
+        <Node className={options.classNames?.control}>
+          <Cell>
+            <ShorthandCheckbox options={options} />
+            <ShorthandItemLabel node={node} options={options} />
+          </Cell>
+        </Node>
+      )}
+    </NodeProvider>
+  );
+}
+
+function ShorthandBranchLabel({
+  node,
+  options,
+}: {
+  node: TreeNodeType;
+  options: ShorthandOptions;
+}) {
+  const { expanded, renaming } = useTreeViewNodeContext();
+
+  if (renaming) {
+    return <NodeRenameInput className={options.itemClassNames?.renameInput} />;
+  }
+
+  const icon = expanded
+    ? node.expandedIcon !== undefined
+      ? node.expandedIcon
+      : options.branchExpandedIcon !== undefined
+        ? options.branchExpandedIcon
+        : FolderOpenIcon
+    : node.icon !== undefined
+      ? node.icon
+      : options.branchIcon !== undefined
+        ? options.branchIcon
+        : FolderIcon;
+
+  return (
+    <NodeText className={options.branchClassNames?.branchText}>
+      <ShorthandCheckbox options={options} />
+      <NodeIcon className={options.itemClassNames?.icon} icon={icon} />
+      {node.name}
+    </NodeText>
+  );
+}
+
+function ShorthandItemLabel({
+  node,
+  options,
+}: {
+  node: TreeNodeType;
+  options: ShorthandOptions;
+}) {
+  const { renaming, value } = useTreeViewNodeContext();
+  const extension = getFileExtension(value);
+  const icon =
+    node.icon !== undefined
+      ? node.icon
+      : ((extension ? options.fileIcons?.[extension] : undefined) ??
+        options.itemIcon ??
+        FileIcon);
+
+  return (
+    <>
+      <NodeIcon className={options.itemClassNames?.icon} icon={icon} />
+      {renaming ? (
+        <NodeRenameInput className={options.itemClassNames?.renameInput} />
+      ) : (
+        <NodeText className={options.itemClassNames?.title}>
+          {node.name}
+        </NodeText>
+      )}
+    </>
+  );
+}
 
 export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
   extends Omit<TreeViewRootProps<T>, "children">, TreeViewContract {
@@ -120,322 +385,7 @@ export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
   label?: ReactNode;
 }
 
-export type TreeViewBranchProps = TreeViewBranchPrimitiveProps &
-  TreeViewBranchRootContract;
-
-export type TreeViewItemProps = TreeViewItemPrimitiveProps &
-  TreeViewItemRootContract;
-
-export type NodeProviderProps<T extends TreeNodeType = TreeNodeType> =
-  TreeViewPrimitive.NodeProviderProps<T>;
-
-export type {
-  TreeViewBranchContentProps,
-  TreeViewBranchControlProps,
-  TreeViewBranchIndentGuideProps,
-  TreeViewBranchIndicatorProps,
-  TreeViewBranchTextProps,
-  TreeViewBranchTriggerProps,
-  TreeViewItemTextProps,
-  TreeViewLabelProps,
-  TreeViewNodeCheckboxIndicatorProps,
-  TreeViewNodeCheckboxProps,
-  TreeViewNodeRenameInputProps,
-  TreeViewTreeProps,
-};
-// #endregion
-
-// #region Parts
-export const createTreeCollection = <T extends TreeNodeType>(
-  options: Parameters<typeof arkCreateTreeCollection<T>>[0],
-) =>
-  arkCreateTreeCollection<T>({
-    nodeToString: (node) => node.name,
-    nodeToValue: (node) => node.id,
-    ...options,
-  });
-
-type CreateFileIconsArgs = Record<`.${string}`, JSX.ElementType | null>;
-
-export const createFileIcons = (args: CreateFileIconsArgs) => ({ ...args });
-
-const Root = withProvider<TreeViewRootProps>(TreeViewPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-}) as TreeViewPrimitive.RootComponent<TreeViewRootContract>;
-
-const Label = withContext<TreeViewLabelProps>(TreeViewPrimitive.Label, {
-  name: "Label",
-});
-
-const Tree = withContext<TreeViewTreeProps>(TreeViewPrimitive.Tree, {
-  name: "Tree",
-});
-
-const NodeProvider = <T extends TreeNodeType>(props: NodeProviderProps<T>) => (
-  <TreeViewPrimitive.NodeProvider {...props} />
-);
-
-const Branch = withBranchProvider<TreeViewBranchProps>(
-  TreeViewPrimitive.Branch,
-  { name: "Branch", slot: "base" },
-);
-
-const BranchControl = withContext<TreeViewBranchControlProps>(
-  TreeViewPrimitive.BranchControl,
-  { name: "BranchControl", slot: "control" },
-);
-
-const BranchIndicator = withBranchContext<TreeViewBranchIndicatorProps>(
-  TreeViewPrimitive.BranchIndicator,
-  { name: "BranchIndicator", slot: "indicator" },
-);
-
-const BranchText = withBranchContext<TreeViewBranchTextProps>(
-  TreeViewPrimitive.BranchText,
-  { name: "BranchText", slot: "title" },
-);
-
-const BranchTrigger = withBranchContext<TreeViewBranchTriggerProps>(
-  TreeViewPrimitive.BranchTrigger,
-  { name: "BranchTrigger", slot: "trigger" },
-);
-
-const BranchContent = withBranchContext<TreeViewBranchContentProps>(
-  TreeViewPrimitive.BranchContent,
-  { name: "BranchContent", slot: "content" },
-);
-
-const BranchIndentGuide = withBranchContext<TreeViewBranchIndentGuideProps>(
-  TreeViewPrimitive.BranchIndentGuide,
-  { name: "BranchIndentGuide", slot: "indentGuide" },
-);
-
-const ItemBase = withItemProvider<TreeViewItemProps>(TreeViewPrimitive.Item, {
-  name: "Item",
-  slot: "base",
-});
-
-/** Item; shares the row (`control`) styles with `BranchControl`. */
-function Item({ className, ...props }: TreeViewItemProps) {
-  const { slots } = useStyles();
-
-  return <ItemBase {...props} className={slots.control({ className })} />;
-}
-
-/** Item text; styled by the item recipe `title` slot. */
-function ItemText({ className, ...props }: TreeViewItemTextProps) {
-  const slots = useItemSlots();
-
-  return (
-    <TreeViewPrimitive.ItemText
-      {...props}
-      className={slots.title({ className })}
-    />
-  );
-}
-
-/** Node checkbox; render `NodeCheckboxIndicator` with your icons inside. */
-function NodeCheckbox({ className, ...props }: TreeViewNodeCheckboxProps) {
-  const slots = useItemSlots();
-  const surfaceVariant = useFormControlSurface();
-
-  return (
-    <TreeViewPrimitive.NodeCheckbox
-      {...props}
-      className={cn(
-        formControlToggleRecipe({ surfaceVariant }),
-        slots.checkbox(),
-        className,
-      )}
-    />
-  );
-}
-
-const NodeCheckboxIndicator = TreeViewPrimitive.NodeCheckboxIndicator;
-
-/** Rename input; styled by the item recipe `renameInput` slot. */
-function NodeRenameInput({
-  className,
-  ...props
-}: TreeViewNodeRenameInputProps) {
-  const slots = useItemSlots();
-
-  return (
-    <TreeViewPrimitive.NodeRenameInput
-      {...props}
-      className={slots.renameInput({ className })}
-    />
-  );
-}
-// #endregion
-
-// #region Shorthand
-const getFileExtension = (file: string) => {
-  const name = file.includes(".")
-    ? file.split(".").at(-1)?.toLowerCase()
-    : null;
-
-  return name ? `.${name}` : null;
-};
-
-function NodeIcon({
-  className,
-  icon: Icon,
-  ...props
-}: ComponentPropsWithRef<"span"> & { icon: JSX.ElementType | null }) {
-  const slots = useItemSlots();
-
-  if (!Icon) {
-    return null;
-  }
-
-  return (
-    <span
-      {...props}
-      className={slots.icon({ className })}
-      data-part="item-icon"
-      data-scope="tree-view"
-    >
-      <Icon />
-    </span>
-  );
-}
-
-type ShorthandOptions = Pick<
-  TreeViewProps,
-  | "branchClassNames"
-  | "branchExpandedIcon"
-  | "branchIcon"
-  | "checkbox"
-  | "classNames"
-  | "fileIcons"
-  | "itemClassNames"
-  | "itemIcon"
->;
-
-function ShorthandCheckbox({ options }: { options: ShorthandOptions }) {
-  if (!options.checkbox) {
-    return null;
-  }
-
-  return (
-    <NodeCheckbox className={options.itemClassNames?.checkbox}>
-      <NodeCheckboxIndicator indeterminate={<MinusIcon />}>
-        <CheckIcon />
-      </NodeCheckboxIndicator>
-    </NodeCheckbox>
-  );
-}
-
-function ShorthandNode({
-  indexPath,
-  node,
-  options,
-}: {
-  indexPath: number[];
-  node: TreeNodeType;
-  options: ShorthandOptions;
-}) {
-  return (
-    <NodeProvider indexPath={indexPath} node={node}>
-      {node.children ? (
-        <Branch className={options.branchClassNames?.base}>
-          <BranchControl className={options.classNames?.control}>
-            <BranchIndicator className={options.branchClassNames?.indicator}>
-              <CaretRightIcon />
-            </BranchIndicator>
-            <ShorthandBranchLabel node={node} options={options} />
-          </BranchControl>
-          <BranchContent className={options.branchClassNames?.content}>
-            <BranchIndentGuide
-              className={options.branchClassNames?.indentGuide}
-            />
-            {node.children.map((child, index) => (
-              <ShorthandNode
-                indexPath={[...indexPath, index]}
-                key={child.id}
-                node={child}
-                options={options}
-              />
-            ))}
-          </BranchContent>
-        </Branch>
-      ) : (
-        <Item className={options.classNames?.control}>
-          <ShorthandCheckbox options={options} />
-          <ShorthandItemLabel node={node} options={options} />
-        </Item>
-      )}
-    </NodeProvider>
-  );
-}
-
-function ShorthandBranchLabel({
-  node,
-  options,
-}: {
-  node: TreeNodeType;
-  options: ShorthandOptions;
-}) {
-  const { expanded, renaming } = useTreeViewNodeContext();
-
-  if (renaming) {
-    return <NodeRenameInput className={options.itemClassNames?.renameInput} />;
-  }
-
-  const icon = expanded
-    ? node.expandedIcon !== undefined
-      ? node.expandedIcon
-      : options.branchExpandedIcon !== undefined
-        ? options.branchExpandedIcon
-        : FolderOpenIcon
-    : node.icon !== undefined
-      ? node.icon
-      : options.branchIcon !== undefined
-        ? options.branchIcon
-        : FolderIcon;
-
-  return (
-    <BranchText className={options.branchClassNames?.title}>
-      <ShorthandCheckbox options={options} />
-      <NodeIcon className={options.itemClassNames?.icon} icon={icon} />
-      {node.name}
-    </BranchText>
-  );
-}
-
-function ShorthandItemLabel({
-  node,
-  options,
-}: {
-  node: TreeNodeType;
-  options: ShorthandOptions;
-}) {
-  const { renaming, value } = useTreeViewNodeContext();
-  const extension = getFileExtension(value);
-  const icon =
-    node.icon !== undefined
-      ? node.icon
-      : ((extension ? options.fileIcons?.[extension] : undefined) ??
-        options.itemIcon ??
-        FileIcon);
-
-  return (
-    <>
-      <NodeIcon className={options.itemClassNames?.icon} icon={icon} />
-      {renaming ? (
-        <NodeRenameInput className={options.itemClassNames?.renameInput} />
-      ) : (
-        <ItemText className={options.itemClassNames?.title}>
-          {node.name}
-        </ItemText>
-      )}
-    </>
-  );
-}
-
-export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
+function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
   branchClassNames,
   branchExpandedIcon,
   branchIcon,
@@ -459,9 +409,9 @@ export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
   };
 
   return (
-    <Root {...rest}>
-      {label ? <Label className={classNames?.label}>{label}</Label> : null}
-      <Tree className={classNames?.tree}>
+    <Root {...(rest as unknown as ComponentProps<typeof Root>)}>
+      {label ? <Label>{label}</Label> : null}
+      <Tree>
         {rest.collection.rootNode.children?.map((node, index) => (
           <ShorthandNode
             indexPath={[index]}
@@ -477,8 +427,7 @@ export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
 // #endregion
 
 // #region Display Names
-Item.displayName = "TreeView.Item";
-ItemText.displayName = "TreeView.ItemText";
+Node.displayName = "TreeView.Node";
 NodeCheckbox.displayName = "TreeView.NodeCheckbox";
 NodeProvider.displayName = "TreeView.NodeProvider";
 NodeRenameInput.displayName = "TreeView.NodeRenameInput";
@@ -486,22 +435,20 @@ TreeViewShorthand.displayName = "TreeView";
 // #endregion
 
 export const TreeView = Object.assign(TreeViewShorthand, {
-  Branch,
-  BranchContent,
-  BranchControl,
-  BranchIndentGuide,
-  BranchIndicator,
-  BranchText,
-  BranchTrigger,
-  Context: TreeViewPrimitive.Context,
-  Item,
-  ItemText,
+  Cell,
+  Context: ArkTreeView.Context,
+  IndentGuide,
   Label,
+  Node,
   NodeCheckbox,
-  NodeCheckboxIndicator,
-  NodeContext: TreeViewPrimitive.NodeContext,
+  NodeContext: ArkTreeView.NodeContext,
+  NodeExpandTrigger,
+  NodeGroup,
+  NodeGroupContent,
+  NodeIndicator,
   NodeProvider,
   NodeRenameInput,
+  NodeText,
   Root,
   Tree,
 });

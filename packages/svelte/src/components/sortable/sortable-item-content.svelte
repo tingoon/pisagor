@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={slots.content({ class: cn(className) })}
-  data-part="item-content"
-  data-scope="sortable"
+  data-sortable-item-content=""
 >
   {@render children?.()}
 </div>

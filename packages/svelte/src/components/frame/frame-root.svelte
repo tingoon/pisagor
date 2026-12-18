@@ -9,7 +9,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & FrameRootContract;
+  } & FrameRootContract & {
+      recipe?: typeof frameRecipe;
+    };
 
   let {
     children,
@@ -29,11 +31,6 @@
   });
 </script>
 
-<div
-  {...rest}
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
-  data-scope="frame"
->
+<div {...rest} class={slots.root({ class: cn(className) })} data-frame-root="">
   {@render children?.()}
 </div>

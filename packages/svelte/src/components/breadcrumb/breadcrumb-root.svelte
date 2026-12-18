@@ -10,7 +10,7 @@
   const { m } = useLocale();
   const root = withBreadcrumbProvider(
     () => ({ ...rest, "aria-label": m("breadcrumb.label", ariaLabel) }),
-    { name: "Root", slot: "base" },
+    { name: "Root", slot: "root" },
   );
 </script>
 

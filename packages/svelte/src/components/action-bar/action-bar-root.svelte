@@ -26,7 +26,9 @@
       placement?: "bottom" | "bottom-start" | "bottom-end";
     };
     unmountOnExit?: boolean;
-  } & ActionBarRootContract;
+  } & ActionBarRootContract & {
+      recipe?: typeof actionBarRecipe;
+    };
 
   let {
     closeOnEscape = true,

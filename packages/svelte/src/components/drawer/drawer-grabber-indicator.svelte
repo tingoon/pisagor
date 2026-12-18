@@ -8,7 +8,7 @@
   let { children, ...rest }: DrawerGrabberIndicatorProps = $props();
   const part = withContext(() => rest, {
     name: "GrabberIndicator",
-    slot: "grabber",
+    slot: "grabberIndicator",
   });
 </script>
 

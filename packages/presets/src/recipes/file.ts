@@ -7,7 +7,7 @@ export const fileRecipe = tv({
   },
   slots: {
     actions: ["flex shrink-0 items-center gap-1"],
-    base: [
+    root: [
       "group/file",
       "inline-flex w-full min-w-0 items-center gap-3",
       "border-border/50 bg-card rounded-2xl border p-2",
@@ -22,14 +22,14 @@ export const fileRecipe = tv({
     name: ["text-foreground truncate font-medium"],
     size: [
       "text-muted-foreground inline text-xs tabular-nums",
-      "[:where([data-part=meta])+&]:before:mx-1.5",
-      "[:where([data-part=meta])+&]:before:inline-block",
-      "[:where([data-part=meta])+&]:before:size-0.75",
-      "[:where([data-part=meta])+&]:before:rounded-full",
-      "[:where([data-part=meta])+&]:before:bg-current",
-      "[:where([data-part=meta])+&]:before:align-middle",
-      "[:where([data-part=meta])+&]:before:opacity-50",
-      "[:where([data-part=meta])+&]:before:content-['']",
+      "[:where([data-file-meta])+&]:before:mx-1.5",
+      "[:where([data-file-meta])+&]:before:inline-block",
+      "[:where([data-file-meta])+&]:before:size-0.75",
+      "[:where([data-file-meta])+&]:before:rounded-full",
+      "[:where([data-file-meta])+&]:before:bg-current",
+      "[:where([data-file-meta])+&]:before:align-middle",
+      "[:where([data-file-meta])+&]:before:opacity-50",
+      "[:where([data-file-meta])+&]:before:content-['']",
     ],
   },
   variants: {

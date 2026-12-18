@@ -85,7 +85,7 @@ export type TimerItemLabelProps = HTMLArkProps<"div">;
 // #region Parts
 const Root = withTimerProvider<TimerRootProps>(TimerPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const TimerArea = withTimerContext<TimerAreaProps>(TimerPrimitive.Area, {
@@ -96,7 +96,7 @@ const TimerItemGroupBase = withTimerItemGroupProvider<TimerItemGroupProps>(
   "div",
   {
     name: "ItemGroup",
-    slot: "base",
+    slot: "itemGroup",
   },
 );
 
@@ -107,7 +107,7 @@ function TimerItemGroup(props: TimerItemGroupProps): JSX.Element {
     <TimerItemGroupBase
       {...rest}
       data-orientation={local.orientation ?? "vertical"}
-      data-part="item-group"
+      data-timer-item-group=""
     />
   );
 }
@@ -123,8 +123,7 @@ function TimerItem(props: TimerItemProps): JSX.Element {
 
   return (
     <TimerPrimitive.Item
-      data-part="item"
-      data-scope="timer"
+      data-timer-item=""
       {...rest}
       class={slots().item({ class: local.class })}
     />
@@ -133,7 +132,7 @@ function TimerItem(props: TimerItemProps): JSX.Element {
 
 const TimerItemLabel = withTimerItemGroupContext<TimerItemLabelProps>("div", {
   name: "ItemLabel",
-  slot: "label",
+  slot: "itemLabel",
 });
 
 const TimerSeparator = withTimerContext<TimerSeparatorProps>(
@@ -248,7 +247,7 @@ function ShorthandPlay(props: { class?: string }): JSX.Element {
   );
 }
 
-export function TimerShorthand(props: TimerProps): JSX.Element {
+function TimerShorthand(props: TimerProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "classNames",

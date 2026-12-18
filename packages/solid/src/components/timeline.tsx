@@ -1,6 +1,4 @@
 import type {
-  TimelineItemRootContract,
-  TimelineItemContract,
   TimelinePresetItem as BaseTimelinePresetItem,
   TimelineRootContract,
   TimelineContract,
@@ -8,27 +6,27 @@ import type {
 import { timelineItemRecipe, timelineRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Timeline",
   recipe: timelineItemRecipe,
 });
 // #endregion
 
 // #region Types
+export type TimelineDescriptionProps = ComponentProps<"div">;
+export type TimelineTitleProps = ComponentProps<"div">;
+export type TimelineContentProps = ComponentProps<"div">;
 export type TimelineRootProps = ComponentProps<"ol"> &
-  Omit<TimelineRootContract, "items">;
+  Omit<TimelineRootContract, "items"> & {
+    recipe?: typeof timelineRecipe;
+  };
 
-export type TimelineItemProps = ComponentProps<"li"> &
-  TimelineItemRootContract &
-  TimelineItemContract;
+export type TimelineItemProps = ComponentProps<"li">;
 
 export type TimelineIndicatorProps = ComponentProps<"div">;
-export type TimelineContentProps = ComponentProps<"div">;
-export type TimelineTitleProps = ComponentProps<"div">;
-export type TimelineDescriptionProps = ComponentProps<"div">;
 export type TimelineSeparatorProps = ComponentProps<"div">;
 
 export interface TimelinePresetItem extends Omit<
@@ -39,18 +37,7 @@ export interface TimelinePresetItem extends Omit<
   description?: JSX.Element;
   indicator?: JSX.Element;
 }
-
-export interface TimelineProps
-  extends
-    Omit<TimelineRootProps, "children" | "recipe">,
-    Omit<TimelineRootContract, "items">,
-    TimelineContract {
-  items?: TimelinePresetItem[];
-}
-// #endregion
-
-// #region Parts
-export function TimelineRoot(props: TimelineRootProps): JSX.Element {
+function Root(props: TimelineRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["orientation", "recipe", "class"]);
   const orientation = () => local.orientation ?? "vertical";
 
@@ -62,73 +49,77 @@ export function TimelineRoot(props: TimelineRootProps): JSX.Element {
         orientation: orientation(),
       })}
       data-orientation={orientation()}
-      data-part="root"
-      data-scope="timeline"
+      data-timeline-root=""
     />
   );
 }
 
-export const TimelineItem = withProvider<TimelineItemProps>("li", {
+const Item = withProvider<TimelineItemProps>("li", {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
-export const TimelineIndicator = withContext<TimelineIndicatorProps>("div", {
+const Indicator = withContext<TimelineIndicatorProps>("div", {
   name: "Indicator",
 });
 
-export const TimelineSeparator = withContext<TimelineSeparatorProps>("div", {
+const Separator = withContext<TimelineSeparatorProps>("div", {
   defaultProps: { "aria-hidden": "true" },
   name: "Separator",
 });
 
-export const TimelineContent = withContext<TimelineContentProps>("div", {
+const Content = withContext<TimelineContentProps>("div", {
   name: "Content",
 });
 
-export const TimelineTitle = withContext<TimelineTitleProps>("div", {
+const Title = withContext<TimelineTitleProps>("div", {
   name: "Title",
 });
 
-export const TimelineDescription = withContext<TimelineDescriptionProps>(
-  "div",
-  {
-    name: "Description",
-  },
-);
+const Description = withContext<TimelineDescriptionProps>("div", {
+  name: "Description",
+});
 // #endregion
 
 // #region Shorthand
-export function TimelineShorthand(props: TimelineProps): JSX.Element {
+export interface TimelineProps
+  extends
+    Omit<TimelineRootProps, "children" | "recipe">,
+    Omit<TimelineRootContract, "items">,
+    TimelineContract {
+  items?: TimelinePresetItem[];
+}
+
+function TimelineShorthand(props: TimelineProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (
-    <TimelineRoot {...rest}>
+    <Root {...rest}>
       <For each={local.items ?? []}>
         {(item) => (
-          <TimelineItem>
-            <TimelineSeparator />
-            <TimelineIndicator>{item.indicator}</TimelineIndicator>
-            <TimelineContent>
-              <TimelineTitle>{item.title}</TimelineTitle>
+          <Item>
+            <Separator />
+            <Indicator>{item.indicator}</Indicator>
+            <Content>
+              <Title>{item.title}</Title>
               <Show when={item.description}>
-                <TimelineDescription>{item.description}</TimelineDescription>
+                <Description>{item.description}</Description>
               </Show>
-            </TimelineContent>
-          </TimelineItem>
+            </Content>
+          </Item>
         )}
       </For>
-    </TimelineRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Timeline = Object.assign(TimelineShorthand, {
-  Content: TimelineContent,
-  Description: TimelineDescription,
-  Indicator: TimelineIndicator,
-  Item: TimelineItem,
-  Root: TimelineRoot,
-  Separator: TimelineSeparator,
-  Title: TimelineTitle,
+  Content,
+  Description,
+  Indicator,
+  Item,
+  Root,
+  Separator,
+  Title,
 });

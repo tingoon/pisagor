@@ -1,16 +1,16 @@
 import StepsShorthand from "./steps.svelte";
-import StepsCompletedContent from "./steps-completed-content.svelte";
-import StepsContent from "./steps-content.svelte";
-import StepsDescription from "./steps-description.svelte";
-import StepsIndicator from "./steps-indicator.svelte";
-import StepsItem from "./steps-item.svelte";
-import StepsList from "./steps-list.svelte";
-import StepsNextTrigger from "./steps-next-trigger.svelte";
-import StepsPrevTrigger from "./steps-prev-trigger.svelte";
-import StepsRoot from "./steps-root.svelte";
-import StepsSeparator from "./steps-separator.svelte";
-import StepsTitle from "./steps-title.svelte";
-import StepsTrigger from "./steps-trigger.svelte";
+import CompletedContent from "./steps-completed-content.svelte";
+import Content from "./steps-content.svelte";
+import Description from "./steps-description.svelte";
+import Indicator from "./steps-indicator.svelte";
+import Item from "./steps-item.svelte";
+import List from "./steps-list.svelte";
+import NextTrigger from "./steps-next-trigger.svelte";
+import PrevTrigger from "./steps-prev-trigger.svelte";
+import Root from "./steps-root.svelte";
+import Separator from "./steps-separator.svelte";
+import Title from "./steps-title.svelte";
+import Trigger from "./steps-trigger.svelte";
 
 export type {
   StepsCompletedContentProps,
@@ -24,16 +24,16 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Steps = Object.assign(StepsShorthand, {
-  CompletedContent: StepsCompletedContent,
-  Content: StepsContent,
-  Description: StepsDescription,
-  Indicator: StepsIndicator,
-  Item: StepsItem,
-  List: StepsList,
-  NextTrigger: StepsNextTrigger,
-  PrevTrigger: StepsPrevTrigger,
-  Root: StepsRoot,
-  Separator: StepsSeparator,
-  Title: StepsTitle,
-  Trigger: StepsTrigger,
+  CompletedContent,
+  Content,
+  Description,
+  Indicator,
+  Item,
+  List,
+  NextTrigger,
+  PrevTrigger,
+  Root,
+  Separator,
+  Title,
+  Trigger,
 });

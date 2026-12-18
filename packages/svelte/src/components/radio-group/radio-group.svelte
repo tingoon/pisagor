@@ -14,10 +14,10 @@
   type RadioGroupPresetItem = Omit<BaseRadioGroupPresetItem, "label"> & {
     label: string;
   };
-  type Props = Omit<ComponentProps<typeof RadioGroupRoot>, "children"> & {
-    items?: RadioGroupPresetItem[];
-  } & RadioGroupRootContract &
-    RadioGroupContract;
+  type Props = Omit<ComponentProps<typeof RadioGroupRoot>, "children"> &
+    RadioGroupRootContract & {
+      items?: RadioGroupPresetItem[];
+    } & RadioGroupContract;
 
   let { items = [], ...rest }: Props = $props();
 </script>

@@ -6,10 +6,9 @@ import type {
 } from "@ark-ui/vue";
 import type {
   ListboxItemRootContract,
-  ListboxItemContract,
   ListboxPresetItem as BaseListboxPresetItem,
-  ListboxRootContract,
   ListboxContract,
+  ListboxRootContract,
 } from "@pisagor/contracts";
 import {
   dropdownMenuRecipe,
@@ -17,12 +16,12 @@ import {
   listboxRecipe,
 } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { withContext: withListboxContext, withProvider: withListboxProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Listbox",
     recipe: listboxRecipe,
   });
@@ -30,7 +29,7 @@ const { withContext: withListboxContext, withProvider: withListboxProvider } =
 const {
   withContext: withListboxItemContext,
   withProvider: withListboxItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Listbox",
   recipe: listboxItemRecipe,
 });
@@ -51,28 +50,18 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
   onValueChange?: (value: string | string[]) => void;
 } & Omit<ListboxRootContract, "emptyText" | "items">;
 
-export interface ListboxProps
-  extends Omit<ListboxRootProps, "children">, ListboxContract {
-  emptyText?: string;
-  items?: ListboxPresetItem[];
-}
-
-export interface ListboxItemProps
-  extends ListboxItemRootContract, ListboxItemContract {
+export interface ListboxItemProps extends ListboxItemRootContract {
   class?: ClassValue;
 }
-// #endregion
-
-// #region Parts
 type ArkPart = Parameters<typeof h>[0];
 
-const ListboxRootBase = withListboxProvider<ListboxRootContract>(
-  ListboxPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+const RootBase = withListboxProvider(ListboxPrimitive.Root, {
+  name: "Root",
+  slot: "root",
+});
 
 /** Root; `onValueChange` receives the selected value(s) directly. */
-export const ListboxRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Listbox.Root",
   props: {
@@ -84,7 +73,7 @@ export const ListboxRoot = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        ListboxRootBase as ArkPart,
+        RootBase as ArkPart,
         {
           ...attrs,
           onValueChange: props.onValueChange
@@ -97,45 +86,44 @@ export const ListboxRoot = defineComponent({
   },
 });
 
-export const ListboxContent = withListboxContext(ListboxPrimitive.Content, {
+const Content = withListboxContext(ListboxPrimitive.Content, {
   name: "Content",
 });
 
-export const ListboxItem = withListboxItemProvider<ListboxItemRootContract>(
+const Item = withListboxItemProvider<ListboxItemRootContract>(
   ListboxPrimitive.Item,
-  { name: "Item", slot: "base" },
+  { name: "Item", slot: "item" },
 );
 
-export const ListboxItemText = withListboxItemContext(
-  ListboxPrimitive.ItemText,
-  { name: "ItemText", slot: "text" },
-);
+const ItemText = withListboxItemContext(ListboxPrimitive.ItemText, {
+  name: "ItemText",
+  slot: "itemText",
+});
 
-export const ListboxItemGroup = withListboxContext(ListboxPrimitive.ItemGroup, {
+const ItemGroup = withListboxContext(ListboxPrimitive.ItemGroup, {
   name: "ItemGroup",
 });
 
-export const ListboxItemGroupLabel = withListboxContext(
-  ListboxPrimitive.ItemGroupLabel,
-  { name: "ItemGroupLabel" },
-);
+const ItemGroupLabel = withListboxContext(ListboxPrimitive.ItemGroupLabel, {
+  name: "ItemGroupLabel",
+});
 
-export const ListboxValueText = withListboxContext(ListboxPrimitive.ValueText, {
+const ValueText = withListboxContext(ListboxPrimitive.ValueText, {
   name: "ValueText",
 });
 
 /** Selected-item indicator; render your own icon inside. */
-export const ListboxItemIndicator = withListboxItemContext(
+export const ItemIndicator = withListboxItemContext(
   ListboxPrimitive.ItemIndicator,
-  { name: "ItemIndicator", slot: "indicator" },
+  { name: "ItemIndicator", slot: "itemIndicator" },
 );
 
-const ListboxEmptyBase = withListboxContext(ListboxPrimitive.Empty, {
+const EmptyBase = withListboxContext(ListboxPrimitive.Empty, {
   name: "Empty",
 });
 
 /** Empty state with localized default text. */
-export const ListboxEmpty = defineComponent({
+const Empty = defineComponent({
   inheritAttrs: false,
   name: "Listbox.Empty",
   setup(_, { attrs, slots }) {
@@ -143,14 +131,14 @@ export const ListboxEmpty = defineComponent({
 
     return () =>
       h(
-        ListboxEmptyBase as ArkPart,
+        EmptyBase as ArkPart,
         attrs,
         () => slots.default?.() ?? m("listbox.empty"),
       );
   },
 });
 
-export const ListboxShortcut = defineComponent({
+const Shortcut = defineComponent({
   inheritAttrs: false,
   name: "Listbox.Shortcut",
   props: {
@@ -176,6 +164,12 @@ export const ListboxShortcut = defineComponent({
 // #endregion
 
 // #region Shorthand
+export interface ListboxProps
+  extends Omit<ListboxRootProps, "children">, ListboxContract {
+  emptyText?: string;
+  items?: ListboxPresetItem[];
+}
+
 export const ListboxShorthand = defineComponent({
   inheritAttrs: false,
   name: "Listbox",
@@ -211,7 +205,7 @@ export const ListboxShorthand = defineComponent({
         });
 
       return h(
-        ListboxRoot as ArkPart,
+        Root as ArkPart,
         {
           ...attrs,
           class: props.class,
@@ -219,11 +213,11 @@ export const ListboxShorthand = defineComponent({
           onValueChange: props.onValueChange,
         },
         () =>
-          h(ListboxContent as ArkPart, null, () => [
-            h(ListboxEmpty as ArkPart, null, () => props.emptyText),
+          h(Content as ArkPart, null, () => [
+            h(Empty as ArkPart, null, () => props.emptyText),
             ...items.map((item) =>
-              h(ListboxItem as ArkPart, { item, key: item.value }, () =>
-                h(ListboxItemText as ArkPart, null, () => item.label),
+              h(Item as ArkPart, { item, key: item.value }, () =>
+                h(ItemText as ArkPart, null, () => item.label),
               ),
             ),
           ]),
@@ -245,14 +239,14 @@ export type {
 export { createListCollection };
 
 export const Listbox = Object.assign(ListboxShorthand, {
-  Content: ListboxContent,
-  Empty: ListboxEmpty,
-  Item: ListboxItem,
-  ItemGroup: ListboxItemGroup,
-  ItemGroupLabel: ListboxItemGroupLabel,
-  ItemIndicator: ListboxItemIndicator,
-  ItemText: ListboxItemText,
-  Root: ListboxRoot,
-  Shortcut: ListboxShortcut,
-  ValueText: ListboxValueText,
+  Content,
+  Empty,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  ItemIndicator,
+  ItemText,
+  Root,
+  Shortcut,
+  ValueText,
 });

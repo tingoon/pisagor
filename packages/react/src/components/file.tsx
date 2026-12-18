@@ -1,37 +1,31 @@
 import { FileIcon } from "@phosphor-icons/react";
-import type { FileContract, FileRootContract } from "@pisagor/contracts";
+import type { FileContract } from "@pisagor/contracts";
 import { type FileVariantProps, fileRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Format } from "./format";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "File",
   recipe: fileRecipe,
 });
-// #endregion
 
-// #region Parts
-export const FileRoot = withProvider<ComponentProps<"div"> & FileRootContract>(
-  "div",
-  { name: "Root" },
-);
+const Root = withProvider("div", "root");
 
-export function FileMedia({
+function Media({
   variant = "icon",
   children,
   className,
   ...rest
 }: ComponentProps<"div"> & FileVariantProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
     <div
       {...rest}
       className={slots.media({ className, variant })}
-      data-part="media"
-      data-scope="file"
+      data-file-media=""
       data-variant={variant}
     >
       {children ?? <FileIcon />}
@@ -39,65 +33,44 @@ export function FileMedia({
   );
 }
 
-export const FileContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+const Content = withContext("div", "content");
 
-export const FileName = withContext<ComponentProps<"div">>("div", {
-  name: "Name",
-});
+const Name = withContext("div", "name");
 
-export const FileMeta = withContext<ComponentProps<"div">>("div", {
-  name: "Meta",
-});
+const Meta = withContext("div", "meta");
 
-export function FileSize({
+function Size({
   value,
   className,
   ...rest
 }: Omit<ComponentProps<"div">, "children"> & {
   value: number;
 }) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
-    <div
-      {...rest}
-      className={slots.size({ className })}
-      data-part="size"
-      data-scope="file"
-    >
+    <div {...rest} className={slots.size({ className })} data-file-size="">
       <Format.Byte value={value} />
     </div>
   );
 }
 
-export const FileActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
+const Actions = withContext("div", "actions");
 // #endregion
 
-// #region Types
-export type FileRootProps = ComponentProps<typeof FileRoot>;
-export type FileMediaProps = ComponentProps<typeof FileMedia>;
-export type FileNameProps = ComponentProps<typeof FileName>;
-export type FileMetaProps = ComponentProps<typeof FileMeta>;
-export type FileSizeProps = ComponentProps<typeof FileSize>;
-export type FileActionsProps = ComponentProps<typeof FileActions>;
-export type FileContentProps = ComponentProps<typeof FileContent>;
-
+// #region Shorthand
 export interface FileProps
-  extends Omit<FileRootProps, "children">, FileContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    FileContract {
   actions?: ReactNode;
   media?: ReactNode;
   meta?: ReactNode;
   name: ReactNode;
   size?: number;
 }
-// #endregion
 
-// #region Shorthand
-export function FileShorthand({
+function FileShorthand({
   size,
   name,
   actions,
@@ -106,34 +79,34 @@ export function FileShorthand({
   ...rest
 }: FileProps) {
   return (
-    <FileRoot {...rest}>
-      <FileMedia>{media}</FileMedia>
+    <Root {...rest}>
+      <Media>{media}</Media>
 
-      <FileContent>
-        <FileName>{name}</FileName>
+      <Content>
+        <Name>{name}</Name>
 
-        {meta ? <FileMeta>{meta}</FileMeta> : null}
+        {meta ? <Meta>{meta}</Meta> : null}
 
-        {size !== undefined ? <FileSize value={size} /> : null}
-      </FileContent>
+        {size !== undefined ? <Size value={size} /> : null}
+      </Content>
 
-      {actions ? <FileActions>{actions}</FileActions> : null}
-    </FileRoot>
+      {actions ? <Actions>{actions}</Actions> : null}
+    </Root>
   );
 }
 
-FileMedia.displayName = "File.Media";
-FileSize.displayName = "File.Size";
+Media.displayName = "File.Media";
+Size.displayName = "File.Size";
 // #endregion
 
 const fileParts = {
-  Actions: FileActions,
-  Content: FileContent,
-  Media: FileMedia,
-  Meta: FileMeta,
-  Name: FileName,
-  Root: FileRoot,
-  Size: FileSize,
+  Actions,
+  Content,
+  Media,
+  Meta,
+  Name,
+  Root,
+  Size,
 };
 
 export const FileItem = Object.assign(FileShorthand, fileParts);

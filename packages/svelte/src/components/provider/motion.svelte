@@ -11,8 +11,7 @@
 
 <div
   data-motion={config.disabled ? "disabled" : "enabled"}
-  data-part="motion"
-  data-scope="provider"
+  data-provider-motion=""
   style="display: contents"
 >
   {@render children?.()}

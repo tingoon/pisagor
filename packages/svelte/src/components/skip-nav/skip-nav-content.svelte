@@ -6,10 +6,13 @@
 
   const SKIP_NAV_ID = "skip-nav-content";
 
-  type Props = Omit<HTMLAttributes<HTMLDivElement>, "id"> & {
-    children?: import("svelte").Snippet;
-    id?: string;
-  } & SkipNavRootContract;
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "id"> &
+    SkipNavRootContract & {
+      children?: import("svelte").Snippet;
+      id?: string;
+    } & {
+      recipe?: typeof skipNavRecipe;
+    };
 
   let {
     id = SKIP_NAV_ID,
@@ -25,8 +28,7 @@
 <div
   {...rest}
   class={slots.content({ class: cn(className) })}
-  data-part="content"
-  data-scope="skip-nav"
+  data-skip-nav-content=""
   {id}
   tabindex={-1}
 >

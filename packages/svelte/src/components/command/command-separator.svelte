@@ -13,6 +13,5 @@
 <Separator
   {...rest}
   class={slots.separator({ class: cn(className) })}
-  data-part="separator"
-  data-scope="command"
+  data-command-separator=""
 />

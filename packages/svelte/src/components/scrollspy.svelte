@@ -7,14 +7,17 @@
 
   type ScrollTarget = HTMLElement | Document | null | undefined;
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    history?: boolean;
-    offset?: number;
-    onUpdate?: (id: string) => void;
-    smooth?: boolean;
-    /** Bindable scroll target element (or document). */
-    target?: ScrollTarget;
-  } & ScrollspyRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    ScrollspyRootContract & {
+      history?: boolean;
+      offset?: number;
+      onUpdate?: (id: string) => void;
+      smooth?: boolean;
+      /** Bindable scroll target element (or document). */
+      target?: ScrollTarget;
+    } & {
+      recipe?: typeof scrollspyRecipe;
+    };
 
   let {
     history = true,
@@ -38,9 +41,7 @@
   function resolveScrollElement(t: ScrollTarget): HTMLElement {
     if (t === document || !t) return document.documentElement;
     if (t instanceof HTMLElement) {
-      const viewport = t.querySelector(
-        '[data-scope="scroll-area"][data-part="viewport"]',
-      );
+      const viewport = t.querySelector("[data-scroll-area-viewport]");
       if (viewport instanceof HTMLElement) return viewport;
 
       return t;
@@ -52,9 +53,7 @@
   function resolveScrollTarget(t: ScrollTarget): HTMLElement | Window {
     if (t === document || !t) return window;
     if (t instanceof HTMLElement) {
-      const viewport = t.querySelector(
-        '[data-scope="scroll-area"][data-part="viewport"]',
-      );
+      const viewport = t.querySelector("[data-scroll-area-viewport]");
       if (viewport instanceof HTMLElement) return viewport;
 
       return t;
@@ -170,8 +169,7 @@
 <nav
   {...rest}
   class={recipe({ class: cn(className) })}
-  data-part="root"
-  data-scope="scrollspy"
+  data-scrollspy-root=""
   onclick={onClick}
   onkeydown={onKeyDown}
   bind:this={rootEl}

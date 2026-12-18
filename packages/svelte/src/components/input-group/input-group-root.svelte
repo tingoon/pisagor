@@ -35,8 +35,7 @@
     surfaceVariant,
     variant,
   })}
-  data-part="root"
-  data-scope="input-group"
+  data-input-group-root=""
   data-size={size}
   data-variant={variant}
 >

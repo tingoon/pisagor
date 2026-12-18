@@ -15,7 +15,7 @@ export const radioGroupRecipe = tv({
 export const radioGroupItemRecipe = tv({
   compoundVariants: formControlFillCompounds({
     primary: "bg-input/30 shadow-xs/5",
-    slot: "control",
+    slot: "itemControl",
   }),
   defaultVariants: {
     /** Surface variant. */
@@ -24,8 +24,8 @@ export const radioGroupItemRecipe = tv({
     variant: "primary",
   },
   slots: {
-    base: ["inline-flex items-center gap-2", "data-disabled:opacity-64"],
-    control: [
+    item: ["inline-flex items-center gap-2", "data-disabled:opacity-64"],
+    itemControl: [
       ...formControlRadioToggleBase,
       "data-focus-visible:data-invalid:border-destructive/64 data-focus-visible:data-invalid:ring-destructive/48",
     ],

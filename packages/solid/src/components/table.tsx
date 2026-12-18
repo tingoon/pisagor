@@ -2,10 +2,12 @@ import type { TableRootContract } from "@pisagor/contracts";
 import { tableRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { Context: TableStylesContext, withContext } = createSlotRecipeContext({
+export type TableFooterProps = ComponentProps<"tfoot">;
+export type TableHeaderProps = ComponentProps<"thead">;
+// #region Anatomy
+const { Context: TableStylesContext, withContext } = createSlotContext({
   name: "Table",
   recipe: tableRecipe,
 });
@@ -14,17 +16,22 @@ const { Context: TableStylesContext, withContext } = createSlotRecipeContext({
 export interface TableProps extends ComponentProps<"table">, TableRootContract {
   variant?: "plain" | "striped";
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
-export type TableHeaderProps = ComponentProps<"thead">;
 export type TableBodyProps = ComponentProps<"tbody">;
-export type TableFooterProps = ComponentProps<"tfoot">;
 export type TableRowProps = ComponentProps<"tr">;
 export type TableHeadProps = ComponentProps<"th">;
 export type TableCellProps = ComponentProps<"td">;
 export type TableCaptionProps = ComponentProps<"caption">;
 
-export function TableRoot(props: TableProps): JSX.Element {
+function Root(props: TableProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "isHoverable",
@@ -46,13 +53,12 @@ export function TableRoot(props: TableProps): JSX.Element {
         variants: {},
       }}
     >
-      <div class={slots().wrapper()} data-part="wrapper" data-scope="table">
+      <div class={slots().wrapper()} data-table-wrapper="">
         <table
           {...rest}
           class={slots().base({ class: local.class })}
           data-hoverable={local.isHoverable ?? true}
-          data-part="root"
-          data-scope="table"
+          data-table-root=""
           data-variant={local.variant ?? "plain"}
         />
       </div>
@@ -60,41 +66,40 @@ export function TableRoot(props: TableProps): JSX.Element {
   );
 }
 
-export const TableHeader: Component<TableHeaderProps> = withContext("thead", {
+const Header: Component<TableHeaderProps> = withContext("thead", {
   name: "Header",
 });
 
-export const TableBody: Component<TableBodyProps> = withContext("tbody", {
+const Body: Component<TableBodyProps> = withContext("tbody", {
   name: "Body",
 });
 
-export const TableFooter: Component<TableFooterProps> = withContext("tfoot", {
+const Footer: Component<TableFooterProps> = withContext("tfoot", {
   name: "Footer",
 });
 
-export const TableRow: Component<TableRowProps> = withContext("tr", {
+const Row: Component<TableRowProps> = withContext("tr", {
   name: "Row",
 });
 
-export const TableHead: Component<TableHeadProps> = withContext("th", {
+const Head: Component<TableHeadProps> = withContext("th", {
   name: "Head",
 });
 
-export const TableCell: Component<TableCellProps> = withContext("td", {
+const Cell: Component<TableCellProps> = withContext("td", {
   name: "Cell",
 });
 
-export const TableCaption: Component<TableCaptionProps> = withContext(
-  "caption",
-  { name: "Caption" },
-);
+const Caption: Component<TableCaptionProps> = withContext("caption", {
+  name: "Caption",
+});
 
-export const Table = Object.assign(TableRoot, {
-  Body: TableBody,
-  Caption: TableCaption,
-  Cell: TableCell,
-  Footer: TableFooter,
-  Head: TableHead,
-  Header: TableHeader,
-  Row: TableRow,
+export const Table = Object.assign(Root, {
+  Body,
+  Caption,
+  Cell,
+  Footer,
+  Head,
+  Header,
+  Row,
 });

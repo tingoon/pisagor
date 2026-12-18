@@ -1,4 +1,3 @@
-import type { PhoneInputContract } from "@pisagor/contracts";
 import type {
   PhoneInputRecipe,
   PhoneInputVariantProps,
@@ -7,6 +6,7 @@ import type { ComponentProps } from "svelte";
 import type ComboboxContent from "../combobox/combobox-content.svelte";
 import type Input from "../input/input.svelte";
 import { createContext } from "../../utils/create-context";
+import type { PhoneInputContract } from "@pisagor/contracts";
 
 type FormControlVariant = "primary" | "secondary";
 type PhoneInputSize = NonNullable<PhoneInputVariantProps["size"]>;

@@ -130,10 +130,9 @@ export function AppShellInspector({
         side.open ? "opacity-100" : "pointer-events-none opacity-0",
         className,
       )}
-      data-part="inspector"
+      data-app-shell-inspector=""
       data-placement={placement}
       data-position={position}
-      data-scope="app-shell"
       data-state={side.open ? "open" : "closed"}
       style={{ gridArea: gridAreaFor(placement, "inspector"), ...style }}
     >
@@ -162,8 +161,7 @@ export function AppShellInspectorHeader({
     <div
       {...rest}
       className={slots.inspectorHeader({ className })}
-      data-part="inspector-header"
-      data-scope="app-shell"
+      data-app-shell-inspector-header=""
     />
   );
 }
@@ -179,8 +177,7 @@ export function AppShellInspectorContent({
       <div
         {...rest}
         className={slots.inspectorContent({ className })}
-        data-part="inspector-content"
-        data-scope="app-shell"
+        data-app-shell-inspector-content=""
       />
     </ScrollArea>
   );
@@ -196,8 +193,7 @@ export function AppShellInspectorFooter({
     <div
       {...rest}
       className={slots.inspectorFooter({ className })}
-      data-part="inspector-footer"
-      data-scope="app-shell"
+      data-app-shell-inspector-footer=""
     />
   );
 }
@@ -218,7 +214,7 @@ export function AppShellInspectorTrigger({
     <AppShellSideTrigger
       {...rest}
       className={className}
-      data-part="inspector-trigger"
+      data-app-shell-inspector-trigger=""
       defaultOff={<ArrowsOutLineHorizontalIcon />}
       defaultOn={<ArrowsInLineHorizontalIcon />}
       off={off}

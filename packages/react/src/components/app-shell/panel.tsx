@@ -125,10 +125,9 @@ export function AppShellPanel({
         side.open ? "opacity-100" : "pointer-events-none opacity-0",
         className,
       )}
-      data-part="panel"
+      data-app-shell-panel=""
       data-placement={placement}
       data-position={position}
-      data-scope="app-shell"
       data-state={side.open ? "open" : "closed"}
       style={{ gridArea: gridAreaFor(placement, "panel"), ...style }}
     >
@@ -157,8 +156,7 @@ export function AppShellPanelHeader({
     <div
       {...rest}
       className={slots.panelHeader({ className })}
-      data-part="panel-header"
-      data-scope="app-shell"
+      data-app-shell-panel-header=""
     />
   );
 }
@@ -174,8 +172,7 @@ export function AppShellPanelContent({
       <div
         {...rest}
         className={slots.panelContent({ className })}
-        data-part="panel-content"
-        data-scope="app-shell"
+        data-app-shell-panel-content=""
       />
     </ScrollArea>
   );
@@ -191,8 +188,7 @@ export function AppShellPanelFooter({
     <div
       {...rest}
       className={slots.panelFooter({ className })}
-      data-part="panel-footer"
-      data-scope="app-shell"
+      data-app-shell-panel-footer=""
     />
   );
 }
@@ -213,7 +209,7 @@ export function AppShellPanelTrigger({
     <AppShellSideTrigger
       {...rest}
       className={className}
-      data-part="panel-trigger"
+      data-app-shell-panel-trigger=""
       defaultOff={<ArrowsOutLineHorizontalIcon />}
       defaultOn={<ArrowsInLineHorizontalIcon />}
       off={off}

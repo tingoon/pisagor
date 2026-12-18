@@ -17,8 +17,7 @@
   <span
     {...rest}
     class={cn(item.slots.icon(), className)}
-    data-part="item-icon"
-    data-scope="tree-view"
+    data-tree-view-item-icon=""
   >
     <Icon />
   </span>

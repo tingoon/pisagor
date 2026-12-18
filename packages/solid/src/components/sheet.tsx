@@ -5,12 +5,12 @@ import type {
   DialogPositionerProps,
   DialogRootProps,
 } from "@ark-ui/solid";
-import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
+import type { SheetRootContract, SheetContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import type {
   DialogBodyProps,
@@ -21,8 +21,8 @@ import { Dialog, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Sheet",
   recipe: sheetRecipe,
 });
@@ -39,6 +39,50 @@ export type SheetBodyProps = DialogBodyProps;
 
 export type SheetFooterProps = DialogFooterProps;
 
+export type {
+  DialogBackdropProps as SheetBackdropProps,
+  DialogCloseTriggerProps as SheetCloseTriggerProps,
+  DialogDescriptionProps as SheetDescriptionProps,
+  DialogHeaderProps as SheetHeaderProps,
+  DialogTitleProps as SheetTitleProps,
+  DialogTriggerProps as SheetTriggerProps,
+} from "./dialog";
+// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
+// context, so shared parts (header, title, …) are Dialog's own and the
+// sheet-specific slots layer on top of them.
+const Root = withProvider<SheetRootProps>(Dialog.Root, {
+  name: "Root",
+  slot: "root",
+});
+
+const Positioner = withContext<SheetPositionerProps>(
+  DialogPrimitive.Positioner,
+  { defaultProps: { "data-scope": "dialog" }, name: "Positioner" },
+);
+
+const Content = withContext<SheetContentProps>(DialogPrimitive.Content, {
+  defaultProps: { "data-scope": "dialog" },
+  name: "Content",
+});
+
+const Body = withContext<SheetBodyProps>(Dialog.Body, { name: "Body" });
+
+const Footer = withContext<SheetFooterProps>(Dialog.Footer, {
+  name: "Footer",
+});
+
+/** Corner close button placement used by the shorthand. */
+const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
+  DialogPrimitive.CloseTrigger,
+  {
+    defaultProps: { "data-scope": "dialog" },
+    name: "InlineCloseTrigger",
+    slot: "inlineCloseTrigger",
+  },
+);
+// #endregion
+
+// #region Shorthand
 export interface SheetProps
   extends Omit<SheetRootProps, "title">, SheetContract {
   /** Footer action area. */
@@ -63,54 +107,7 @@ export interface SheetProps
   trigger?: DialogTriggerRender;
 }
 
-export type {
-  DialogBackdropProps as SheetBackdropProps,
-  DialogCloseTriggerProps as SheetCloseTriggerProps,
-  DialogDescriptionProps as SheetDescriptionProps,
-  DialogHeaderProps as SheetHeaderProps,
-  DialogTitleProps as SheetTitleProps,
-  DialogTriggerProps as SheetTriggerProps,
-} from "./dialog";
-// #endregion
-
-// #region Parts
-// Sheet is a Dialog with edge placement: the root also opens Dialog's styles
-// context, so shared parts (header, title, …) are Dialog's own and the
-// sheet-specific slots layer on top of them.
-const Root = withProvider<SheetRootProps>(Dialog.Root, {
-  name: "Root",
-  slot: "base",
-});
-
-const Positioner = withContext<SheetPositionerProps>(
-  DialogPrimitive.Positioner,
-  { defaultProps: { "data-scope": "dialog" }, name: "Positioner" },
-);
-
-const Content = withContext<SheetContentProps>(DialogPrimitive.Content, {
-  defaultProps: { "data-scope": "dialog" },
-  name: "Content",
-});
-
-const Body = withContext<SheetBodyProps>(Dialog.Body, { name: "Body" });
-
-const Footer = withContext<SheetFooterProps>(Dialog.Footer, {
-  name: "Footer",
-});
-
-/** Corner close button placement used by the shorthand. */
-const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
-  DialogPrimitive.CloseTrigger,
-  {
-    defaultProps: { "data-scope": "dialog" },
-    name: "CloseTrigger",
-    slot: "inline",
-  },
-);
-// #endregion
-
-// #region Shorthand
-export function SheetShorthand(props: SheetProps): JSX.Element {
+function SheetShorthand(props: SheetProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -174,7 +171,7 @@ export function SheetShorthand(props: SheetProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.inline}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

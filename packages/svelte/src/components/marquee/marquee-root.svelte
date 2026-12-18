@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { MarqueeRootContract } from "@pisagor/contracts";
   import {
     Marquee as MarqueePrimitive,
     type MarqueeRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
-  import type { MarqueeRootContract } from "@pisagor/contracts";
   import { withProvider } from "./marquee.context";
 
   type Props = Omit<ArkRootProps, "side"> & {

@@ -1,92 +1,16 @@
 import {
-  DatePicker as CalendarPrimitive,
+  DatePicker as ArkDatePicker,
   parseDate as arkParseDate,
-} from "@ark-ui/react";
-import type {
-  DatePickerClearTriggerProps,
-  DatePickerContextProps,
-  DatePickerControlProps,
-  DatePickerLabelProps,
-  DatePickerMonthSelectProps,
-  DatePickerNextTriggerProps,
-  DatePickerPresetTriggerProps,
-  DatePickerPrevTriggerProps,
-  DatePickerRangeTextProps,
-  DatePickerRootProps,
-  DatePickerTableBodyProps,
-  DatePickerTableCellProps,
-  DatePickerTableHeadProps,
-  DatePickerTableHeaderProps,
-  DatePickerTableProps,
-  DatePickerTableRowProps,
-  DatePickerTriggerProps,
-  DatePickerViewControlProps,
-  DatePickerViewProps,
-  DatePickerYearSelectProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/date-picker";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import type {
-  CalendarRootContract,
-  CalendarTableCellRootContract,
-} from "@pisagor/contracts";
+import type { CalendarTableCellRootContract } from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const {
-  Context: CalendarSlotsContext,
-  withContext,
-  withProvider,
-  useStyles,
-} = createSlotRecipeContext({
-  name: "Calendar",
-  recipe: calendarRecipe,
-});
-
-export { CalendarSlotsContext };
-// #endregion
-
-// #region Types
-type CalendarControlProps = DatePickerControlProps;
-
-type CalendarLabelProps = DatePickerLabelProps;
-
-type CalendarTriggerProps = DatePickerTriggerProps;
-
-type CalendarPresetTriggerProps = DatePickerPresetTriggerProps;
-
-type CalendarViewDateProps = DatePickerRangeTextProps;
-
-type CalendarClearTriggerProps = DatePickerClearTriggerProps;
-
-type CalendarYearSelectProps = DatePickerYearSelectProps;
-
-type CalendarMonthSelectProps = DatePickerMonthSelectProps;
-
-type CalendarViewProps = DatePickerViewProps;
-
-type CalendarContextProps = DatePickerContextProps;
-
-type CalendarViewControlProps = DatePickerViewControlProps;
-
-type CalendarPrevTriggerProps = DatePickerPrevTriggerProps;
-
-type CalendarNextTriggerProps = DatePickerNextTriggerProps;
-
-type CalendarTableProps = DatePickerTableProps;
-
-type CalendarTableHeadProps = DatePickerTableHeadProps;
-
-type CalendarTableRowProps = DatePickerTableRowProps;
-
-type CalendarTableHeaderProps = DatePickerTableHeaderProps;
-
-type CalendarTableCellProps = DatePickerTableCellProps &
-  CalendarTableCellRootContract;
-
-interface CalendarWeekDaysProps extends CalendarTableHeadProps {
+interface CalendarWeekDaysProps extends ArkDatePicker.TableHeadProps {
   /**
    * The format of the week days
    *
@@ -95,9 +19,7 @@ interface CalendarWeekDaysProps extends CalendarTableHeadProps {
   format?: "narrow" | "short" | "long";
 }
 
-type CalendarTableBodyProps = DatePickerTableBodyProps;
-
-interface CalendarTableNextMonthProps extends CalendarTableBodyProps {
+interface CalendarTableNextMonthProps extends ArkDatePicker.TableBodyProps {
   /**
    * The number of months to offset
    *
@@ -106,12 +28,19 @@ interface CalendarTableNextMonthProps extends CalendarTableBodyProps {
   months?: number;
 }
 
-type CalendarRootProps = DatePickerRootProps & CalendarRootContract;
+// #region Anatomy
+const {
+  Context: CalendarSlotsContext,
+  withContext,
+  withProvider,
+  useSlots,
+} = createSlotContext({
+  name: "Calendar",
+  recipe: calendarRecipe,
+});
 
-type CalendarProps = CalendarRootProps;
-// #endregion
+export { CalendarSlotsContext };
 
-// #region Parts
 export const parseDate = arkParseDate;
 
 const getWeekRowKey = (
@@ -124,11 +53,9 @@ const getWeekRowKey = (
   }>,
 ) => week.map((day) => `${day.year}-${day.month}-${day.day}`).join("/");
 
-const RootBase = withProvider<CalendarProps>(CalendarPrimitive.Root, {
-  name: "Root",
-});
+const RootBase = withProvider(ArkDatePicker.Root, "root");
 
-function Root({ children, ...rest }: CalendarProps) {
+function Root({ children, ...rest }: ComponentProps<typeof RootBase>) {
   return (
     <RootBase {...rest} inline>
       {children}
@@ -136,30 +63,23 @@ function Root({ children, ...rest }: CalendarProps) {
   );
 }
 
-const Control = withContext<CalendarControlProps>(CalendarPrimitive.Control, {
-  name: "Control",
-});
+const Control = withContext(ArkDatePicker.Control, "control");
 
-const Label = withContext<CalendarLabelProps>(CalendarPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkDatePicker.Label, "label");
 
-function Trigger(props: CalendarTriggerProps) {
-  return <CalendarPrimitive.Trigger {...props} />;
+function Trigger(props: ArkDatePicker.TriggerProps) {
+  return <ArkDatePicker.Trigger {...props} />;
 }
 
-function PresetTrigger(props: CalendarPresetTriggerProps) {
-  return <CalendarPrimitive.PresetTrigger {...props} />;
+function PresetTrigger(props: ArkDatePicker.PresetTriggerProps) {
+  return <ArkDatePicker.PresetTrigger {...props} />;
 }
 
-const ViewDate = withContext<CalendarViewDateProps>(
-  CalendarPrimitive.RangeText,
-  {
-    name: "ViewDate",
-    part: "range-text",
-    slot: "rangeText",
-  },
-);
+const ViewDate = withContext(ArkDatePicker.RangeText, {
+  slot: "viewDate",
+  name: "ViewDate",
+  part: "range-text",
+});
 
 function TodayTrigger({
   size = "lg",
@@ -173,8 +93,7 @@ function TodayTrigger({
       {(calendar) => (
         <Button
           {...rest}
-          data-part="today-trigger"
-          data-scope="calendar"
+          data-calendar-today-trigger=""
           onClick={() => calendar.selectToday()}
           size={size}
           variant={variant}
@@ -186,89 +105,68 @@ function TodayTrigger({
   );
 }
 
-function ClearTrigger(props: CalendarClearTriggerProps) {
-  return <CalendarPrimitive.ClearTrigger {...props} />;
+function ClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
+  return <ArkDatePicker.ClearTrigger {...props} />;
 }
 
-const MonthSelectBase = withContext<CalendarMonthSelectProps>(
-  CalendarPrimitive.MonthSelect,
-  {
-    name: "MonthSelect",
-    part: "select",
-    slot: "select",
-  },
-);
+const MonthSelectBase = withContext(ArkDatePicker.MonthSelect, {
+  slot: "monthSelect",
+  name: "MonthSelect",
+  part: "select",
+});
 
-const YearSelectBase = withContext<CalendarYearSelectProps>(
-  CalendarPrimitive.YearSelect,
-  {
-    name: "YearSelect",
-    part: "select",
-    slot: "select",
-  },
-);
+const YearSelectBase = withContext(ArkDatePicker.YearSelect, {
+  slot: "yearSelect",
+  name: "YearSelect",
+  part: "select",
+});
 
-function YearSelect({ className, ...rest }: CalendarYearSelectProps) {
-  const { slots } = useStyles();
+function YearSelect({ className, ...rest }: ArkDatePicker.YearSelectProps) {
+  const slots = useSlots();
 
   return (
-    <div
-      className={slots.selectWrapper()}
-      data-part="year-select-wrapper"
-      data-scope="calendar"
-    >
+    <div className={slots.selectWrapper()} data-calendar-year-select-wrapper="">
       <YearSelectBase {...rest} className={className} />
       <CaretDownIcon
         className={slots.selectIcon()}
-        data-part="year-select-icon"
-        data-scope="calendar"
+        data-calendar-year-select-icon=""
       />
     </div>
   );
 }
 
-function MonthSelect({ className, ...rest }: CalendarMonthSelectProps) {
-  const { slots } = useStyles();
+function MonthSelect({ className, ...rest }: ArkDatePicker.MonthSelectProps) {
+  const slots = useSlots();
 
   return (
     <div
       className={slots.selectWrapper()}
-      data-part="month-select-wrapper"
-      data-scope="calendar"
+      data-calendar-month-select-wrapper=""
     >
       <MonthSelectBase {...rest} className={className} />
       <CaretDownIcon
         className={slots.selectIcon()}
-        data-part="month-select-icon"
-        data-scope="calendar"
+        data-calendar-month-select-icon=""
       />
     </div>
   );
 }
 
-const View = withContext<CalendarViewProps>(CalendarPrimitive.View, {
-  name: "View",
-});
+const View = withContext(ArkDatePicker.View, "view");
 
-function CalendarContext(props: CalendarContextProps) {
-  return <CalendarPrimitive.Context {...props} />;
+function CalendarContext(props: ArkDatePicker.ContextProps) {
+  return <ArkDatePicker.Context {...props} />;
 }
 
-const ViewControl = withContext<CalendarViewControlProps>(
-  CalendarPrimitive.ViewControl,
-  { name: "ViewControl" },
-);
+const ViewControl = withContext(ArkDatePicker.ViewControl, "viewControl");
 
-const PrevTriggerBase = withContext<CalendarPrevTriggerProps>(
-  CalendarPrimitive.PrevTrigger,
-  { name: "PrevTrigger" },
-);
+const PrevTriggerBase = withContext(ArkDatePicker.PrevTrigger, "prevTrigger");
 
 /**
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-function PrevTrigger(props: CalendarPrevTriggerProps) {
+function PrevTrigger(props: ArkDatePicker.PrevTriggerProps) {
   const { m } = useLocale();
 
   return (
@@ -276,21 +174,16 @@ function PrevTrigger(props: CalendarPrevTriggerProps) {
   );
 }
 
-const NextTriggerBase = withContext<CalendarNextTriggerProps>(
-  CalendarPrimitive.NextTrigger,
-  { name: "NextTrigger" },
-);
+const NextTriggerBase = withContext(ArkDatePicker.NextTrigger, "nextTrigger");
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-function NextTrigger(props: CalendarNextTriggerProps) {
+function NextTrigger(props: ArkDatePicker.NextTriggerProps) {
   const { m } = useLocale();
 
   return <NextTriggerBase aria-label={m("calendar.nextMonth")} {...props} />;
 }
 
-const Table = withContext<CalendarTableProps>(CalendarPrimitive.Table, {
-  name: "Table",
-});
+const Table = withContext(ArkDatePicker.Table, "table");
 
 function WeekDays({ format = "narrow", ...rest }: CalendarWeekDaysProps) {
   return (
@@ -308,7 +201,7 @@ function WeekDays({ format = "narrow", ...rest }: CalendarWeekDaysProps) {
   );
 }
 
-function TableDays({ tabIndex, ...rest }: CalendarTableBodyProps) {
+function TableDays({ tabIndex, ...rest }: ArkDatePicker.TableBodyProps) {
   return (
     <CalendarContext>
       {(calendar) => (
@@ -365,22 +258,16 @@ function TableNextMonth({
   );
 }
 
-function TableHead(props: CalendarTableHeadProps) {
-  return <CalendarPrimitive.TableHead {...props} />;
+function TableHead(props: ArkDatePicker.TableHeadProps) {
+  return <ArkDatePicker.TableHead {...props} />;
 }
 
-const TableRow = withContext<CalendarTableRowProps>(
-  CalendarPrimitive.TableRow,
-  { name: "TableRow" },
-);
+const TableRow = withContext(ArkDatePicker.TableRow, "tableRow");
 
-const TableHeader = withContext<CalendarTableHeaderProps>(
-  CalendarPrimitive.TableHeader,
-  { name: "TableHeader" },
-);
+const TableHeader = withContext(ArkDatePicker.TableHeader, "tableHeader");
 
-function TableBody(props: CalendarTableBodyProps) {
-  return <CalendarPrimitive.TableBody {...props} />;
+function TableBody(props: ArkDatePicker.TableBodyProps) {
+  return <ArkDatePicker.TableBody {...props} />;
 }
 
 function TableCell({
@@ -389,20 +276,17 @@ function TableCell({
   recipe = calendarTableCellRecipe,
   className,
   ...rest
-}: CalendarTableCellProps) {
+}: ArkDatePicker.TableCellProps & CalendarTableCellRootContract) {
   const slots = recipe();
 
   return (
-    <CalendarPrimitive.TableCell
-      className={slots.base({ className })}
+    <ArkDatePicker.TableCell
+      className={slots.root({ className })}
       value={value}
       visibleRange={visibleRange}
     >
-      <CalendarPrimitive.TableCellTrigger
-        {...rest}
-        className={slots.trigger()}
-      />
-    </CalendarPrimitive.TableCell>
+      <ArkDatePicker.TableCellTrigger {...rest} className={slots.trigger()} />
+    </ArkDatePicker.TableCell>
   );
 }
 // #endregion

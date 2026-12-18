@@ -1,44 +1,35 @@
 import { Progress as ProgressPrimitive } from "@ark-ui/vue";
-import type {
-  ProgressContract,
-  ProgressRootContract,
-} from "@pisagor/contracts";
+import type { ProgressContract } from "@pisagor/contracts";
 import { fieldRecipe, progressRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Progress",
   recipe: progressRecipe,
 });
-// #endregion
+const Root = withProvider(ProgressPrimitive.Root, { name: "Root" });
 
-// #region Parts
-const ProgressRoot = withProvider<ProgressRootContract>(
-  ProgressPrimitive.Root,
-  { name: "Root" },
-);
-
-const ProgressHeader = withContext("div", {
+const Header = withContext("div", {
   name: "Header",
 });
 
-const ProgressValueText = withContext(ProgressPrimitive.ValueText, {
+const ValueText = withContext(ProgressPrimitive.ValueText, {
   name: "ValueText",
 });
 
-const ProgressTrack = withContext(ProgressPrimitive.Track, {
+const Track = withContext(ProgressPrimitive.Track, {
   name: "Track",
 });
 
-const ProgressRange = withContext(ProgressPrimitive.Range, {
+const Range = withContext(ProgressPrimitive.Range, {
   name: "Range",
 });
 // #endregion
 
 // #region Types
-export interface ProgressProps extends ProgressRootContract, ProgressContract {
+export interface ProgressProps extends ProgressContract {
   class?: unknown;
   /**
    * Initial value when uncontrolled.
@@ -97,7 +88,7 @@ export const Progress = defineComponent({
       const showHeader = props.label || props.isValueVisible;
 
       return h(
-        ProgressRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -110,12 +101,12 @@ export const Progress = defineComponent({
 
           if (showHeader) {
             children.push(
-              h(ProgressHeader, { class: props.classNames?.header }, () => [
+              h(Header, { class: props.classNames?.header }, () => [
                 props.label
                   ? h("label", { class: fieldRecipe().label() }, props.label)
                   : null,
                 props.isValueVisible
-                  ? h(ProgressValueText, {
+                  ? h(ValueText, {
                       ...props.valueProps,
                       class: props.classNames?.valueText,
                     })
@@ -127,10 +118,10 @@ export const Progress = defineComponent({
           children.push(slots.default?.());
           children.push(
             h(
-              ProgressTrack,
+              Track,
               { ...props.trackProps, class: props.classNames?.track },
               () =>
-                h(ProgressRange, {
+                h(Range, {
                   ...props.rangeProps,
                   class: props.classNames?.range,
                 }),

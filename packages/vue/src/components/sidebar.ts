@@ -18,18 +18,18 @@ import {
   watchEffect,
 } from "vue";
 import { useIsMobile } from "../hooks/use-is-mobile";
-import { createContext, createSlotRecipeContext } from "../internal";
+import { createContext, createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Sheet } from "./sheet";
 import { Tooltip, type TooltipProps } from "./tooltip";
 
-// #region Context
+// #region Anatomy
 const {
   provideStyles: provideSidebarStyles,
   useOptionalStyles: useOptionalSidebarStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sidebar",
   recipe: sidebarRecipe,
 });
@@ -73,9 +73,7 @@ interface SidebarContextValue {
   placement: SidebarPlacement;
   collapsible: SidebarCollapsible;
 }
-// #endregion
 
-// #region Context
 const [provideSidebarContext, useSidebarContext] = createContext(
   "Sidebar",
 )<SidebarContextValue>({ strict: false });
@@ -87,9 +85,6 @@ export const useSidebar = () => useSidebarContext();
 const SIDEBAR_STORAGE_KEY = "sidebar_state";
 
 type ArkPart = Parameters<typeof h>[0];
-// #endregion
-
-// #region Parts
 export const SidebarProvider = defineComponent({
   inheritAttrs: false,
   name: "SidebarProvider",
@@ -249,9 +244,9 @@ export const SidebarProvider = defineComponent({
   },
 });
 
-export const SidebarRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "SidebarRoot",
+  name: "Root",
   props: {
     className: { default: undefined, type: String },
     collapsible: {
@@ -336,7 +331,7 @@ export const SidebarRoot = defineComponent({
                         Button,
                         {
                           "aria-label": m("sheet.close"),
-                          class: sheetRecipe().inline(),
+                          class: sheetRecipe().inlineCloseTrigger(),
                           size: "icon-sm",
                           variant: "ghost",
                         },
@@ -403,9 +398,9 @@ export const SidebarRoot = defineComponent({
   },
 });
 
-export const SidebarContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
-  name: "SidebarContent",
+  name: "Content",
   props: {
     className: { default: undefined, type: String },
     scrollFade: { default: false, type: Boolean },
@@ -434,19 +429,19 @@ export const SidebarContent = defineComponent({
   },
 });
 
-export const SidebarHeader = withContext("div", {
+const Header = withContext("div", {
   defaultProps: { "data-sidebar": "header" },
   name: "Header",
 });
 
-export const SidebarFooter = withContext("div", {
+const Footer = withContext("div", {
   defaultProps: { "data-sidebar": "footer" },
   name: "Footer",
 });
 
-export const SidebarGap = defineComponent({
+const Gap = defineComponent({
   inheritAttrs: false,
-  name: "SidebarGap",
+  name: "Gap",
   props: {
     padded: { default: false, type: Boolean },
     recipe: {
@@ -468,9 +463,9 @@ export const SidebarGap = defineComponent({
   },
 });
 
-export const SidebarSeparator = defineComponent({
+const Separator = defineComponent({
   inheritAttrs: false,
-  name: "SidebarSeparator",
+  name: "Separator",
   props: {
     className: {
       default: undefined,
@@ -497,9 +492,9 @@ export const SidebarSeparator = defineComponent({
   },
 });
 
-export const SidebarRail = defineComponent({
+const Rail = defineComponent({
   inheritAttrs: false,
-  name: "SidebarRail",
+  name: "Rail",
   props: {
     className: {
       default: undefined,
@@ -536,9 +531,9 @@ export const SidebarRail = defineComponent({
  * Toggles the sidebar; localized default `aria-label`. Pass your own icon in
  * the default slot.
  */
-export const SidebarTrigger = defineComponent({
+const Trigger = defineComponent({
   inheritAttrs: false,
-  name: "SidebarTrigger",
+  name: "Trigger",
   props: {
     className: {
       default: undefined,
@@ -582,11 +577,11 @@ export const SidebarTrigger = defineComponent({
   },
 });
 
-export const SidebarInset = withContext("main", { name: "Inset" });
+export const Inset = withContext("main", { name: "Inset" });
 
-export const SidebarInput = defineComponent({
+const Input = defineComponent({
   inheritAttrs: false,
-  name: "SidebarInput",
+  name: "Input",
   props: {
     className: {
       default: undefined,
@@ -613,19 +608,19 @@ export const SidebarInput = defineComponent({
   },
 });
 
-export const SidebarGroup = withContext("div", {
+const Group = withContext("div", {
   defaultProps: { "data-sidebar": "group" },
   name: "Group",
 });
 
-export const SidebarGroupLabel = withContext("div", {
+const GroupLabel = withContext("div", {
   defaultProps: { "data-sidebar": "group-label" },
   name: "GroupLabel",
 });
 
-export const SidebarGroupAction = defineComponent({
+const GroupAction = defineComponent({
   inheritAttrs: false,
-  name: "SidebarGroupAction",
+  name: "GroupAction",
   setup(_, { attrs, slots }) {
     const getSlots = useSidebarSlots();
 
@@ -649,19 +644,19 @@ export const SidebarGroupAction = defineComponent({
   },
 });
 
-export const SidebarGroupContent = withContext("div", {
+export const GroupContent = withContext("div", {
   defaultProps: { "data-sidebar": "group-content" },
   name: "GroupContent",
 });
 
-export const SidebarMenu = withContext("ul", {
+const Menu = withContext("ul", {
   defaultProps: { "data-sidebar": "menu" },
   name: "Menu",
 });
 
-export const SidebarMenuButton = defineComponent({
+export const MenuButton = defineComponent({
   inheritAttrs: false,
-  name: "SidebarMenuButton",
+  name: "MenuButton",
   props: {
     className: {
       default: undefined,
@@ -724,14 +719,14 @@ export const SidebarMenuButton = defineComponent({
   },
 });
 
-export const SidebarMenuItem = withContext("li", {
+const MenuItem = withContext("li", {
   defaultProps: { "data-sidebar": "menu-item" },
   name: "MenuItem",
 });
 
-export const SidebarMenuSkeleton = defineComponent({
+export const MenuSkeleton = defineComponent({
   inheritAttrs: false,
-  name: "SidebarMenuSkeleton",
+  name: "MenuSkeleton",
   props: {
     className: {
       default: undefined,
@@ -762,19 +757,19 @@ export const SidebarMenuSkeleton = defineComponent({
   },
 });
 
-export const SidebarMenuSubItem = withContext("li", {
+const MenuSubItem = withContext("li", {
   defaultProps: { "data-sidebar": "menu-sub-item" },
   name: "MenuSubItem",
 });
 
-export const SidebarMenuSub = withContext("ul", {
+const MenuSub = withContext("ul", {
   defaultProps: { "data-sidebar": "menu-sub" },
   name: "MenuSub",
 });
 
-export const SidebarMenuAction = defineComponent({
+export const MenuAction = defineComponent({
   inheritAttrs: false,
-  name: "SidebarMenuAction",
+  name: "MenuAction",
   setup(_, { attrs, slots }) {
     const getSlots = useSidebarSlots();
 
@@ -798,35 +793,35 @@ export const SidebarMenuAction = defineComponent({
   },
 });
 
-export const SidebarMenuBadge = withContext("div", {
+const MenuBadge = withContext("div", {
   defaultProps: { "data-sidebar": "menu-badge" },
   name: "MenuBadge",
 });
 
 // #endregion
 
-export const Sidebar = Object.assign(SidebarRoot, {
-  Content: SidebarContent,
-  Footer: SidebarFooter,
-  Gap: SidebarGap,
-  Group: SidebarGroup,
-  GroupAction: SidebarGroupAction,
-  GroupContent: SidebarGroupContent,
-  GroupLabel: SidebarGroupLabel,
-  Header: SidebarHeader,
-  Input: SidebarInput,
-  Inset: SidebarInset,
-  Menu: SidebarMenu,
-  MenuAction: SidebarMenuAction,
-  MenuBadge: SidebarMenuBadge,
-  MenuButton: SidebarMenuButton,
-  MenuItem: SidebarMenuItem,
-  MenuSkeleton: SidebarMenuSkeleton,
-  MenuSub: SidebarMenuSub,
-  MenuSubButton: SidebarMenuButton,
-  MenuSubItem: SidebarMenuSubItem,
+export const Sidebar = Object.assign(Root, {
+  Content,
+  Footer,
+  Gap,
+  Group,
+  GroupAction,
+  GroupContent,
+  GroupLabel,
+  Header,
+  Input,
+  Inset,
+  Menu,
+  MenuAction,
+  MenuBadge,
+  MenuButton,
+  MenuItem,
+  MenuSkeleton,
+  MenuSub,
+  MenuSubButton: MenuButton,
+  MenuSubItem,
   Provider: SidebarProvider,
-  Rail: SidebarRail,
-  Separator: SidebarSeparator,
-  Trigger: SidebarTrigger,
+  Rail,
+  Separator,
+  Trigger,
 });

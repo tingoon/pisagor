@@ -13,10 +13,10 @@ import type { SliderContract, SliderRootContract } from "@pisagor/contracts";
 import { fieldRecipe, sliderRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { createMemo, For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Slider",
   recipe: sliderRecipe,
 });
@@ -25,61 +25,11 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 type SliderRootProps = SliderRootPrimitiveProps & SliderRootContract;
 
-export interface SliderProps
-  extends Omit<SliderRootProps, "children" | "onValueChange">, SliderContract {
-  /**
-   * The interval between markers.
-   *
-   * @defaultValue 1
-   */
-  markerInterval?: number;
-  /**
-   * The labels to show on the markers.
-   *
-   * @defaultValue [ ]
-   */
-  markerLabels?: string[];
-  /**
-   * Whether to show markers.
-   *
-   * @defaultValue false
-   */
-  showMarkers?: boolean;
-  /**
-   * Whether to show the current value text next to the label.
-   *
-   * @defaultValue false
-   */
-  showValue?: boolean;
-  children?: JSX.Element;
-  label?: JSX.Element;
-  /**
-   * Called when the slider value changes.
-   *
-   * @remarks
-   *   Receives the numeric value array directly, not Ark UI event details.
-   */
-  onValueChange?: (value: number[]) => void;
-  /** Extra props forwarded to the slider control element */
-  controlProps?: Omit<SliderControlProps, "children" | "class">;
-  /** Extra props forwarded to the slider range element */
-  rangeProps?: Omit<SliderRangeProps, "children" | "class">;
-  /** Extra props forwarded to each slider thumb element */
-  thumbProps?: Omit<SliderThumbProps, "children" | "index" | "class">;
-  /** Extra props forwarded to the slider track element */
-  trackProps?: Omit<SliderTrackProps, "children" | "class">;
-  /** Extra props forwarded to the slider value text element */
-  valueTextProps?: Omit<SliderValueTextProps, "children" | "class">;
-}
-
 type SliderHeaderProps = ComponentProps<"div">;
 
 type SliderMarkerTickProps = ComponentProps<"span">;
 
 type SliderMarkerLabelProps = ComponentProps<"span">;
-// #endregion
-
-// #region Parts
 const Root = withProvider<SliderRootProps>(SliderPrimitive.Root, {
   name: "Root",
 });
@@ -90,7 +40,7 @@ const Header = withContext<SliderHeaderProps>("div", {
 
 const ValueText = withContext<SliderValueTextProps>(SliderPrimitive.ValueText, {
   name: "ValueText",
-  slot: "value",
+  slot: "valueText",
 });
 
 const Control = withContext<SliderControlProps>(SliderPrimitive.Control, {
@@ -141,6 +91,53 @@ function Label(
 // #endregion
 
 // #region Closed
+export interface SliderProps
+  extends Omit<SliderRootProps, "children" | "onValueChange">, SliderContract {
+  /**
+   * The interval between markers.
+   *
+   * @defaultValue 1
+   */
+  markerInterval?: number;
+  /**
+   * The labels to show on the markers.
+   *
+   * @defaultValue [ ]
+   */
+  markerLabels?: string[];
+  /**
+   * Whether to show markers.
+   *
+   * @defaultValue false
+   */
+  showMarkers?: boolean;
+  /**
+   * Whether to show the current value text next to the label.
+   *
+   * @defaultValue false
+   */
+  showValue?: boolean;
+  children?: JSX.Element;
+  label?: JSX.Element;
+  /**
+   * Called when the slider value changes.
+   *
+   * @remarks
+   *   Receives the numeric value array directly, not Ark UI event details.
+   */
+  onValueChange?: (value: number[]) => void;
+  /** Extra props forwarded to the slider control element */
+  controlProps?: Omit<SliderControlProps, "children" | "class">;
+  /** Extra props forwarded to the slider range element */
+  rangeProps?: Omit<SliderRangeProps, "children" | "class">;
+  /** Extra props forwarded to each slider thumb element */
+  thumbProps?: Omit<SliderThumbProps, "children" | "index" | "class">;
+  /** Extra props forwarded to the slider track element */
+  trackProps?: Omit<SliderTrackProps, "children" | "class">;
+  /** Extra props forwarded to the slider value text element */
+  valueTextProps?: Omit<SliderValueTextProps, "children" | "class">;
+}
+
 function SliderShorthand(props: SliderProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
@@ -208,7 +205,7 @@ function SliderShorthand(props: SliderProps): JSX.Element {
           <Show when={local.showValue}>
             <ValueText
               {...local.valueTextProps}
-              class={local.classNames?.value}
+              class={local.classNames?.valueText}
             />
           </Show>
         </Header>

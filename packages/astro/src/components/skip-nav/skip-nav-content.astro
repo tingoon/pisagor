@@ -1,15 +1,21 @@
 ---
-import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<"div">, SkipNavRootContract {
+interface Props extends HTMLAttributes<"div"> {
   /**
    * The id that SkipNavLink links to.
    *
    * @defaultValue "skip-nav-content"
    */
   id?: string;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skipNavRecipe
+   */
+  recipe?: typeof skipNavRecipe;
 }
 
 const SKIP_NAV_ID = "skip-nav-content";
@@ -25,10 +31,9 @@ const slots = recipe();
 <div
   {...rest}
   class={slots.content({ className })}
-  data-part="content"
-  data-scope="skip-nav"
   id={id}
   tabindex={-1}
+  data-skip-nav-content=""
 >
   <slot />
 </div>

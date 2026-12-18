@@ -6,13 +6,11 @@ import {
 } from "../input-group/input-group-core";
 import { useLocale } from "../provider/context";
 
-// #region Types
 interface InputClearButtonProps extends InputGroupButtonProps {
   onClear: () => void;
 }
-// #endregion
 
-// #region Parts
+// #region Anatomy
 export function InputClearButton({ onClear, ...rest }: InputClearButtonProps) {
   const { m } = useLocale();
 
@@ -20,8 +18,7 @@ export function InputClearButton({ onClear, ...rest }: InputClearButtonProps) {
     <InputGroupButton
       aria-label={m("inputClearButton.clear")}
       {...rest}
-      data-part="clear-button"
-      data-scope="input"
+      data-input-clear-button=""
       onClick={onClear}
       size="icon-xs"
       type="button"

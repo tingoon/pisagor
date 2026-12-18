@@ -1,7 +1,7 @@
 import { Combobox } from "../combobox";
 import AutocompleteShorthand from "./autocomplete.svelte";
-import AutocompleteRoot from "./autocomplete-root.svelte";
-import AutocompleteSeparator from "./autocomplete-separator.svelte";
+import Root from "./autocomplete-root.svelte";
+import Separator from "./autocomplete-separator.svelte";
 
 export const Autocomplete = Object.assign(AutocompleteShorthand, {
   ClearTrigger: Combobox.ClearTrigger,
@@ -14,7 +14,7 @@ export const Autocomplete = Object.assign(AutocompleteShorthand, {
   ItemGroup: Combobox.ItemGroup,
   ItemGroupLabel: Combobox.ItemGroupLabel,
   List: Combobox.List,
-  Root: AutocompleteRoot,
-  Separator: AutocompleteSeparator,
+  Root,
+  Separator,
   Trigger: Combobox.Trigger,
 });

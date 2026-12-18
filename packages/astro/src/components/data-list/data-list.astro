@@ -2,7 +2,6 @@
 import type {
   DataListContract,
   DataListPresetItem as BaseDataListPresetItem,
-  DataListRootContract,
 } from "@pisagor/contracts";
 import type { HTMLAttributes } from "astro/types";
 import DataListItem from "./data-list-item.astro";
@@ -14,10 +13,7 @@ interface DataListPresetItem
   value: string;
 }
 
-interface Props
-  extends HTMLAttributes<"dl">,
-    DataListRootContract,
-    DataListContract {
+interface Props extends HTMLAttributes<"dl">, DataListContract {
   /**
    * The orientation of the data list.
    *

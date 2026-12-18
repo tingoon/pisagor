@@ -8,7 +8,10 @@
   import { cn } from "@pisagor/utils";
   import { Context } from "./field.context";
 
-  type Props = FieldsetRootProps & FieldRootContract;
+  type Props = FieldsetRootProps &
+    FieldRootContract & {
+      recipe?: typeof fieldRecipe;
+    };
 
   let {
     recipe = fieldRecipe,

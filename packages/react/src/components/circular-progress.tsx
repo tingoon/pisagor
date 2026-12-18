@@ -1,36 +1,22 @@
 import {
-  Progress as ProgressPrimitive,
+  Progress as ArkProgress,
   useProgress,
   useProgressContext,
-} from "@ark-ui/react";
-import type {
-  ProgressRootProps,
-  ProgressRootProviderProps,
-  ProgressValueTextProps,
-  UseProgressReturn,
-} from "@ark-ui/react";
-import type {
-  CircularProgressContract,
-  CircularProgressRootContract,
-} from "@pisagor/contracts";
+} from "@ark-ui/react/progress";
+import type { UseProgressReturn } from "@ark-ui/react/progress";
+import type { CircularProgressRootContract } from "@pisagor/contracts";
 import { circularProgressRecipe } from "@pisagor/recipes";
-import type { ComponentProps, FunctionComponent, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
-  name: "CircularProgress",
-  recipe: circularProgressRecipe,
-});
-// #endregion
+// #region Anatomy
+const { useClassNames, useSlots, withContext, withProvider } =
+  createSlotContext({
+    name: "CircularProgress",
+    recipe: circularProgressRecipe,
+  });
 
-// #region Parts
-const CircularProgressRoot = withProvider<
-  ComponentProps<typeof ProgressPrimitive.RootProvider> &
-    CircularProgressRootContract
->(ProgressPrimitive.RootProvider, { name: "Root" }) as FunctionComponent<
-  ProgressRootProviderProps & CircularProgressRootContract
->;
+const Root = withProvider(ArkProgress.RootProvider, "root");
 
 /**
  * Progressbar semantics for the root. Ark only exposes them on `Track` /
@@ -48,14 +34,9 @@ function getProgressbarProps(progress: UseProgressReturn) {
   } as const;
 }
 
-const CircularProgressValueWrapper = withContext<ComponentProps<"span">>(
-  "span",
-  { name: "ValueWrapper" },
-);
+const ValueWrapper = withContext("span", "valueWrapper");
 
-const CircularProgressValueText = withContext<
-  ComponentProps<typeof ProgressPrimitive.ValueText>
->(ProgressPrimitive.ValueText, { name: "ValueText" });
+const ValueText = withContext(ArkProgress.ValueText, "valueText");
 
 interface CircularProgressTrackPartProps {
   size?: number;
@@ -68,14 +49,15 @@ interface CircularProgressTrackPartProps {
   >;
 }
 
-function CircularProgressTrack({
+function Track({
   size = 32,
   rangeClassName,
   thickness = 4,
   trackProps,
   className,
 }: CircularProgressTrackPartProps) {
-  const { slots } = useStyles();
+  const classNames = useClassNames();
+  const slots = useSlots();
   const { max, min, value } = useProgressContext();
 
   const radius = size / 2 - thickness / 2;
@@ -91,8 +73,7 @@ function CircularProgressTrack({
       {...trackProps}
       aria-hidden="true"
       className={slots.track({ className })}
-      data-part="circle"
-      data-scope="circular-progress"
+      data-circular-progress-circle=""
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       width={size}
@@ -100,17 +81,17 @@ function CircularProgressTrack({
       <circle
         cx={size / 2}
         cy={size / 2}
-        data-part="track-bg"
-        data-scope="circular-progress"
+        data-circular-progress-track-bg=""
         r={radius}
         strokeWidth={thickness}
       />
       <circle
-        className={slots.range({ className: rangeClassName })}
+        className={slots.range({
+          className: [classNames?.range, rangeClassName],
+        })}
         cx={size / 2}
         cy={size / 2}
-        data-part="range"
-        data-scope="circular-progress"
+        data-circular-progress-range=""
         r={radius}
         strokeDasharray={circumference}
         strokeDashoffset={value == null ? circumference * 0.7 : dashOffset}
@@ -122,12 +103,10 @@ function CircularProgressTrack({
 }
 // #endregion
 
-// #region Types
 export interface CircularProgressProps
   extends
-    Omit<ProgressRootProps, "children">,
-    CircularProgressRootContract,
-    CircularProgressContract {
+    Omit<ArkProgress.RootProps, "children">,
+    CircularProgressRootContract {
   /**
    * Visual size preset for the progress circle.
    *
@@ -155,9 +134,8 @@ export interface CircularProgressProps
     "className" | "height" | "viewBox" | "width"
   >;
   /** Extra props forwarded to the circular progress value element */
-  valueProps?: Omit<ProgressValueTextProps, "children" | "className">;
+  valueProps?: Omit<ArkProgress.ValueTextProps, "children" | "className">;
 }
-// #endregion
 
 // #region Closed
 export function CircularProgress({
@@ -169,7 +147,6 @@ export function CircularProgress({
   trackProps,
   valueProps,
   className,
-  classNames,
   defaultValue,
   formatOptions,
   id,
@@ -198,36 +175,27 @@ export function CircularProgress({
   });
 
   return (
-    <CircularProgressRoot
+    <Root
       {...rest}
       {...getProgressbarProps(progress)}
       className={className}
       value={progress}
     >
       {isValueVisible && (
-        <CircularProgressValueWrapper className={classNames?.valueWrapper}>
-          <CircularProgressValueText
-            {...valueProps}
-            className={classNames?.valueText}
-          />
-        </CircularProgressValueWrapper>
+        <ValueWrapper>
+          <ValueText {...valueProps} />
+        </ValueWrapper>
       )}
 
       {children}
 
-      <CircularProgressTrack
-        className={classNames?.track}
-        rangeClassName={classNames?.range}
-        size={size}
-        thickness={thickness}
-        trackProps={trackProps}
-      />
-    </CircularProgressRoot>
+      <Track size={size} thickness={thickness} trackProps={trackProps} />
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-CircularProgressTrack.displayName = "CircularProgress.Track";
+Track.displayName = "CircularProgress.Track";
 CircularProgress.displayName = "CircularProgress";
 // #endregion

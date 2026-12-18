@@ -23,13 +23,12 @@
 <Presence
   {...rest}
   class={ctx.slots.positioner({ class: cn(className), placement })}
-  data-part="positioner"
   data-placement={placement}
-  data-scope="action-bar"
   lazyMount={ctx.lazyMount}
   present={ctx.isOpen}
   style={mergedStyle}
   unmountOnExit={ctx.unmountOnExit}
+  data-action-bar-positioner=""
 >
   {@render children?.()}
 </Presence>

@@ -1,8 +1,8 @@
 import AnnouncementShorthand from "./announcement.svelte";
-import AnnouncementRoot from "./announcement-root.svelte";
-import AnnouncementTitle from "./announcement-title.svelte";
+import Root from "./announcement-root.svelte";
+import Title from "./announcement-title.svelte";
 
 export const Announcement = Object.assign(AnnouncementShorthand, {
-  Root: AnnouncementRoot,
-  Title: AnnouncementTitle,
+  Root,
+  Title,
 });

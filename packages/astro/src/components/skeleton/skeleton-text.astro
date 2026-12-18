@@ -10,6 +10,13 @@ interface Props extends HTMLAttributes<"div">, SkeletonRootContract {
    * @defaultValue 2
    */
   lines?: number;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue skeletonRecipe
+   */
+  recipe?: typeof skeletonRecipe;
 }
 
 const {
@@ -22,11 +29,6 @@ const {
 const slots = recipe({ size });
 ---
 
-<div
-  {...rest}
-  class={slots.text({ className })}
-  data-part="text"
-  data-scope="skeleton"
->
+<div {...rest} class={slots.text({ className })} data-skeleton-text="">
   {Array.from({ length: lines }).map(() => <div class={slots.line()} />)}
 </div>

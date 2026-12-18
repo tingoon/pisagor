@@ -25,8 +25,7 @@
       class: cn(className),
       resizing: headerCell.header.column.getIsResizing(),
     })}
-    data-part="column-resizer"
-    data-scope="data-grid"
+    data-data-grid-column-resizer=""
     ondblclick={() => headerCell.header.column.resetSize()}
     onkeydown={(event) =>
       handleColumnResizeKeyDown(event, headerCell.header.column, (id, size) =>

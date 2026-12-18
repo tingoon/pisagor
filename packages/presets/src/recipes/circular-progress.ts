@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const circularProgressRecipe = tv({
   slots: {
-    base: [
+    root: [
       "group/circular-progress",
       "relative",
       "inline-flex items-center justify-center",
@@ -16,8 +16,8 @@ export const circularProgressRecipe = tv({
       "pointer-events-none",
       "motion-reduce:animate-none!",
       "group-data-[state=indeterminate]/circular-progress:animate-spin!",
-      "**:data-[scope=circular-progress]:data-[part=track-bg]:fill-none",
-      "**:data-[scope=circular-progress]:data-[part=track-bg]:stroke-input",
+      "**:data-[circular-progress-track-bg]:fill-none",
+      "**:data-[circular-progress-track-bg]:stroke-input",
     ],
     valueText: ["text-xs font-medium tabular-nums", "pointer-events-none"],
     valueWrapper: [

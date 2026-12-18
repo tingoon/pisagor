@@ -8,7 +8,7 @@ export const kbdRecipe = tv({
     "text-foreground font-sans text-xs font-medium select-none",
     "rounded-xs border border-transparent",
     "pointer-events-none",
-    "in-[[data-scope=tooltip][data-part=content]]:bg-background/20 in-[[data-scope=tooltip][data-part=content]]:text-background",
+    "in-[[data-tooltip-content]]:bg-background/20 in-[[data-tooltip-content]]:text-background",
     "[&_svg:not([class*='size-'])]:size-3",
   ],
   defaultVariants: {

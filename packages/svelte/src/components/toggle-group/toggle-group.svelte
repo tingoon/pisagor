@@ -27,7 +27,7 @@
   }: Props = $props();
 </script>
 
-<ToggleGroupRoot {...rest} class={cn(classNames?.base, className)}>
+<ToggleGroupRoot {...rest} class={cn(classNames?.root, className)}>
   {#if children}
     {@render children()}
   {:else}

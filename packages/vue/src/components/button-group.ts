@@ -1,11 +1,11 @@
 import type { ButtonGroupRootContract } from "@pisagor/contracts";
 import { buttonGroupRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
-import { Separator } from "./separator";
+import { type ClassValue, createSlotContext } from "../internal";
+import { Separator as SeparatorPrimitive } from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "ButtonGroup",
   recipe: buttonGroupRecipe,
 });
@@ -17,17 +17,13 @@ type ArkPart = Parameters<typeof h>[0];
 export interface ButtonGroupProps extends ButtonGroupRootContract {
   class?: unknown;
 }
-// #endregion
+const Root = withProvider<ButtonGroupRootContract>("fieldset", {
+  name: "Root",
+});
 
-// #region Parts
-export const ButtonGroupRoot = withProvider<ButtonGroupRootContract>(
-  "fieldset",
-  { name: "Root" },
-);
+const Text = withContext("div", { name: "Text" });
 
-export const ButtonGroupText = withContext("div", { name: "Text" });
-
-export const ButtonGroupSeparator = defineComponent({
+const SeparatorPart = defineComponent({
   inheritAttrs: false,
   name: "ButtonGroup.Separator",
   props: {
@@ -44,7 +40,7 @@ export const ButtonGroupSeparator = defineComponent({
     const { slots } = useStyles();
 
     return () =>
-      h(Separator as ArkPart, {
+      h(SeparatorPrimitive as ArkPart, {
         ...attrs,
         class: slots.separator({ class: props.class }),
         dataPart: "separator",
@@ -55,7 +51,7 @@ export const ButtonGroupSeparator = defineComponent({
 });
 // #endregion
 
-export const ButtonGroup = Object.assign(ButtonGroupRoot, {
-  Separator: ButtonGroupSeparator,
-  Text: ButtonGroupText,
+export const ButtonGroup = Object.assign(Root, {
+  Separator: SeparatorPart,
+  Text,
 });

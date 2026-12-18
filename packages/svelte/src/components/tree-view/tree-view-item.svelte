@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { TreeViewItemRootContract } from "@pisagor/contracts";
   import {
     TreeView as TreeViewPrimitive,
     type TreeViewItemProps,
   } from "@ark-ui/svelte";
-  import type { TreeViewItemRootContract } from "@pisagor/contracts";
   import { cn } from "@pisagor/utils";
   import {
     useTreeViewStyles,

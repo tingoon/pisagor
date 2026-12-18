@@ -1,18 +1,12 @@
 ---
-import type {
-  TimelineItemRootContract,
-  TimelineItemContract,
-} from "@pisagor/contracts";
 import type { HTMLAttributes } from "astro/types";
 import { withProvider } from "./timeline.context";
 
-type Props = HTMLAttributes<"li"> &
-  TimelineItemRootContract &
-  TimelineItemContract;
+type Props = HTMLAttributes<"li">;
 
 const item = withProvider(Astro.props, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 ---
 

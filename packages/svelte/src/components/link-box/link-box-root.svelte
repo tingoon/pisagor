@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { Ark } from "@ark-ui/svelte";
   import type { LinkBoxRootContract } from "@pisagor/contracts";
+  import { Ark } from "@ark-ui/svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { withProvider } from "./link-box.context";
 
-  type Props = HTMLAttributes<HTMLDivElement> & {
-    children?: import("svelte").Snippet;
-  } & LinkBoxRootContract;
+  type Props = HTMLAttributes<HTMLDivElement> &
+    LinkBoxRootContract & {
+      children?: import("svelte").Snippet;
+    };
 
   let { children, ...rest }: Props = $props();
 

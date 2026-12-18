@@ -8,14 +8,14 @@ export const buttonGroupRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "m-0 min-w-0 border-solid p-0",
       "flex w-fit items-stretch",
       "*:not([class*='w-']):w-fit",
       "*:not([class*='flex-']):flex-1",
       "*:focus-visible:relative *:focus-visible:z-10",
-      "has-[>[data-scope=button-group][data-part=root]]:gap-2",
-      "has-[select[aria-hidden=true]:last-child]:[&>[data-scope=select][data-part=trigger]:last-of-type]:rounded-e-md",
+      "has-[>[data-button-group-root]]:gap-2",
+      "has-[select[aria-hidden=true]:last-child]:[&>[data-select-trigger]:last-of-type]:rounded-e-md",
     ],
     separator: [
       "relative",
@@ -34,14 +34,14 @@ export const buttonGroupRecipe = tv({
   variants: {
     orientation: {
       horizontal: {
-        base: [
+        root: [
           "[&>*:not(:first-child)]:rounded-s-none",
           "[&>*:not(:first-child)]:border-s-0",
           "[&>*:not(:last-child)]:rounded-e-none",
         ],
       },
       vertical: {
-        base: [
+        root: [
           "flex-col",
           "[&>*:not(:first-child)]:rounded-t-none",
           "[&>*:not(:first-child)]:border-t-0",

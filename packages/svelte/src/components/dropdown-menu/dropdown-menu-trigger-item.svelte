@@ -12,7 +12,7 @@
   const part = withItemProvider(() => rest, {
     defaultProps: { "data-scope": "menu" },
     name: "TriggerItem",
-    slot: "base",
+    slot: "triggerItem",
   });
 </script>
 

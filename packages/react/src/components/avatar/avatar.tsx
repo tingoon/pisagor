@@ -1,55 +1,39 @@
-import { Avatar as AvatarPrimitive } from "@ark-ui/react";
-import type { AvatarFallbackProps, AvatarImageProps } from "@ark-ui/react";
-import type { AvatarContract, AvatarRootContract } from "@pisagor/contracts";
+import { Avatar as ArkAvatar } from "@ark-ui/react/avatar";
+import type { AvatarContract } from "@pisagor/contracts";
 import { avatarRecipe } from "@pisagor/recipes";
 import { getInitials } from "@pisagor/utils";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Avatar",
   recipe: avatarRecipe,
 });
+
+const Root = withProvider(ArkAvatar.Root, "root");
+
+const Image = withContext(ArkAvatar.Image, "image");
+
+const Fallback = withContext(ArkAvatar.Fallback, "fallback");
 // #endregion
 
-// #region Parts
-const AvatarRoot = withProvider<
-  ComponentProps<typeof AvatarPrimitive.Root> & AvatarRootContract
->(AvatarPrimitive.Root, { name: "Root" });
-
-const AvatarImage = withContext<ComponentProps<typeof AvatarPrimitive.Image>>(
-  AvatarPrimitive.Image,
-  {
-    name: "Image",
-  },
-);
-
-const AvatarFallback = withContext<
-  ComponentProps<typeof AvatarPrimitive.Fallback>
->(AvatarPrimitive.Fallback, {
-  name: "Fallback",
-});
-// #endregion
-
-// #region Types
-export type AvatarRootProps = ComponentProps<typeof AvatarRoot>;
-
+// #region Closed
 export interface AvatarProps
-  extends Omit<AvatarRootProps, "children">, AvatarContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    AvatarContract {
   /** Alt text for the avatar image */
   alt?: string;
   fallback?: ReactNode;
   /** Renders the avatar image with the provided src */
   src?: string;
   /** Extra props forwarded to the avatar fallback element */
-  fallbackProps?: Omit<AvatarFallbackProps, "children" | "className">;
+  fallbackProps?: Omit<ArkAvatar.FallbackProps, "children" | "className">;
   /** Extra props forwarded to the avatar image element */
-  imageProps?: Omit<AvatarImageProps, "alt" | "className" | "src">;
+  imageProps?: Omit<ArkAvatar.ImageProps, "alt" | "className" | "src">;
 }
-// #endregion
 
-// #region Closed
 function AvatarShorthand({
   shape,
   size,
@@ -59,35 +43,25 @@ function AvatarShorthand({
   imageProps,
   name,
   src,
-  classNames,
   ...rest
 }: AvatarProps) {
   const fallback =
     fallbackProp === undefined && name ? getInitials(name) : fallbackProp;
 
   return (
-    <AvatarRoot {...rest} shape={shape} size={size}>
-      {src && (
-        <AvatarImage
-          {...imageProps}
-          alt={alt ?? name}
-          className={classNames?.image}
-          src={src}
-        />
-      )}
+    <Root {...rest} shape={shape} size={size}>
+      {src && <Image {...imageProps} alt={alt ?? name} src={src} />}
 
       {fallback !== undefined && (
-        <AvatarFallback {...fallbackProps} className={classNames?.fallback}>
-          {fallback}
-        </AvatarFallback>
+        <Fallback {...fallbackProps}>{fallback}</Fallback>
       )}
-    </AvatarRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Avatar = Object.assign(AvatarShorthand, {
-  Fallback: AvatarFallback,
-  Image: AvatarImage,
-  Root: AvatarRoot,
+  Fallback,
+  Image,
+  Root,
 });

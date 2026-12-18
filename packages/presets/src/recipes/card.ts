@@ -9,14 +9,14 @@ export const cardRecipe = tv({
   },
   slots: {
     action: ["col-start-2 row-span-2 row-start-1 self-start justify-self-end"],
-    base: [
+    root: [
       "[--space:--spacing(6)]",
       "group/card",
       "py-(--space)",
       "flex flex-col gap-5",
       "bg-card",
       "text-foreground",
-      "has-data-[variant=image]:pt-0 has-[[data-scope=card][data-part=footer]]:pb-0",
+      "has-data-[variant=image]:pt-0 has-[[data-card-footer]]:pb-0",
       "border-border/50 rounded-2xl border shadow-sm",
     ],
     content: "px-(--space)",
@@ -35,7 +35,7 @@ export const cardRecipe = tv({
       "grid auto-rows-min grid-rows-[auto_auto] gap-1.5",
       "px-(--space)",
       "items-start",
-      "has-[[data-scope=card][data-part=action]]:grid-cols-[1fr_auto]",
+      "has-[[data-card-action]]:grid-cols-[1fr_auto]",
     ],
     media: [
       "flex shrink-0 items-center gap-2",
@@ -49,12 +49,12 @@ export const cardRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "gap-6 [--space:--spacing(8)]",
+        root: "gap-6 [--space:--spacing(8)]",
         title: "text-2xl",
       },
       md: {},
       sm: {
-        base: "gap-4 [--space:--spacing(4)]",
+        root: "gap-4 [--space:--spacing(4)]",
         title: "text-lg",
       },
     },

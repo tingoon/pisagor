@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={ctx.slots.panelFooter({ class: cn(className) })}
-  data-part="panel-footer"
-  data-scope="app-shell"
+  data-app-shell-panel-footer=""
 >
   {@render children?.()}
 </div>

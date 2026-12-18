@@ -1,42 +1,34 @@
-import { Editable as EditablePrimitive } from "@ark-ui/react";
-import type {
-  EditableAreaProps,
-  EditableCancelTriggerProps,
-  EditableControlProps,
-  EditableEditTriggerProps,
-  EditableInputProps as EditableInputPrimitiveProps,
-  EditablePreviewProps as EditablePreviewPrimitiveProps,
-  EditableRootProps as EditableRootPrimitiveProps,
-  EditableSubmitTriggerProps,
-} from "@ark-ui/react";
+import { Editable as ArkEditable } from "@ark-ui/react/editable";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
-import type {
-  EditableContract,
-  EditableRootContract,
-} from "@pisagor/contracts";
 import { buttonRecipe, editableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import { type FormControlVariant, createSlotRecipeContext } from "../internal";
+import type { ComponentProps } from "react";
+import { type FormControlVariant } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { Input as TextInput, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
 import { Textarea } from "./textarea";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Editable",
   recipe: editableRecipe,
 });
-// #endregion
 
-// #region Types
-type EditableRootBaseProps = EditableRootPrimitiveProps & EditableRootContract;
+const RootBase = withProvider(ArkEditable.Root, "root");
 
-export interface EditableProps extends Omit<
-  EditableRootBaseProps,
+function Root({
+  orientation = "horizontal",
+  defaultValue,
+  value,
+  onValueChange,
+  ...rest
+}: Omit<
+  ComponentProps<typeof RootBase>,
   "onValueChange" | "value" | "defaultValue"
-> {
+> & {
   /** The orientation of the editable */
   orientation?: "horizontal" | "vertical";
   /**
@@ -61,13 +53,69 @@ export interface EditableProps extends Omit<
    *   Receives the string value directly, not Ark UI event details.
    */
   onValueChange?: (value: string) => void;
+}) {
+  return (
+    <RootBase
+      {...rest}
+      data-orientation={orientation}
+      defaultValue={defaultValue}
+      onValueChange={
+        onValueChange
+          ? (
+              details: Parameters<
+                NonNullable<ArkEditable.RootProps["onValueChange"]>
+              >[0],
+            ) => onValueChange(details.value)
+          : undefined
+      }
+      value={value}
+    />
+  );
 }
 
-export type EditableRootProps = EditableProps;
+const Area = withContext(ArkEditable.Area, "area");
 
-export type EditableInputProps = Omit<EditableInputPrimitiveProps, "size">;
+const Input = withContext(ArkEditable.Input, "input");
 
-export interface EditablePreviewProps extends EditablePreviewPrimitiveProps {
+function Preview({
+  controlVariant = "primary",
+  size = "md",
+  variant = "outline",
+  buttonRecipe: buttonRecipeProp = buttonRecipe,
+  className,
+  ...rest
+}: EditablePreviewProps) {
+  const surfaceVariant = useFormControlSurface();
+  const slots = editableRecipe({
+    surfaceVariant,
+    variant: controlVariant,
+  });
+
+  return (
+    <ArkEditable.Preview
+      {...rest}
+      className={cn(
+        buttonRecipeProp({ clickEffect: false, size, variant }).base(),
+        slots.preview(),
+        className,
+      )}
+      data-variant={controlVariant}
+    />
+  );
+}
+
+const Control = withContext(ArkEditable.Control, "control");
+
+const EditTrigger = withContext(ArkEditable.EditTrigger, "editTrigger");
+
+const CancelTrigger = withContext(ArkEditable.CancelTrigger, "cancelTrigger");
+
+const SubmitTrigger = withContext(ArkEditable.SubmitTrigger, "submitTrigger");
+// #endregion
+
+export type EditableInputProps = Omit<ArkEditable.InputProps, "size">;
+
+export interface EditablePreviewProps extends ArkEditable.PreviewProps {
   /** Form shell variant. Defaults to `primary`. */
   controlVariant?: FormControlVariant;
   /**
@@ -90,8 +138,14 @@ export interface EditablePreviewProps extends EditablePreviewPrimitiveProps {
    */
   buttonRecipe?: typeof buttonRecipe;
 }
-export interface EditableShorthandProps
-  extends Omit<EditableProps, "children">, EditableContract {
+
+// #region Shorthand
+const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
+
+export interface EditableShorthandProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
   /** Render a `Textarea` instead of a single-line `Input`. */
   multiline?: boolean;
   /**
@@ -103,99 +157,8 @@ export interface EditableShorthandProps
   /** Input and preview size. */
   size?: InputProps["size"];
 }
-// #endregion
 
-// #region Parts
-const RootBase = withProvider<EditableRootBaseProps>(EditablePrimitive.Root, {
-  name: "Root",
-});
-
-function Root({
-  orientation = "horizontal",
-  defaultValue,
-  value,
-  onValueChange,
-  ...rest
-}: EditableProps) {
-  return (
-    <RootBase
-      {...rest}
-      data-orientation={orientation}
-      defaultValue={defaultValue}
-      onValueChange={
-        onValueChange
-          ? (
-              details: Parameters<
-                NonNullable<EditableRootPrimitiveProps["onValueChange"]>
-              >[0],
-            ) => onValueChange(details.value)
-          : undefined
-      }
-      value={value}
-    />
-  );
-}
-
-const Area = withContext<EditableAreaProps>(EditablePrimitive.Area, {
-  name: "Area",
-});
-
-const Input = withContext<EditableInputProps>(EditablePrimitive.Input, {
-  name: "Input",
-});
-
-function Preview({
-  controlVariant = "primary",
-  size = "md",
-  variant = "outline",
-  buttonRecipe: buttonRecipeProp = buttonRecipe,
-  className,
-  ...rest
-}: EditablePreviewProps) {
-  const surfaceVariant = useFormControlSurface();
-  const slots = editableRecipe({
-    surfaceVariant,
-    variant: controlVariant,
-  });
-
-  return (
-    <EditablePrimitive.Preview
-      {...rest}
-      className={cn(
-        buttonRecipeProp({ clickEffect: false, size, variant }).base(),
-        slots.preview(),
-        className,
-      )}
-      data-variant={controlVariant}
-    />
-  );
-}
-
-const Control = withContext<EditableControlProps>(EditablePrimitive.Control, {
-  name: "Control",
-});
-
-const EditTrigger = withContext<EditableEditTriggerProps>(
-  EditablePrimitive.EditTrigger,
-  { name: "EditTrigger" },
-);
-
-const CancelTrigger = withContext<EditableCancelTriggerProps>(
-  EditablePrimitive.CancelTrigger,
-  { name: "CancelTrigger" },
-);
-
-const SubmitTrigger = withContext<EditableSubmitTriggerProps>(
-  EditablePrimitive.SubmitTrigger,
-  { name: "SubmitTrigger" },
-);
-// #endregion
-
-// #region Shorthand
-const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
-
-export function EditableShorthand({
-  classNames,
+function EditableShorthand({
   multiline = false,
   placeholder,
   showControls = true,
@@ -207,47 +170,41 @@ export function EditableShorthand({
 
   return (
     <Root {...rest} placeholder={placeholder}>
-      <Area className={classNames?.area}>
-        <Input asChild className={classNames?.input}>
-          {multiline ? <Textarea /> : <TextInput size={size} />}
-        </Input>
-        <Preview className={classNames?.preview} size={size} />
+      <Area>
+        <Input render={multiline ? <Textarea /> : <TextInput size={size} />} />
+        <Preview size={size} />
       </Area>
 
       {showControls && (
-        <Control className={classNames?.control}>
-          <CancelTrigger asChild className={classNames?.cancelTrigger}>
-            <Button
-              aria-label={m("editable.cancel")}
-              size={buttonSize}
-              variant="outline"
-            >
-              <XIcon />
-            </Button>
-          </CancelTrigger>
-          <SubmitTrigger asChild className={classNames?.submitTrigger}>
-            <Button
-              aria-label={m("editable.submit")}
-              size={buttonSize}
-              variant="outline"
-            >
-              <CheckIcon />
-            </Button>
-          </SubmitTrigger>
+        <Control>
+          <CancelTrigger
+            render={
+              <Button
+                aria-label={m("editable.cancel")}
+                size={buttonSize}
+                variant="outline"
+              >
+                <XIcon />
+              </Button>
+            }
+          />
+          <SubmitTrigger
+            render={
+              <Button
+                aria-label={m("editable.submit")}
+                size={buttonSize}
+                variant="outline"
+              >
+                <CheckIcon />
+              </Button>
+            }
+          />
         </Control>
       )}
     </Root>
   );
 }
 // #endregion
-
-export type {
-  EditableAreaProps,
-  EditableCancelTriggerProps,
-  EditableControlProps,
-  EditableEditTriggerProps,
-  EditableSubmitTriggerProps,
-} from "@ark-ui/react";
 
 export const Editable = Object.assign(EditableShorthand, {
   Area,

@@ -6,10 +6,7 @@ export const actionBarRecipe = tv({
     placement: "bottom",
   },
   slots: {
-    body: [
-      "flex items-center gap-1",
-      "**:data-[scope=action-bar]:data-[part=separator]:h-2",
-    ],
+    body: ["flex items-center gap-1", "**:data-[action-bar-separator]:h-2"],
     close: [
       "opacity-64 transition-opacity",
       "hover:opacity-100",

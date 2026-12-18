@@ -7,9 +7,10 @@
 
   const { m } = useLocale();
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: Snippet;
-  } & MenuRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    MenuRootContract & {
+      children?: Snippet;
+    };
 
   let { children, ...rest }: Props = $props();
 

@@ -40,9 +40,8 @@ export function AppShellNavigation({
         regionPositionClasses(slots, position, "row", "navigation"),
         className,
       )}
-      data-part="navigation"
+      data-app-shell-navigation=""
       data-position={position}
-      data-scope="app-shell"
       ref={navigationRef}
       style={{ gridArea: "navigation", ...style }}
     />

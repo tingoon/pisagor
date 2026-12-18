@@ -8,7 +8,7 @@
   let { children, ...rest }: RadioGroupItemControlProps = $props();
   const part = withContext(() => rest, {
     name: "ItemControl",
-    slot: "control",
+    slot: "itemControl",
   });
 </script>
 

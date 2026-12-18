@@ -7,10 +7,10 @@ import type {
   RadioGroupRootProps as RadioGroupRootPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
+  RadioGroupRootContract,
   RadioGroupContract,
   RadioGroupItemRootContract,
   RadioGroupPresetItem as BaseRadioGroupPresetItem,
-  RadioGroupRootContract,
 } from "@pisagor/contracts";
 import {
   fieldRecipe,
@@ -19,10 +19,10 @@ import {
 } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "RadioGroup",
   recipe: radioGroupItemRecipe,
 });
@@ -41,16 +41,8 @@ export type RadioGroupRootProps = Omit<
     onValueChange?: (value: string | null) => void;
   };
 
-export interface RadioGroupProps
-  extends Omit<RadioGroupRootProps, "children">, RadioGroupContract {
-  items?: RadioGroupPresetItem[];
-}
-
 type RadioGroupItemProps = RadioGroupItemPrimitiveProps &
   RadioGroupItemRootContract;
-// #endregion
-
-// #region Parts
 function Root(props: RadioGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
@@ -76,14 +68,14 @@ function Root(props: RadioGroupRootProps): JSX.Element {
 
 const Item = withProvider<RadioGroupItemProps>(RadioGroupPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
 const ItemControl = withContext<RadioGroupItemControlProps>(
   RadioGroupPrimitive.ItemControl,
   {
     name: "ItemControl",
-    slot: "control",
+    slot: "itemControl",
   },
 );
 
@@ -117,7 +109,12 @@ function Label(props: RadioGroupLabelProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
-export function RadioGroupShorthand(props: RadioGroupProps): JSX.Element {
+export interface RadioGroupProps
+  extends Omit<RadioGroupRootProps, "children">, RadioGroupContract {
+  items?: RadioGroupPresetItem[];
+}
+
+function RadioGroupShorthand(props: RadioGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (

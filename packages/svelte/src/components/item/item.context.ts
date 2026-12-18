@@ -1,9 +1,9 @@
 import type { ItemVariantProps } from "@pisagor/recipes";
 import { itemRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Item",
     recipe: itemRecipe,
   });

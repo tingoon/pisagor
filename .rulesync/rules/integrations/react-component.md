@@ -41,23 +41,36 @@ src/components/<name>/
 
 Package source stays **story-free**. Stories live in `apps/react` (e.g. `apps/react/src/components/<name>.stories.tsx`).
 
-### Slot recipe context (`createSlotRecipeContext`)
+### Slot recipe context (`createSlotContext`)
 
-Internal helper at `src/internal/create-slot-recipe-context.tsx` (not public `utils`). Import relatively by depth (`../internal/create-slot-recipe-context` / `../../internal/…`).
+Public helper at `src/utils/create-slot-context.tsx`, re-exported from `@pisagor/react/utils`. Import from package utils (`../utils` / `../../utils` by depth, or `@pisagor/react/utils`).
 
 ```ts
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
+import { createSlotContext } from "../utils";
+
+// #region Anatomy
 const {
   Context: FooStylesContext,
-  useStyles,
+  useSlots,
+  useVariants,
   withContext,
   withProvider,
-} = createSlotRecipeContext({ name: "Foo", recipe: fooRecipe });
+} = createSlotContext({ name: "Foo", recipe: fooRecipe });
+
+const Root = withProvider(ArkCheckbox.Root, "root");
+const Control = withContext(ArkCheckbox.Control, "control");
+const Label = withContext(ArkCheckbox.Label, "label");
+// #endregion
 ```
 
-- Factory options: `{ name, recipe }` — PascalCase `name` (kebab-cased for `data-scope`). Part options: `{ name, slot?, part?, defaultProps? }` — only `name` is required. When omitted, `slot` = camelCase of `name` (`ClearTrigger` → `clearTrigger`; `Root` → `base`) and `part` (`data-part`) = kebab-case of `name` (`clear-trigger`; `Root` → `root`). Pass `slot` / `part` only when they differ from those defaults (e.g. `Header` → `slot: "panelHeader", part: "panel-header"`; `Indicator` → `part: "item-indicator"`).
-- Keep `useStyles` unaliased when the module has a single recipe context. Alias only when two or more `useStyles` hooks share a file (e.g. `useStyles: useTagsInput` + `useStyles: useTagsInputItem`). Public re-exports can use `export { useStyles as useFoo }`.
-- `withProvider` / `withContext` wrap a host element or Ark part. Prefer a **native** tag string (`"div"`) for layout/presentational hosts; use `ark.*` only when `asChild` polymorphism is required; use Ark machine primitives for headless parts.
-- `withProvider` / `withContext` take the **full props type** as `P` (optional, defaults to `{}`) — nothing is inferred from the host argument: `withProvider<FooRootProps>("div", { name: "Root", slot: "base" })`, `withContext<FooTitleProps>("div", { name: "Title" })`. Define public part props with `type FooRootProps = ComponentProps<"div"> & FooRootContract` (React 19: `ComponentProps<"tag">` includes `ref`). Prefer named `*Props` over inline intersections. Same call shape as Vue / Solid.
+- Factory options: `{ name, recipe }` — PascalCase `name` (kebab-cased for Ark v6 `data-{scope}-{part}`).
+- Part arg: typed slot string (`"label"`) or `{ slot, defaultProps?, name?, part?, dataScope? }`. Prefer the string form when only the slot is needed (`withContext(host, "itemValue")`).
+- **Slot ≡ component name:** the recipe `slot` string must be the camelCase of the anatomy `name` (`ItemValue` → `itemValue`, `Root` → `root`, `InlineCloseTrigger` → `inlineCloseTrigger`). Wrong: `slot: "value", name: "ItemValue"`. Do not abbreviate slots relative to the part name. When `part` (DOM `data-*` segment) must differ from the slot (e.g. Frame `Header` keeps `part: "panel-header"`), still keep `slot` aligned with `name`.
+- Keep `useSlots` / `useClassNames` / `useVariants` unaliased when the module has a single recipe context. Alias only when two or more hooks share a file. Public re-exports can use `export { useSlots as useFoo }`.
+- `#region Anatomy` holds `createSlotContext` **and** every `withProvider` / `withContext` part — Ark primitives **and** native hosts (`"div"`, `"button"`, `ark.*`). Do **not** use a separate `#region Context` for slot-recipe setup. Slot context still resolves classNames for non-Ark parts. Put closed/composed functions (e.g. `function Checkbox`) **below** Anatomy.
+- `withProvider` / `withContext` infer props from the host (`ComponentProps<C>`). **No explicit type params** — `withContext(ArkCombobox.Control, "control")`, not `withContext<ComboboxControlProps>(…)`. Rare escapes (generic collection roots, `defaultProps` locking required props) use a trailing `as FunctionComponent<…>` cast. Variants / `recipe` / `classNames` already come from the factory — do **not** re-intersect `Ark.RootProps & FooRootContract` / `SlotRecipeRootProps`. Do **not** introduce `type FooRootProps = ComponentProps<typeof Root>` — shorthand uses `export interface FooProps extends ComponentProps<typeof Root>` (or `Omit<ComponentProps<typeof Root>, …>`); consumers use `ComponentProps<typeof Foo.Root>`.
+- Ark: named imports with `Ark*` alias from subpaths — `import { Dialog as ArkDialog } from "@ark-ui/react/dialog"` (not the root barrel). Split `Portal`, `ark` / types, collections, locale, and hotkeys onto their subpaths.
 - Hand-written roots that need dual providers: `<FooStylesContext value={{ slots, variants }}>` around the primitive (and a thin state context when needed).
 - Thin **non-style** state uses `createContext` from package `utils` (or raw React `createContext`) — keep it separate from the slot-recipe Context.
 
@@ -67,7 +80,7 @@ Only for **foldered** multi-file components that need shared non-style state:
 
 - Put value types, `createContext("Foo")<FooValue>()`, and consumer hooks in `<name>.context.tsx`.
 - Provide with `<FooContext value={…}>` — not `<FooContext.Provider>` ([React Style Guide → Legacy patterns](../react.mdc)).
-- Single-file components keep `#region Context` (slot-recipe + thin state) in `<name>.tsx`.
+- Single-file components put `createSlotContext` in `#region Anatomy` (not a separate Context region). Thin non-style `createContext` state may stay in-file above Anatomy or in `<name>.context.tsx`.
 - Do not move Ark/Zag `useXContext` / `XPrimitive.Context` into context files.
 - Barrel hooks re-export from `./<name>.context` when that file exists.
 
@@ -109,7 +122,7 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 | Model         | Use when                                     | Public API                                       | Barrel (`index.ts`)                             |
 | ------------- | -------------------------------------------- | ------------------------------------------------ | ----------------------------------------------- |
 | **Closed**    | Single props surface; no subpart composition | `Foo`                                            | `export * from "./foo"`                         |
-| **Compound**  | Consumer composes subparts                   | `Foo.Root`, `Foo.Title`, …                       | `Object.assign(FooRoot, { … })`                 |
+| **Compound**  | Consumer composes subparts                   | `Foo.Root`, `Foo.Title`, …                       | `Object.assign(Root, { … })`                    |
 | **Shorthand** | Repetitive composition wrapper               | `FooShorthand` or root preset (`items`, `title`) | Attached via `Object.assign` on compound barrel |
 
 **Shorthand when:**
@@ -124,9 +137,9 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 
 **Compound:**
 
-- Name internally `{Name}Root`, `{Name}Item`, …; set `displayName`: root `"Foo.Root"` when a dedicated shorthand export exists, otherwise `"Foo"`; subparts `"Foo.Part"`. Put **every** `displayName` assignment in a single `#region Display Names` at the **end of the file** (after Parts / Shorthand / Closed) — one contiguous list so names can be reviewed together. Do not set `displayName` under each function or at the end of Parts / Shorthand / Closed. Closed single-export files skip Display Names — see [Closed](#do).
+- Anatomy locals are **prefix-free**: `const Root = withProvider(…)`, `const Title = withContext(…)` — not `AlertRoot` / `AlertTitle`. Slot-qualified multi-word locals stay as slot names (`ItemTrigger`, `CloseTrigger`, `RootBase`) without the component prefix. Set `displayName`: root `"Foo.Root"` when a dedicated shorthand export exists, otherwise `"Foo"`; subparts `"Foo.Part"`. Put **every** `displayName` assignment in a single `#region Display Names` at the **end of the file** (after Parts / Shorthand / Closed) — one contiguous list so names can be reviewed together. Do not set `displayName` under each function or at the end of Parts / Shorthand / Closed. Closed single-export files skip Display Names — see [Closed](#do).
 - Implement compound parts first; shorthand composes them — never the reverse.
-- Export via `Object.assign(FooShorthand, { Root, Item, Trigger, … })` when shorthand exists; otherwise `Object.assign(FooRoot, { … })` — at the **bottom of `<name>.tsx`** (flat) or in the folder `index.ts`.
+- Export via `Object.assign(FooShorthand, { Root, Item, Trigger, … })` when shorthand exists; otherwise `Object.assign(Root, { … })` — at the **bottom of `<name>.tsx`** (flat) or in the folder `index.ts`. Prefer short object keys that match the locals (`{ Root, Title }`, not `{ Root: AlertRoot, Title: AlertTitle }`).
 - Public surface is `Foo.Root` / `Foo.Part` only. Flat `FooPart` barrel re-exports are forbidden; do not ship a dual compound + flat surface.
 - Detached presets (flat `FooField`) must attach on the namespace as `Foo.Field` (via `Object.assign` on the compound / shorthand object). No parallel flat compat export.
 - Utils and hooks may remain named exports outside the namespace. Do not re-export `{name}Recipe` from the component barrel — consumers import recipes from `@pisagor/recipes`.
@@ -135,11 +148,14 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 **Shorthand:**
 
 - Name dedicated shorthand `FooShorthand` (not `FooClosed`); attach via `Object.assign(FooShorthand, { Root, Title, … })`. Do **not** set `FooShorthand.displayName = "Foo"` — the public export is already `Foo` via `Object.assign`. Only set `displayName` on shorthand when it is a compound subpart (e.g. `Command.Shorthand`), not the assign root.
-- Type shorthand props with `Omit<FooRootProps, "children">` — no `children` on the default export.
+- Declare the shorthand props interface (`FooProps`, or `FooShorthandProps` when that is the parameter type) **immediately above** `FooShorthand`, inside `#region Shorthand` (or `#region Closed` when the compose function lives there). A root props type used only by that interface may sit directly above it.
+- Type shorthand props as `extends ComponentProps<typeof Root>` (or `Omit<ComponentProps<typeof Root>, "children">`) — no `children` on the default export; no intermediate `FooRootProps` alias.
 - Prefer `<Foo title="…" />` over `<Foo.Root><Foo.Title>…</Foo.Title></Foo.Root>` when preset props are enough.
 - Composition uses `Foo.Root` only when flexibility is required (`asChild`, custom markup, slot order); never nest `Foo.Title` / `Foo.Description` under `<Foo>`.
-- Root preset shorthand (`items`, `title`) on `{Name}Root` only when the pattern is thin and there is no dedicated `FooShorthand`.
+- Root preset shorthand (`items`, `title`) on `Root` only when the pattern is thin and there is no dedicated `FooShorthand`.
 - One canonical shorthand path per concern — do not duplicate on both `Root` and `Header` / `Content`.
+- Do **not** destructure `classNames` in shorthand/closed compose when `...rest` already goes to the provider Root — leave it in `rest`. Do **not** wire parts with `className={classNames?.trigger}` / `classNames?.content` — `withContext` merges slot overrides from context. Hand-written markup under the provider that calls `slots.part(…)` should read overrides via `useClassNames()`. Only peel `classNames` when rest does **not** go to Root (e.g. input props spread onto a field) or when the bag must be transformed before forwarding.
+- Shorthand slots passed to Ark `render` (former `asChild` hosts — `trigger`, `clearTrigger`, and similar) are typed as `ReactElement`, not `ReactNode`. Pass them as `render={trigger}` with no `as ReactElement` cast. Keep `ReactNode` when the slot is plain children/label content (e.g. Collapsible trigger label, ContextMenu trigger area).
 
 **Closed:**
 
@@ -153,8 +169,8 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 **Barrel (both):**
 
 - Re-export types, hooks, or `RootProvider` only when part of the public API.
-- Prefer owner `*Props` (`FooRootProps`, `FooCloseProps`) when wrapping or typing workspace components. Do not use `ComponentProps<typeof Foo>` / `ComponentProps<typeof Foo.Part>` for that.
-- For Ark parts, prefer Ark’s exported `*Props` over `ComponentProps<typeof Primitive.Part>`. Type `ark.*` hosts (only when `asChild` is needed) with `HTMLArkProps<"tag">`, or `ArkComponentProps<"tag">` from `../internal` when `ref` is forwarded — do not mix in `ComponentProps` / separate `PolymorphicProps` / `RefAttributes`. Type native hosts with `ComponentProps<"tag">` (React 19 includes `ref`). Use `ComponentProps<typeof X>` only for third-party components that do not export props.
+- Prefer `ComponentProps<typeof Foo.Part>` for consumer typing of withProvider / withContext parts. Library-owned part props that **add** fields may still be exported.
+- For Ark parts **inside** the module (bags / Omit bases), prefer Ark’s exported `*Props` over `ComponentProps<typeof Primitive.Part>`. Type `ark.*` hosts (only when `asChild` is needed) with `HTMLArkProps<"tag">`, or `ArkComponentProps<"tag">` from `../internal` when `ref` is forwarded — do not mix in `ComponentProps` / separate `PolymorphicProps` / `RefAttributes`. Type native hosts with `ComponentProps<"tag">` (React 19 includes `ref`).
 - Pure Ark props: re-export from the **barrel** (`export type { FooRootProps } from "@ark-ui/react"`). Component modules import for signatures only — do not `export type { FooRootProps }` there. When the local name must extend/omit the Ark type of the same name, import as `FooRootProps as FooRootPrimitiveProps` (`{ArkName}PrimitiveProps`; value alias stays `Foo as FooPrimitive`).
 - Do **not** add identity aliases (`type FooProps = FooRootPrimitiveProps` or empty `interface FooProps extends FooRootPrimitiveProps {}`). Import and use the Ark type directly. Rename aliases only when the public name differs (`ComboboxFieldInputProps = ComboboxInputPrimitiveProps`, `TreeViewItemTitleProps = TreeViewItemTextPrimitiveProps`).
 - Barrel may alias for public names (`DatePickerRootProps as DatePickerProps`).
@@ -167,7 +183,7 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 - Do not pass `children` to shorthand exports for manual subpart layout.
 - Do not fall back to `children` in shorthand (`description ?? children`, `title ?? children`).
 - Do not keep placeholder `tv()` slots (`""`, `[]`) in `@pisagor/recipes` to generate `classNames` keys. Empty strings in `variants` / `compoundVariants` are fine (no extra classes for that option).
-- Do not type wrappers with `ComponentProps<typeof Foo.Part>` when that part exports `FooPartProps` / `FooCloseProps` (owner props).
+- Do not type wrappers with `ComponentProps<typeof Foo.Part>` when that part already exports `FooPartProps` / `FooCloseProps` (owner props). Do not rebuild withProvider root props as `Ark.RootProps & FooRootContract`.
 - Do not re-export flat `FooPart` siblings from the barrel beside the `Foo.Root` / `Foo.Part` namespace.
 - Do not leave a detached flat `FooField` export beside `Foo.Field`.
 
@@ -175,9 +191,9 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 
 | Pattern                        | Use                                                                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| **Compound + headless**        | `{Name}Root` + subparts; headless primitive; `Object.assign` barrel                                    |
+| **Compound + headless**        | Prefix-free `Root` + subparts; headless primitive; `Object.assign` barrel                              |
 | **Compound + shorthand**       | Compound = source of truth; `FooShorthand` or root preset for common cases                             |
-| **Compound barrel**            | `Object.assign(FooRoot, { Item, Trigger, … })` in `index.ts`                                           |
+| **Compound barrel**            | `Object.assign(Root, { Item, Trigger, … })` in `index.ts`                                              |
 | **Closed + multi-slot recipe** | Single export; import multi-slot `{name}Recipe` from `@pisagor/recipes`; sub-element `classNames` bags |
 | **Closed + behavior**          | Single export; convenience props; single-element or thin recipe from `@pisagor/recipes`                |
 | **Closed + primitive wrapper** | Thin styled layer over one headless part                                                               |
@@ -188,10 +204,10 @@ Choose **closed**, **compound**, or **compound + shorthand** per component.
 
 ```ts
 export const Foo = Object.assign(FooShorthand, {
-  Root: FooRoot,
-  Title: FooTitle,
-  Description: FooDescription,
-  Action: FooAction,
+  Root,
+  Title,
+  Description,
+  Action,
 });
 ```
 
@@ -212,27 +228,25 @@ In `FooShorthand` (and similar layout compose returns), leave a **blank line bet
 
 ## File regions
 
-Every `<name>.tsx` file uses `#region` blocks in this order. Skip regions that do not apply; never reorder.
+Every `<name>.tsx` file uses `#region` blocks in this order. Skip regions that do not apply. Shorthand `FooProps` lives in Shorthand — there is no `#region Types`.
 
-| Order | Region                 | When                                                                                                                  |
-| ----- | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1     | `Context`              | `createSlotRecipeContext` + thin in-file state (single-file components)                                               |
-| 2     | `Types`                | Props, variant prop types (imported from recipes), item interfaces (not context value types)                          |
-| 3     | `Hooks`                | File-local hooks not exported from the root barrel                                                                    |
-| 4     | `Component` / `Parts`  | Single export (`Component`) or two+ parts (`Parts`) — not shorthand/closed compose                                    |
-| 5     | `Shorthand` / `Closed` | Preset compose — after all parts (`FooShorthand` or closed `Foo`)                                                     |
-| 6     | `Display Names`        | All `displayName` assignments — last when needed (compound parts / labeled subparts). Skip for a single closed `Foo`. |
+| Order | Region                                         | When                                                                                                                              |
+| ----- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | `Anatomy`                                      | `createSlotContext` + `withProvider` / `withContext` slot wiring (and thin Root wrappers that need the provider binding in scope) |
+| 2     | `Hooks`                                        | File-local hooks not exported from the root barrel                                                                                |
+| 3     | `Component` / `Parts` / `Shorthand` / `Closed` | Hand-written compose beyond anatomy (file-local prop aliases for shorthand/`Omit` live next to that compose)                      |
+| 4     | `Display Names`                                | All `displayName` assignments — last when needed (compound parts / labeled subparts). Skip for a single closed `Foo`.             |
 
-Slot-recipe setup lives in `#region Context` in `<name>.tsx` (or `<name>.context.tsx` for foldered thin state — see [Context file](#context-file-namecontexttsx)). Do **not** add a `#region Variants` — `tv()` recipes live in `@pisagor/recipes`.
+Slot-recipe setup (`createSlotContext`) lives at the top of `#region Anatomy` in `<name>.tsx` (or under Anatomy in `<name>.context.tsx` when the foldered file owns the recipe context — see [Context file](#context-file-namecontexttsx)). Do **not** add a `#region Context` for slot recipes, and do **not** add a `#region Variants` — `tv()` recipes live in `@pisagor/recipes`.
 
 ### Do
 
-- Use **`#region Component`** (singular) when the file exports **one** component function.
-- Use **`#region Parts`** (plural) when the file exports **two or more** component functions.
-- Use **`#region Shorthand`** when the file exports `FooShorthand` — place it **after** `#region Parts`, not inside it.
-- Use **`#region Closed`** for closed multi-slot compose (`Foo` that wires private parts) — place it **after** `#region Parts`, not inside it. Parts stay file-private; do not barrel-export them.
+- Use **`#region Anatomy`** for `createSlotContext` **and** `withProvider` / `withContext` declarations (including private `RootBase` + behavior wrappers).
+- Use **`#region Component`** (singular) when the file exports **one** component function outside anatomy.
+- Use **`#region Parts`** (plural) when the file exports **two or more** component functions outside anatomy.
+- Use **`#region Shorthand`** when the file exports `FooShorthand` — place it **after** Anatomy / Parts, not inside them.
+- Use **`#region Closed`** for closed multi-slot compose (`Foo` that wires private parts) — place it **after** Anatomy.
 - Use **`#region Display Names`** when any export sets `displayName` — place it **last**, after Parts / Shorthand / Closed. Include every assignment in declaration order (parts only; skip assign-root shorthand — see [Shorthand](#do)). Spell the region exactly `Display Names` (with a space) — not `DisplayNames`. Skip the region for a single closed `export function Foo` (no `Foo.displayName = "Foo"`).
-- Start at `Types` → `Component` / `Parts` (skip Hooks when none).
 - Put content on the line **immediately after** `// #region …` — no blank line after the region marker.
 - Put **`// #endregion` on the line immediately after** the region's last statement — no blank line before it.
 - Put **one blank line between region blocks** — after `// #endregion`, before the next `// #region`.
@@ -243,12 +257,9 @@ Slot-recipe setup lives in `#region Context` in `<name>.tsx` (or `<name>.context
 - Do not add a `#region Variants` or call `tv()` in component packages — own recipes in `@pisagor/recipes`.
 - Do not add an `Exports` region — public API belongs in `index.ts`.
 - Do not add empty `#region` / `#endregion` pairs — skip regions that have no content.
-- Do not move slot-recipe `createSlotRecipeContext` into a public `utils` export — keep it under `src/internal/`.
-- Do not declare `export type` / `export interface` props outside `#region Types` — keep every part props type in Types; Parts only contain component functions.
-
-**Note:** Types region order is file-level type declaration order — not the same as [react.mdc → Props order](../react.mdc) field groups.
-
-Inside `Types`, when all apply: sub-element prop types → `{Name}ClassNames` → `{Name}VariantProps` → root props → public interface → preset interfaces (`AccordionItem`, …).
+- Do not keep a second copy of `createSlotContext` under `src/internal/` — the public utils export is the SSOT.
+- Do not add a `#region Types` — file-local prop aliases sit next to Shorthand / Closed; consumers type parts with `ComponentProps<typeof Foo.Part>`.
+- Do not put the shorthand props interface anywhere but immediately above `FooShorthand` inside `#region Shorthand` or `#region Closed`.
 
 ---
 
@@ -258,18 +269,17 @@ Follow [React Style Guide](../react.mdc) for naming and [props field order](../r
 
 ### Do
 
-- Prefer Ark-exported part props (`AccordionRootProps`, `DialogContentProps`, `HighlightProps`) over `ComponentProps<typeof Primitive.Part>`. For `ark.*` hosts (polymorphic only) use `HTMLArkProps<"div">`, or `ArkComponentProps<"div">` from `../internal` when `ref` is forwarded; for native tags use `ComponentProps<"div">` — never combine Ark and native prop types on the same host.
-- Re-export **unchanged** Ark props from the component **barrel** (`index.ts`): `export type { AccordionRootProps } from "@ark-ui/react"`. Do not `export type { AccordionRootProps }` from the component module — import there only for local signatures / `extends`.
+- For withProvider roots: shorthand extends `ComponentProps<typeof Root>` (or `Omit<ComponentProps<typeof Root>, …>`) directly — no intermediate `FooRootProps` alias. Consumers use `ComponentProps<typeof Foo.Root>`. Do **not** define root props as `Ark.RootProps`, `Ark.RootProps & FooRootContract`, or `Pick<SlotRecipeRootProps, "classNames" | "recipe">`.
+- For Ark parts used in bags / Omit bases **inside** the module, prefer Ark-exported part props (`DialogContentProps`, `HighlightProps`) over `ComponentProps<typeof Primitive.Part>`. For `ark.*` hosts (polymorphic only) use `HTMLArkProps<"div">`, or `ArkComponentProps<"div">` from `../internal` when `ref` is forwarded; for native tags use `ComponentProps<"div">` — never combine Ark and native prop types on the same host.
 - Library-owned props (`Omit` / `extends` with extra fields / renamed aliases) stay in the component module and are re-exported from the barrel via `export type { FooProps } from "./foo"`.
-- Do not invent passthrough aliases — if nothing is added, use the imported Ark `*Props` name as-is.
-- When a local `FooRootProps` extends/omits Ark’s same-named type, import as `type FooRootProps as FooRootPrimitiveProps` (insert `Primitive` before `Props`, not after the component name).
+- Do not invent passthrough aliases — if nothing is added beyond `withProvider`, use `ComponentProps<typeof Root>`.
 - Ark `*Props` / `HTMLArkProps` are typically `ComponentPropsWithoutRef`. When a closed `ark.*` wrapper forwards `ref`, extend `ArkComponentProps<"tag">` instead of `HTMLArkProps` + `RefAttributes`. For Ark primitive wrappers (`FieldInputProps`, …), intersect `RefAttributes<Element>` when needed.
 - Note Ark naming quirks (e.g. tabs compound uses `TabListProps` / `TabTriggerProps` / `TabContentProps`, not `TabsListProps`).
-- Prefer `type` for prop aliases and empty intersections (`type FooRootProps = ComponentProps<"div"> & FooRootContract`). Use `export interface FooProps` only when the declaration adds its own members.
-- Combine with `type FooProps = FooRootProps & FooVariantProps` when there are no extra fields. For closed single exports without a Root part, put the Ark/`ark.*` props on `FooProps` directly (no `FooRootProps` alias).
-- Use `Omit<…>` when a convenience prop conflicts with DOM attributes.
-- Prefer extending `@pisagor/contracts` shared props for `recipe` / variant fields over declaring them locally. When a shared module does not exist yet, extend recipe `{Name}VariantProps` from `@pisagor/recipes` (or `VariantProps<typeof fooRecipe>` when composing locally). Document library-owned defaults with TSDoc **`@defaultValue`** matching the recipe `defaultVariants` — see [TypeScript Style Guide](../typescript.mdc) (TSDoc only; do not use JSDoc-only `@default`).
-- Type sub-element bags as `titleProps?: Omit<TitleProps, "children" | "className">`.
+- Prefer `export interface FooProps extends ComponentProps<typeof Root>` (plus own members) over a separate `FooRootProps` alias. Keep `type` only for meaningful `Omit`/`Pick` transforms that are reused (e.g. generic collection roots), not for identity `ComponentProps` wrappers.
+- Use `Omit<…>` when a convenience prop conflicts with DOM / Ark attributes (e.g. remapped `onValueChange`).
+- Root visuals (`variants` / `recipe` / `classNames`) come from `SlotRecipeRootProps` via `withProvider` — not from re-intersecting `@pisagor/contracts` onto RootProps. Document library-owned defaults with TSDoc **`@defaultValue`** matching the recipe `defaultVariants` — see [TypeScript Style Guide](../typescript.mdc) (TSDoc only; do not use JSDoc-only `@default`).
+- **Hand-rolled hosts (no `withProvider`):** `recipe` is **not** injected — declare `recipe?: typeof fooRecipe` (or `FooRecipeFn`) on the props type and default in the destructure / `splitProps` fallback: `recipe = separatorRecipe` / `local.recipe ?? separatorRecipe`. Same for closed singles (`Separator`, `Badge`, `Spinner`, …) and hand-written compound roots (`Frame.Root`, `Clipboard` root, `ActionBar` root).
+- Type sub-element bags as `titleProps?: Omit<ComponentProps<typeof Title>, "children" | "className">` (or `ComponentProps<typeof Foo.Title>` when referring after the compound export). Do **not** introduce thin `FooTitleProps` / `FooDescriptionProps` / `FooActionProps` aliases that only wrap `ComponentProps`.
 
 | `Omit` usage                                           | Valid                                                                                           | Invalid                                                                                                          |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |

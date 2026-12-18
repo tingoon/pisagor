@@ -1,5 +1,5 @@
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
@@ -7,7 +7,7 @@ export const {
   useStyles: useBreadcrumb,
   withContext: withBreadcrumbContext,
   withProvider: withBreadcrumbProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Breadcrumb",
   recipe: breadcrumbRecipe,
 });
@@ -17,7 +17,7 @@ export const {
   useStyles: useBreadcrumbItem,
   withContext: withBreadcrumbItemContext,
   withProvider: withBreadcrumbItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BreadcrumbItem",
   recipe: breadcrumbItemRecipe,
 });

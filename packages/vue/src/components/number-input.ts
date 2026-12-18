@@ -1,5 +1,4 @@
 import { NumberInput as NumberInputPrimitive } from "@ark-ui/vue";
-import type { NumberInputRootProps as NumberInputRootPrimitiveProps } from "@ark-ui/vue";
 import { PhMinus, PhPlus } from "@phosphor-icons/vue";
 import type {
   NumberInputContract,
@@ -8,22 +7,22 @@ import type {
 import { numberInputRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { type Component, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { contentProp, slotOrProp } from "../internal/shorthand";
 import { Button } from "./button";
 import { Field } from "./field";
 import { Input as TextInput } from "./input";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "NumberInput",
   recipe: numberInputRecipe,
 });
 // #endregion
 
 // #region Types
-type NumberInputRootBaseProps = NumberInputRootPrimitiveProps &
+type NumberInputRootBaseProps = NumberInputPrimitive.RootProps &
   NumberInputRootContract;
 
 export type NumberInputRootProps = Omit<
@@ -33,28 +32,6 @@ export type NumberInputRootProps = Omit<
   /** Called with the numeric value when the input changes. */
   onValueChange?: (value: number) => void;
 };
-
-export interface NumberInputProps
-  extends NumberInputRootProps, NumberInputContract {
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Props forwarded to the text input. */
-  inputProps?: Record<string, unknown>;
-  /** Scrubbable label rendered above the control; also the `label` slot. */
-  label?: unknown;
-  /** Placeholder text for the input. */
-  placeholder?: string;
-  /**
-   * Whether to render the decrement and increment buttons.
-   *
-   * @defaultValue true
-   */
-  showTriggers?: boolean;
-}
 
 export type {
   NumberInputDecrementTriggerProps,
@@ -196,6 +173,28 @@ const ClearTrigger = defineComponent({
 // #endregion
 
 // #region Shorthand
+export interface NumberInputProps
+  extends NumberInputRootProps, NumberInputContract {
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Props forwarded to the text input. */
+  inputProps?: Record<string, unknown>;
+  /** Scrubbable label rendered above the control; also the `label` slot. */
+  label?: unknown;
+  /** Placeholder text for the input. */
+  placeholder?: string;
+  /**
+   * Whether to render the decrement and increment buttons.
+   *
+   * @defaultValue true
+   */
+  showTriggers?: boolean;
+}
+
 export const NumberInputShorthand = defineComponent({
   inheritAttrs: false,
   name: "NumberInput",

@@ -1,54 +1,41 @@
-import type { ButtonGroupRootContract } from "@pisagor/contracts";
 import { buttonGroupRecipe } from "@pisagor/recipes";
-import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
-import { Separator, type SeparatorProps } from "./separator";
+import { createSlotContext } from "../utils";
+import {
+  Separator as SeparatorPrimitive,
+  type SeparatorProps,
+} from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "ButtonGroup",
   recipe: buttonGroupRecipe,
 });
-// #endregion
 
-// #region Parts
-export const ButtonGroupRoot = withProvider<
-  ComponentProps<"fieldset"> & ButtonGroupRootContract
->("fieldset", { name: "Root" }) as FunctionComponent<
-  ComponentProps<"fieldset"> & ButtonGroupRootContract
->;
+const Root = withProvider("fieldset", "root");
 
-export const ButtonGroupText = withContext<ComponentProps<"div">>("div", {
-  name: "Text",
-});
+const Text = withContext("div", "text");
 
-export function ButtonGroupSeparator({
+function Separator({
   orientation = "vertical",
   className,
   ...rest
 }: SeparatorProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
-    <Separator
+    <SeparatorPrimitive
       {...rest}
       className={slots.separator({ className })}
-      data-part="separator"
-      data-scope="button-group"
+      data-button-group-separator=""
       orientation={orientation}
     />
   );
 }
 // #endregion
 
-// #region Types
-export type ButtonGroupProps = ComponentProps<typeof ButtonGroupRoot>;
-export type ButtonGroupTextProps = ComponentProps<typeof ButtonGroupText>;
-// #endregion
+Separator.displayName = "ButtonGroup.Separator";
 
-ButtonGroupSeparator.displayName = "ButtonGroup.Separator";
-
-export const ButtonGroup = Object.assign(ButtonGroupRoot, {
-  Separator: ButtonGroupSeparator,
-  Text: ButtonGroupText,
+export const ButtonGroup = Object.assign(Root, {
+  Separator,
+  Text,
 });

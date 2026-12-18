@@ -4,7 +4,10 @@ import { itemRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 import Separator from "../separator.astro";
 
-type Props = HTMLAttributes<"div"> & ItemRootContract;
+type Props = HTMLAttributes<"div"> &
+  ItemRootContract & {
+    recipe?: typeof itemRecipe;
+  };
 
 const { recipe = itemRecipe, class: className, ...rest } = Astro.props;
 const slots = recipe();
@@ -13,7 +16,6 @@ const slots = recipe();
 <Separator
   {...rest}
   class={slots.separator({ className })}
-  data-part="separator"
-  data-scope="item"
   orientation="horizontal"
+  data-item-separator=""
 />

@@ -2,7 +2,7 @@ import {
   FieldInput as InputPrimitive,
   type FieldInputProps,
 } from "@ark-ui/solid";
-import type { InputContract, InputRootContract } from "@pisagor/contracts";
+import type { InputRootContract, InputContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
@@ -30,6 +30,13 @@ export interface InputProps
    * @defaultValue inputRecipe
    */
   slotRecipe?: typeof inputRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue inputRootRecipe
+   */
+  recipe?: typeof inputRootRecipe;
 }
 
 export function Input(props: InputProps): JSX.Element {

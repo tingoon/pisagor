@@ -1,38 +1,23 @@
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "@phosphor-icons/react";
-import type {
-  StatContract,
-  StatRootContract,
-  StatTrendRootContract,
-} from "@pisagor/contracts";
+import type { StatContract, StatTrendRootContract } from "@pisagor/contracts";
 import { statRecipe, statTrendRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useLocale, type MessageKey } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Stat",
   recipe: statRecipe,
 });
-// #endregion
 
-// #region Parts
-export const StatRoot = withProvider<ComponentProps<"div"> & StatRootContract>(
-  "div",
-  { name: "Root" },
-);
+const Root = withProvider("div", "root");
 
-export const StatLabel = withContext<ComponentProps<"div">>("div", {
-  name: "Label",
-});
+const Label = withContext("div", "label");
 
-export const StatValue = withContext<ComponentProps<"div">>("div", {
-  name: "Value",
-});
+const Value = withContext("div", "value");
 
-export const StatDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
+const Description = withContext("p", "description");
 
 const TREND_ICONS = {
   down: <ArrowDownIcon aria-hidden />,
@@ -42,9 +27,16 @@ const TREND_ICONS = {
 
 export interface StatTrendOwnProps {
   icon?: ReactNode;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue statTrendRecipe
+   */
+  recipe?: typeof statTrendRecipe;
 }
 
-export function StatTrend({
+function Trend({
   trend = "neutral",
   icon,
   recipe = statTrendRecipe,
@@ -58,8 +50,7 @@ export function StatTrend({
     <div
       {...rest}
       className={recipe({ className, trend })}
-      data-part="trend"
-      data-scope="stat"
+      data-stat-trend=""
       data-trend={trend}
     >
       {icon === undefined ? TREND_ICONS[trend] : icon}
@@ -70,32 +61,29 @@ export function StatTrend({
 }
 // #endregion
 
-// #region Types
-export type StatRootProps = ComponentProps<typeof StatRoot>;
-export type StatLabelProps = ComponentProps<typeof StatLabel>;
-export type StatValueProps = ComponentProps<typeof StatValue>;
-export type StatDescriptionProps = ComponentProps<typeof StatDescription>;
-export type StatTrendProps = ComponentProps<typeof StatTrend>;
-
+// #region Shorthand
 export interface StatProps
-  extends Omit<StatRootProps, "children">, StatContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    StatContract {
   description?: ReactNode;
   label?: ReactNode;
   trend?: ReactNode;
   value?: ReactNode;
   /** Extra props forwarded to the description element */
-  descriptionProps?: Omit<StatDescriptionProps, "children" | "className">;
+  descriptionProps?: Omit<
+    ComponentProps<typeof Description>,
+    "children" | "className"
+  >;
   /** Extra props forwarded to the label element */
-  labelProps?: Omit<StatLabelProps, "children" | "className">;
+  labelProps?: Omit<ComponentProps<typeof Label>, "children" | "className">;
   /** Extra props forwarded to the trend element */
-  trendProps?: Omit<StatTrendProps, "children" | "className">;
+  trendProps?: Omit<ComponentProps<typeof Trend>, "children" | "className">;
   /** Extra props forwarded to the value element */
-  valueProps?: Omit<StatValueProps, "children" | "className">;
+  valueProps?: Omit<ComponentProps<typeof Value>, "children" | "className">;
 }
-// #endregion
 
-// #region Shorthand
-export function StatShorthand({
+function StatShorthand({
   variant,
   value,
   description,
@@ -106,44 +94,30 @@ export function StatShorthand({
   trendProps,
   valueProps,
   className,
-  classNames,
   ...rest
 }: StatProps) {
   return (
-    <StatRoot {...rest} className={className} variant={variant}>
-      {label !== undefined && (
-        <StatLabel {...labelProps} className={classNames?.label}>
-          {label}
-        </StatLabel>
-      )}
+    <Root {...rest} className={className} variant={variant}>
+      {label !== undefined && <Label {...labelProps}>{label}</Label>}
 
-      {value !== undefined && (
-        <StatValue {...valueProps} className={classNames?.value}>
-          {value}
-        </StatValue>
-      )}
+      {value !== undefined && <Value {...valueProps}>{value}</Value>}
 
       {description !== undefined && (
-        <StatDescription
-          {...descriptionProps}
-          className={classNames?.description}
-        >
-          {description}
-        </StatDescription>
+        <Description {...descriptionProps}>{description}</Description>
       )}
 
-      {trend !== undefined && <StatTrend {...trendProps}>{trend}</StatTrend>}
-    </StatRoot>
+      {trend !== undefined && <Trend {...trendProps}>{trend}</Trend>}
+    </Root>
   );
 }
 
-StatTrend.displayName = "Stat.Trend";
+Trend.displayName = "Stat.Trend";
 // #endregion
 
 export const Stat = Object.assign(StatShorthand, {
-  Description: StatDescription,
-  Label: StatLabel,
-  Root: StatRoot,
-  Trend: StatTrend,
-  Value: StatValue,
+  Description,
+  Label,
+  Root,
+  Trend,
+  Value,
 });

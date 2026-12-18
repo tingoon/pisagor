@@ -9,10 +9,10 @@ import { ratingRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { StarIcon, createSlotRecipeContext } from "../internal";
+import { StarIcon, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Rating",
   recipe: ratingRecipe,
 });
@@ -32,23 +32,6 @@ type RatingIconProps = {
 };
 
 type RatingRootProps = RatingGroupRootProps & RatingRootContract;
-
-export interface RatingProps
-  extends Omit<RatingRootProps, "children" | "onValueChange">, RatingContract {
-  defaultValue?: number;
-  value?: number;
-  icon?: Component<RatingIconProps>;
-  onValueChange?: (value: number) => void;
-  /** Extra props forwarded to the rating control element */
-  controlProps?: Omit<RatingControlProps, "children" | "class">;
-  /** Extra props forwarded to each rating item indicator element */
-  indicatorProps?: Omit<RatingIndicatorProps, "children" | "class">;
-  /** Extra props forwarded to each rating item element */
-  itemProps?: Omit<RatingItemProps, "children" | "index" | "class">;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<RatingRootProps>(RatingGroupPrimitive.Root, {
   name: "Root",
 });
@@ -68,6 +51,20 @@ const Indicator = withContext<RatingIndicatorProps>("span", {
 // #endregion
 
 // #region Closed
+export interface RatingProps
+  extends Omit<RatingRootProps, "children" | "onValueChange">, RatingContract {
+  defaultValue?: number;
+  value?: number;
+  icon?: Component<RatingIconProps>;
+  onValueChange?: (value: number) => void;
+  /** Extra props forwarded to the rating control element */
+  controlProps?: Omit<RatingControlProps, "children" | "class">;
+  /** Extra props forwarded to each rating item indicator element */
+  indicatorProps?: Omit<RatingIndicatorProps, "children" | "class">;
+  /** Extra props forwarded to each rating item element */
+  itemProps?: Omit<RatingItemProps, "children" | "index" | "class">;
+}
+
 function RatingShorthand(props: RatingProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "allowHalf",

@@ -27,8 +27,7 @@
   <div
     {...rest}
     class={ctx.slots.content({ class: cn(className) })}
-    data-part="content"
-    data-scope="sidebar"
+    data-sidebar-content=""
     data-sidebar="content"
   >
     {@render children?.()}

@@ -8,7 +8,9 @@ import { swapRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 
-export type SwapOnIndicatorProps = SwapIndicatorProps;
+export type SwapOnIndicatorProps = SwapIndicatorProps & {
+  recipe?: typeof swapRecipe;
+};
 export type SwapOffIndicatorProps = SwapIndicatorProps;
 
 export interface SwapProps

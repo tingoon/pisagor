@@ -12,15 +12,14 @@
   const slots = $derived(styles.slots);
 </script>
 
-<li class={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
+<li class={slots.wrapper()} data-menu-item-wrapper="">
   <Ark
     as="a"
     {...rest}
     aria-current={active ? "page" : undefined}
     class={slots.link({ class: cn(className) })}
     data-active={active ? "" : undefined}
-    data-part="link"
-    data-scope="menu"
+    data-menu-link=""
   >
     {@render children?.()}
   </Ark>

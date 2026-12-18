@@ -8,7 +8,7 @@ export const appShellRecipe = tv({
       "transparency-reduce:bg-background transparency-reduce:backdrop-blur-none transparency-reduce:backdrop-saturate-100",
       "contrast-more:border-border contrast-more:bg-background contrast-more:backdrop-blur-none",
     ],
-    base: [
+    root: [
       "group/app-shell",
       "bg-muted/40 text-foreground relative grid min-h-svh w-full",
       "duration-normal transition-all ease-out motion-reduce:transition-none!",

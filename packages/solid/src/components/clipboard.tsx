@@ -9,12 +9,12 @@ import type {
 import { clipboardRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { createMemo, Show, splitProps } from "solid-js";
-import { CheckIcon, ClipboardIcon, createSlotRecipeContext } from "../internal";
+import { CheckIcon, ClipboardIcon, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { Context, withContext } = createSlotRecipeContext({
+// #region Anatomy
+const { Context, withContext } = createSlotContext({
   name: "Clipboard",
   recipe: clipboardRecipe,
 });
@@ -22,24 +22,6 @@ const { Context, withContext } = createSlotRecipeContext({
 
 // #region Types
 type ClipboardRootProps = ClipboardRootPrimitiveProps & ClipboardRootContract;
-
-export interface ClipboardProps
-  extends
-    Omit<ClipboardRootProps, "children" | "variant">,
-    Omit<ClipboardRootContract, "variant">,
-    ClipboardContract {
-  copiedIcon?: JSX.Element;
-  copyIcon?: JSX.Element;
-  label?: JSX.Element;
-  /** Extra props forwarded to the label element */
-  labelProps?: Omit<
-    ComponentProps<typeof ClipboardPrimitive.Label>,
-    "children" | "class"
-  >;
-}
-// #endregion
-
-// #region Parts
 function Root(props: ClipboardRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
@@ -114,6 +96,28 @@ const Label = withContext<ComponentProps<typeof ClipboardPrimitive.Label>>(
 // #endregion
 
 // #region Closed
+export interface ClipboardProps
+  extends
+    Omit<ClipboardRootProps, "children" | "variant">,
+    Omit<ClipboardRootContract, "variant">,
+    ClipboardContract {
+  copiedIcon?: JSX.Element;
+  copyIcon?: JSX.Element;
+  label?: JSX.Element;
+  /** Extra props forwarded to the label element */
+  labelProps?: Omit<
+    ComponentProps<typeof ClipboardPrimitive.Label>,
+    "children" | "class"
+  >;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue clipboardRecipe
+   */
+  recipe?: typeof clipboardRecipe;
+}
+
 function ClipboardShorthand(props: ClipboardProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [

@@ -1,7 +1,7 @@
 import {
-  FieldInput as InputPrimitive,
-  type FieldInputProps,
-} from "@ark-ui/react";
+  Field as ArkField,
+  FieldInput as ArkFieldInput,
+} from "@ark-ui/react/field";
 import type { InputContract, InputRootContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
@@ -12,10 +12,9 @@ import { InputGroupRoot } from "../input-group/input-group-core";
 import { useFormControlSurface } from "../surface/use-form-control-surface";
 import { InputClearAddon } from "./input-clear-button";
 
-// #region Types
 export interface InputProps
   extends
-    Omit<FieldInputProps, "size">,
+    Omit<ArkField.InputProps, "size">,
     RefAttributes<HTMLInputElement>,
     InputRootContract,
     InputContract {
@@ -36,8 +35,14 @@ export interface InputProps
    * @defaultValue inputRecipe
    */
   slotRecipe?: typeof inputRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue inputRootRecipe
+   */
+  recipe?: typeof inputRootRecipe;
 }
-// #endregion
 
 // #region Component
 export function Input({
@@ -95,7 +100,7 @@ export function Input({
 
   if (skipClearable) {
     return (
-      <InputPrimitive
+      <ArkFieldInput
         {...rest}
         {...controlProps}
         className={recipe({ className, size, ...shellArgs })}
@@ -113,7 +118,7 @@ export function Input({
 
   return (
     <InputGroupRoot size={size} variant={variantProp}>
-      <InputPrimitive
+      <ArkFieldInput
         {...rest}
         className={slots.clearableRoot({
           className: cn(className, classNames?.clearableRoot),

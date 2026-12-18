@@ -1,11 +1,10 @@
-import type { CollectionItem } from "@ark-ui/react";
+import type { CollectionItem } from "@ark-ui/react/collection";
 import type { FormControlVariant } from "../internal";
-import type { ComboboxRootProps } from "./combobox";
+import type { ComboboxProps, ComboboxRootProps } from "./combobox";
 import { Combobox } from "./combobox";
-import { Separator, type SeparatorProps } from "./separator";
+import { type SeparatorProps } from "./separator";
 
-// #region Types
-interface AutocompletePresetItem {
+interface PresetItem {
   label: string;
   value: string;
 }
@@ -13,6 +12,37 @@ interface AutocompletePresetItem {
 export type AutocompleteRootProps<T extends CollectionItem = CollectionItem> =
   ComboboxRootProps<T>;
 
+// #region Anatomy
+function Root<T extends CollectionItem = CollectionItem>(
+  props: AutocompleteRootProps<T>,
+) {
+  return (
+    <Combobox.Root
+      {...(props as ComboboxRootProps)}
+      allowCustomValue
+      inputBehavior="autocomplete"
+    />
+  );
+}
+
+const Control = Combobox.Control;
+const Input = Combobox.Input;
+const ItemGroupLabel = Combobox.ItemGroupLabel;
+const Item = Combobox.Item;
+const Content = Combobox.Content;
+const Trigger = Combobox.Trigger;
+const ClearTrigger = Combobox.ClearTrigger;
+const ItemGroup = Combobox.ItemGroup;
+const Empty = Combobox.Empty;
+const List = Combobox.List;
+const Collection = Combobox.List;
+
+function Separator(props: SeparatorProps) {
+  return <Separator {...props} data-autocomplete-separator="" />;
+}
+// #endregion
+
+// #region Shorthand
 export interface AutocompleteProps extends Omit<
   AutocompleteRootProps,
   "children" | "collection" | "onValueChange"
@@ -23,7 +53,7 @@ export interface AutocompleteProps extends Omit<
    * @defaultValue false
    */
   clearable?: boolean;
-  items?: Array<AutocompletePresetItem | string>;
+  items?: Array<PresetItem | string>;
   /** Placeholder for the shorthand field. */
   placeholder?: string;
   /** Input size. Defaults to `md`. */
@@ -32,38 +62,8 @@ export interface AutocompleteProps extends Omit<
   variant?: FormControlVariant;
   onValueChange?: (value: string[]) => void;
 }
-// #endregion
 
-// #region Parts
-export function AutocompleteRoot<T extends CollectionItem = CollectionItem>(
-  props: AutocompleteRootProps<T>,
-) {
-  return (
-    <Combobox.Root {...props} allowCustomValue inputBehavior="autocomplete" />
-  );
-}
-
-export const AutocompleteControl = Combobox.Control;
-export const AutocompleteInput = Combobox.Input;
-export const AutocompleteItemGroupLabel = Combobox.ItemGroupLabel;
-export const AutocompleteItem = Combobox.Item;
-export const AutocompleteContent = Combobox.Content;
-export const AutocompleteTrigger = Combobox.Trigger;
-export const AutocompleteClearTrigger = Combobox.ClearTrigger;
-export const AutocompleteItemGroup = Combobox.ItemGroup;
-export const AutocompleteEmpty = Combobox.Empty;
-export const AutocompleteList = Combobox.List;
-export const AutocompleteCollection = Combobox.List;
-
-export function AutocompleteSeparator(props: SeparatorProps) {
-  return (
-    <Separator {...props} data-part="separator" data-scope="autocomplete" />
-  );
-}
-// #endregion
-
-// #region Shorthand
-export function AutocompleteShorthand({
+function AutocompleteShorthand({
   clearable,
   items,
   placeholder,
@@ -74,7 +74,7 @@ export function AutocompleteShorthand({
 }: AutocompleteProps) {
   return (
     <Combobox
-      {...rest}
+      {...(rest as ComboboxProps)}
       allowCustomValue
       clearable={clearable}
       inputBehavior="autocomplete"
@@ -90,22 +90,22 @@ export function AutocompleteShorthand({
 // #endregion
 
 // #region Display Names
-AutocompleteRoot.displayName = "Autocomplete.Root";
-AutocompleteSeparator.displayName = "Autocomplete.Separator";
+Root.displayName = "Autocomplete.Root";
+Separator.displayName = "Autocomplete.Separator";
 // #endregion
 
 export const Autocomplete = Object.assign(AutocompleteShorthand, {
-  ClearTrigger: AutocompleteClearTrigger,
-  Collection: AutocompleteCollection,
-  Content: AutocompleteContent,
-  Control: AutocompleteControl,
-  Empty: AutocompleteEmpty,
-  Input: AutocompleteInput,
-  Item: AutocompleteItem,
-  ItemGroup: AutocompleteItemGroup,
-  ItemGroupLabel: AutocompleteItemGroupLabel,
-  List: AutocompleteList,
-  Root: AutocompleteRoot,
-  Separator: AutocompleteSeparator,
-  Trigger: AutocompleteTrigger,
+  ClearTrigger,
+  Collection,
+  Content,
+  Control,
+  Empty,
+  Input,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  List,
+  Root,
+  Separator,
+  Trigger,
 });

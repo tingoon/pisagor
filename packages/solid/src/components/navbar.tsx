@@ -1,12 +1,12 @@
-import type { NavbarRootContract, NavbarContract } from "@pisagor/contracts";
+import type { NavbarContract, NavbarRootContract } from "@pisagor/contracts";
 import { navbarRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Navbar",
   recipe: navbarRecipe,
 });
@@ -19,50 +19,51 @@ export type NavbarProps = NavbarRootProps & NavbarContract;
 export type NavbarPartProps = ComponentProps<"div">;
 export type NavbarNavProps = ComponentProps<"nav">;
 
-export const NavbarRoot: Component<NavbarRootProps> = withProvider<
+const Root: Component<NavbarRootProps> = withProvider<
   ComponentProps<"header"> & NavbarRootContract
 >("header", { name: "Root" });
 
-export const NavbarBrand: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Brand",
-});
+const Brand: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Brand",
+  },
+);
 
-export const NavbarContent: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Content",
-});
+const Content: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Content",
+  },
+);
 
-const NavbarNavBase: Component<NavbarNavProps> = withContext<
-  ComponentProps<"nav">
->("nav", {
-  name: "Nav",
-});
+const NavBase: Component<NavbarNavProps> = withContext<ComponentProps<"nav">>(
+  "nav",
+  {
+    name: "Nav",
+  },
+);
 
-export function NavbarNav(props: NavbarNavProps): JSX.Element {
+function Nav(props: NavbarNavProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["aria-label"]);
 
   return (
-    <NavbarNavBase
-      {...rest}
-      aria-label={m("navbar.label", local["aria-label"])}
-    />
+    <NavBase {...rest} aria-label={m("navbar.label", local["aria-label"])} />
   );
 }
 
-export const NavbarActions: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Actions",
-});
+const Actions: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Actions",
+  },
+);
 
-export const Navbar = Object.assign(NavbarRoot, {
-  Actions: NavbarActions,
-  Brand: NavbarBrand,
-  Content: NavbarContent,
-  Nav: NavbarNav,
-  Root: NavbarRoot,
+export const Navbar = Object.assign(Root, {
+  Actions,
+  Brand,
+  Content,
+  Nav,
+  Root,
 });

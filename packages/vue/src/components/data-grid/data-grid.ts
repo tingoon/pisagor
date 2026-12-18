@@ -1,7 +1,4 @@
-import type {
-  DataGridBodyContract,
-  DataGridRootContract,
-} from "@pisagor/contracts";
+import type { DataGridBodyContract } from "@pisagor/contracts";
 import { type DataGridRecipe, dataGridRecipe } from "@pisagor/recipes";
 import {
   cn,
@@ -9,12 +6,12 @@ import {
   handleColumnResizeKeyDown,
 } from "@pisagor/utils";
 import type {
-  Cell,
-  Column,
+  Cell as TableCell,
+  Column as TableColumn,
   ColumnResizeMode,
-  Header,
-  HeaderGroup,
-  Row,
+  Header as TableHeader,
+  HeaderGroup as TableHeaderGroup,
+  Row as TableRow,
   RowData,
   TableOptions,
   Table as TableType,
@@ -46,15 +43,15 @@ interface DataGridContextValue<TData extends RowData> {
 }
 
 interface DataGridHeaderGroupContextValue<TData extends RowData> {
-  headerGroup: HeaderGroup<DataGridFeatures, TData>;
+  headerGroup: TableHeaderGroup<DataGridFeatures, TData>;
 }
 
 interface DataGridHeaderCellContextValue<TData extends RowData> {
-  header: Header<DataGridFeatures, TData, unknown>;
+  header: TableHeader<DataGridFeatures, TData, unknown>;
 }
 
 interface DataGridRowContextValue<TData extends RowData> {
-  row: Row<DataGridFeatures, TData>;
+  row: TableRow<DataGridFeatures, TData>;
 }
 
 /** @typeParam TData - Row shape passed to `columns` and `data`. */
@@ -66,8 +63,7 @@ export type DataGridProps<TData extends RowData = RowData> = {
    * @defaultValue dataGridFeatures
    */
   features?: DataGridFeatures;
-} & DataGridRootContract &
-  Omit<TableOptions<DataGridFeatures, TData>, "features">;
+} & Omit<TableOptions<DataGridFeatures, TData>, "features">;
 
 interface DataGridBodyProps extends DataGridBodyContract {
   empty?: VNodeChild;
@@ -106,7 +102,7 @@ const [provideDataGridHeaderCellContext, useDataGridHeaderCellContextBase] =
   });
 
 const [provideDataGridRowContext, useDataGridRowContextBase] =
-  createContext("DataGridRow")<DataGridRowContextValue<RowData>>();
+  createContext("Row")<DataGridRowContextValue<RowData>>();
 
 /**
  * Returns the TanStack Table instance from the nearest DataGrid context.
@@ -128,7 +124,7 @@ export function useDataGrid<TData extends RowData>() {
  * @returns The active header group.
  */
 export function useDataGridHeaderGroup<TData extends RowData>() {
-  return useDataGridHeaderGroupContextBase() as unknown as HeaderGroup<
+  return useDataGridHeaderGroupContextBase() as unknown as TableHeaderGroup<
     DataGridFeatures,
     TData
   >;
@@ -141,7 +137,10 @@ export function useDataGridHeaderGroup<TData extends RowData>() {
  * @returns The active table row.
  */
 export function useDataGridRow<TData extends RowData>() {
-  return useDataGridRowContextBase() as unknown as Row<DataGridFeatures, TData>;
+  return useDataGridRowContextBase() as unknown as TableRow<
+    DataGridFeatures,
+    TData
+  >;
 }
 
 function useDataGridHeaderCellContext<TData extends RowData>() {
@@ -150,7 +149,7 @@ function useDataGridHeaderCellContext<TData extends RowData>() {
 }
 
 function columnSizeStyle(
-  column: Column<DataGridFeatures, RowData, unknown>,
+  column: TableColumn<DataGridFeatures, RowData, unknown>,
   enabled: boolean,
 ): CSSProperties | undefined {
   if (!enabled) {
@@ -178,7 +177,7 @@ function flexRender(template: unknown, context: unknown): VNodeChild {
  * @returns The rendered cell content, or null for placeholder cells.
  */
 export function renderDataGridCell<TData extends RowData>(
-  cell: Cell<DataGridFeatures, TData, unknown>,
+  cell: TableCell<DataGridFeatures, TData, unknown>,
 ): VNodeChild {
   if (cell.getIsPlaceholder()) {
     return null;
@@ -194,13 +193,20 @@ export function renderDataGridCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-export type { Cell, Column, Header, HeaderGroup, Row, TableType };
+export type {
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableHeaderGroup,
+  TableRow,
+  TableType,
+};
 // #endregion
 
 // #region Parts
-export const DataGridRoot = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
-  name: "DataGridRoot",
+  name: "Root",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     recipe: {
@@ -276,9 +282,9 @@ export const DataGridRoot = defineComponent({
   },
 });
 
-export const DataGridHeader = defineComponent({
+export const Header = defineComponent({
   inheritAttrs: false,
-  name: "DataGridHeader",
+  name: "Header",
   setup(_, { slots }) {
     return () => {
       const { table } =
@@ -287,23 +293,21 @@ export const DataGridHeader = defineComponent({
       return table
         .getHeaderGroups()
         .map((headerGroup) =>
-          h(
-            DataGridHeaderGroupProvider,
-            { headerGroup, key: headerGroup.id },
-            () => slots.default?.(),
+          h(HeaderGroupProvider, { headerGroup, key: headerGroup.id }, () =>
+            slots.default?.(),
           ),
         );
     };
   },
 });
 
-const DataGridHeaderGroupProvider = defineComponent({
+export const HeaderGroupProvider = defineComponent({
   inheritAttrs: false,
-  name: "DataGridHeaderGroupProvider",
+  name: "HeaderGroupProvider",
   props: {
     headerGroup: {
       required: true,
-      type: Object as PropType<HeaderGroup<DataGridFeatures, RowData>>,
+      type: Object as PropType<TableHeaderGroup<DataGridFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -315,9 +319,9 @@ const DataGridHeaderGroupProvider = defineComponent({
   },
 });
 
-export const DataGridHeaderRow = defineComponent({
+export const HeaderRow = defineComponent({
   inheritAttrs: false,
-  name: "DataGridHeaderRow",
+  name: "HeaderRow",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -336,13 +340,13 @@ export const DataGridHeaderRow = defineComponent({
   },
 });
 
-const DataGridHeaderCellProvider = defineComponent({
+export const HeaderCellProvider = defineComponent({
   inheritAttrs: false,
-  name: "DataGridHeaderCellProvider",
+  name: "HeaderCellProvider",
   props: {
     header: {
       required: true,
-      type: Object as PropType<Header<DataGridFeatures, RowData, unknown>>,
+      type: Object as PropType<TableHeader<DataGridFeatures, RowData, unknown>>,
     },
   },
   setup(props, { slots }) {
@@ -354,9 +358,9 @@ const DataGridHeaderCellProvider = defineComponent({
   },
 });
 
-export const DataGridColumnResizer = defineComponent({
+export const ColumnResizer = defineComponent({
   inheritAttrs: false,
-  name: "DataGridColumnResizer",
+  name: "ColumnResizer",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -404,7 +408,7 @@ export const DataGridColumnResizer = defineComponent({
 });
 
 function renderHeadCell(
-  header: Header<DataGridFeatures, RowData, unknown>,
+  header: TableHeader<DataGridFeatures, RowData, unknown>,
   props: DataGridHeadProps,
   attrs: Record<string, unknown>,
   slots: { default?: () => VNodeChild },
@@ -417,7 +421,7 @@ function renderHeadCell(
     props.class as string | undefined,
   );
 
-  return h(DataGridHeaderCellProvider, { header, key: header.id }, () =>
+  return h(HeaderCellProvider, { header, key: header.id }, () =>
     h(
       Table.Head as ArkPart,
       {
@@ -434,15 +438,15 @@ function renderHeadCell(
       () =>
         slots.default?.() ?? [
           flexRender(header.column.columnDef.header, header.getContext()),
-          sizingEnabled ? h(DataGridColumnResizer) : null,
+          sizingEnabled ? h(ColumnResizer) : null,
         ],
     ),
   );
 }
 
-export const DataGridHead = defineComponent({
+export const Head = defineComponent({
   inheritAttrs: false,
-  name: "DataGridHead",
+  name: "Head",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     columnId: {
@@ -477,9 +481,9 @@ export const DataGridHead = defineComponent({
   },
 });
 
-export const DataGridBody = defineComponent({
+export const Body = defineComponent({
   inheritAttrs: false,
-  name: "DataGridBody",
+  name: "Body",
   props: {
     empty: {
       default: undefined,
@@ -499,19 +503,19 @@ export const DataGridBody = defineComponent({
       }
 
       return rows.map((row) =>
-        h(DataGridRowProvider, { key: row.id, row }, () => slots.default?.()),
+        h(RowProvider, { key: row.id, row }, () => slots.default?.()),
       );
     };
   },
 });
 
-export const DataGridRowProvider = defineComponent({
+export const RowProvider = defineComponent({
   inheritAttrs: false,
-  name: "DataGridRowProvider",
+  name: "RowProvider",
   props: {
     row: {
       required: true,
-      type: Object as PropType<Row<DataGridFeatures, RowData>>,
+      type: Object as PropType<TableRow<DataGridFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -521,9 +525,9 @@ export const DataGridRowProvider = defineComponent({
   },
 });
 
-export const DataGridVirtualBody = defineComponent({
+export const VirtualBody = defineComponent({
   inheritAttrs: false,
-  name: "DataGridVirtualBody",
+  name: "VirtualBody",
   props: {
     empty: {
       default: undefined,
@@ -540,9 +544,7 @@ export const DataGridVirtualBody = defineComponent({
     const scrollElement = shallowRef<HTMLElement | null>(null);
 
     const findWrapper = () =>
-      anchorRef.value?.closest(
-        '[data-scope="table"][data-part="wrapper"]',
-      ) as HTMLElement | null;
+      anchorRef.value?.closest("[data-table-wrapper]") as HTMLElement | null;
 
     const applyViewportHeight = () => {
       const wrapper = findWrapper();
@@ -615,9 +617,7 @@ export const DataGridVirtualBody = defineComponent({
             return null;
           }
 
-          return h(DataGridRowProvider, { key: row.id, row }, () =>
-            slots.default?.(),
-          );
+          return h(RowProvider, { key: row.id, row }, () => slots.default?.());
         }),
         paddingBottom > 0
           ? h(
@@ -636,9 +636,9 @@ export const DataGridVirtualBody = defineComponent({
   },
 });
 
-export const DataGridRow = defineComponent({
+export const Row = defineComponent({
   inheritAttrs: false,
-  name: "DataGridRow",
+  name: "Row",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     style: {
@@ -674,9 +674,9 @@ export const DataGridRow = defineComponent({
   },
 });
 
-export const DataGridCell = defineComponent({
+export const Cell = defineComponent({
   inheritAttrs: false,
-  name: "DataGridCell",
+  name: "Cell",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     columnId: {
@@ -742,9 +742,9 @@ export const DataGridCell = defineComponent({
   },
 });
 
-export const DataGridEmpty = defineComponent({
+export const Empty = defineComponent({
   inheritAttrs: false,
-  name: "DataGridEmpty",
+  name: "Empty",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     colSpan: {
@@ -779,9 +779,9 @@ export const DataGridEmpty = defineComponent({
   },
 });
 
-export const DataGridToolbar = defineComponent({
+export const Toolbar = defineComponent({
   inheritAttrs: false,
-  name: "DataGridToolbar",
+  name: "Toolbar",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -804,9 +804,9 @@ export const DataGridToolbar = defineComponent({
   },
 });
 
-export const DataGridFooter = defineComponent({
+export const Footer = defineComponent({
   inheritAttrs: false,
-  name: "DataGridFooter",
+  name: "Footer",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },

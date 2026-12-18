@@ -1,46 +1,15 @@
-import { Checkbox as CheckboxPrimitive } from "@ark-ui/react";
-import type {
-  CheckboxControlProps,
-  CheckboxGroupProps as CheckboxGroupPrimitiveProps,
-  CheckboxIndicatorProps,
-  CheckboxLabelProps,
-  CheckboxRootProps as CheckboxRootPrimitiveProps,
-} from "@ark-ui/react";
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
 import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
-import type {
-  CheckboxContract,
-  CheckboxGroupRootContract,
-  CheckboxRootContract,
-} from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useVariants, withContext, withProvider } = createSlotContext({
   name: "Checkbox",
   recipe: checkboxRecipe,
 });
-// #endregion
 
-// #region Types
-export interface CheckboxGroupProps
-  extends
-    Omit<CheckboxGroupPrimitiveProps, "onValueChange">,
-    CheckboxGroupRootContract {
-  onValueChange?: (value: string[]) => void;
-}
-
-type CheckboxRootProps = CheckboxRootPrimitiveProps & CheckboxRootContract;
-
-export interface CheckboxProps
-  extends Omit<CheckboxRootProps, "children">, CheckboxContract {
-  /** Visible label rendered next to the control. */
-  label?: ReactNode;
-}
-// #endregion
-
-// #region Parts
 function Group({
   onValueChange,
   recipe = checkboxGroupRecipe,
@@ -48,7 +17,7 @@ function Group({
   ...rest
 }: CheckboxGroupProps) {
   return (
-    <CheckboxPrimitive.Group
+    <ArkCheckbox.Group
       {...rest}
       className={recipe({ className })}
       onValueChange={onValueChange}
@@ -56,62 +25,67 @@ function Group({
   );
 }
 
-const Root = withProvider<CheckboxRootProps>(CheckboxPrimitive.Root, {
-  name: "Root",
-  slot: "root",
-});
+const Root = withProvider(ArkCheckbox.Root, "root");
 
-const ControlBase = withContext<CheckboxControlProps>(
-  CheckboxPrimitive.Control,
-  {
-    name: "Control",
-    slot: "base",
-  },
-);
+const ControlBase = withContext(ArkCheckbox.Control, {
+  slot: "control",
+  name: "Control",
+});
 
 /**
  * Control; mirrors the root `variant` as `data-variant`. Render your own
  * indicators.
  */
-function Control(props: CheckboxControlProps) {
-  const { variants } = useStyles();
+function Control(props: ArkCheckbox.ControlProps) {
+  const variants = useVariants();
   const variant =
-    (variants as CheckboxRootContract).variant ?? ("primary" as const);
+    (variants as { variant?: "primary" | "secondary" }).variant ??
+    ("primary" as const);
 
   return <ControlBase {...props} data-variant={variant} />;
 }
 
-const Indicator = withContext<CheckboxIndicatorProps>(
-  CheckboxPrimitive.Indicator,
-  {
-    name: "Indicator",
-  },
-);
+const Indicator = withContext(ArkCheckbox.Indicator, "indicator");
 
-const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
-  name: "Label",
-});
+const Label = withContext(ArkCheckbox.Label, "label");
 // #endregion
 
+export interface CheckboxGroupProps extends Omit<
+  ArkCheckbox.GroupProps,
+  "onValueChange"
+> {
+  onValueChange?: (value: string[]) => void;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue checkboxGroupRecipe
+   */
+  recipe?: typeof checkboxGroupRecipe;
+}
+
 // #region Shorthand
-export function CheckboxShorthand({
-  classNames,
-  label,
-  tabIndex,
-  ...rest
-}: CheckboxProps) {
+export interface CheckboxProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Visible label rendered next to the control. */
+  label?: ReactNode;
+}
+
+function CheckboxShorthand({ label, tabIndex, ...rest }: CheckboxProps) {
   return (
     <Root {...rest}>
-      <Control className={classNames?.base}>
-        <Indicator className={classNames?.indicator}>
+      <Control>
+        <Indicator>
           <CheckIcon />
         </Indicator>
-        <Indicator className={classNames?.indicator} indeterminate>
+        <Indicator indeterminate>
           <MinusIcon />
         </Indicator>
       </Control>
-      {label ? <Label className={classNames?.label}>{label}</Label> : null}
-      <CheckboxPrimitive.HiddenInput tabIndex={tabIndex} />
+      {label ? <Label>{label}</Label> : null}
+      <ArkCheckbox.HiddenInput tabIndex={tabIndex} />
     </Root>
   );
 }
@@ -120,12 +94,11 @@ CheckboxShorthand.displayName = "Checkbox";
 // #endregion
 
 export type { CheckboxCheckedState } from "@ark-ui/react";
-export type { CheckboxRootProps };
 
 export const Checkbox = Object.assign(CheckboxShorthand, {
   Control,
   Group,
-  HiddenInput: CheckboxPrimitive.HiddenInput,
+  HiddenInput: ArkCheckbox.HiddenInput,
   Indicator,
   Label,
   Root,

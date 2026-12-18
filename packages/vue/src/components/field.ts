@@ -7,8 +7,8 @@ import type { FieldRootContract } from "@pisagor/contracts";
 import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
-import { Separator } from "./separator";
+import { type ClassValue, createSlotContext } from "../internal";
+import { Separator as SeparatorPrimitive } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Slot recipe context
@@ -16,7 +16,7 @@ const {
   provideStyles: provideFieldStyles,
   useOptionalStyles: useOptionalFieldStyles,
   withProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Field",
   recipe: fieldRecipe,
 });
@@ -55,13 +55,13 @@ export interface FieldLabelProps {
 // #endregion
 
 // #region Parts
-export const FieldRoot = withProvider<FieldRootContract>(FieldPrimitive.Root, {
+const Root = withProvider<FieldRootContract>(FieldPrimitive.Root, {
   name: "Root",
 });
 
-export const FieldSet = defineComponent({
+export const Set = defineComponent({
   inheritAttrs: false,
-  name: "FieldSet",
+  name: "Set",
   props: {
     class: {
       default: undefined,
@@ -97,9 +97,9 @@ export const FieldSet = defineComponent({
   },
 });
 
-export const FieldLegend = defineComponent({
+const Legend = defineComponent({
   inheritAttrs: false,
-  name: "FieldLegend",
+  name: "Legend",
   props: {
     class: {
       default: undefined,
@@ -129,9 +129,9 @@ export const FieldLegend = defineComponent({
   },
 });
 
-export const FieldGroup = defineComponent({
+const Group = defineComponent({
   inheritAttrs: false,
-  name: "FieldGroup",
+  name: "Group",
   props: {
     class: {
       default: undefined,
@@ -169,9 +169,9 @@ export const FieldGroup = defineComponent({
   },
 });
 
-export const FieldContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
-  name: "FieldContent",
+  name: "Content",
   props: {
     class: {
       default: undefined,
@@ -198,9 +198,9 @@ export const FieldContent = defineComponent({
   },
 });
 
-export const FieldLabel = defineComponent({
+const Label = defineComponent({
   inheritAttrs: false,
-  name: "FieldLabel",
+  name: "Label",
   props: {
     asChild: Boolean,
     class: {
@@ -230,9 +230,9 @@ export const FieldLabel = defineComponent({
   },
 });
 
-export const FieldRequiredIndicator = defineComponent({
+export const RequiredIndicator = defineComponent({
   inheritAttrs: false,
-  name: "FieldRequiredIndicator",
+  name: "RequiredIndicator",
   props: {
     class: {
       default: undefined,
@@ -258,9 +258,9 @@ export const FieldRequiredIndicator = defineComponent({
   },
 });
 
-export const FieldTitle = defineComponent({
+const Title = defineComponent({
   inheritAttrs: false,
-  name: "FieldTitle",
+  name: "Title",
   props: {
     class: {
       default: undefined,
@@ -287,9 +287,9 @@ export const FieldTitle = defineComponent({
   },
 });
 
-export const FieldDescription = defineComponent({
+const Description = defineComponent({
   inheritAttrs: false,
-  name: "FieldDescription",
+  name: "Description",
   props: {
     class: {
       default: undefined,
@@ -316,9 +316,9 @@ export const FieldDescription = defineComponent({
   },
 });
 
-export const FieldSeparator = defineComponent({
+const SeparatorPart = defineComponent({
   inheritAttrs: false,
-  name: "FieldSeparator",
+  name: "Separator",
   props: {
     class: {
       default: undefined,
@@ -352,7 +352,7 @@ export const FieldSeparator = defineComponent({
           "data-scope": "field",
         },
         [
-          h(Separator as ArkPart, { class: variantSlots.inline() }),
+          h(SeparatorPrimitive as ArkPart, { class: variantSlots.inline() }),
           children
             ? h(
                 "span",
@@ -366,9 +366,9 @@ export const FieldSeparator = defineComponent({
   },
 });
 
-export const FieldHelper = defineComponent({
+const Helper = defineComponent({
   inheritAttrs: false,
-  name: "FieldHelper",
+  name: "Helper",
   props: {
     class: {
       default: undefined,
@@ -393,9 +393,9 @@ export const FieldHelper = defineComponent({
   },
 });
 
-export const FieldError = defineComponent({
+const Error = defineComponent({
   inheritAttrs: false,
-  name: "FieldError",
+  name: "Error",
   props: {
     class: {
       default: undefined,
@@ -421,16 +421,16 @@ export const FieldError = defineComponent({
 });
 // #endregion
 
-export const Field = Object.assign(FieldRoot, {
-  Content: FieldContent,
-  Description: FieldDescription,
-  Error: FieldError,
-  Group: FieldGroup,
-  Helper: FieldHelper,
-  Label: FieldLabel,
-  Legend: FieldLegend,
-  RequiredIndicator: FieldRequiredIndicator,
-  Separator: FieldSeparator,
-  Set: FieldSet,
-  Title: FieldTitle,
+export const Field = Object.assign(Root, {
+  Content,
+  Description,
+  Error,
+  Group,
+  Helper,
+  Label,
+  Legend,
+  RequiredIndicator,
+  Separator: SeparatorPart,
+  Set,
+  Title,
 });

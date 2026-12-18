@@ -8,34 +8,38 @@ import type { AlertContract, AlertRootContract } from "@pisagor/contracts";
 import { type AlertVariantProps, alertRecipe } from "@pisagor/recipes";
 import { defineComponent, h } from "vue";
 import type { Component, PropType, VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Alert",
   recipe: alertRecipe,
 });
-// #endregion
-
-// #region Parts
-export const AlertRoot = withProvider<AlertRootContract>("div", {
+const Root = withProvider<AlertRootContract>("div", {
   name: "Root",
 });
 
-export const AlertTitle = withContext("div", {
+const Title = withContext("div", {
   name: "Title",
 });
 
-export const AlertDescription = withContext("div", {
+const Description = withContext("div", {
   name: "Description",
 });
 
-export const AlertAction = withContext("div", {
+const Action = withContext("div", {
   name: "Action",
 });
 // #endregion
 
-// #region Types
+// #region Shorthand
+const DEFAULT_ICONS: Record<string, Component | undefined> = {
+  destructive: PhWarningCircle,
+  info: PhInfo,
+  success: PhCheckCircle,
+  warning: PhWarning,
+};
+
 export interface AlertProps extends AlertRootContract, AlertContract {
   action?: VNodeChild;
   description?: VNodeChild;
@@ -49,15 +53,6 @@ export interface AlertProps extends AlertRootContract, AlertContract {
   /** Extra props forwarded to the alert title element */
   titleProps?: Record<string, unknown>;
 }
-// #endregion
-
-// #region Shorthand
-const DEFAULT_ICONS: Record<string, Component | undefined> = {
-  destructive: PhWarningCircle,
-  info: PhInfo,
-  success: PhCheckCircle,
-  warning: PhWarning,
-};
 
 export const AlertShorthand = defineComponent({
   inheritAttrs: false,
@@ -120,43 +115,29 @@ export const AlertShorthand = defineComponent({
       }
 
       if (props.title !== undefined) {
-        nodes.push(
-          h(
-            AlertTitle,
-            { ...props.titleProps, class: props.classNames?.title },
-            () => props.title,
-          ),
-        );
+        nodes.push(h(Title, { ...props.titleProps }, () => props.title));
       }
 
       if (props.description !== undefined) {
         nodes.push(
           h(
-            AlertDescription,
-            {
-              ...props.descriptionProps,
-              class: props.classNames?.description,
-            },
+            Description,
+            { ...props.descriptionProps },
             () => props.description,
           ),
         );
       }
 
       if (props.action !== undefined) {
-        nodes.push(
-          h(
-            AlertAction,
-            { ...props.actionProps, class: props.classNames?.action },
-            () => props.action,
-          ),
-        );
+        nodes.push(h(Action, { ...props.actionProps }, () => props.action));
       }
 
       return h(
-        AlertRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
+          classNames: props.classNames,
           variant: props.variant,
         },
         () => nodes,
@@ -167,8 +148,8 @@ export const AlertShorthand = defineComponent({
 // #endregion
 
 export const Alert = Object.assign(AlertShorthand, {
-  Action: AlertAction,
-  Description: AlertDescription,
-  Root: AlertRoot,
-  Title: AlertTitle,
+  Action,
+  Description,
+  Root,
+  Title,
 });

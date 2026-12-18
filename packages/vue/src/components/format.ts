@@ -8,9 +8,9 @@ import { defineComponent, h } from "vue";
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-export const FormatByte = defineComponent({
+export const Byte = defineComponent({
   inheritAttrs: false,
-  name: "FormatByte",
+  name: "Byte",
   setup(_props, { attrs }) {
     return () =>
       h(FormatBytePrimitive as ArkPart, {
@@ -19,9 +19,9 @@ export const FormatByte = defineComponent({
   },
 });
 
-export const FormatNumber = defineComponent({
+export const Number = defineComponent({
   inheritAttrs: false,
-  name: "FormatNumber",
+  name: "Number",
   setup(_props, { attrs }) {
     return () =>
       h(FormatNumberPrimitive as ArkPart, {
@@ -30,9 +30,9 @@ export const FormatNumber = defineComponent({
   },
 });
 
-export const FormatRelativeTime = defineComponent({
+export const RelativeTime = defineComponent({
   inheritAttrs: false,
-  name: "FormatRelativeTime",
+  name: "RelativeTime",
   setup(_props, { attrs }) {
     return () =>
       h(FormatRelativeTimePrimitive as ArkPart, {
@@ -43,7 +43,7 @@ export const FormatRelativeTime = defineComponent({
 // #endregion
 
 export const Format = {
-  Byte: FormatByte,
-  Number: FormatNumber,
-  RelativeTime: FormatRelativeTime,
+  Byte,
+  Number,
+  RelativeTime,
 };

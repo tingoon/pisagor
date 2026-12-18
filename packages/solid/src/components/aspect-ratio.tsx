@@ -1,14 +1,12 @@
-import type {
-  AspectRatioRootContract,
-  AspectRatioContract,
-} from "@pisagor/contracts";
+import type { AspectRatioContract } from "@pisagor/contracts";
 import { aspectRatioRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
 export type AspectRatioProps = ComponentProps<"div"> &
-  AspectRatioRootContract &
-  AspectRatioContract;
+  AspectRatioContract & {
+    recipe?: typeof aspectRatioRecipe;
+  };
 
 export function AspectRatio(props: AspectRatioProps): JSX.Element {
   const [local, rest] = splitProps(props, [
@@ -23,8 +21,7 @@ export function AspectRatio(props: AspectRatioProps): JSX.Element {
     <div
       {...rest}
       class={recipeFn()({ class: local.class })}
-      data-part="root"
-      data-scope="aspect-ratio"
+      data-aspect-ratio-root=""
       style={
         local.ratio === undefined
           ? local.style

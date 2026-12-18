@@ -7,25 +7,22 @@ import type { AvatarContract, AvatarRootContract } from "@pisagor/contracts";
 import { type AvatarVariantProps, avatarRecipe } from "@pisagor/recipes";
 import { getInitials } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../../internal";
+import { type ClassValue, createSlotContext } from "../../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Avatar",
   recipe: avatarRecipe,
 });
-// #endregion
-
-// #region Parts
-const AvatarRoot = withProvider<AvatarRootContract>(AvatarRootPrimitive, {
+const Root = withProvider<AvatarRootContract>(AvatarRootPrimitive, {
   name: "Root",
 });
 
-const AvatarImage = withContext(AvatarImagePrimitive, {
+const Image = withContext(AvatarImagePrimitive, {
   name: "Image",
 });
 
-const AvatarFallback = withContext(AvatarFallbackPrimitive, {
+const Fallback = withContext(AvatarFallbackPrimitive, {
   name: "Fallback",
 });
 // #endregion
@@ -33,7 +30,9 @@ const AvatarFallback = withContext(AvatarFallbackPrimitive, {
 // #region Types
 export type AvatarShape = NonNullable<AvatarVariantProps["shape"]>;
 export type AvatarSize = NonNullable<AvatarVariantProps["size"]>;
+// #endregion
 
+// #region Closed
 export interface AvatarProps extends AvatarRootContract, AvatarContract {
   /** Renders the avatar image with the provided src */
   src?: string;
@@ -46,9 +45,7 @@ export interface AvatarProps extends AvatarRootContract, AvatarContract {
   fallbackProps?: Record<string, unknown>;
   class?: unknown;
 }
-// #endregion
 
-// #region Closed
 const AvatarShorthand = defineComponent({
   inheritAttrs: false,
   name: "Avatar",
@@ -87,11 +84,11 @@ const AvatarShorthand = defineComponent({
           : props.fallback;
 
       return h(
-        AvatarRoot,
+        Root,
         { ...attrs, class: props.class, shape: props.shape, size: props.size },
         () => [
           props.src
-            ? h(AvatarImage, {
+            ? h(Image, {
                 ...(props.imageProps ?? {}),
                 alt: props.alt ?? props.name,
                 class: props.classNames?.image,
@@ -100,7 +97,7 @@ const AvatarShorthand = defineComponent({
             : null,
           fallback !== undefined
             ? h(
-                AvatarFallback,
+                Fallback,
                 {
                   ...(props.fallbackProps ?? {}),
                   class: props.classNames?.fallback,
@@ -117,7 +114,7 @@ const AvatarShorthand = defineComponent({
 // #endregion
 
 export const Avatar = Object.assign(AvatarShorthand, {
-  Fallback: AvatarFallback,
-  Image: AvatarImage,
-  Root: AvatarRoot,
+  Fallback,
+  Image,
+  Root,
 });

@@ -22,7 +22,9 @@
     features?: DataGridFeatures;
     columnResizeMode?: "onChange" | "onEnd";
   } & Omit<TableOptions<DataGridFeatures, TData>, "features"> &
-    DataGridRootContract;
+    DataGridRootContract & {
+      recipe?: typeof dataGridRecipe;
+    };
 
   let {
     children,
@@ -67,10 +69,6 @@
   });
 </script>
 
-<div
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
-  data-scope="data-grid"
->
+<div class={slots.root({ class: cn(className) })} data-data-grid-root="">
   {@render children?.()}
 </div>

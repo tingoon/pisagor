@@ -8,7 +8,7 @@
   let { children, ...rest }: FileUploadItemPreviewProps = $props();
   const part = withFileUploadItemContext(() => rest, {
     name: "ItemPreview",
-    slot: "preview",
+    slot: "itemPreview",
   });
 </script>
 

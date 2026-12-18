@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const circularSliderRecipe = tv({
   slots: {
-    base: [
+    root: [
       "relative",
       "flex flex-col items-center justify-center",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
@@ -40,7 +40,7 @@ export const circularSliderRecipe = tv({
       "hover:ring-0.75 hover:cursor-grab",
       "motion-reduce:transition-none!",
     ],
-    value: [
+    valueText: [
       "gap-1",
       "tabular-nums",
       "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",

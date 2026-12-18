@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { useTimerContext } from "@ark-ui/svelte";
   import type { TimerContract } from "@pisagor/contracts";
+  import { useTimerContext } from "@ark-ui/svelte";
   import type { MessageKey } from "@pisagor/utils";
   import {
     ArrowCounterClockwiseIcon,

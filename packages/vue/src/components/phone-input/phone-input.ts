@@ -112,7 +112,7 @@ function formatNational(value: string | undefined, country: Country): string {
 
 function renderFlag(
   slots: ReturnType<typeof phoneInputRecipe>,
-  classNames: PhoneInputContract["classNames"],
+  classNames: PhoneInputProps["classNames"],
   country: Country | undefined,
   countryName?: string,
 ) {
@@ -148,7 +148,7 @@ export const PhoneInput = defineComponent({
     },
     classNames: {
       default: undefined,
-      type: Object as PropType<PhoneInputContract["classNames"]>,
+      type: Object as PropType<PhoneInputProps["classNames"]>,
     },
     defaultCountry: {
       default: "US" as Country,

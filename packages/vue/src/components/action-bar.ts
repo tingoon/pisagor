@@ -20,11 +20,7 @@ import {
   type VNodeChild,
   watchEffect,
 } from "vue";
-import {
-  type ClassValue,
-  createContext,
-  createSlotRecipeContext,
-} from "../internal";
+import { type ClassValue, createContext, createSlotContext } from "../internal";
 import { Badge, type BadgeProps } from "./badge";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
@@ -32,12 +28,12 @@ import { Separator, type SeparatorProps } from "./separator";
 
 type ArkPart = Parameters<typeof h>[0];
 
-// #region Context
+// #region Anatomy
 const {
   Context: ActionBarStylesContext,
   useStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "ActionBar",
   recipe: actionBarRecipe,
 });
@@ -123,23 +119,6 @@ export interface ActionBarRootProps
   positioning?: ActionBarPositioning;
 }
 
-/**
- * Slots: `trigger` (single element, rendered `as-child`) and `default` (extra
- * toolbar content, rendered in the body after `actions`).
- */
-export interface ActionBarProps extends ActionBarRootProps, ActionBarContract {
-  /** Action buttons built from data, rendered in the body. */
-  actions?: ActionBarActionItem[];
-  /** Selected item count shown at the start of the bar. */
-  count?: number;
-  /**
-   * Whether to show the close button.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-}
-
 export type ActionBarTriggerProps = HTMLArkProps<"button">;
 
 export type ActionBarPositionerProps = HTMLArkProps<"div">;
@@ -171,9 +150,6 @@ const classProp = {
   default: undefined,
   type: [String, Object, Array] as PropType<ClassValue>,
 };
-// #endregion
-
-// #region Parts
 const rootProps = {
   closeOnEscape: { default: true, type: Boolean },
   defaultOpen: { default: false, type: Boolean },
@@ -431,6 +407,23 @@ const Body = withContext("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
+/**
+ * Slots: `trigger` (single element, rendered `as-child`) and `default` (extra
+ * toolbar content, rendered in the body after `actions`).
+ */
+export interface ActionBarProps extends ActionBarRootProps, ActionBarContract {
+  /** Action buttons built from data, rendered in the body. */
+  actions?: ActionBarActionItem[];
+  /** Selected item count shown at the start of the bar. */
+  count?: number;
+  /**
+   * Whether to show the close button.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+}
+
 export const ActionBarShorthand = defineComponent({
   inheritAttrs: false,
   name: "ActionBar",

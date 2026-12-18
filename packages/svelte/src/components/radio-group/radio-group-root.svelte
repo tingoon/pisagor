@@ -1,16 +1,19 @@
 <script lang="ts">
+  import type { RadioGroupRootContract } from "@pisagor/contracts";
   import {
     RadioGroup as RadioGroupPrimitive,
     type RadioGroupRootProps as ArkRadioGroupRootProps,
   } from "@ark-ui/svelte";
-  import type { RadioGroupRootContract } from "@pisagor/contracts";
   import { radioGroupRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
-  type Props = Omit<ArkRadioGroupRootProps, "onValueChange"> & {
-    children?: import("svelte").Snippet;
-    onValueChange?: (value: string | null) => void;
-  } & RadioGroupRootContract;
+  type Props = Omit<ArkRadioGroupRootProps, "onValueChange"> &
+    RadioGroupRootContract & {
+      children?: import("svelte").Snippet;
+      onValueChange?: (value: string | null) => void;
+    } & {
+      recipe?: typeof radioGroupRecipe;
+    };
 
   let {
     children,

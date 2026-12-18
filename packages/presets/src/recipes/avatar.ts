@@ -8,7 +8,7 @@ export const avatarRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "group/avatar",
       "relative",
       "size-8",
@@ -28,23 +28,23 @@ export const avatarRecipe = tv({
   },
   variants: {
     shape: {
-      circle: { base: "rounded-full" },
-      rounded: { base: "rounded-lg" },
-      square: { base: "rounded-none" },
+      circle: { root: "rounded-full" },
+      rounded: { root: "rounded-lg" },
+      square: { root: "rounded-none" },
     },
     size: {
-      lg: { base: "size-10" },
-      md: { base: "size-8" },
-      sm: { base: "size-6" },
+      lg: { root: "size-10" },
+      md: { root: "size-8" },
+      sm: { root: "size-6" },
     },
   },
 });
 
 export const avatarGroupRecipe = tv({
   slots: {
-    base: [
+    root: [
       "flex -space-x-2",
-      "**:data-[scope=avatar]:data-[part=root]:ring-background **:data-[scope=avatar]:data-[part=root]:ring-2",
+      "**:data-[avatar-root]:ring-background **:data-[avatar-root]:ring-2",
     ],
     count: [
       "relative",

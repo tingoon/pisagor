@@ -4,7 +4,7 @@ import { tv } from "tailwind-variants";
 
 const brandSwitchRecipe = tv({
   extend: switchRecipe,
-  slots: { base: "data-[state=checked]:bg-emerald-600" },
+  slots: { root: "data-[state=checked]:bg-emerald-600" },
   variants: {},
 });
 

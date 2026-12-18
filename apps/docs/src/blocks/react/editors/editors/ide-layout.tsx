@@ -34,7 +34,7 @@ export function IdeLayout({ className }: IdeLayoutProps) {
         <TreeView
           collection={collection}
           onSelectionChange={({ selectedNodes }) =>
-            handleSelectNode(selectedNodes)
+            handleSelectNode(selectedNodes as TreeNodeType[])
           }
         />
       </div>

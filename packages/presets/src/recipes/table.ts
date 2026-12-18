@@ -6,7 +6,7 @@ export const tableRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "group/table",
       "w-full",
       "caption-bottom",
@@ -45,13 +45,13 @@ export const tableRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "text-base",
+        root: "text-base",
         cell: "p-3",
         head: "h-12 px-3",
       },
       md: {},
       sm: {
-        base: "text-xs",
+        root: "text-xs",
         cell: "p-1.5",
         head: "h-8 px-1.5",
       },

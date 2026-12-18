@@ -53,8 +53,8 @@ export interface WithSlotRecipeOptions<Slot extends string = string> {
    */
   slot?: Slot;
   /**
-   * `data-part` value. When omitted: `Root` → `root`, otherwise kebab-case of
-   * `name` (`ClearTrigger` → `clear-trigger`).
+   * Part segment of `data-{scope}-{part}`. When omitted: `Root` → `root`,
+   * otherwise kebab-case of `name` (`ClearTrigger` → `clear-trigger`).
    */
   part?: string;
   /** Attributes applied before consumer props (consumer wins); `class` merges. */
@@ -64,8 +64,7 @@ export interface WithSlotRecipeOptions<Slot extends string = string> {
 /** Attributes a styled part spreads onto its host element. */
 export type SlotHostProps<P> = Omit<P, "class" | "children" | "recipe"> & {
   class: string;
-  "data-part": string;
-  "data-scope": string;
+  [dataAttr: `data-${string}`]: string | undefined;
 };
 
 /** Reactive host attributes returned by `withProvider` / `withContext`. */
@@ -77,7 +76,10 @@ export interface CreateSlotRecipeContextOptions<
   Name extends string,
   R extends SlotRecipeFn,
 > {
-  /** PascalCase component name (kebab-cased for `data-scope`). */
+  /**
+   * PascalCase component name (kebab-cased scope segment of
+   * `data-{scope}-{part}`).
+   */
   name: Name;
   recipe: R;
 }
@@ -100,15 +102,15 @@ function toCamelCase(value: string) {
 
 /**
  * Slot-recipe styles context for compound Svelte components (same model as
- * React / Solid `createSlotRecipeContext`).
+ * React / Solid `createSlotContext`).
  *
  * Call `withProvider(() => rest, { name: "Root" })` / `withContext(() => rest,
  * { name: "Title" })` once in the part `<script>` with a getter over `$props()`
  * (typically after peeling `children`). The returned `host.props` spreads onto
- * a native or Ark host and emits `data-scope` / `data-part` + variant `data-*`.
+ * a native or Ark host and emits `data-{scope}-{part}` + variant `data-*`.
  * Hand-written parts use `Context.set` / `useStyles`.
  */
-export function createSlotRecipeContext<
+export function createSlotContext<
   const Name extends string,
   R extends SlotRecipeFn,
 >({ name, recipe: defaultRecipe }: CreateSlotRecipeContextOptions<Name, R>) {
@@ -123,7 +125,7 @@ export function createSlotRecipeContext<
 
   function slotOf(options: WithSlotRecipeOptions<Slot>): Slot {
     return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
+      (options.name === "Root" ? "root" : toCamelCase(options.name))) as Slot;
   }
 
   function partOf(options: WithSlotRecipeOptions<Slot>) {
@@ -182,11 +184,10 @@ export function createSlotRecipeContext<
     const { class: defaultClass, ...defaultProps } = options.defaultProps ?? {};
 
     return {
-      "data-scope": dataScope,
       ...dataAttrs,
       ...defaultProps,
       ...rest,
-      "data-part": partOf(options),
+      [`data-${dataScope}-${partOf(options)}`]: "",
       class: (slots[slot] as SlotFn)({
         class: cn(defaultClass as ClassValue, className),
       }),

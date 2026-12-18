@@ -45,8 +45,8 @@ export interface WithSlotRecipeOptions<Slot extends string = string> {
    */
   slot?: Slot;
   /**
-   * `data-part` value. When omitted: `Root` → `root`, otherwise kebab-case of
-   * `name` (`ClearTrigger` → `clear-trigger`).
+   * Part segment of `data-{scope}-{part}`. When omitted: `Root` → `root`,
+   * otherwise kebab-case of `name` (`ClearTrigger` → `clear-trigger`).
    */
   part?: string;
   defaultProps?: Record<string, unknown>;
@@ -70,9 +70,16 @@ export interface CreateSlotRecipeContextOptions<
   Name extends string,
   R extends SlotRecipeFn,
 > {
-  /** PascalCase component name (kebab-cased for `data-scope`). */
+  /**
+   * PascalCase component name (kebab-cased scope segment of
+   * `data-{scope}-{part}`).
+   */
   name: Name;
   recipe: R;
+}
+
+function isPlainHost(component: ValidComponent) {
+  return typeof component === "string";
 }
 
 function toKebabCase(value: string) {
@@ -87,7 +94,7 @@ function toCamelCase(value: string) {
   return value.charAt(0).toLowerCase() + value.slice(1);
 }
 
-export function createSlotRecipeContext<
+export function createSlotContext<
   const Name extends string,
   R extends SlotRecipeFn,
 >({ name, recipe: defaultRecipe }: CreateSlotRecipeContextOptions<Name, R>) {
@@ -102,7 +109,7 @@ export function createSlotRecipeContext<
 
   function slotOf(options: WithSlotRecipeOptions<Slot>): Slot {
     return (options.slot ??
-      (options.name === "Root" ? "base" : toCamelCase(options.name))) as Slot;
+      (options.name === "Root" ? "root" : toCamelCase(options.name))) as Slot;
   }
 
   function partOf(options: WithSlotRecipeOptions<Slot>) {
@@ -110,6 +117,16 @@ export function createSlotRecipeContext<
       options.part ??
       (options.name === "Root" ? "root" : toKebabCase(options.name))
     );
+  }
+
+  /**
+   * Zag anatomy v2 identity for plain hosts. Empty uid — machine parts carry
+   * the real id.
+   */
+  function dataIdentity(options: WithSlotRecipeOptions<Slot>) {
+    return {
+      [`data-${dataScope}-${partOf(options)}`]: "",
+    } as Record<string, string>;
   }
 
   /**
@@ -138,11 +155,11 @@ export function createSlotRecipeContext<
 
   /**
    * Styled root: provides styles to descendants and renders `component` with
-   * the `slot` class, `data-scope` / `data-part` and variant `data-*`. Pass the
-   * full props type as `P` — nothing is inferred from the host (same call shape
-   * as React / Vue):
+   * the `slot` class, `data-{scope}-{part}` and variant `data-*`. Pass the full
+   * props type as `P` — nothing is inferred from the host (same call shape as
+   * React / Vue):
    *
-   * `withProvider<AlertRootProps>("div", { name: "Root", slot: "base" })`
+   * `withProvider<AlertRootProps>("div", { name: "Root", slot: "root" })`
    */
   function withProvider<P extends object = Record<never, never>>(
     component: ValidComponent,
@@ -199,11 +216,10 @@ export function createSlotRecipeContext<
         >
           <Dynamic
             component={host}
-            data-scope={dataScope}
             {...dataAttrs}
             {...options.defaultProps}
             {...rest}
-            data-part={partOf(options)}
+            {...(isPlainHost(host) ? dataIdentity(options) : {})}
             class={(slots()[slot] as SlotFn)({
               class: [defaultClass, local.class as ClassValue],
             })}
@@ -236,10 +252,9 @@ export function createSlotRecipeContext<
       return (
         <Dynamic
           component={host}
-          data-scope={dataScope}
           {...options.defaultProps}
           {...rest}
-          data-part={partOf(options)}
+          {...(isPlainHost(host) ? dataIdentity(options) : {})}
           class={(styles.slots[slot] as SlotFn)({
             class: [defaultClass, local.class as ClassValue],
           })}

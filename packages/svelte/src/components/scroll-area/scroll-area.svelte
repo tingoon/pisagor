@@ -19,13 +19,16 @@
   import ScrollAreaThumb from "./scroll-area-thumb.svelte";
   import ScrollAreaViewport from "./scroll-area-viewport.svelte";
 
-  type Props = Omit<ScrollAreaRootProps, "children"> & {
-    children?: Snippet;
-    scrollbarProps?: Omit<ScrollAreaScrollbarProps, "children" | "orientation">;
-    thumbProps?: Omit<ScrollAreaThumbProps, "children">;
-    viewportProps?: Omit<ScrollAreaViewportProps, "children">;
-  } & ScrollAreaRootContract &
-    ScrollAreaContract;
+  type Props = Omit<ScrollAreaRootProps, "children"> &
+    ScrollAreaContract & {
+      children?: Snippet;
+      scrollbarProps?: Omit<
+        ScrollAreaScrollbarProps,
+        "children" | "orientation"
+      >;
+      thumbProps?: Omit<ScrollAreaThumbProps, "children">;
+      viewportProps?: Omit<ScrollAreaViewportProps, "children">;
+    } & ScrollAreaRootContract;
 
   let {
     scrollFade,

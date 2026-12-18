@@ -4,7 +4,7 @@ export const carouselRecipe = tv({
   slots: {
     autoplayIndicator: [],
     autoplayTrigger: [],
-    base: [
+    root: [
       "relative",
       "flex flex-col",
       "data-[orientation=vertical]:w-max data-[orientation=vertical]:flex-row",

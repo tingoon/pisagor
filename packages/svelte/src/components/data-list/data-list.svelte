@@ -12,11 +12,11 @@
     label: string;
     value: string;
   };
-  type Props = Omit<HTMLAttributes<HTMLDListElement>, "children"> & {
-    items?: DataListPresetItem[];
-    orientation?: "horizontal" | "vertical";
-  } & DataListRootContract &
-    DataListContract;
+  type Props = Omit<HTMLAttributes<HTMLDListElement>, "children"> &
+    DataListRootContract & {
+      items?: DataListPresetItem[];
+      orientation?: "horizontal" | "vertical";
+    } & DataListContract;
 
   let {
     items,

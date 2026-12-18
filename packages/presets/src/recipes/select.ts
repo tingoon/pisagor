@@ -57,7 +57,7 @@ export const selectRecipe = tv({
       "rounded-xl",
       "cursor-default",
       "outline-hidden",
-      "in-[[data-scope=select][data-part=content]:has([data-scope=select][data-part=item-group-label])]:ps-4",
+      "in-[[data-select-content]:has([data-select-item-group-label])]:ps-4",
       "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0",

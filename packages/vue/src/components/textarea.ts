@@ -9,7 +9,7 @@ import {
   type ClearableChangeEvent,
   useClearableInput,
 } from "../hooks/use-clearable-input";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Input } from "./input";
 import {
   InputGroupAddon,
@@ -17,31 +17,15 @@ import {
 } from "./input-group/input-group-core";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { Context, withContext, withProvider, useStyles } =
-  createSlotRecipeContext({
-    name: "Textarea",
-    recipe: textareaRecipe,
-  });
+// #region Anatomy
+const { Context, withContext, withProvider, useStyles } = createSlotContext({
+  name: "Textarea",
+  recipe: textareaRecipe,
+});
 // #endregion
 
 // #region Types
 type TextareaRootProps = FieldTextareaProps & TextareaRootContract;
-
-export interface TextareaProps
-  extends Omit<TextareaRootProps, "onChange">, TextareaContract {
-  /**
-   * Whether to show a clear button when the textarea has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Called with the string value when the textarea changes. */
-  onValueChange?: (value: string) => void;
-  onChange?: (event: ClearableChangeEvent) => void;
-  defaultValue?: string | number | readonly string[];
-  value?: string | number | readonly string[];
-}
 
 type TextareaGroupProps = {
   children?: VNodeChild;
@@ -55,7 +39,7 @@ type ArkPart = Parameters<typeof h>[0];
 // #region Parts
 const Root = withProvider<TextareaRootProps>(FieldPrimitive.Textarea, {
   name: "Root",
-  slot: "rootLayout",
+  slot: "root",
 });
 
 const ClearableRoot = defineComponent({
@@ -178,6 +162,21 @@ const Provider = defineComponent({
 // #endregion
 
 // #region Closed
+export interface TextareaProps
+  extends Omit<TextareaRootProps, "onChange">, TextareaContract {
+  /**
+   * Whether to show a clear button when the textarea has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Called with the string value when the textarea changes. */
+  onValueChange?: (value: string) => void;
+  onChange?: (event: ClearableChangeEvent) => void;
+  defaultValue?: string | number | readonly string[];
+  value?: string | number | readonly string[];
+}
+
 const TextareaShorthand = defineComponent({
   inheritAttrs: false,
   name: "Textarea",

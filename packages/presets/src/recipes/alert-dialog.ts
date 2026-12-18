@@ -13,19 +13,19 @@ export const alertDialogRecipe = tv({
       "z-modal fixed inset-0",
       "bg-overlay/32 backdrop-blur-sm",
       "duration-slow ease-out",
-      "peer peer-[[data-scope=alert-dialog][data-part=backdrop]]:hidden",
+      "peer peer-[[data-alert-dialog-backdrop]]:hidden",
       "data-[state=open]:fade-in-0 data-[state=open]:animate-in",
       "data-[state=closed]:fade-out-0 data-[state=closed]:animate-out",
       "transparency-reduce:backdrop-blur-none",
       "motion-reduce:animate-none!",
     ],
-    base: [],
+    root: [],
     body: [
       "flex-1",
       "p-(--space)",
       "overflow-auto",
-      "in-[[data-scope=alert-dialog][data-part=content]:has([data-scope=alert-dialog][data-part=header])]:pt-0",
-      "in-[[data-scope=alert-dialog][data-part=content]:has([data-scope=alert-dialog][data-part=footer]:not(.border-t))]:pb-1",
+      "in-[[data-alert-dialog-content]:has([data-alert-dialog-header])]:pt-0",
+      "in-[[data-alert-dialog-content]:has([data-alert-dialog-footer]:not(.border-t))]:pb-1",
     ],
     closeTrigger: [],
     content: [
@@ -57,9 +57,11 @@ export const alertDialogRecipe = tv({
     header: [
       "p-(--space)",
       "flex flex-col gap-2",
-      "in-[[data-scope=alert-dialog][data-part=content]:has([data-scope=alert-dialog][data-part=body])]:pb-3",
+      "in-[[data-alert-dialog-content]:has([data-alert-dialog-body])]:pb-3",
     ],
-    inline: ["absolute inset-e-2 top-2 opacity-64 hover:opacity-100"],
+    inlineCloseTrigger: [
+      "absolute inset-e-2 top-2 opacity-64 hover:opacity-100",
+    ],
     positioner: [
       "z-modal fixed inset-0",
       "h-svh w-screen",

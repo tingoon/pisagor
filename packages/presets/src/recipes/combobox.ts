@@ -6,7 +6,7 @@ export const comboboxRecipe = tv({
     showIndicator: true,
   },
   slots: {
-    base: [],
+    root: [],
     clearTrigger: [],
     content: [
       "z-popover relative",
@@ -58,7 +58,7 @@ export const comboboxRecipe = tv({
     trigger: ["absolute inset-y-0 inset-e-1"],
     triggerButton: "size-4",
     triggerHidden:
-      "group-has-[[data-scope=combobox][data-part=clear-trigger]]/input-group:hidden",
+      "group-has-[[data-combobox-clear-trigger]]/input-group:hidden",
   },
   variants: {
     showIndicator: {

@@ -8,7 +8,7 @@
   let { children, ...rest }: FileUploadItemNameProps = $props();
   const part = withFileUploadItemContext(() => rest, {
     name: "ItemName",
-    slot: "name",
+    slot: "itemName",
   });
 </script>
 

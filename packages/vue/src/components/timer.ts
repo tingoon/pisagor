@@ -4,22 +4,18 @@ import {
   Timer as TimerPrimitive,
   useTimerContext as useTimer,
 } from "@ark-ui/vue";
+import type { TimerContract } from "@pisagor/contracts";
 import { PhArrowCounterClockwise, PhPause, PhPlay } from "@phosphor-icons/vue";
-import type {
-  TimerContract,
-  TimerItemGroupRootContract,
-  TimerRootContract,
-} from "@pisagor/contracts";
 import { timerItemGroupRecipe, timerRecipe } from "@pisagor/recipes";
 import { cn, type MessageKey } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { withContext: withTimerContext, withProvider: withTimerProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Timer",
     recipe: timerRecipe,
   });
@@ -28,7 +24,7 @@ const {
   useOptionalStyles: useOptionalTimerItemGroupStyles,
   withContext: withTimerItemGroupContext,
   withProvider: withTimerItemGroupProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   // Same scope as Timer so recipe selectors ([data-scope=timer]) keep matching.
   name: "Timer",
   recipe: timerItemGroupRecipe,
@@ -40,9 +36,9 @@ type TimerUnit = "days" | "hours" | "minutes" | "seconds";
 
 type ArkPart = Parameters<typeof h>[0];
 
-export type TimerRootProps = TimerRootContract;
+export type TimerRootProps = {};
 
-export interface TimerItemGroupProps extends TimerItemGroupRootContract {
+export interface TimerItemGroupProps {
   /**
    * The orientation of the timer item group.
    *
@@ -53,21 +49,6 @@ export interface TimerItemGroupProps extends TimerItemGroupRootContract {
 
 export type TimerActionProps = Omit<TimerActionTriggerProps, "action">;
 
-export interface TimerProps extends TimerRootProps, TimerContract {
-  /**
-   * Whether to render play/pause and reset buttons.
-   *
-   * @defaultValue false
-   */
-  showControls?: boolean;
-  /**
-   * Units to render, each with a localized label.
-   *
-   * @defaultValue ["hours", "minutes", "seconds"]
-   */
-  units?: TimerUnit[];
-}
-
 export type TimerItemLabelProps = HTMLArkProps<"div">;
 
 export type {
@@ -77,25 +58,21 @@ export type {
   TimerItemProps,
   TimerSeparatorProps,
 } from "@ark-ui/vue";
-// #endregion
+const Root = withTimerProvider(TimerPrimitive.Root, {
+  name: "Root",
+  slot: "root",
+});
 
-// #region Parts
-export const TimerRoot = withTimerProvider<TimerRootContract>(
-  TimerPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
-
-export const TimerArea = withTimerContext(TimerPrimitive.Area, {
+export const Area = withTimerContext(TimerPrimitive.Area, {
   name: "Area",
 });
 
-const TimerItemGroupBase =
-  withTimerItemGroupProvider<TimerItemGroupRootContract>("div", {
-    name: "ItemGroup",
-    slot: "base",
-  });
+const ItemGroupBase = withTimerItemGroupProvider("div", {
+  name: "ItemGroup",
+  slot: "itemGroup",
+});
 
-export const TimerItemGroup = defineComponent({
+const ItemGroup = defineComponent({
   inheritAttrs: false,
   name: "Timer.ItemGroup",
   props: {
@@ -107,7 +84,7 @@ export const TimerItemGroup = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        TimerItemGroupBase,
+        ItemGroupBase,
         {
           ...attrs,
           "data-orientation": props.orientation,
@@ -122,7 +99,7 @@ export const TimerItemGroup = defineComponent({
  * Usable inside or outside `Timer.ItemGroup` (falls back to the default
  * item-group recipe).
  */
-export const TimerItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "Timer.Item",
   props: {
@@ -150,31 +127,30 @@ export const TimerItem = defineComponent({
   },
 });
 
-export const TimerItemLabel = withTimerItemGroupContext("div", {
+const ItemLabel = withTimerItemGroupContext("div", {
   name: "ItemLabel",
-  slot: "label",
+  slot: "itemLabel",
 });
 
-const TimerSeparatorBase = withTimerContext(TimerPrimitive.Separator, {
+const SeparatorBase = withTimerContext(TimerPrimitive.Separator, {
   name: "Separator",
 });
 
-export const TimerSeparator = defineComponent({
+const Separator = defineComponent({
   inheritAttrs: false,
   name: "Timer.Separator",
   setup(_, { attrs, slots }) {
-    return () => h(TimerSeparatorBase, attrs, () => slots.default?.() ?? ":");
+    return () => h(SeparatorBase, attrs, () => slots.default?.() ?? ":");
   },
 });
 
-export const TimerControl = withTimerContext(TimerPrimitive.Control, {
+const Control = withTimerContext(TimerPrimitive.Control, {
   name: "Control",
 });
 
-export const TimerActionTrigger = withTimerContext(
-  TimerPrimitive.ActionTrigger,
-  { name: "ActionTrigger" },
-);
+const ActionTrigger = withTimerContext(TimerPrimitive.ActionTrigger, {
+  name: "ActionTrigger",
+});
 
 function defineAction(action: TimerActionTriggerProps["action"], name: string) {
   return defineComponent({
@@ -185,7 +161,7 @@ function defineAction(action: TimerActionTriggerProps["action"], name: string) {
 
       return () =>
         h(
-          TimerActionTrigger as ArkPart,
+          ActionTrigger as ArkPart,
           { "aria-label": m(`timer.${action}`), ...attrs, action },
           slots,
         );
@@ -193,18 +169,18 @@ function defineAction(action: TimerActionTriggerProps["action"], name: string) {
   });
 }
 
-export const TimerPause = defineAction("pause", "Timer.Pause");
+const Pause = defineAction("pause", "Timer.Pause");
 
-export const TimerResume = defineAction("resume", "Timer.Resume");
+const Resume = defineAction("resume", "Timer.Resume");
 
-export const TimerStart = defineAction("start", "Timer.Start");
+export const Start = defineAction("start", "Timer.Start");
 
-export const TimerReset = defineAction("reset", "Timer.Reset");
+const Reset = defineAction("reset", "Timer.Reset");
 
-export const TimerRestart = defineAction("restart", "Timer.Restart");
+export const Restart = defineAction("restart", "Timer.Restart");
 
 /** Renders Pause while running, Resume while paused, otherwise Start. */
-export const TimerPlay = defineComponent({
+export const Play = defineComponent({
   inheritAttrs: false,
   name: "Timer.Play",
   setup(_, { attrs, slots }) {
@@ -212,14 +188,14 @@ export const TimerPlay = defineComponent({
 
     return () => {
       if (timer.value.running) {
-        return h(TimerPause, attrs, slots);
+        return h(Pause, attrs, slots);
       }
 
       if (timer.value.paused) {
-        return h(TimerResume, attrs, slots);
+        return h(Resume, attrs, slots);
       }
 
-      return h(TimerStart, attrs, slots);
+      return h(Start, attrs, slots);
     };
   },
 });
@@ -234,13 +210,28 @@ const ShorthandPlay = defineComponent({
     const timer = useTimer();
 
     return () =>
-      h(TimerPlay, { asChild: true, class: props.class }, () =>
+      h(Play, { asChild: true, class: props.class }, () =>
         h(Button, { size: "icon-sm", variant: "ghost" }, () =>
           h(timer.value.running ? PhPause : PhPlay),
         ),
       );
   },
 });
+
+export interface TimerProps extends TimerRootProps, TimerContract {
+  /**
+   * Whether to render play/pause and reset buttons.
+   *
+   * @defaultValue false
+   */
+  showControls?: boolean;
+  /**
+   * Units to render, each with a localized label.
+   *
+   * @defaultValue ["hours", "minutes", "seconds"]
+   */
+  units?: TimerUnit[];
+}
 
 export const TimerShorthand = defineComponent({
   inheritAttrs: false,
@@ -262,26 +253,26 @@ export const TimerShorthand = defineComponent({
     return () => {
       const classNames = props.classNames;
 
-      return h(TimerRoot as ArkPart, attrs, () => [
-        h(TimerArea, { class: classNames?.area }, () =>
+      return h(Root as ArkPart, attrs, () => [
+        h(Area, { class: classNames?.area }, () =>
           props.units.flatMap((unit, index) => [
             index > 0
-              ? h(TimerSeparator, {
+              ? h(Separator, {
                   class: classNames?.separator,
                   key: `separator-${unit}`,
                 })
               : null,
-            h(TimerItemGroup, { key: unit }, () => [
-              h(TimerItem, { type: unit }),
-              h(TimerItemLabel, null, () => m(`timer.${unit}` as MessageKey)),
+            h(ItemGroup, { key: unit }, () => [
+              h(Item, { type: unit }),
+              h(ItemLabel, null, () => m(`timer.${unit}` as MessageKey)),
             ]),
           ]),
         ),
         props.showControls
-          ? h(TimerControl, { class: classNames?.control }, () => [
+          ? h(Control, { class: classNames?.control }, () => [
               h(ShorthandPlay, { class: classNames?.actionTrigger }),
               h(
-                TimerReset,
+                Reset,
                 { asChild: true, class: classNames?.actionTrigger },
                 () =>
                   h(Button, { size: "icon-sm", variant: "ghost" }, () =>
@@ -297,18 +288,18 @@ export const TimerShorthand = defineComponent({
 // #endregion
 
 export const Timer = Object.assign(TimerShorthand, {
-  ActionTrigger: TimerActionTrigger,
-  Area: TimerArea,
-  Control: TimerControl,
-  Item: TimerItem,
-  ItemGroup: TimerItemGroup,
-  ItemLabel: TimerItemLabel,
-  Pause: TimerPause,
-  Play: TimerPlay,
-  Reset: TimerReset,
-  Restart: TimerRestart,
-  Resume: TimerResume,
-  Root: TimerRoot,
-  Separator: TimerSeparator,
-  Start: TimerStart,
+  ActionTrigger,
+  Area,
+  Control,
+  Item,
+  ItemGroup,
+  ItemLabel,
+  Pause,
+  Play,
+  Reset,
+  Restart,
+  Resume,
+  Root,
+  Separator,
+  Start,
 });

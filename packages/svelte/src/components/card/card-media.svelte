@@ -22,8 +22,7 @@
 <div
   {...rest}
   class={slots.media({ class: cn(className), variant })}
-  data-part="media"
-  data-scope="card"
+  data-card-media=""
   data-variant={variant}
 >
   {@render children?.()}

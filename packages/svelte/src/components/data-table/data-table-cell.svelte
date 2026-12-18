@@ -18,12 +18,7 @@
     .getVisibleCells()
     .find((item) => item.column.id === columnId)}
   {#if cell}
-    <Table.Cell
-      {...rest}
-      class={className}
-      data-part="cell"
-      data-scope="data-table"
-    >
+    <Table.Cell {...rest} class={className} data-data-table-cell="">
       {#if children}
         {@render children()}
       {:else}
@@ -33,12 +28,7 @@
   {/if}
 {:else}
   {#each row.getVisibleCells() as cell (cell.id)}
-    <Table.Cell
-      {...rest}
-      class={className}
-      data-part="cell"
-      data-scope="data-table"
-    >
+    <Table.Cell {...rest} class={className} data-data-table-cell="">
       <FlexRender {cell} />
     </Table.Cell>
   {/each}

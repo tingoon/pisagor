@@ -8,18 +8,16 @@
 
   let { ...rest }: DatePickerMonthSelectProps = $props();
   const styles = useStyles();
-  const part = withContext(() => rest, { name: "MonthSelect", slot: "select" });
+  const part = withContext(() => rest, {
+    name: "MonthSelect",
+    slot: "monthSelect",
+  });
 </script>
 
-<div
-  class={styles.slots.selectWrapper()}
-  data-part="month-select-wrapper"
-  data-scope="calendar"
->
+<div class={styles.slots.selectWrapper()} data-calendar-month-select-wrapper="">
   <CalendarPrimitive.MonthSelect {...part.props} />
   <CaretDownIcon
     class={styles.slots.selectIcon()}
-    data-part="month-select-icon"
-    data-scope="calendar"
+    data-calendar-month-select-icon=""
   />
 </div>

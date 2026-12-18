@@ -11,8 +11,8 @@ import type {
   PopoverTitleProps,
   PopoverTriggerProps,
 } from "@ark-ui/vue";
+import type { PopoverContract } from "@pisagor/contracts";
 import { PhX } from "@phosphor-icons/vue";
-import type { PopoverContract, PopoverRootContract } from "@pisagor/contracts";
 import { popoverRecipe } from "@pisagor/recipes";
 import {
   defineComponent,
@@ -21,60 +21,30 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Popover",
   recipe: popoverRecipe,
 });
 // #endregion
 
 // #region Types
-export type PopoverRootProps = PopoverRootPrimitiveProps & PopoverRootContract;
+export type PopoverRootProps = PopoverRootPrimitiveProps;
 
 export type PopoverHeaderProps = HTMLArkProps<"div">;
 
 export type PopoverBodyProps = HTMLArkProps<"div">;
 
 export type PopoverFooterProps = HTMLArkProps<"div">;
-
-/**
- * Slots: `trigger` (single element, rendered `as-child`), `title`,
- * `description`, `default` (scrollable body) and `actions` (footer).
- */
-export interface PopoverProps
-  extends Omit<PopoverRootProps, "title">, PopoverContract {
-  /** Footer action area. Also available as the `actions` slot. */
-  actions?: VNodeChild;
-  /** Supporting copy in the header. Also available as the `description` slot. */
-  description?: VNodeChild;
-  /**
-   * Whether to render an arrow pointing at the trigger.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue false
-   */
-  showCloseButton?: boolean;
-  /** Popover title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` styles the content surface.
 const Root = withProvider<PopoverRootProps>(PopoverPrimitive.Root, {
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<PopoverTriggerProps>(PopoverPrimitive.Trigger, {
@@ -92,7 +62,7 @@ const Positioner = withContext<PopoverPositionerProps>(
 
 const Content = withContext<PopoverContentProps>(PopoverPrimitive.Content, {
   name: "Content",
-  slot: "base",
+  slot: "content",
 });
 
 const ArrowTip = withContext<PopoverArrowTipProps>(PopoverPrimitive.ArrowTip, {
@@ -144,11 +114,37 @@ const CloseTrigger = withContext<PopoverCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<PopoverCloseTriggerProps>(
   PopoverPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
 // #region Shorthand
+/**
+ * Slots: `trigger` (single element, rendered `as-child`), `title`,
+ * `description`, `default` (scrollable body) and `actions` (footer).
+ */
+export interface PopoverProps
+  extends Omit<PopoverRootProps, "title">, PopoverContract {
+  /** Footer action area. Also available as the `actions` slot. */
+  actions?: VNodeChild;
+  /** Supporting copy in the header. Also available as the `description` slot. */
+  description?: VNodeChild;
+  /**
+   * Whether to render an arrow pointing at the trigger.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue false
+   */
+  showCloseButton?: boolean;
+  /** Popover title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
+
 export const PopoverShorthand = defineComponent({
   inheritAttrs: false,
   name: "Popover",
@@ -183,7 +179,7 @@ export const PopoverShorthand = defineComponent({
 
         h(Teleport, { to: "body" }, [
           h(Positioner, { class: classNames?.positioner }, () =>
-            h(Content, { class: classNames?.base }, () => [
+            h(Content, { class: classNames?.root }, () => [
               props.showArrow
                 ? h(Arrow, { class: classNames?.arrow }, () =>
                     h(ArrowTip, { class: classNames?.arrowTip }),
@@ -222,7 +218,7 @@ export const PopoverShorthand = defineComponent({
               props.showCloseButton
                 ? h(
                     InlineCloseTrigger,
-                    { asChild: true, class: classNames?.close },
+                    { asChild: true, class: classNames?.inlineCloseTrigger },
                     () =>
                       h(
                         Button,

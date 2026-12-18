@@ -20,12 +20,12 @@
     title: string;
   };
 
-  type Props = Omit<AccordionRootProps, "children"> & {
-    items?: AccordionPresetItem[];
-    /** Size scale applied to every item. */
-    size?: "sm" | "md" | "lg";
-  } & AccordionRootContract &
-    AccordionContract;
+  type Props = Omit<AccordionRootProps, "children"> &
+    AccordionRootContract & {
+      items?: AccordionPresetItem[];
+      /** Size scale applied to every item. */
+      size?: "sm" | "md" | "lg";
+    } & AccordionContract;
 
   let { items, size, ...rest }: Props = $props();
 </script>

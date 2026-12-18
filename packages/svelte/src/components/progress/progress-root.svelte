@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { ProgressRootContract } from "@pisagor/contracts";
   import {
     Progress as ProgressPrimitive,
     type ProgressRootProps,
   } from "@ark-ui/svelte";
-  import type { ProgressRootContract } from "@pisagor/contracts";
   import { withProvider } from "./progress.context";
 
   type Props = ProgressRootProps & ProgressRootContract;

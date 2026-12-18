@@ -1,39 +1,35 @@
 import type { FrameRootContract } from "@pisagor/contracts";
 import { frameRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { SurfaceContext } from "./surface/surface.context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: FrameStylesContext,
-  useStyles,
+  useSlots,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Frame",
   recipe: frameRecipe,
 });
-// #endregion
 
-// #region Parts
-export function FrameRoot({
+function Root({
   size = "md",
   children,
   recipe = frameRecipe,
   className,
   ...rest
-}: ComponentProps<"div"> & FrameRootContract) {
+}: ComponentProps<"div"> &
+  FrameRootContract & {
+    recipe?: typeof frameRecipe;
+  }) {
   const slots = recipe({ size });
 
   return (
     <SurfaceContext value={{ depth: 0, variant: "secondary" }}>
       <FrameStylesContext value={{ slots, variants: {} as never }}>
-        <div
-          {...rest}
-          className={slots.base({ className })}
-          data-part="root"
-          data-scope="frame"
-        >
+        <div {...rest} className={slots.root({ className })} data-frame-root="">
           {children}
         </div>
       </FrameStylesContext>
@@ -41,20 +37,11 @@ export function FrameRoot({
   );
 }
 
-export function FramePanel({
-  children,
-  className,
-  ...rest
-}: ComponentProps<"div">) {
-  const { slots } = useStyles();
+function Panel({ children, className, ...rest }: ComponentProps<"div">) {
+  const slots = useSlots();
 
   return (
-    <div
-      {...rest}
-      className={slots.panel({ className })}
-      data-part="panel"
-      data-scope="frame"
-    >
+    <div {...rest} className={slots.panel({ className })} data-frame-panel="">
       <SurfaceContext value={{ depth: 1, variant: "default" }}>
         {children}
       </SurfaceContext>
@@ -62,47 +49,38 @@ export function FramePanel({
   );
 }
 
-export const FrameHeader = withContext<ComponentProps<"header">>("header", {
+const Header = withContext("header", {
+  slot: "header",
   name: "Header",
   part: "panel-header",
-  slot: "panelHeader",
 });
 
-export const FrameTitle = withContext<ComponentProps<"div">>("div", {
+const Title = withContext("div", {
+  slot: "title",
   name: "Title",
   part: "panel-title",
-  slot: "panelTitle",
 });
 
-export const FrameDescription = withContext<ComponentProps<"div">>("div", {
+const Description = withContext("div", {
+  slot: "description",
   name: "Description",
   part: "panel-description",
-  slot: "panelDescription",
 });
 
-export const FrameFooter = withContext<ComponentProps<"footer">>("footer", {
+const Footer = withContext("footer", {
+  slot: "footer",
   name: "Footer",
   part: "panel-footer",
-  slot: "panelFooter",
 });
 // #endregion
 
-// #region Types
-export type FrameRootProps = ComponentProps<typeof FrameRoot>;
-export type FramePanelProps = ComponentProps<typeof FramePanel>;
-export type FrameHeaderProps = ComponentProps<typeof FrameHeader>;
-export type FrameTitleProps = ComponentProps<typeof FrameTitle>;
-export type FrameDescriptionProps = ComponentProps<typeof FrameDescription>;
-export type FrameFooterProps = ComponentProps<typeof FrameFooter>;
-// #endregion
+Root.displayName = "Frame";
+Panel.displayName = "Frame.Panel";
 
-FrameRoot.displayName = "Frame";
-FramePanel.displayName = "Frame.Panel";
-
-export const Frame = Object.assign(FrameRoot, {
-  Description: FrameDescription,
-  Footer: FrameFooter,
-  Header: FrameHeader,
-  Panel: FramePanel,
-  Title: FrameTitle,
+export const Frame = Object.assign(Root, {
+  Description,
+  Footer,
+  Header,
+  Panel,
+  Title,
 });

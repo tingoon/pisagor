@@ -10,15 +10,15 @@ import type {
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { contentProp, slotOrProp } from "../internal/shorthand";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   withContext: withBreadcrumbContext,
   withProvider: withBreadcrumbProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Breadcrumb",
   recipe: breadcrumbRecipe,
 });
@@ -26,8 +26,8 @@ const {
 const {
   withContext: withBreadcrumbItemContext,
   withProvider: withBreadcrumbItemProvider,
-} = createSlotRecipeContext({
-  name: "BreadcrumbItem",
+} = createSlotContext({
+  name: "Item",
   recipe: breadcrumbItemRecipe,
 });
 // #endregion
@@ -54,33 +54,16 @@ export interface BreadcrumbRootProps extends Omit<
   ariaLabel?: string;
 }
 
-export interface BreadcrumbProps
-  extends BreadcrumbRootProps, BreadcrumbRootContract, BreadcrumbContract {
-  items?: BreadcrumbPresetItem[];
-  /**
-   * Separator content between items; also the `separator` slot.
-   *
-   * @defaultValue <PhCaretRight />
-   */
-  separator?: VNodeChild;
-}
-
 type ArkPart = Parameters<typeof h>[0];
 
 export interface BreadcrumbItemProps
   extends BreadcrumbItemRootContract, BreadcrumbItemContract {
   class?: unknown;
 }
-// #endregion
-
-// #region Parts
-const BreadcrumbRootBase = withBreadcrumbProvider<BreadcrumbRootContract>(
-  "nav",
-  { name: "Root", slot: "base" },
-);
+const RootBase = withBreadcrumbProvider("nav", { name: "Root", slot: "root" });
 
 /** Navigation landmark with a localized default `aria-label`. */
-export const BreadcrumbRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Breadcrumb.Root",
   props: {
@@ -91,39 +74,38 @@ export const BreadcrumbRoot = defineComponent({
 
     return () =>
       h(
-        BreadcrumbRootBase as ArkPart,
+        RootBase as ArkPart,
         { ...attrs, "aria-label": m("breadcrumb.label", props.ariaLabel) },
         slots,
       );
   },
 });
 
-export const BreadcrumbList = withBreadcrumbContext("ol", {
+const List = withBreadcrumbContext("ol", {
   defaultProps: { role: "list" },
   name: "List",
 });
 
-export const BreadcrumbItem =
-  withBreadcrumbItemProvider<BreadcrumbItemRootContract>("li", {
-    name: "Item",
-    slot: "base",
-  });
+const Item = withBreadcrumbItemProvider("li", {
+  name: "Item",
+  slot: "item",
+});
 
-export const BreadcrumbLink = withBreadcrumbItemContext(ark.a, {
+const Link = withBreadcrumbItemContext(ark.a, {
   name: "Link",
 });
 
-export const BreadcrumbPage = withBreadcrumbItemContext("span", {
+const Page = withBreadcrumbItemContext("span", {
   defaultProps: { "aria-current": "page" },
   name: "Page",
 });
 
-export const BreadcrumbSeparator = withBreadcrumbContext("li", {
+const Separator = withBreadcrumbContext("li", {
   defaultProps: { "aria-hidden": "true", role: "presentation" },
   name: "Separator",
 });
 
-const BreadcrumbEllipsisBase = withBreadcrumbContext("span", {
+const EllipsisBase = withBreadcrumbContext("span", {
   name: "Ellipsis",
 });
 
@@ -131,14 +113,14 @@ const BreadcrumbEllipsisBase = withBreadcrumbContext("span", {
  * Collapsed-items marker; render your icon inside. Adds localized screen-reader
  * text.
  */
-export const BreadcrumbEllipsis = defineComponent({
+const Ellipsis = defineComponent({
   inheritAttrs: false,
   name: "Breadcrumb.Ellipsis",
   setup(_, { attrs, slots }) {
     const { m } = useLocale();
 
     return () =>
-      h(BreadcrumbEllipsisBase as ArkPart, attrs, () => [
+      h(EllipsisBase as ArkPart, attrs, () => [
         slots.default?.(),
         h("span", { class: "sr-only" }, m("breadcrumb.more")),
       ]);
@@ -147,6 +129,17 @@ export const BreadcrumbEllipsis = defineComponent({
 // #endregion
 
 // #region Shorthand
+export interface BreadcrumbProps
+  extends BreadcrumbRootProps, BreadcrumbContract {
+  items?: BreadcrumbPresetItem[];
+  /**
+   * Separator content between items; also the `separator` slot.
+   *
+   * @defaultValue <PhCaretRight />
+   */
+  separator?: VNodeChild;
+}
+
 export const BreadcrumbShorthand = defineComponent({
   inheritAttrs: false,
   name: "Breadcrumb",
@@ -169,27 +162,23 @@ export const BreadcrumbShorthand = defineComponent({
         slotOrProp(slots.separator, props.separator) ?? (() => h(PhCaretRight));
 
       return h(
-        BreadcrumbRoot,
+        Root,
         {
           ...attrs,
           ariaLabel: props.ariaLabel,
-          class: cn(classNames?.base, attrs.class as ClassValue),
+          class: cn(classNames?.root, attrs.class as ClassValue),
         },
         () =>
           props.items
-            ? h(BreadcrumbList, { class: classNames?.list }, () =>
+            ? h(List, { class: classNames?.list }, () =>
                 props.items?.flatMap((item, index) => {
                   const key = item.href ?? String(item.label);
                   const nodes = [
-                    h(BreadcrumbItem, { key }, () =>
+                    h(Item, { key }, () =>
                       item.isCurrentPage
-                        ? h(BreadcrumbPage, null, () => item.label)
+                        ? h(Page, null, () => item.label)
                         : item.href
-                          ? h(
-                              BreadcrumbLink,
-                              { href: item.href },
-                              () => item.label,
-                            )
+                          ? h(Link, { href: item.href }, () => item.label)
                           : item.label,
                     ),
                   ];
@@ -197,7 +186,7 @@ export const BreadcrumbShorthand = defineComponent({
                   if (index > 0) {
                     nodes.unshift(
                       h(
-                        BreadcrumbSeparator,
+                        Separator,
                         {
                           class: classNames?.separator,
                           key: `separator-${key}`,
@@ -218,11 +207,11 @@ export const BreadcrumbShorthand = defineComponent({
 // #endregion
 
 export const Breadcrumb = Object.assign(BreadcrumbShorthand, {
-  Ellipsis: BreadcrumbEllipsis,
-  Item: BreadcrumbItem,
-  Link: BreadcrumbLink,
-  List: BreadcrumbList,
-  Page: BreadcrumbPage,
-  Root: BreadcrumbRoot,
-  Separator: BreadcrumbSeparator,
+  Ellipsis,
+  Item,
+  Link,
+  List,
+  Page,
+  Root,
+  Separator,
 });

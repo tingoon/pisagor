@@ -8,8 +8,8 @@
   let { children, ...rest }: DialogCloseTriggerProps = $props();
   const part = withContext(() => rest, {
     defaultProps: { "data-scope": "dialog" },
-    name: "CloseTrigger",
-    slot: "inline",
+    name: "InlineCloseTrigger",
+    slot: "inlineCloseTrigger",
   });
 </script>
 

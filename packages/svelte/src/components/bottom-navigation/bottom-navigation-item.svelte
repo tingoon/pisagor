@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Ark } from "@ark-ui/svelte";
   import type { BottomNavigationItemRootContract } from "@pisagor/contracts";
+  import { Ark } from "@ark-ui/svelte";
   import type { HTMLAnchorAttributes } from "svelte/elements";
   import {
     useBottomNavigationValue,
@@ -34,7 +34,7 @@
   );
   const root = withBottomNavigationItemProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "item",
   });
 </script>
 

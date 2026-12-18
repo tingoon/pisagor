@@ -5,10 +5,14 @@ import type {
 import { dataTableRecipe } from "@pisagor/recipes";
 import type { RowData, TableOptions } from "@tanstack/react-table";
 import { flexRender, useTable } from "@tanstack/react-table";
-import { type ComponentProps, type ReactNode, useMemo } from "react";
+import {
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  type ReactNode,
+  useMemo,
+} from "react";
 import { useLocale } from "../provider/context";
 import { Table } from "../table";
-import type { TableCellProps, TableHeadProps, TableRowProps } from "../table";
 import type {
   Cell,
   DataTableContextValue,
@@ -28,7 +32,6 @@ import {
   dataTableFeatures,
 } from "./data-table.features";
 
-// #region Types
 /** @typeParam TData - Row shape passed to `columns` and `data`. */
 export type DataTableProps<TData extends RowData> = {
   children: ReactNode;
@@ -46,9 +49,9 @@ interface DataTableHeaderProps {
   children: ReactNode;
 }
 
-type DataTableHeaderRowProps = TableRowProps;
+type DataTableHeaderRowProps = ComponentProps<typeof Table.Row>;
 
-interface DataTableHeadProps extends TableHeadProps {
+interface DataTableHeadProps extends ComponentProps<typeof Table.Head> {
   /**
    * Renders a single column header.
    *
@@ -63,9 +66,9 @@ interface DataTableBodyProps extends DataTableBodyContract {
   empty?: ReactNode;
 }
 
-type DataTableRowProps = TableRowProps;
+type DataTableRowProps = ComponentProps<typeof Table.Row>;
 
-interface DataTableCellProps extends TableCellProps {
+interface DataTableCellProps extends ComponentProps<typeof Table.Cell> {
   /**
    * Renders a single column cell.
    *
@@ -75,15 +78,10 @@ interface DataTableCellProps extends TableCellProps {
   columnId?: string;
 }
 
-interface DataTableEmptyProps extends TableRowProps {
+interface DataTableEmptyProps extends ComponentProps<typeof Table.Row> {
   colSpan?: number;
   children?: ReactNode;
 }
-
-type DataTableToolbarProps = ComponentProps<"div">;
-
-type DataTableFooterProps = ComponentProps<"div">;
-// #endregion
 
 // #region Hooks
 /**
@@ -115,12 +113,8 @@ export function useDataTableHeaderGroup<TData extends RowData>() {
 export function useDataTableRow<TData extends RowData>() {
   return useDataTableRowContext<TData>().row;
 }
-// #endregion
 
-// #region Parts
-function DataTableHeader<TData extends RowData>({
-  children,
-}: DataTableHeaderProps) {
+function Header<TData extends RowData>({ children }: DataTableHeaderProps) {
   const table = useDataTableContext<TData>().table;
 
   return (
@@ -137,10 +131,8 @@ function DataTableHeader<TData extends RowData>({
   );
 }
 
-function DataTableHeaderRow(props: DataTableHeaderRowProps) {
-  return (
-    <Table.Row {...props} data-part="header-row" data-scope="data-table" />
-  );
+function HeaderRow(props: DataTableHeaderRowProps) {
+  return <Table.Row {...props} data-data-table-header-row="" />;
 }
 
 function getAriaSort(column: {
@@ -159,7 +151,7 @@ function getAriaSort(column: {
       : "none";
 }
 
-function DataTableHead<TData extends RowData>({
+function Head<TData extends RowData>({
   columnId,
   children,
   className,
@@ -181,8 +173,7 @@ function DataTableHead<TData extends RowData>({
         aria-sort={getAriaSort(header.column)}
         {...rest}
         className={className}
-        data-part="head"
-        data-scope="data-table"
+        data-data-table-head=""
       >
         {children ??
           flexRender(header.column.columnDef.header, header.getContext())}
@@ -197,8 +188,7 @@ function DataTableHead<TData extends RowData>({
           aria-sort={getAriaSort(header.column)}
           {...rest}
           className={className}
-          data-part="head"
-          data-scope="data-table"
+          data-data-table-head=""
           key={header.id}
         >
           {flexRender(header.column.columnDef.header, header.getContext())}
@@ -224,7 +214,7 @@ export function renderDataTableCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-function DataTableBody<TData extends RowData>({
+function Body<TData extends RowData>({
   children,
   empty = null,
 }: DataTableBodyProps) {
@@ -249,25 +239,21 @@ function DataTableBody<TData extends RowData>({
   );
 }
 
-function DataTableRow<TData extends RowData>({
-  className,
-  ...rest
-}: DataTableRowProps) {
+function Row<TData extends RowData>({ className, ...rest }: DataTableRowProps) {
   const row = useDataTableRowContext<TData>().row;
 
   return (
     <Table.Row
       {...rest}
       className={className}
-      data-part="row"
-      data-scope="data-table"
+      data-data-table-row=""
       data-selected={row.getIsSelected() || undefined}
       data-state={row.getIsSelected() ? "selected" : undefined}
     />
   );
 }
 
-function DataTableCell<TData extends RowData>({
+function Cell<TData extends RowData>({
   columnId,
   children,
   ...rest
@@ -284,7 +270,7 @@ function DataTableCell<TData extends RowData>({
     }
 
     return (
-      <Table.Cell {...rest} data-part="cell" data-scope="data-table">
+      <Table.Cell {...rest} data-data-table-cell="">
         {children ?? renderDataTableCell(cell)}
       </Table.Cell>
     );
@@ -293,12 +279,7 @@ function DataTableCell<TData extends RowData>({
   return (
     <>
       {row.getVisibleCells().map((cell) => (
-        <Table.Cell
-          {...rest}
-          data-part="cell"
-          data-scope="data-table"
-          key={cell.id}
-        >
+        <Table.Cell {...rest} data-data-table-cell="" key={cell.id}>
           {renderDataTableCell(cell)}
         </Table.Cell>
       ))}
@@ -306,7 +287,7 @@ function DataTableCell<TData extends RowData>({
   );
 }
 
-function DataTableEmpty({
+function Empty({
   children: childrenProp,
   colSpan,
   className,
@@ -318,12 +299,7 @@ function DataTableEmpty({
   const span = colSpan ?? table.getAllColumns().length;
 
   return (
-    <Table.Row
-      {...rest}
-      className={className}
-      data-part="empty"
-      data-scope="data-table"
-    >
+    <Table.Row {...rest} className={className} data-data-table-empty="">
       <Table.Cell className={slots.empty()} colSpan={span}>
         {children}
       </Table.Cell>
@@ -331,33 +307,31 @@ function DataTableEmpty({
   );
 }
 
-function DataTableToolbar({ className, ...rest }: DataTableToolbarProps) {
+function Toolbar({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { slots } = useDataTableContext();
 
   return (
     <div
       {...rest}
       className={slots.toolbar({ className })}
-      data-part="toolbar"
-      data-scope="data-table"
+      data-data-table-toolbar=""
     />
   );
 }
 
-function DataTableFooter({ className, ...rest }: DataTableFooterProps) {
+function Footer({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { slots } = useDataTableContext();
 
   return (
     <div
       {...rest}
       className={slots.footer({ className })}
-      data-part="footer"
-      data-scope="data-table"
+      data-data-table-footer=""
     />
   );
 }
 
-function DataTableRoot<TData extends RowData>({
+function Root<TData extends RowData>({
   children,
   recipe = dataTableRecipe,
   className,
@@ -374,11 +348,7 @@ function DataTableRoot<TData extends RowData>({
 
   return (
     <DataTableContext value={contextValue as DataTableContextValue<RowData>}>
-      <div
-        className={slots.base({ className })}
-        data-part="root"
-        data-scope="data-table"
-      >
+      <div className={slots.root({ className })} data-data-table-root="">
         {children}
       </div>
     </DataTableContext>
@@ -386,37 +356,37 @@ function DataTableRoot<TData extends RowData>({
 }
 
 export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
-  return DataTableRoot(props);
+  return Root(props);
 }
 
-DataTable.Body = DataTableBody;
+DataTable.Body = Body;
 
-DataTable.Cell = DataTableCell;
+DataTable.Cell = Cell;
 
-DataTable.Empty = DataTableEmpty;
+DataTable.Empty = Empty;
 
-DataTable.Footer = DataTableFooter;
+DataTable.Footer = Footer;
 
-DataTable.Head = DataTableHead;
+DataTable.Head = Head;
 
-DataTable.Header = DataTableHeader;
+DataTable.Header = Header;
 
-DataTable.HeaderRow = DataTableHeaderRow;
+DataTable.HeaderRow = HeaderRow;
 
-DataTable.Row = DataTableRow;
+DataTable.Row = Row;
 
-DataTable.Toolbar = DataTableToolbar;
+DataTable.Toolbar = Toolbar;
 // #endregion
 
 // #region Display Names
-DataTableHeader.displayName = "DataTable.Header";
-DataTableHeaderRow.displayName = "DataTable.HeaderRow";
-DataTableHead.displayName = "DataTable.Head";
-DataTableBody.displayName = "DataTable.Body";
-DataTableRow.displayName = "DataTable.Row";
-DataTableCell.displayName = "DataTable.Cell";
-DataTableEmpty.displayName = "DataTable.Empty";
-DataTableToolbar.displayName = "DataTable.Toolbar";
-DataTableFooter.displayName = "DataTable.Footer";
+Header.displayName = "DataTable.Header";
+HeaderRow.displayName = "DataTable.HeaderRow";
+Head.displayName = "DataTable.Head";
+Body.displayName = "DataTable.Body";
+Row.displayName = "DataTable.Row";
+Cell.displayName = "DataTable.Cell";
+Empty.displayName = "DataTable.Empty";
+Toolbar.displayName = "DataTable.Toolbar";
+Footer.displayName = "DataTable.Footer";
 DataTable.displayName = "DataTable";
 // #endregion

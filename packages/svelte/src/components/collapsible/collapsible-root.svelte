@@ -1,14 +1,17 @@
 <script lang="ts">
+  import type { CollapsibleRootContract } from "@pisagor/contracts";
   import {
     Collapsible as CollapsiblePrimitive,
     type CollapsibleRootProps,
   } from "@ark-ui/svelte";
-  import type { CollapsibleRootContract } from "@pisagor/contracts";
   import { collapsibleRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { Context } from "./collapsible.context";
 
-  type Props = CollapsibleRootProps & CollapsibleRootContract;
+  type Props = CollapsibleRootProps &
+    CollapsibleRootContract & {
+      recipe?: typeof collapsibleRecipe;
+    };
 
   let {
     lazyMount,
@@ -31,7 +34,7 @@
 
 <CollapsiblePrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   {collapsedHeight}
   data-partial-collapse={collapsedHeight ? "" : undefined}
   lazyMount={collapsedHeight ? false : lazyMount}

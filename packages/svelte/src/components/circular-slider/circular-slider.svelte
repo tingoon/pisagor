@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { CircularSliderContract } from "@pisagor/contracts";
   import {
     AngleSlider as AngleSliderPrimitive,
     type AngleSliderHiddenInputProps,
   } from "@ark-ui/svelte";
-  import type { CircularSliderContract } from "@pisagor/contracts";
   import type { ComponentProps, Snippet } from "svelte";
   import CircularSliderControl from "./circular-slider-control.svelte";
   import CircularSliderLabel from "./circular-slider-label.svelte";
@@ -87,7 +87,7 @@
   {#if showValue}
     <AngleSliderPrimitive.Context>
       {#snippet render(api)}
-        <CircularSliderValueText class={classNames?.value}>
+        <CircularSliderValueText class={classNames?.valueText}>
           {@render renderValue(valuePrefix)}{api().value}{@render renderValue(
             valueSuffix,
           )}

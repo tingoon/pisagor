@@ -1,12 +1,13 @@
-import { ark } from "@ark-ui/react";
+import { ark } from "@ark-ui/react/factory";
 import type { ButtonRootContract } from "@pisagor/contracts";
 import { buttonRecipe } from "@pisagor/recipes";
 import type { ArkComponentProps } from "../internal";
 import { Spinner } from "./spinner";
 
-// #region Types
-export type ButtonProps = ArkComponentProps<"button"> & ButtonRootContract;
-// #endregion
+export type ButtonProps = ArkComponentProps<"button"> &
+  ButtonRootContract & {
+    recipe?: typeof buttonRecipe;
+  };
 
 // #region Component
 export function Button({
@@ -28,9 +29,8 @@ export function Button({
     <ark.button
       {...rest}
       aria-busy={loading || undefined}
-      className={slots.base({ className })}
-      data-part="root"
-      data-scope="button"
+      className={slots.root({ className })}
+      data-button-root=""
       data-size={size}
       data-state={loading ? "loading" : "idle"}
       data-variant={variant}

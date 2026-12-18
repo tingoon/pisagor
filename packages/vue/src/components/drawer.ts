@@ -20,11 +20,11 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Drawer",
   recipe: drawerRecipe,
 });
@@ -45,25 +45,6 @@ export type DrawerHeaderProps = HTMLArkProps<"div">;
 export type DrawerBodyProps = HTMLArkProps<"div">;
 
 export type DrawerFooterProps = HTMLArkProps<"div">;
-
-export interface DrawerProps
-  extends Omit<DrawerRootProps, "title">, DrawerContract {
-  /** Footer action area. Prefer the `actions` slot for markup. */
-  actions?: VNodeChild;
-  /** Supporting copy in the header. Also available as the `description` slot. */
-  description?: VNodeChild;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /** Drawer title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-// #endregion
-
-// #region Parts
 const SWIPE_DIRECTION_TO_PLACEMENT = {
   down: "bottom",
   end: "right",
@@ -75,7 +56,7 @@ type SwipeDirection = keyof typeof SWIPE_DIRECTION_TO_PLACEMENT;
 
 const RootBase = withProvider<
   DrawerRootProps & Pick<DrawerRootContract, "placement">
->(DrawerPrimitive.Root, { name: "Root", renderless: true, slot: "base" });
+>(DrawerPrimitive.Root, { name: "Root", renderless: true, slot: "root" });
 
 const Root = defineComponent<DrawerRootProps>(
   (props, { attrs, slots }) => {
@@ -121,12 +102,12 @@ const Content = withContext<DrawerContentProps>(DrawerPrimitive.Content, {
 // `GrabberIndicator` is the visible bar (`grabber` slot).
 const Grabber = withContext<DrawerGrabberProps>(DrawerPrimitive.Grabber, {
   name: "Grabber",
-  slot: "grabberWrapper",
+  slot: "grabber",
 });
 
 const GrabberIndicator = withContext<DrawerGrabberIndicatorProps>(
   DrawerPrimitive.GrabberIndicator,
-  { name: "GrabberIndicator", slot: "grabber" },
+  { name: "GrabberIndicator", slot: "grabberIndicator" },
 );
 
 const ContentInner = withContext("div", { name: "ContentInner" });
@@ -157,6 +138,23 @@ const CloseTrigger = withContext<DrawerCloseTriggerProps>(
  * Slots: `trigger` (single element, rendered `as-child`), `title`,
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
+
+export interface DrawerProps
+  extends Omit<DrawerRootProps, "title">, DrawerContract {
+  /** Footer action area. Prefer the `actions` slot for markup. */
+  actions?: VNodeChild;
+  /** Supporting copy in the header. Also available as the `description` slot. */
+  description?: VNodeChild;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /** Drawer title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
+
 export const DrawerShorthand = defineComponent({
   inheritAttrs: false,
   name: "Drawer",
@@ -191,8 +189,8 @@ export const DrawerShorthand = defineComponent({
 
           h(Positioner, { class: classNames?.positioner }, () =>
             h(Content, { class: classNames?.content }, () => [
-              h(Grabber, { class: classNames?.grabberWrapper }, () =>
-                h(GrabberIndicator, { class: classNames?.grabber }),
+              h(Grabber, { class: classNames?.grabber }, () =>
+                h(GrabberIndicator, { class: classNames?.grabberIndicator }),
               ),
 
               h(ContentInner, { class: classNames?.contentInner }, () => [

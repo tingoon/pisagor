@@ -5,13 +5,12 @@ import {
   TextItalicIcon,
   TextStrikethroughIcon,
 } from "@phosphor-icons/react";
-import type { RichTextEditorRootContract } from "@pisagor/contracts";
 import { richTextEditorRecipe } from "@pisagor/recipes";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useMemo } from "react";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../../utils";
 import { useLocale } from "../provider/context";
 import { Toggle } from "../toggle";
 import { VisuallyHidden } from "../visually-hidden";
@@ -20,68 +19,59 @@ import {
   useRichTextEditorState,
 } from "./rich-text-editor.context";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useSlots } = createSlotContext({
   name: "RichTextEditor",
   recipe: richTextEditorRecipe,
 });
-// #endregion
 
-// #region Types
-type RichTextEditorRootProps = Omit<
-  ComponentPropsWithRef<"div">,
-  "defaultValue" | "onChange"
-> &
-  RichTextEditorRootContract & {
-    /** Initial HTML content for uncontrolled usage. */
-    defaultValue?: string;
-    /** Controlled HTML content. */
-    value?: string;
-    /** Called with HTML when the document changes. */
-    onValueChange?: (value: string) => void;
-    /** Called when the editor loses focus. */
-    onBlur?: () => void;
-    /** Native form field name for a hidden input mirroring the HTML value. */
-    name?: string;
-    /**
-     * Whether the editor is read-only.
-     *
-     * @defaultValue false
-     */
-    readOnly?: boolean;
-    /**
-     * Whether the editor is disabled.
-     *
-     * @defaultValue false
-     */
-    disabled?: boolean;
-    /**
-     * Marks the control as invalid for styling and assistive tech.
-     *
-     * @defaultValue false
-     */
-    invalid?: boolean;
-    /**
-     * Accessible name for the editing region.
-     *
-     * @defaultValue "Rich text editor"
-     */
-    "aria-label"?: string;
-    children?: ReactNode;
-  };
-
-type RichTextEditorToolbarProps = ComponentPropsWithRef<"div">;
-
-type RichTextEditorContentProps = ComponentPropsWithRef<"div">;
-// #endregion
-
-// #region Parts
-const RootBase = withProvider<RichTextEditorRootProps>("div", {
+const RootBase = withProvider("div", {
+  slot: "root",
   defaultProps: {
     role: "group",
   },
-  name: "Root",
 });
+
+export type RichTextEditorRootProps = Omit<
+  ComponentProps<typeof RootBase>,
+  "defaultValue" | "onChange"
+> & {
+  /** Initial HTML content for uncontrolled usage. */
+  defaultValue?: string;
+  /** Controlled HTML content. */
+  value?: string;
+  /** Called with HTML when the document changes. */
+  onValueChange?: (value: string) => void;
+  /** Called when the editor loses focus. */
+  onBlur?: () => void;
+  /** Native form field name for a hidden input mirroring the HTML value. */
+  name?: string;
+  /**
+   * Whether the editor is read-only.
+   *
+   * @defaultValue false
+   */
+  readOnly?: boolean;
+  /**
+   * Whether the editor is disabled.
+   *
+   * @defaultValue false
+   */
+  disabled?: boolean;
+  /**
+   * Marks the control as invalid for styling and assistive tech.
+   *
+   * @defaultValue false
+   */
+  invalid?: boolean;
+  /**
+   * Accessible name for the editing region.
+   *
+   * @defaultValue "Rich text editor"
+   */
+  "aria-label"?: string;
+  children?: ReactNode;
+};
 
 function Root({
   defaultValue,
@@ -183,13 +173,15 @@ function Root({
   );
 }
 
-const ToolbarBase = withContext<RichTextEditorToolbarProps>("div", {
-  name: "Toolbar",
-});
+const ToolbarBase = withContext("div", "toolbar");
 
-function Toolbar({ children, className, ...rest }: RichTextEditorToolbarProps) {
+function Toolbar({
+  children,
+  className,
+  ...rest
+}: ComponentProps<typeof ToolbarBase>) {
   const { m } = useLocale();
-  const { slots } = useStyles();
+  const slots = useSlots();
   const { editor } = useRichTextEditorState();
   const activeMarks = useEditorState({
     editor,
@@ -277,11 +269,9 @@ function Toolbar({ children, className, ...rest }: RichTextEditorToolbarProps) {
   );
 }
 
-const ContentBase = withContext<RichTextEditorContentProps>("div", {
-  name: "Content",
-});
+const ContentBase = withContext("div", "content");
 
-function Content({ className, ...rest }: RichTextEditorContentProps) {
+function Content({ className, ...rest }: ComponentProps<typeof ContentBase>) {
   const { editor } = useRichTextEditorState();
 
   return (
@@ -294,7 +284,7 @@ function Content({ className, ...rest }: RichTextEditorContentProps) {
 
 // #region Shorthand
 function RichTextEditorShorthand(
-  props: Omit<RichTextEditorRootProps, "children">,
+  props: Omit<ComponentProps<typeof Root>, "children">,
 ) {
   return (
     <Root {...props}>
@@ -306,13 +296,8 @@ function RichTextEditorShorthand(
 }
 // #endregion
 
-export type {
-  RichTextEditorContentProps,
-  RichTextEditorRootProps,
-  RichTextEditorToolbarProps,
-};
-
-export const RichTextEditorRoot = Root;
-export const RichTextEditorToolbar = Toolbar;
-export const RichTextEditorContent = Content;
-export { RichTextEditorShorthand };
+export const RichTextEditor = Object.assign(RichTextEditorShorthand, {
+  Content,
+  Root,
+  Toolbar,
+});

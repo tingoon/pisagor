@@ -1,122 +1,73 @@
 import {
-  Carousel as CarouselPrimitive,
+  Carousel as ArkCarousel,
   useCarouselContext,
-} from "@ark-ui/react";
-import type {
-  CarouselAutoplayIndicatorProps,
-  CarouselAutoplayTriggerProps,
-  CarouselControlProps,
-  CarouselIndicatorGroupProps,
-  CarouselIndicatorProps,
-  CarouselItemGroupProps,
-  CarouselItemProps,
-  CarouselNextTriggerProps,
-  CarouselPrevTriggerProps,
-  CarouselProgressTextProps,
-  CarouselRootProps as CarouselRootPrimitiveProps,
-} from "@ark-ui/react";
+} from "@ark-ui/react/carousel";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import type {
   CarouselPresetItem as BaseCarouselPresetItem,
-  CarouselRootContract,
   CarouselContract,
 } from "@pisagor/contracts";
 import { carouselRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Carousel",
   recipe: carouselRecipe,
 });
-// #endregion
 
-// #region Types
-export type CarouselRootProps = CarouselRootPrimitiveProps &
-  Omit<CarouselRootContract, "slides">;
+const RootBase = withProvider(ArkCarousel.Root, "root");
 
-interface CarouselPresetItem extends Omit<BaseCarouselPresetItem, "content"> {
-  content: ReactNode;
-}
-
-export interface CarouselProps
-  extends
-    Omit<CarouselRootProps, "children" | "slideCount" | "recipe">,
-    CarouselRootContract,
-    CarouselContract {
-  slides?: CarouselPresetItem[];
-}
-// #endregion
-
-// #region Parts
-const CarouselRootBase = withProvider<CarouselRootProps>(
-  CarouselPrimitive.Root,
-  { name: "Root" },
-);
-
-export function CarouselRoot({
+function Root({
   children,
   spacing = "calc(var(--spacing) * 4)",
   ...rest
-}: CarouselRootProps) {
+}: ComponentProps<typeof RootBase>) {
   return (
-    <CarouselRootBase {...rest} spacing={spacing}>
+    <RootBase {...rest} spacing={spacing}>
       {children}
-    </CarouselRootBase>
+    </RootBase>
   );
 }
 
-export const CarouselControl = withContext<CarouselControlProps>(
-  CarouselPrimitive.Control,
-  {
-    name: "Control",
-  },
-);
+const Control = withContext(ArkCarousel.Control, "control");
 
-const CarouselPrevTriggerBase = withContext<CarouselPrevTriggerProps>(
-  CarouselPrimitive.PrevTrigger,
-  { name: "PrevTrigger" },
-);
+const PrevTriggerBase = withContext(ArkCarousel.PrevTrigger, "prevTrigger");
 
 /**
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export function CarouselPrevTrigger(props: CarouselPrevTriggerProps) {
+function PrevTrigger(props: ArkCarousel.PrevTriggerProps) {
   const { m } = useLocale();
 
-  return (
-    <CarouselPrevTriggerBase aria-label={m("carousel.previous")} {...props} />
-  );
+  return <PrevTriggerBase aria-label={m("carousel.previous")} {...props} />;
 }
 
-const CarouselNextTriggerBase = withContext<CarouselNextTriggerProps>(
-  CarouselPrimitive.NextTrigger,
-  { name: "NextTrigger" },
-);
+const NextTriggerBase = withContext(ArkCarousel.NextTrigger, "nextTrigger");
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export function CarouselNextTrigger(props: CarouselNextTriggerProps) {
+function NextTrigger(props: ArkCarousel.NextTriggerProps) {
   const { m } = useLocale();
 
-  return <CarouselNextTriggerBase aria-label={m("carousel.next")} {...props} />;
+  return <NextTriggerBase aria-label={m("carousel.next")} {...props} />;
 }
 
-const CarouselAutoplayTriggerBase = withContext<CarouselAutoplayTriggerProps>(
-  CarouselPrimitive.AutoplayTrigger,
-  { name: "AutoplayTrigger" },
+const AutoplayTriggerBase = withContext(
+  ArkCarousel.AutoplayTrigger,
+  "autoplayTrigger",
 );
 
 /** Autoplay trigger with a localized play / pause `aria-label`. */
-export function CarouselAutoplayTrigger(props: CarouselAutoplayTriggerProps) {
+function AutoplayTrigger(props: ArkCarousel.AutoplayTriggerProps) {
   const { m } = useLocale();
   const carousel = useCarouselContext();
 
   return (
-    <CarouselAutoplayTriggerBase
+    <AutoplayTriggerBase
       aria-label={m(carousel.isPlaying ? "carousel.pause" : "carousel.play")}
       {...props}
     />
@@ -124,107 +75,92 @@ export function CarouselAutoplayTrigger(props: CarouselAutoplayTriggerProps) {
 }
 
 /** Shows `children` while playing and `fallback` while paused. */
-export const CarouselAutoplayIndicator =
-  withContext<CarouselAutoplayIndicatorProps>(
-    CarouselPrimitive.AutoplayIndicator,
-    { name: "AutoplayIndicator" },
-  );
-
-export const CarouselProgressText = withContext<CarouselProgressTextProps>(
-  CarouselPrimitive.ProgressText,
-  { name: "ProgressText" },
+const AutoplayIndicator = withContext(
+  ArkCarousel.AutoplayIndicator,
+  "autoplayIndicator",
 );
 
-export const CarouselIndicatorGroup = withContext<CarouselIndicatorGroupProps>(
-  CarouselPrimitive.IndicatorGroup,
-  { name: "IndicatorGroup" },
+const ProgressText = withContext(ArkCarousel.ProgressText, "progressText");
+
+const IndicatorGroup = withContext(
+  ArkCarousel.IndicatorGroup,
+  "indicatorGroup",
 );
 
-export const CarouselIndicator = withContext<CarouselIndicatorProps>(
-  CarouselPrimitive.Indicator,
-  {
-    name: "Indicator",
-  },
-);
+const Indicator = withContext(ArkCarousel.Indicator, "indicator");
 
-export const CarouselItemGroup = withContext<CarouselItemGroupProps>(
-  CarouselPrimitive.ItemGroup,
-  { name: "ItemGroup" },
-);
+const ItemGroup = withContext(ArkCarousel.ItemGroup, "itemGroup");
 
-export const CarouselItem = withContext<CarouselItemProps>(
-  CarouselPrimitive.Item,
-  {
-    name: "Item",
-  },
-);
+const Item = withContext(ArkCarousel.Item, "item");
 // #endregion
 
+interface PresetItem extends Omit<BaseCarouselPresetItem, "content"> {
+  content: ReactNode;
+}
+
 // #region Shorthand
-export function CarouselShorthand({ slides = [], ...rest }: CarouselProps) {
+export interface CarouselProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "count" | "classNames">,
+    CarouselContract {
+  slides?: PresetItem[];
+}
+
+function CarouselShorthand({ slides = [], ...rest }: CarouselProps) {
   return (
-    <CarouselRoot {...rest} slideCount={slides.length}>
-      <CarouselControl>
-        <CarouselPrevTrigger asChild>
-          <Button clickEffect={false} pill size="icon-md" variant="outline">
-            <CaretLeftIcon aria-hidden />
-          </Button>
-        </CarouselPrevTrigger>
-        <CarouselNextTrigger asChild>
-          <Button clickEffect={false} pill size="icon-md" variant="outline">
-            <CaretRightIcon aria-hidden />
-          </Button>
-        </CarouselNextTrigger>
-      </CarouselControl>
+    <Root {...rest} count={slides.length}>
+      <Control>
+        <PrevTrigger
+          render={
+            <Button clickEffect={false} pill size="icon-md" variant="outline">
+              <CaretLeftIcon aria-hidden />
+            </Button>
+          }
+        />
+        <NextTrigger
+          render={
+            <Button clickEffect={false} pill size="icon-md" variant="outline">
+              <CaretRightIcon aria-hidden />
+            </Button>
+          }
+        />
+      </Control>
 
-      <CarouselItemGroup>
+      <ItemGroup>
         {slides.map((slide, index) => (
-          <CarouselItem index={index} key={slide.key ?? String(index)}>
+          <Item index={index} key={slide.key ?? String(index)}>
             {slide.content}
-          </CarouselItem>
+          </Item>
         ))}
-      </CarouselItemGroup>
+      </ItemGroup>
 
-      <CarouselIndicatorGroup>
+      <IndicatorGroup>
         {slides.map((slide, index) => (
-          <CarouselIndicator index={index} key={slide.key ?? String(index)} />
+          <Indicator index={index} key={slide.key ?? String(index)} />
         ))}
-      </CarouselIndicatorGroup>
-    </CarouselRoot>
+      </IndicatorGroup>
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-CarouselRoot.displayName = "Carousel.Root";
-CarouselPrevTrigger.displayName = "Carousel.PrevTrigger";
-CarouselNextTrigger.displayName = "Carousel.NextTrigger";
-CarouselAutoplayTrigger.displayName = "Carousel.AutoplayTrigger";
-
+Root.displayName = "Carousel.Root";
+PrevTrigger.displayName = "Carousel.PrevTrigger";
+NextTrigger.displayName = "Carousel.NextTrigger";
+AutoplayTrigger.displayName = "Carousel.AutoplayTrigger";
 // #endregion
 
-export type {
-  CarouselAutoplayIndicatorProps,
-  CarouselAutoplayTriggerProps,
-  CarouselControlProps,
-  CarouselIndicatorGroupProps,
-  CarouselIndicatorProps,
-  CarouselItemGroupProps,
-  CarouselItemProps,
-  CarouselNextTriggerProps,
-  CarouselPrevTriggerProps,
-} from "@ark-ui/react";
-
 export const Carousel = Object.assign(CarouselShorthand, {
-  AutoplayIndicator: CarouselAutoplayIndicator,
-  AutoplayTrigger: CarouselAutoplayTrigger,
-  Control: CarouselControl,
-  Indicator: CarouselIndicator,
-  IndicatorGroup: CarouselIndicatorGroup,
-  Item: CarouselItem,
-  ItemGroup: CarouselItemGroup,
-  NextTrigger: CarouselNextTrigger,
-  PrevTrigger: CarouselPrevTrigger,
-  ProgressText: CarouselProgressText,
-  Root: CarouselRoot,
+  AutoplayIndicator,
+  AutoplayTrigger,
+  Control,
+  Indicator,
+  IndicatorGroup,
+  Item,
+  ItemGroup,
+  NextTrigger,
+  PrevTrigger,
+  ProgressText,
+  Root,
 });

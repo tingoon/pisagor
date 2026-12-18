@@ -1,12 +1,10 @@
-import { createListCollection, Portal } from "@ark-ui/react";
+import { createListCollection } from "@ark-ui/react/collection";
+import { Portal } from "@ark-ui/react/portal";
 import { CaretUpDownIcon, CheckIcon, GlobeIcon } from "@phosphor-icons/react";
-import type {
-  PhoneInputContract,
-  PhoneInputRootContract,
-} from "@pisagor/contracts";
+import type { PhoneInputRootContract } from "@pisagor/contracts";
 import { phoneInputRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { useMemo } from "react";
 import type {
   DefaultInputComponentProps,
@@ -16,23 +14,19 @@ import RPNPhoneInput, {
   type Country,
   getCountryCallingCode,
 } from "react-phone-number-input";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../utils";
 import type { FormControlVariant } from "../../internal";
-import { Combobox, type ComboboxContentProps } from "../combobox";
+import {
+  Combobox,
+  type ComboboxContentProps,
+  type ComboboxRootProps,
+} from "../combobox";
 import type { InputProps } from "../input";
 import { InputGroup } from "../input-group";
 import { useLocale } from "../provider/context";
 import { PhoneInputContext, usePhoneInput } from "./phone-input.context";
 import { phoneInputFlags } from "./phone-input-flags";
 
-// #region Context
-const { Context } = createSlotRecipeContext({
-  name: "PhoneInput",
-  recipe: phoneInputRecipe,
-});
-// #endregion
-
-// #region Types
 interface CountrySelectOption {
   label: string;
   value?: Country;
@@ -51,53 +45,24 @@ interface PhoneInputCountrySelectProps {
   value?: Country;
 }
 
-export interface PhoneInputProps
-  extends
-    Omit<
-      ComponentProps<typeof RPNPhoneInput>,
-      | "onChange"
-      | "value"
-      | "flagComponent"
-      | "countrySelectComponent"
-      | "inputComponent"
-    >,
-    PhoneInputRootContract,
-    PhoneInputContract {
-  /** Visual shell variant. Defaults to `primary`. */
-  variant?: FormControlVariant;
-  /** Default country when no value is provided */
-  defaultCountry?: Country;
-  /** Whether the input is in an invalid state */
-  invalid?: boolean;
-  /** Current phone number in E.164 format */
-  value?: string;
-  /** Called with the E.164 phone number when the value changes */
-  onChange?: (value: string) => void;
-  /** Tel input props (except `className`). */
-  inputProps?: Omit<
-    InputProps,
-    "className" | "onChange" | "onBlur" | "size" | "type" | "value"
-  >;
-  /**
-   * Country dropdown props (Combobox.Content, except `className` and
-   * `children`).
-   */
-  popupProps?: Omit<ComboboxContentProps, "className" | "children">;
-}
+// #region Anatomy
+const { Context } = createSlotContext({
+  name: "PhoneInput",
+  recipe: phoneInputRecipe,
+});
 
-type PhoneInputContainerProps = ComponentProps<"div">;
-// #endregion
-
-// #region Parts
-function Container({ children, className, ...rest }: PhoneInputContainerProps) {
+function Container({
+  children,
+  className,
+  ...rest
+}: ComponentPropsWithRef<"div">) {
   const { size, variant } = usePhoneInput();
 
   return (
     <InputGroup
       {...rest}
       className={className}
-      data-part="root"
-      data-scope="phone-input"
+      data-phone-input-root=""
       data-size={size}
       size={size}
       variant={variant}
@@ -122,8 +87,7 @@ function Flag({ country, countryName }: FlagProps) {
     <span
       aria-label={countryName}
       className={cn(slots.flagEmoji(), flagClassName)}
-      data-part="flag"
-      data-scope="phone-input"
+      data-phone-input-flag=""
       role="img"
     >
       {emoji}
@@ -191,7 +155,7 @@ function CountrySelect({
   return (
     <Combobox.Root
       className={slots.countryRoot()}
-      collection={collection}
+      collection={collection as ComboboxRootProps["collection"]}
       disabled={isDisabled}
       onValueChange={(details) => {
         onChange(details.value[0] as Country | undefined);
@@ -204,37 +168,36 @@ function CountrySelect({
         className={slots.countryTrigger({
           className: classNames?.countryTrigger,
         })}
-        data-part="country-trigger"
-        data-scope="phone-input"
+        data-phone-input-country-trigger=""
       >
         <Combobox.Control className={slots.countryControl()}>
           <Combobox.Trigger
             aria-label={m("phoneInput.selectCountry")}
-            asChild
             className={slots.countrySelect()}
             disabled={isDisabled}
             onBlur={onBlur}
             onFocus={onFocus}
-          >
-            <InputGroup.Button
-              className={slots.countryButton()}
-              disabled={isDisabled}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              {value ? (
-                <Flag
-                  country={value}
-                  countryName={
-                    items.find((item) => item.value === value)?.label ?? value
-                  }
-                />
-              ) : null}
-              {callingCode ? <span>+{callingCode}</span> : null}
-              <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
-            </InputGroup.Button>
-          </Combobox.Trigger>
+            render={
+              <InputGroup.Button
+                className={slots.countryButton()}
+                disabled={isDisabled}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                {value ? (
+                  <Flag
+                    country={value}
+                    countryName={
+                      items.find((item) => item.value === value)?.label ?? value
+                    }
+                  />
+                ) : null}
+                {callingCode ? <span>+{callingCode}</span> : null}
+                <CaretUpDownIcon aria-hidden className={slots.countryCaret()} />
+              </InputGroup.Button>
+            }
+          />
         </Combobox.Control>
       </InputGroup.Addon>
       <Portal>
@@ -245,12 +208,16 @@ function CountrySelect({
           >
             <div className={slots.searchGroup()}>
               <InputGroup size={size}>
-                <Combobox.Input asChild>
-                  <InputGroup.Input
-                    className={slots.search({ className: classNames?.search })}
-                    placeholder={m("phoneInput.search")}
-                  />
-                </Combobox.Input>
+                <Combobox.Input
+                  render={
+                    <InputGroup.Input
+                      className={slots.search({
+                        className: classNames?.search,
+                      })}
+                      placeholder={m("phoneInput.search")}
+                    />
+                  }
+                />
               </InputGroup>
             </div>
             <Combobox.List>
@@ -277,6 +244,46 @@ function CountrySelect({
 // #endregion
 
 // #region Closed
+export interface PhoneInputProps
+  extends
+    Omit<
+      ComponentProps<typeof RPNPhoneInput>,
+      | "onChange"
+      | "value"
+      | "flagComponent"
+      | "countrySelectComponent"
+      | "inputComponent"
+    >,
+    PhoneInputRootContract {
+  /** Visual shell variant. Defaults to `primary`. */
+  variant?: FormControlVariant;
+  /** Default country when no value is provided */
+  defaultCountry?: Country;
+  /** Whether the input is in an invalid state */
+  invalid?: boolean;
+  /** Current phone number in E.164 format */
+  value?: string;
+  /** Called with the E.164 phone number when the value changes */
+  onChange?: (value: string) => void;
+  /** Tel input props (except `className`). */
+  inputProps?: Omit<
+    InputProps,
+    "className" | "onChange" | "onBlur" | "size" | "type" | "value"
+  >;
+  /**
+   * Country dropdown props (Combobox.Content, except `className` and
+   * `children`).
+   */
+  popupProps?: Omit<ComboboxContentProps, "className" | "children">;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue phoneInputRecipe
+   */
+  recipe?: typeof phoneInputRecipe;
+}
+
 function PhoneInputShorthand({
   size = "md",
   variant,

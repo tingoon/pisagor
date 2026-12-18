@@ -1,19 +1,16 @@
-import {
-  Swap as SwapPrimitive,
-  type SwapIndicatorProps,
-  type SwapRootProps,
-} from "@ark-ui/react";
+import { Swap as ArkSwap } from "@ark-ui/react/swap";
 import type { SwapRootContract, SwapContract } from "@pisagor/contracts";
 import { swapRecipe } from "@pisagor/recipes";
 import type { ReactNode } from "react";
 
-// #region Types
-export type SwapOnIndicatorProps = SwapIndicatorProps;
+export type SwapOnIndicatorProps = ArkSwap.IndicatorProps & {
+  recipe?: typeof swapRecipe;
+};
 
-export type SwapOffIndicatorProps = SwapIndicatorProps;
+export type SwapOffIndicatorProps = ArkSwap.IndicatorProps;
 
 export interface SwapProps
-  extends SwapRootProps, SwapRootContract, SwapContract {
+  extends ArkSwap.RootProps, SwapRootContract, SwapContract {
   off?: ReactNode;
   on?: ReactNode;
   /** Extra props forwarded to the off indicator element */
@@ -27,7 +24,6 @@ export interface SwapProps
     "children" | "type" | "className"
   >;
 }
-// #endregion
 
 // #region Component
 export function Swap({
@@ -42,23 +38,21 @@ export function Swap({
   ...rest
 }: SwapProps) {
   return (
-    <SwapPrimitive.Root {...rest} className={recipe({ className, variant })}>
+    <ArkSwap.Root {...rest} className={recipe({ className, variant })}>
       {on !== undefined && (
-        <SwapPrimitive.Indicator {...onIndicatorProps} type="on">
+        <ArkSwap.Indicator {...onIndicatorProps} type="on">
           {on}
-        </SwapPrimitive.Indicator>
+        </ArkSwap.Indicator>
       )}
 
       {off !== undefined && (
-        <SwapPrimitive.Indicator {...offIndicatorProps} type="off">
+        <ArkSwap.Indicator {...offIndicatorProps} type="off">
           {off}
-        </SwapPrimitive.Indicator>
+        </ArkSwap.Indicator>
       )}
 
       {children}
-    </SwapPrimitive.Root>
+    </ArkSwap.Root>
   );
 }
 // #endregion
-
-export type { SwapIndicatorProps } from "@ark-ui/react";

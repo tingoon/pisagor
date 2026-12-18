@@ -8,7 +8,7 @@
   let { children, ...rest }: TreeViewBranchContentProps = $props();
   const part = withTreeViewBranchContext(() => rest, {
     name: "BranchContent",
-    slot: "content",
+    slot: "branchContent",
   });
 </script>
 

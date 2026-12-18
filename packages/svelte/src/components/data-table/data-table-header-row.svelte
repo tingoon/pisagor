@@ -5,4 +5,4 @@
   let props: ComponentProps<typeof Table.Row> = $props();
 </script>
 
-<Table.Row {...props} data-part="header-row" data-scope="data-table" />
+<Table.Row {...props} data-data-table-header-row="" />

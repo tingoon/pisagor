@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ToastItemContract } from "@pisagor/contracts";
   import { Toast as ToastPrimitive } from "@ark-ui/svelte";
   import type {
     ToastActionTriggerProps,
@@ -7,7 +8,6 @@
     ToastOptions,
     ToastTitleProps,
   } from "@ark-ui/svelte";
-  import type { ToastItemContract } from "@pisagor/contracts";
   import {
     CheckCircleIcon,
     InfoIcon,
@@ -64,8 +64,7 @@
   <div
     {...iconProps}
     class={slots.icon({ class: classNames?.icon })}
-    data-part="icon"
-    data-scope="toast"
+    data-toast-icon=""
   >
     {#if toastData.type === "error"}
       <WarningCircleIcon />

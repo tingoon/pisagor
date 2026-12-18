@@ -13,6 +13,13 @@ export interface ToggleProps extends ToggleRootProps, ToggleRootContract {
   variant?: Extract<ButtonVariantProps["variant"], "outline" | "ghost">;
   onValueChange?: (value: boolean) => void;
   buttonRecipe?: typeof buttonRecipe;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue toggleRecipe
+   */
+  recipe?: typeof toggleRecipe;
 }
 
 export function Toggle(props: ToggleProps): JSX.Element {

@@ -9,17 +9,17 @@ import type {
   ProgressValueTextProps,
   UseProgressReturn,
 } from "@ark-ui/solid";
+import { circularProgressRecipe } from "@pisagor/recipes";
+import type { Component, ComponentProps, JSX } from "solid-js";
+import { Show, splitProps } from "solid-js";
+import { createSlotContext } from "../internal";
 import type {
   CircularProgressContract,
   CircularProgressRootContract,
 } from "@pisagor/contracts";
-import { circularProgressRecipe } from "@pisagor/recipes";
-import type { Component, ComponentProps, JSX } from "solid-js";
-import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "CircularProgress",
   recipe: circularProgressRecipe,
 });
@@ -28,8 +28,7 @@ const { useStyles, withContext, withProvider } = createSlotRecipeContext({
 type CircularProgressTrackProps = ComponentProps<"svg">;
 type CircularProgressValueTextProps = ProgressValueTextProps;
 
-type CircularProgressRootProps = ProgressRootProviderProps &
-  CircularProgressRootContract;
+type CircularProgressRootProps = ProgressRootProviderProps;
 
 export interface CircularProgressProps
   extends
@@ -59,9 +58,8 @@ interface CircularProgressTrackPartProps {
   >;
 }
 
-const CircularProgressRoot: Component<CircularProgressRootProps> = withProvider<
-  ComponentProps<typeof ProgressPrimitive.RootProvider> &
-    CircularProgressRootContract
+const Root: Component<CircularProgressRootProps> = withProvider<
+  ComponentProps<typeof ProgressPrimitive.RootProvider>
 >(ProgressPrimitive.RootProvider, { name: "Root" });
 
 /**
@@ -80,20 +78,15 @@ function getProgressbarProps(progress: ReturnType<UseProgressReturn>) {
   } as const;
 }
 
-const CircularProgressValueWrapper = withContext<ComponentProps<"span">>(
-  "span",
-  { name: "ValueWrapper" },
-);
+const ValueWrapper = withContext<ComponentProps<"span">>("span", {
+  name: "ValueWrapper",
+});
 
-const CircularProgressValueText: Component<CircularProgressValueTextProps> =
-  withContext<ComponentProps<typeof ProgressPrimitive.ValueText>>(
-    ProgressPrimitive.ValueText,
-    { name: "ValueText" },
-  );
+const ValueText: Component<CircularProgressValueTextProps> = withContext<
+  ComponentProps<typeof ProgressPrimitive.ValueText>
+>(ProgressPrimitive.ValueText, { name: "ValueText" });
 
-function CircularProgressTrack(
-  props: CircularProgressTrackPartProps,
-): JSX.Element {
+function Track(props: CircularProgressTrackPartProps): JSX.Element {
   const styles = useStyles();
   const progress = useProgressContext();
   const size = () => props.size ?? 32;
@@ -117,8 +110,7 @@ function CircularProgressTrack(
       {...props.trackProps}
       aria-hidden="true"
       class={styles.slots.track({ class: props.class })}
-      data-part="circle"
-      data-scope="circular-progress"
+      data-circular-progress-circle=""
       height={size()}
       viewBox={`0 0 ${size()} ${size()}`}
       width={size()}
@@ -126,8 +118,7 @@ function CircularProgressTrack(
       <circle
         cx={size() / 2}
         cy={size() / 2}
-        data-part="track-bg"
-        data-scope="circular-progress"
+        data-circular-progress-track-bg=""
         r={radius()}
         stroke-width={thickness()}
       />
@@ -135,8 +126,7 @@ function CircularProgressTrack(
         class={styles.slots.range({ class: props.rangeClassName })}
         cx={size() / 2}
         cy={size() / 2}
-        data-part="range"
-        data-scope="circular-progress"
+        data-circular-progress-range=""
         r={radius()}
         stroke-dasharray={String(circumference())}
         stroke-dashoffset={String(
@@ -183,28 +173,28 @@ export function CircularProgress(props: CircularProgressProps): JSX.Element {
   }));
 
   return (
-    <CircularProgressRoot
+    <Root
       {...rest}
       {...getProgressbarProps(progress())}
       class={local.class}
       value={progress}
     >
       <Show when={local.isValueVisible}>
-        <CircularProgressValueWrapper class={local.classNames?.valueWrapper}>
-          <CircularProgressValueText
+        <ValueWrapper class={local.classNames?.valueWrapper}>
+          <ValueText
             {...local.valueProps}
             class={local.classNames?.valueText}
           />
-        </CircularProgressValueWrapper>
+        </ValueWrapper>
       </Show>
       {local.children}
-      <CircularProgressTrack
+      <Track
         class={local.classNames?.track}
         rangeClassName={local.classNames?.range}
         size={local.size ?? 32}
         thickness={local.thickness ?? 4}
         trackProps={local.trackProps}
       />
-    </CircularProgressRoot>
+    </Root>
   );
 }

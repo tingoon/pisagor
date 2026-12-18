@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { ResizableRootContract } from "@pisagor/contracts";
   import {
     Splitter as SplitterPrimitive,
     type SplitterRootProps,
   } from "@ark-ui/svelte";
-  import type { ResizableRootContract } from "@pisagor/contracts";
   import { withProvider } from "./resizable.context";
 
   type Props = SplitterRootProps & ResizableRootContract;

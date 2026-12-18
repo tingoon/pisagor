@@ -9,7 +9,9 @@
   type Props = HTMLAttributes<HTMLTableElement> & {
     isHoverable?: boolean;
     variant?: "plain" | "striped";
-  } & TableRootContract;
+  } & TableRootContract & {
+      recipe?: typeof tableRecipe;
+    };
 
   let {
     variant = "plain",
@@ -29,13 +31,12 @@
   });
 </script>
 
-<div class={slots.wrapper()} data-part="wrapper" data-scope="table">
+<div class={slots.wrapper()} data-table-wrapper="">
   <table
     {...rest}
-    class={slots.base({ class: cn(className) })}
+    class={slots.root({ class: cn(className) })}
     data-hoverable={isHoverable}
-    data-part="root"
-    data-scope="table"
+    data-table-root=""
     data-variant={variant}
   >
     {@render children?.()}

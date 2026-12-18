@@ -3,11 +3,14 @@ import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export type KbdProps = ComponentProps<"kbd"> & KbdRootContract;
+export type KbdProps = ComponentProps<"kbd"> &
+  KbdRootContract & {
+    recipe?: typeof kbdRecipe;
+  };
 
 export type KbdGroupProps = ComponentProps<"div"> & KbdGroupRootContract;
 
-export function KbdRoot(props: KbdProps): JSX.Element {
+function Root(props: KbdProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "class",
     "recipe",
@@ -23,25 +26,23 @@ export function KbdRoot(props: KbdProps): JSX.Element {
         size: local.size ?? "md",
         variant: local.variant,
       })}
-      data-part="root"
-      data-scope="kbd"
+      data-kbd-root=""
     />
   );
 }
 
-export function KbdGroup(props: KbdGroupProps): JSX.Element {
+function Group(props: KbdGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "recipe"]);
 
   return (
     <div
       {...rest}
       class={(local.recipe ?? kbdGroupRecipe)({ class: local.class })}
-      data-part="group"
-      data-scope="kbd"
+      data-kbd-group=""
     />
   );
 }
 
-export const Kbd = Object.assign(KbdRoot, {
-  Group: KbdGroup,
+export const Kbd = Object.assign(Root, {
+  Group,
 });

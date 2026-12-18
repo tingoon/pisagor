@@ -1,79 +1,49 @@
-import { QrCode as QrCodePrimitive } from "@ark-ui/react";
-import type {
-  QrCodeDownloadTriggerProps,
-  QrCodeFrameProps,
-  QrCodeOverlayProps,
-  QrCodePatternProps,
-  QrCodeRootProps as QrCodeRootPrimitiveProps,
-} from "@ark-ui/react";
-import type { QrCodeContract, QrCodeRootContract } from "@pisagor/contracts";
+import { QrCode as ArkQrCode } from "@ark-ui/react/qr-code";
 import { qrCodeRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "QrCode",
   recipe: qrCodeRecipe,
 });
-// #endregion
 
-// #region Types
-export type QrCodeRootProps = QrCodeRootPrimitiveProps & QrCodeRootContract;
+const Root = withProvider(ArkQrCode.Root, "root");
 
-export interface QrCodeProps
-  extends Omit<QrCodeRootProps, "children">, QrCodeContract {
-  /** Content centered over the code (e.g. a logo). */
-  overlay?: ReactNode;
-}
-// #endregion
+const Frame = withContext(ArkQrCode.Frame, "frame");
 
-// #region Parts
-const Root = withProvider<QrCodeRootProps>(QrCodePrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
+const Pattern = withContext(ArkQrCode.Pattern, "pattern");
 
-const Frame = withContext<QrCodeFrameProps>(QrCodePrimitive.Frame, {
-  name: "Frame",
-});
+const Overlay = withContext(ArkQrCode.Overlay, "overlay");
 
-const Pattern = withContext<QrCodePatternProps>(QrCodePrimitive.Pattern, {
-  name: "Pattern",
-});
-
-const Overlay = withContext<QrCodeOverlayProps>(QrCodePrimitive.Overlay, {
-  name: "Overlay",
-});
-
-const DownloadTrigger = withContext<QrCodeDownloadTriggerProps>(
-  QrCodePrimitive.DownloadTrigger,
-  { name: "DownloadTrigger" },
+const DownloadTrigger = withContext(
+  ArkQrCode.DownloadTrigger,
+  "downloadTrigger",
 );
 // #endregion
 
 // #region Shorthand
-export function QrCodeShorthand({ classNames, overlay, ...rest }: QrCodeProps) {
+export interface QrCodeProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Content centered over the code (e.g. a logo). */
+  overlay?: ReactNode;
+}
+
+function QrCodeShorthand({ overlay, ...rest }: QrCodeProps) {
   return (
     <Root {...rest}>
-      <Frame className={classNames?.frame}>
-        <Pattern className={classNames?.pattern} />
+      <Frame>
+        <Pattern />
       </Frame>
 
-      {overlay !== undefined && (
-        <Overlay className={classNames?.overlay}>{overlay}</Overlay>
-      )}
+      {overlay !== undefined && <Overlay>{overlay}</Overlay>}
     </Root>
   );
 }
 // #endregion
-
-export type {
-  QrCodeDownloadTriggerProps,
-  QrCodeFrameProps,
-  QrCodeOverlayProps,
-  QrCodePatternProps,
-} from "@ark-ui/react";
 
 export const QrCode = Object.assign(QrCodeShorthand, {
   DownloadTrigger,

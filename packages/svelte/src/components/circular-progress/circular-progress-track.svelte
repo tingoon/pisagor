@@ -43,8 +43,7 @@
   {...trackProps}
   aria-hidden="true"
   class={styles.slots.track({ class: className })}
-  data-part="circle"
-  data-scope="circular-progress"
+  data-circular-progress-circle=""
   height={size}
   viewBox={`0 0 ${size} ${size}`}
   width={size}
@@ -52,8 +51,7 @@
   <circle
     cx={size / 2}
     cy={size / 2}
-    data-part="track-bg"
-    data-scope="circular-progress"
+    data-circular-progress-track-bg=""
     r={metrics.radius}
     stroke-width={thickness}
   ></circle>
@@ -61,8 +59,7 @@
     class={styles.slots.range({ class: rangeClassName })}
     cx={size / 2}
     cy={size / 2}
-    data-part="range"
-    data-scope="circular-progress"
+    data-circular-progress-range=""
     r={metrics.radius}
     stroke-dasharray={metrics.circumference}
     stroke-dashoffset={metrics.value == null

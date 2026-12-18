@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { PopoverRootContract } from "@pisagor/contracts";
   import {
     Popover as PopoverPrimitive,
     type PopoverRootProps,
   } from "@ark-ui/svelte";
-  import type { PopoverRootContract } from "@pisagor/contracts";
   import { withProvider } from "./popover.context";
 
   type Props = PopoverRootProps & PopoverRootContract;

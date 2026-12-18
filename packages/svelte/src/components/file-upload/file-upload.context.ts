@@ -1,5 +1,5 @@
 import { fileUploadItemRecipe, fileUploadRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
@@ -7,7 +7,7 @@ export const {
   useStyles: useFileUpload,
   withContext: withFileUploadContext,
   withProvider: withFileUploadProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "FileUpload",
   recipe: fileUploadRecipe,
 });
@@ -17,7 +17,7 @@ export const {
   useStyles: useFileUploadItem,
   withContext: withFileUploadItemContext,
   withProvider: withFileUploadItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "FileUploadItem",
   recipe: fileUploadItemRecipe,
 });

@@ -7,21 +7,18 @@ import type {
   SignaturePadSegmentProps,
 } from "@ark-ui/solid";
 import type {
-  SignaturePadContract,
   SignaturePadRootContract,
+  SignaturePadContract,
 } from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import {
-  ArrowCounterClockwiseIcon,
-  createSlotRecipeContext,
-} from "../internal";
+import { ArrowCounterClockwiseIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "SignaturePad",
   recipe: signaturePadRecipe,
 });
@@ -30,21 +27,6 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 type SignaturePadRootProps = SignaturePadRootPrimitiveProps &
   SignaturePadRootContract;
-
-export interface SignaturePadProps
-  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
-  /**
-   * Whether to show the clear button.
-   *
-   * @defaultValue true
-   */
-  clearable?: boolean;
-  /** Marks the control as invalid for styling and assistive tech. */
-  invalid?: boolean;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<SignaturePadRootProps>(SignaturePadPrimitive.Root, {
   name: "Root",
 });
@@ -74,6 +56,18 @@ const Guide = withContext<SignaturePadGuideProps>(SignaturePadPrimitive.Guide, {
 // #endregion
 
 // #region Closed
+export interface SignaturePadProps
+  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
+  /**
+   * Whether to show the clear button.
+   *
+   * @defaultValue true
+   */
+  clearable?: boolean;
+  /** Marks the control as invalid for styling and assistive tech. */
+  invalid?: boolean;
+}
+
 function SignaturePadShorthand(props: SignaturePadProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [

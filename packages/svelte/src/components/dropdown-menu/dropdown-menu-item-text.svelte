@@ -9,7 +9,7 @@
   const part = withItemContext(() => rest, {
     defaultProps: { "data-scope": "menu" },
     name: "ItemText",
-    slot: "text",
+    slot: "itemText",
   });
 </script>
 

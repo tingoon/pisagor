@@ -6,7 +6,10 @@
   import { withContext } from "./popover.context";
 
   let { children, ...rest }: PopoverCloseTriggerProps = $props();
-  const part = withContext(() => rest, { name: "CloseTrigger", slot: "close" });
+  const part = withContext(() => rest, {
+    name: "CloseTrigger",
+    slot: "closeTrigger",
+  });
 </script>
 
 <PopoverPrimitive.CloseTrigger {...part.props}>

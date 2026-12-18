@@ -1,22 +1,22 @@
-import ItemActions from "./item-actions.svelte";
-import ItemContent from "./item-content.svelte";
-import ItemDescription from "./item-description.svelte";
-import ItemFooter from "./item-footer.svelte";
-import ItemGroup from "./item-group.svelte";
-import ItemHeader from "./item-header.svelte";
-import ItemMedia from "./item-media.svelte";
-import ItemRoot from "./item-root.svelte";
-import ItemSeparator from "./item-separator.svelte";
-import ItemTitle from "./item-title.svelte";
+import Actions from "./item-actions.svelte";
+import Content from "./item-content.svelte";
+import Description from "./item-description.svelte";
+import Footer from "./item-footer.svelte";
+import Group from "./item-group.svelte";
+import Header from "./item-header.svelte";
+import Media from "./item-media.svelte";
+import Root from "./item-root.svelte";
+import Separator from "./item-separator.svelte";
+import Title from "./item-title.svelte";
 
-export const Item = Object.assign(ItemRoot, {
-  Actions: ItemActions,
-  Content: ItemContent,
-  Description: ItemDescription,
-  Footer: ItemFooter,
-  Group: ItemGroup,
-  Header: ItemHeader,
-  Media: ItemMedia,
-  Separator: ItemSeparator,
-  Title: ItemTitle,
+export const Item = Object.assign(Root, {
+  Actions,
+  Content,
+  Description,
+  Footer,
+  Group,
+  Header,
+  Media,
+  Separator,
+  Title,
 });

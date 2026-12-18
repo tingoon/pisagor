@@ -20,8 +20,7 @@ export function AppShellMain(props: AppShellMainProps): JSX.Element {
     <main
       {...rest}
       class={styles.slots.main({ class: local.class })}
-      data-part="main"
-      data-scope="app-shell"
+      data-app-shell-main=""
       style={{
         "grid-area": "main",
         ...(typeof local.style === "object" &&
@@ -47,9 +46,8 @@ export function AppShellHeader(props: AppShellHeaderProps): JSX.Element {
         regionPositionClasses(styles.slots, position(), "row", "header"),
         local.class,
       )}
-      data-part="header"
+      data-app-shell-header=""
       data-position={position()}
-      data-scope="app-shell"
     />
   );
 }
@@ -62,8 +60,7 @@ export function AppShellContent(props: AppShellContentProps): JSX.Element {
     <div
       {...rest}
       class={styles.slots.content({ class: local.class })}
-      data-part="content"
-      data-scope="app-shell"
+      data-app-shell-content=""
     />
   );
 }

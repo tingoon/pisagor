@@ -1,60 +1,31 @@
-import { Splitter as SplitterPrimitive } from "@ark-ui/react";
-import type {
-  SplitterContextProps,
-  SplitterPanelProps,
-  SplitterResizeTriggerIndicatorProps,
-  SplitterResizeTriggerProps,
-  SplitterRootProps,
-  SplitterRootProviderProps,
-} from "@ark-ui/react";
+import { Splitter as ArkSplitter } from "@ark-ui/react/splitter";
 import { DotsSixVerticalIcon } from "@phosphor-icons/react";
 import type {
-  ResizableEdgeHandleRootContract,
   ResizableRootContract,
+  ResizableEdgeHandleRootContract,
 } from "@pisagor/contracts";
 import { resizableEdgeHandleRecipe, resizableRecipe } from "@pisagor/recipes";
-import {
-  type ComponentProps,
-  type ComponentPropsWithRef,
-  useCallback,
-  useRef,
-} from "react";
-import { createSlotRecipeContext } from "../internal";
+import { type ComponentProps, useCallback, useRef } from "react";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
 export {
-  type SplitterExpandCollapseDetails as ExpandCollapseDetails,
-  type SplitterPanelData as PanelData,
-  type SplitterResizeDetails as ResizeDetails,
-  type SplitterResizeEndDetails as ResizeEndDetails,
-  type UseSplitterProps,
-  type UseSplitterReturn,
   createSplitterRegistry as createRegistry,
   useSplitter,
   useSplitterContext,
-} from "@ark-ui/react";
+} from "@ark-ui/react/splitter";
 
-// #region Context
-const {
-  Context: ResizableStylesContext,
-  withContext,
-  withProvider,
-} = createSlotRecipeContext({
-  name: "Resizable",
-  recipe: resizableRecipe,
-});
-// #endregion
-
-// #region Types
-export type ResizableHandlePosition = "bottom" | "center" | "top";
-export type ResizableEdgePlacement = "end" | "start";
+export type HandlePosition = "bottom" | "center" | "top";
+export type EdgePlacement = "end" | "start";
 
 export interface ResizableEdgeHandleProps
-  extends ComponentProps<"button">, ResizableEdgeHandleRootContract {
+  extends
+    Omit<ComponentProps<"button">, "classNames">,
+    ResizableEdgeHandleRootContract {
   /** Which edge of the resizable region the handle sits on. */
-  placement: ResizableEdgePlacement;
+  placement: EdgePlacement;
   /** Vertical placement of the visible grip. @defaultValue `"center"` */
-  handlePosition?: ResizableHandlePosition;
+  handlePosition?: HandlePosition;
   /** Minimum width in pixels. @defaultValue 1 */
   minWidth?: number;
   /** Maximum width in pixels, used by the End key and `aria-valuemax`. */
@@ -75,25 +46,30 @@ export interface ResizableEdgeHandleProps
   onWidthChange: (width: number) => void;
 }
 
-export type ResizableResizeTriggerProps = SplitterResizeTriggerProps;
+export type ResizableResizeTriggerProps = ArkSplitter.ResizeTriggerProps & {
+  recipe?: typeof resizableEdgeHandleRecipe;
+};
 
-export type ResizableResizeTriggerHandleProps = ComponentPropsWithRef<"div">;
-
-export type ResizableRootProps = SplitterRootProps & ResizableRootContract;
-
-export type ResizablePanelProps = SplitterPanelProps;
+export type ResizablePanelProps = ArkSplitter.PanelProps;
 
 export type ResizableResizeTriggerIndicatorProps =
-  SplitterResizeTriggerIndicatorProps;
+  ArkSplitter.ResizeTriggerIndicatorProps;
 
-export type ResizableContextProps = SplitterContextProps;
+export type ResizableContextProps = ArkSplitter.ContextProps;
 
-export type ResizableRootProviderProps = SplitterRootProviderProps &
+export type ResizableRootProviderProps = ArkSplitter.RootProviderProps &
   ResizableRootContract;
-// #endregion
+// #region Anatomy
+const {
+  Context: ResizableStylesContext,
+  withContext,
+  withProvider,
+} = createSlotContext({
+  name: "Resizable",
+  recipe: resizableRecipe,
+});
 
-// #region Parts
-export function ResizableEdgeHandle({
+function EdgeHandle({
   placement,
   handlePosition = "center",
   label,
@@ -139,10 +115,9 @@ export function ResizableEdgeHandle({
       aria-valuemax={maxWidth}
       aria-valuemin={minWidth}
       aria-valuenow={Math.round(width)}
-      className={edgeHandle.base({ className })}
+      className={edgeHandle.root({ className })}
       data-handle-position={handlePosition}
-      data-part="edge-handle"
-      data-scope="resizable"
+      data-resizable-edge-handle=""
       onDoubleClick={(event) => {
         event.preventDefault();
         onResizeEnd?.();
@@ -211,46 +186,40 @@ export function ResizableEdgeHandle({
   );
 }
 
-export const ResizableRoot = withProvider<ResizableRootProps>(
-  SplitterPrimitive.Root,
-  { name: "Root" },
-);
+const Root = withProvider(ArkSplitter.Root, "root");
 
-export function ResizablePanel(props: ResizablePanelProps) {
-  return <SplitterPrimitive.Panel {...props} />;
+function Panel(props: ResizablePanelProps) {
+  return <ArkSplitter.Panel {...props} />;
 }
 
-export const ResizableResizeTriggerIndicator = withContext(
-  SplitterPrimitive.ResizeTriggerIndicator,
-  { name: "ResizeTriggerIndicator" },
+const ResizeTriggerIndicator = withContext(
+  ArkSplitter.ResizeTriggerIndicator,
+  "resizeTriggerIndicator",
 );
 
-const ResizeTriggerBase = withContext<ResizableResizeTriggerProps>(
-  SplitterPrimitive.ResizeTrigger,
-  { name: "ResizeTrigger" },
+const ResizeTriggerBase = withContext(
+  ArkSplitter.ResizeTrigger,
+  "resizeTrigger",
 );
 
 /**
  * Resize trigger with a localized default `aria-label`; compose the indicator /
  * handle yourself.
  */
-export function ResizableResizeTrigger(props: ResizableResizeTriggerProps) {
+function ResizeTrigger(props: ResizableResizeTriggerProps) {
   const { m } = useLocale();
 
   return <ResizeTriggerBase aria-label={m("resizable.resize")} {...props} />;
 }
 
 /** Visible grip inside a resize trigger; pass your own icon. */
-export const ResizableResizeTriggerHandle =
-  withContext<ResizableResizeTriggerHandleProps>("div", {
-    name: "ResizeTriggerHandle",
-  });
+const ResizeTriggerHandle = withContext("div", "resizeTriggerHandle");
 
-export function ResizableContext(props: ResizableContextProps) {
-  return <SplitterPrimitive.Context {...props} />;
+function ResizableContext(props: ResizableContextProps) {
+  return <ArkSplitter.Context {...props} />;
 }
 
-export function ResizableRootProvider({
+function ResizableRootProvider({
   children,
   recipe = resizableRecipe,
   className,
@@ -260,31 +229,28 @@ export function ResizableRootProvider({
 
   return (
     <ResizableStylesContext value={{ slots, variants: {} as never }}>
-      <SplitterPrimitive.RootProvider
-        {...rest}
-        className={slots.base({ className })}
-      >
+      <ArkSplitter.RootProvider {...rest} className={slots.root({ className })}>
         {children}
-      </SplitterPrimitive.RootProvider>
+      </ArkSplitter.RootProvider>
     </ResizableStylesContext>
   );
 }
 // #endregion
 
 // #region Display Names
-ResizableEdgeHandle.displayName = "Resizable.EdgeHandle";
-ResizablePanel.displayName = "Resizable.Panel";
-ResizableResizeTrigger.displayName = "Resizable.ResizeTrigger";
+EdgeHandle.displayName = "Resizable.EdgeHandle";
+Panel.displayName = "Resizable.Panel";
+ResizeTrigger.displayName = "Resizable.ResizeTrigger";
 ResizableContext.displayName = "Resizable.Context";
 ResizableRootProvider.displayName = "Resizable.RootProvider";
 // #endregion
 
-export const Resizable = Object.assign(ResizableRoot, {
+export const Resizable = Object.assign(Root, {
   Context: ResizableContext,
-  EdgeHandle: ResizableEdgeHandle,
-  Panel: ResizablePanel,
-  ResizeTrigger: ResizableResizeTrigger,
-  ResizeTriggerHandle: ResizableResizeTriggerHandle,
-  ResizeTriggerIndicator: ResizableResizeTriggerIndicator,
+  EdgeHandle,
+  Panel,
+  ResizeTrigger,
+  ResizeTriggerHandle,
+  ResizeTriggerIndicator,
   RootProvider: ResizableRootProvider,
 });

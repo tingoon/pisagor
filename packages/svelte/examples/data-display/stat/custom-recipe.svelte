@@ -6,12 +6,12 @@
   const brandStatRecipe = tv({
     extend: statRecipe,
     slots: {
-      base: "rounded-xl",
+      root: "rounded-xl",
       value: "text-emerald-700 dark:text-emerald-300",
     },
     variants: {
       variant: {
-        default: { base: "border-emerald-500/40 bg-emerald-500/5" },
+        default: { root: "border-emerald-500/40 bg-emerald-500/5" },
       },
     },
   });

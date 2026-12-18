@@ -1,4 +1,4 @@
-import type { KbdGroupRootContract, KbdRootContract } from "@pisagor/contracts";
+import type { KbdRootContract } from "@pisagor/contracts";
 import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
@@ -9,15 +9,15 @@ export interface KbdProps extends KbdRootContract {
   class?: unknown;
 }
 
-export interface KbdGroupProps extends KbdGroupRootContract {
+export interface KbdGroupProps {
   class?: unknown;
 }
 // #endregion
 
 // #region Parts
-export const KbdRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "KbdRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -54,9 +54,9 @@ export const KbdRoot = defineComponent({
   },
 });
 
-export const KbdGroup = defineComponent({
+const Group = defineComponent({
   inheritAttrs: false,
-  name: "KbdGroup",
+  name: "Group",
   props: {
     class: {
       default: undefined,
@@ -83,6 +83,6 @@ export const KbdGroup = defineComponent({
 });
 // #endregion
 
-export const Kbd = Object.assign(KbdRoot, {
-  Group: KbdGroup,
+export const Kbd = Object.assign(Root, {
+  Group,
 });

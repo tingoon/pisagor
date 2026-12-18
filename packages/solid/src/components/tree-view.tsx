@@ -23,12 +23,7 @@ import type {
   TreeViewRootProps as TreeViewRootPrimitiveProps,
   TreeViewTreeProps,
 } from "@ark-ui/solid";
-import type {
-  TreeViewBranchRootContract,
-  TreeViewContract,
-  TreeViewItemRootContract,
-  TreeViewRootContract,
-} from "@pisagor/contracts";
+import type { TreeViewContract } from "@pisagor/contracts";
 import {
   formControlToggleRecipe,
   treeViewBranchRecipe,
@@ -46,24 +41,24 @@ import {
   FolderIcon,
   FolderOpenIcon,
   MinusIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "TreeView",
   recipe: treeViewRecipe,
 });
 
 const { withContext: withBranchContext, withProvider: withBranchProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "TreeView",
     recipe: treeViewBranchRecipe,
   });
 
 const { Context: TreeViewItemStylesContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "TreeView",
     recipe: treeViewItemRecipe,
   });
@@ -88,46 +83,11 @@ export interface TreeNodeType<T = unknown> {
 export type TreeCollection = ArkTreeCollection;
 
 export type TreeViewRootProps<T extends TreeNodeType = TreeNodeType> =
-  TreeViewRootPrimitiveProps<T> & TreeViewRootContract;
+  TreeViewRootPrimitiveProps<T>;
 
-export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
-  extends Omit<TreeViewRootProps<T>, "children">, TreeViewContract {
-  /**
-   * Default folder icon (`null` hides it). A node's own `icon` wins.
-   *
-   * @defaultValue FolderIcon
-   */
-  branchIcon?: Component | null;
-  /**
-   * Default open-folder icon (`null` hides it). A node's own `expandedIcon`
-   * wins.
-   *
-   * @defaultValue FolderOpenIcon
-   */
-  branchExpandedIcon?: Component | null;
-  /**
-   * Whether to render a checkbox per node (use with `checkedValue`).
-   *
-   * @defaultValue false
-   */
-  checkbox?: boolean;
-  /** Icons by file extension (see `createFileIcons`). */
-  fileIcons?: Record<string, Component | null>;
-  /**
-   * Default file icon. A node's own `icon` or a `fileIcons` match wins.
-   *
-   * @defaultValue FileIcon
-   */
-  itemIcon?: Component;
-  /** Visible label rendered above the tree. */
-  label?: JSX.Element;
-}
+export type TreeViewBranchProps = TreeViewBranchPrimitiveProps;
 
-export type TreeViewBranchProps = TreeViewBranchPrimitiveProps &
-  TreeViewBranchRootContract;
-
-export type TreeViewItemProps = TreeViewItemPrimitiveProps &
-  TreeViewItemRootContract;
+export type TreeViewItemProps = TreeViewItemPrimitiveProps;
 
 export type NodeProviderProps<T extends TreeNodeType = TreeNodeType> =
   TreeViewNodeProviderProps<T>;
@@ -146,9 +106,6 @@ export type {
   TreeViewNodeRenameInputProps,
   TreeViewTreeProps,
 };
-// #endregion
-
-// #region Parts
 export const createTreeCollection = <T extends TreeNodeType>(
   options: Parameters<typeof arkCreateTreeCollection<T>>[0],
 ) =>
@@ -164,8 +121,8 @@ export const createFileIcons = (args: CreateFileIconsArgs) => ({ ...args });
 
 const Root = withProvider<TreeViewRootProps>(TreeViewPrimitive.Root, {
   name: "Root",
-  slot: "base",
-}) as TreeViewRootComponent<TreeViewRootContract>;
+  slot: "root",
+}) as TreeViewRootComponent;
 
 const Label = withContext<TreeViewLabelProps>(TreeViewPrimitive.Label, {
   name: "Label",
@@ -183,37 +140,37 @@ function NodeProvider<T extends TreeNodeType>(
 
 const Branch = withBranchProvider<TreeViewBranchProps>(
   TreeViewPrimitive.Branch,
-  { name: "Branch", slot: "base" },
+  { name: "Branch", slot: "branch" },
 );
 
 const BranchControl = withContext<TreeViewBranchControlProps>(
   TreeViewPrimitive.BranchControl,
-  { name: "BranchControl", slot: "control" },
+  { name: "BranchControl", slot: "branchControl" },
 );
 
 const BranchIndicator = withBranchContext<TreeViewBranchIndicatorProps>(
   TreeViewPrimitive.BranchIndicator,
-  { name: "BranchIndicator", slot: "indicator" },
+  { name: "BranchIndicator", slot: "branchIndicator" },
 );
 
 const BranchText = withBranchContext<TreeViewBranchTextProps>(
   TreeViewPrimitive.BranchText,
-  { name: "BranchText", slot: "title" },
+  { name: "BranchText", slot: "branchText" },
 );
 
 const BranchTrigger = withBranchContext<TreeViewBranchTriggerProps>(
   TreeViewPrimitive.BranchTrigger,
-  { name: "BranchTrigger", slot: "trigger" },
+  { name: "BranchTrigger", slot: "branchTrigger" },
 );
 
 const BranchContent = withBranchContext<TreeViewBranchContentProps>(
   TreeViewPrimitive.BranchContent,
-  { name: "BranchContent", slot: "content" },
+  { name: "BranchContent", slot: "branchContent" },
 );
 
 const BranchIndentGuide = withBranchContext<TreeViewBranchIndentGuideProps>(
   TreeViewPrimitive.BranchIndentGuide,
-  { name: "BranchIndentGuide", slot: "indentGuide" },
+  { name: "BranchIndentGuide", slot: "branchIndentGuide" },
 );
 
 const ItemBase = withItemProvider<TreeViewItemProps>(TreeViewPrimitive.Item, {
@@ -298,8 +255,7 @@ function NodeIcon(props: {
       {(icon) => (
         <span
           class={slots().icon({ class: props.class })}
-          data-part="item-icon"
-          data-scope="tree-view"
+          data-tree-view-item-icon=""
         >
           <Dynamic component={icon()} />
         </span>
@@ -352,13 +308,15 @@ function ShorthandNode(props: {
           <Branch class={props.options.branchClassNames?.base}>
             <BranchControl class={props.options.classNames?.control}>
               <BranchIndicator
-                class={props.options.branchClassNames?.indicator}
+                class={props.options.branchClassNames?.branchIndicator}
               >
                 <CaretRightIcon />
               </BranchIndicator>
               <ShorthandBranchLabel node={props.node} options={props.options} />
             </BranchControl>
-            <BranchContent class={props.options.branchClassNames?.content}>
+            <BranchContent
+              class={props.options.branchClassNames?.branchContent}
+            >
               <BranchIndentGuide
                 class={props.options.branchClassNames?.indentGuide}
               />
@@ -406,7 +364,7 @@ function ShorthandBranchLabel(props: {
   return (
     <Show
       fallback={
-        <BranchText class={props.options.branchClassNames?.title}>
+        <BranchText class={props.options.branchClassNames?.branchText}>
           <ShorthandCheckbox options={props.options} />
           <NodeIcon class={props.options.itemClassNames?.icon} icon={icon()} />
           {props.node.name}
@@ -454,7 +412,40 @@ function ShorthandItemLabel(props: {
   );
 }
 
-export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>(
+export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
+  extends Omit<TreeViewRootProps<T>, "children">, TreeViewContract {
+  /**
+   * Default folder icon (`null` hides it). A node's own `icon` wins.
+   *
+   * @defaultValue FolderIcon
+   */
+  branchIcon?: Component | null;
+  /**
+   * Default open-folder icon (`null` hides it). A node's own `expandedIcon`
+   * wins.
+   *
+   * @defaultValue FolderOpenIcon
+   */
+  branchExpandedIcon?: Component | null;
+  /**
+   * Whether to render a checkbox per node (use with `checkedValue`).
+   *
+   * @defaultValue false
+   */
+  checkbox?: boolean;
+  /** Icons by file extension (see `createFileIcons`). */
+  fileIcons?: Record<string, Component | null>;
+  /**
+   * Default file icon. A node's own `icon` or a `fileIcons` match wins.
+   *
+   * @defaultValue FileIcon
+   */
+  itemIcon?: Component;
+  /** Visible label rendered above the tree. */
+  label?: JSX.Element;
+}
+
+function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>(
   props: TreeViewProps<T>,
 ): JSX.Element {
   const [local, rest] = splitProps(props, [

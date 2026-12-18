@@ -4,17 +4,14 @@ import {
   type SplitterResizeTriggerProps,
 } from "@ark-ui/vue";
 import { PhDotsSixVertical } from "@phosphor-icons/vue";
-import type {
-  ResizableEdgeHandleRootContract,
-  ResizableRootContract,
-} from "@pisagor/contracts";
+import type { ResizableEdgeHandleRootContract } from "@pisagor/contracts";
 import { resizableEdgeHandleRecipe, resizableRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, ref } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Slot recipe context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Resizable",
   recipe: resizableRecipe,
 });
@@ -42,7 +39,7 @@ export interface ResizableEdgeHandleProps extends ResizableEdgeHandleRootContrac
 }
 
 // We keep the primitive wrapper types intentionally loose; `h()` polymorphic casts.
-export interface ResizableRootProps extends ResizableRootContract {
+export interface ResizableRootProps {
   class?: unknown;
 }
 
@@ -53,9 +50,9 @@ export type ResizableResizeTriggerHandleProps = HTMLArkProps<"div">;
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-export const ResizableEdgeHandle = defineComponent({
+const EdgeHandle = defineComponent({
   inheritAttrs: false,
-  name: "ResizableEdgeHandle",
+  name: "EdgeHandle",
   props: {
     class: {
       default: undefined,
@@ -210,14 +207,11 @@ export const ResizableEdgeHandle = defineComponent({
   },
 });
 
-export const ResizableRoot = withProvider<ResizableRootContract>(
-  SplitterPrimitive.Root,
-  { name: "Root" },
-);
+const Root = withProvider(SplitterPrimitive.Root, { name: "Root" });
 
-export const ResizablePanel = defineComponent({
+const Panel = defineComponent({
   inheritAttrs: false,
-  name: "ResizablePanel",
+  name: "Panel",
   setup(_, { attrs, slots }) {
     return () =>
       h(
@@ -230,7 +224,7 @@ export const ResizablePanel = defineComponent({
   },
 });
 
-export const ResizableResizeTriggerIndicator = withContext(
+const ResizeTriggerIndicator = withContext(
   SplitterPrimitive.ResizeTriggerIndicator,
   { name: "ResizeTriggerIndicator" },
 );
@@ -243,7 +237,7 @@ const ResizeTriggerBase = withContext(SplitterPrimitive.ResizeTrigger, {
  * Resize trigger with a localized default `aria-label`; compose the indicator /
  * handle yourself.
  */
-export const ResizableResizeTrigger = defineComponent({
+const ResizeTrigger = defineComponent({
   inheritAttrs: false,
   name: "Resizable.ResizeTrigger",
   setup(_, { attrs, slots }) {
@@ -259,7 +253,7 @@ export const ResizableResizeTrigger = defineComponent({
 });
 
 /** Visible grip inside a resize trigger; pass your own icon. */
-export const ResizableResizeTriggerHandle = withContext("div", {
+export const ResizeTriggerHandle = withContext("div", {
   name: "ResizeTriggerHandle",
 });
 
@@ -294,12 +288,12 @@ export const ResizableRootProvider = defineComponent({
 });
 // #endregion
 
-export const Resizable = Object.assign(ResizableRoot, {
+export const Resizable = Object.assign(Root, {
   Context: ResizableContext,
-  EdgeHandle: ResizableEdgeHandle,
-  Panel: ResizablePanel,
-  ResizeTrigger: ResizableResizeTrigger,
-  ResizeTriggerHandle: ResizableResizeTriggerHandle,
-  ResizeTriggerIndicator: ResizableResizeTriggerIndicator,
+  EdgeHandle,
+  Panel,
+  ResizeTrigger,
+  ResizeTriggerHandle,
+  ResizeTriggerIndicator,
   RootProvider: ResizableRootProvider,
 });

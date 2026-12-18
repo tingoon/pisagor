@@ -25,8 +25,7 @@
   {...rest}
   aria-expanded={ctx.isOpen}
   class={ctx.slots.trigger({ class: cn(className) })}
-  data-part="trigger"
-  data-scope="action-bar"
+  data-action-bar-trigger=""
   data-state={ctx.isOpen ? "open" : "closed"}
   onclick={handleClick}
   type="button"

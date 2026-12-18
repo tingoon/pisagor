@@ -50,15 +50,22 @@ function Shortcut(props: DropdownMenuShortcutProps): JSX.Element {
     <span
       {...rest}
       class={dropdownMenuRecipe().shortcut({ class: local.class })}
-      data-part="shortcut"
-      data-scope="context-menu"
+      data-context-menu-shortcut=""
     />
   );
 }
 // #endregion
 
 // #region Shorthand
-export function ContextMenuShorthand(props: ContextMenuProps): JSX.Element {
+export interface ContextMenuProps
+  extends ContextMenuRootProps, DropdownMenuContract {
+  /** Menu items. */
+  children?: JSX.Element;
+  /** Area that opens the menu on right-click or long press. */
+  trigger?: JSX.Element;
+}
+
+function ContextMenuShorthand(props: ContextMenuProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

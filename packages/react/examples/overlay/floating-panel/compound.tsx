@@ -46,7 +46,7 @@ export function Compound() {
                 Built from parts. Drag the header to move the panel.
               </p>
             </FloatingPanel.Body>
-            <FloatingPanel.ResizeTrigger axis="se" />
+            <FloatingPanel.ResizeTrigger placement="se" />
           </FloatingPanel.Content>
         </FloatingPanel.Positioner>
       </Portal>

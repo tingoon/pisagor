@@ -7,19 +7,19 @@ import type {
   HoverCardRootProps as HoverCardRootPrimitiveProps,
   HoverCardTriggerProps,
 } from "@ark-ui/solid";
-import type {
-  HoverCardContract,
-  HoverCardRootContract,
-} from "@pisagor/contracts";
 import { hoverCardRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
+import type {
+  HoverCardContract,
+  HoverCardRootContract,
+} from "@pisagor/contracts";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "HoverCard",
   recipe: hoverCardRecipe,
 });
@@ -28,26 +28,6 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 export type HoverCardRootProps = HoverCardRootPrimitiveProps &
   HoverCardRootContract;
-
-export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
-  /** Card content. */
-  children?: JSX.Element;
-  /**
-   * Whether to render the arrow pointing at the trigger.
-   *
-   * @defaultValue true
-   */
-  showArrow?: boolean;
-  /**
-   * Trigger element that opens the card on hover or focus (render fn
-   * preferred).
-   */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   defaultProps: {
     closeDelay: 300,
@@ -55,7 +35,7 @@ const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
     positioning: { placement: "top" },
   },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<HoverCardTriggerProps>(HoverCardPrimitive.Trigger, {
@@ -88,7 +68,23 @@ const ArrowTip = withContext<HoverCardArrowTipProps>(
 // #endregion
 
 // #region Shorthand
-export function HoverCardShorthand(props: HoverCardProps): JSX.Element {
+export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
+  /** Card content. */
+  children?: JSX.Element;
+  /**
+   * Whether to render the arrow pointing at the trigger.
+   *
+   * @defaultValue true
+   */
+  showArrow?: boolean;
+  /**
+   * Trigger element that opens the card on hover or focus (render fn
+   * preferred).
+   */
+  trigger?: DialogTriggerRender;
+}
+
+function HoverCardShorthand(props: HoverCardProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

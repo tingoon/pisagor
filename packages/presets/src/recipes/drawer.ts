@@ -17,13 +17,13 @@ export const drawerRecipe = tv({
       "transparency-reduce:[--blur:0px]",
       "motion-reduce:animate-none!",
     ],
-    base: [],
+    root: [],
     body: [
       "flex-1",
       "p-(--space)",
       "overflow-auto",
-      "in-[[data-scope=drawer][data-part=content]:has([data-scope=drawer][data-part=header])]:pt-0",
-      "in-[[data-scope=drawer][data-part=content]:has([data-scope=drawer][data-part=footer]:not(.border-t))]:pb-1",
+      "in-[[data-drawer-content]:has([data-drawer-header])]:pt-0",
+      "in-[[data-drawer-content]:has([data-drawer-footer]:not(.border-t))]:pb-1",
     ],
     closeTrigger: [],
     content: [
@@ -55,13 +55,13 @@ export const drawerRecipe = tv({
     ],
     description: ["text-muted-foreground text-sm"],
     footer: [
-      "**:data-[scope=drawer]:data-[part=content-inner]:flex-col-reverse **:data-[scope=drawer]:data-[part=content-inner]:gap-2",
+      "**:data-[drawer-content-inner]:flex-col-reverse **:data-[drawer-content-inner]:gap-2",
       "flex flex-col-reverse gap-2",
       "sm:rounded-none",
       "px-(--space) py-4",
       "border-border/40 border-t",
     ],
-    grabber: [
+    grabberIndicator: [
       "h-1.5 w-12",
       "mx-auto",
       "hidden shrink-0",
@@ -71,11 +71,11 @@ export const drawerRecipe = tv({
       "group-data-[swipe-direction=down]/drawer:flex",
     ],
     grabberIcon: ["size-full rounded-full"],
-    grabberWrapper: "p-(--space)",
+    grabber: "p-(--space)",
     header: [
       "flex flex-col gap-2",
       "p-(--space) pt-0",
-      "in-[[data-scope=drawer][data-part=content]:has([data-scope=drawer][data-part=body])]:pb-3",
+      "in-[[data-drawer-content]:has([data-drawer-body])]:pb-3",
     ],
     positioner: [
       "z-modal fixed inset-0",
@@ -128,7 +128,7 @@ export const drawerRecipe = tv({
       inset: {
         content: [
           "sm:border-border/50 sm:rounded-3xl sm:border",
-          "sm:**:data-[scope=drawer]:data-[part=footer]:rounded-b-3xl",
+          "sm:**:data-[drawer-footer]:rounded-b-3xl",
         ],
         positioner: "sm:p-4",
       },

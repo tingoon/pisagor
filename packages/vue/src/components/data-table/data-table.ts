@@ -1,13 +1,10 @@
-import type {
-  DataTableBodyContract,
-  DataTableRootContract,
-} from "@pisagor/contracts";
+import type { DataTableBodyContract } from "@pisagor/contracts";
 import { type DataTableRecipe, dataTableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type {
-  Cell,
-  HeaderGroup,
-  Row,
+  Cell as TableCell,
+  HeaderGroup as TableHeaderGroup,
+  Row as TableRow,
   RowData,
   TableOptions,
   Table as TableType,
@@ -36,11 +33,11 @@ interface DataTableContextValue<TData extends RowData> {
 }
 
 interface DataTableHeaderGroupContextValue<TData extends RowData> {
-  headerGroup: HeaderGroup<DataTableFeatures, TData>;
+  headerGroup: TableHeaderGroup<DataTableFeatures, TData>;
 }
 
 interface DataTableRowContextValue<TData extends RowData> {
-  row: Row<DataTableFeatures, TData>;
+  row: TableRow<DataTableFeatures, TData>;
 }
 
 /** @typeParam TData - Row shape passed to `columns` and `data`. */
@@ -52,8 +49,7 @@ export type DataTableProps<TData extends RowData = RowData> = {
    * @defaultValue dataTableFeatures
    */
   features?: DataTableFeatures;
-} & DataTableRootContract &
-  Omit<TableOptions<DataTableFeatures, TData>, "features">;
+} & Omit<TableOptions<DataTableFeatures, TData>, "features">;
 
 interface DataTableBodyProps extends DataTableBodyContract {
   empty?: VNodeChild;
@@ -70,7 +66,7 @@ const [provideDataTableHeaderGroupContext, useDataTableHeaderGroupContextBase] =
   >();
 
 const [provideDataTableRowContext, useDataTableRowContextBase] =
-  createContext("DataTableRow")<DataTableRowContextValue<RowData>>();
+  createContext("Row")<DataTableRowContextValue<RowData>>();
 
 /**
  * Returns the TanStack Table instance from the nearest DataTable context.
@@ -99,7 +95,7 @@ export function useDataTableHeaderGroup<TData extends RowData>() {
  * @returns The active table row.
  */
 export function useDataTableRow<TData extends RowData>() {
-  return useDataTableRowContextBase() as unknown as Row<
+  return useDataTableRowContextBase() as unknown as TableRow<
     DataTableFeatures,
     TData
   >;
@@ -120,7 +116,7 @@ function flexRender(template: unknown, context: unknown): VNodeChild {
  * @returns The rendered cell content, or null for placeholder cells.
  */
 export function renderDataTableCell<TData extends RowData>(
-  cell: Cell<DataTableFeatures, TData, unknown>,
+  cell: TableCell<DataTableFeatures, TData, unknown>,
 ): VNodeChild {
   if (cell.getIsPlaceholder()) {
     return null;
@@ -129,13 +125,13 @@ export function renderDataTableCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-export type { Cell, HeaderGroup, Row, TableType };
+export type { TableCell, TableHeaderGroup, TableRow, TableType };
 // #endregion
 
 // #region Parts
-export const DataTableRoot = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
-  name: "DataTableRoot",
+  name: "Root",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     recipe: {
@@ -196,9 +192,9 @@ export const DataTableRoot = defineComponent({
   },
 });
 
-export const DataTableHeader = defineComponent({
+export const Header = defineComponent({
   inheritAttrs: false,
-  name: "DataTableHeader",
+  name: "Header",
   setup(_, { slots }) {
     return () => {
       const { table } =
@@ -207,23 +203,21 @@ export const DataTableHeader = defineComponent({
       return table
         .getHeaderGroups()
         .map((headerGroup) =>
-          h(
-            DataTableHeaderGroupProvider,
-            { headerGroup, key: headerGroup.id },
-            () => slots.default?.(),
+          h(HeaderGroupProvider, { headerGroup, key: headerGroup.id }, () =>
+            slots.default?.(),
           ),
         );
     };
   },
 });
 
-const DataTableHeaderGroupProvider = defineComponent({
+export const HeaderGroupProvider = defineComponent({
   inheritAttrs: false,
-  name: "DataTableHeaderGroupProvider",
+  name: "HeaderGroupProvider",
   props: {
     headerGroup: {
       required: true,
-      type: Object as PropType<HeaderGroup<DataTableFeatures, RowData>>,
+      type: Object as PropType<TableHeaderGroup<DataTableFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -235,9 +229,9 @@ const DataTableHeaderGroupProvider = defineComponent({
   },
 });
 
-export const DataTableHeaderRow = defineComponent({
+export const HeaderRow = defineComponent({
   inheritAttrs: false,
-  name: "DataTableHeaderRow",
+  name: "HeaderRow",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -256,9 +250,9 @@ export const DataTableHeaderRow = defineComponent({
   },
 });
 
-export const DataTableHead = defineComponent({
+export const Head = defineComponent({
   inheritAttrs: false,
-  name: "DataTableHead",
+  name: "Head",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     columnId: {
@@ -271,7 +265,7 @@ export const DataTableHead = defineComponent({
       const { headerGroup } = useDataTableHeaderGroup<RowData>();
 
       const renderHeader = (
-        header: HeaderGroup<DataTableFeatures, RowData>["headers"][number],
+        header: TableHeaderGroup<DataTableFeatures, RowData>["headers"][number],
       ) =>
         h(
           Table.Head as ArkPart,
@@ -301,9 +295,9 @@ export const DataTableHead = defineComponent({
   },
 });
 
-export const DataTableBody = defineComponent({
+export const Body = defineComponent({
   inheritAttrs: false,
-  name: "DataTableBody",
+  name: "Body",
   props: {
     empty: {
       default: undefined,
@@ -323,19 +317,19 @@ export const DataTableBody = defineComponent({
       }
 
       return rows.map((row) =>
-        h(DataTableRowProvider, { key: row.id, row }, () => slots.default?.()),
+        h(RowProvider, { key: row.id, row }, () => slots.default?.()),
       );
     };
   },
 });
 
-const DataTableRowProvider = defineComponent({
+const RowProvider = defineComponent({
   inheritAttrs: false,
-  name: "DataTableRowProvider",
+  name: "RowProvider",
   props: {
     row: {
       required: true,
-      type: Object as PropType<Row<DataTableFeatures, RowData>>,
+      type: Object as PropType<TableRow<DataTableFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -345,9 +339,9 @@ const DataTableRowProvider = defineComponent({
   },
 });
 
-export const DataTableRow = defineComponent({
+export const Row = defineComponent({
   inheritAttrs: false,
-  name: "DataTableRow",
+  name: "Row",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -372,9 +366,9 @@ export const DataTableRow = defineComponent({
   },
 });
 
-export const DataTableCell = defineComponent({
+export const Cell = defineComponent({
   inheritAttrs: false,
-  name: "DataTableCell",
+  name: "Cell",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     columnId: {
@@ -425,9 +419,9 @@ export const DataTableCell = defineComponent({
   },
 });
 
-export const DataTableEmpty = defineComponent({
+export const Empty = defineComponent({
   inheritAttrs: false,
-  name: "DataTableEmpty",
+  name: "Empty",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
     colSpan: {
@@ -462,9 +456,9 @@ export const DataTableEmpty = defineComponent({
   },
 });
 
-export const DataTableToolbar = defineComponent({
+export const Toolbar = defineComponent({
   inheritAttrs: false,
-  name: "DataTableToolbar",
+  name: "Toolbar",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },
@@ -487,9 +481,9 @@ export const DataTableToolbar = defineComponent({
   },
 });
 
-export const DataTableFooter = defineComponent({
+export const Footer = defineComponent({
   inheritAttrs: false,
-  name: "DataTableFooter",
+  name: "Footer",
   props: {
     class: { type: [String, Object, Array] as PropType<ClassValue> },
   },

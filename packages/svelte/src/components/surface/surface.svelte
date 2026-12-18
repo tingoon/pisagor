@@ -18,7 +18,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & SurfaceRootContract;
+  } & SurfaceRootContract & {
+      recipe?: typeof surfaceRecipe;
+    };
 
   let {
     bordered = false,
@@ -63,8 +65,7 @@
     variant: surface.variant,
   })}
   data-depth={surface.depth}
-  data-part="root"
-  data-scope="surface"
+  data-surface-root=""
   data-variant={surface.variant}
 >
   {@render children?.()}

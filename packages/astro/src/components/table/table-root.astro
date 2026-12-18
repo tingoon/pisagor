@@ -16,6 +16,13 @@ interface Props extends HTMLAttributes<"table">, TableRootContract {
    * @defaultValue true
    */
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
 const {
@@ -29,15 +36,14 @@ const {
 const slots = recipe({ size });
 ---
 
-<div class={slots.wrapper()} data-part="wrapper" data-scope="table">
+<div class={slots.wrapper()} data-table-wrapper="">
   <table
     {...rest}
     class={slots.base({ className })}
     data-hoverable={isHoverable}
-    data-part="root"
-    data-scope="table"
     data-size={size}
     data-variant={variant}
+    data-table-root=""
   >
     <slot />
   </table>

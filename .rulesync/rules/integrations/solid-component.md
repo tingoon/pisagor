@@ -49,13 +49,13 @@ Package UI is **Solid JSX** in `.tsx` files (`solid-js` + `@ark-ui/solid`).
 - Styling prop is **`class`**, not React’s `className`.
 - Slot memos use getters for reactivity: `createMemo` + `get slots() { return slots(); }`.
 
-### Slot recipe context (`createSlotRecipeContext`)
+### Slot recipe context (`createSlotContext`)
 
-Internal helper at `src/internal/create-slot-recipe-context.tsx` (not public `utils`). Same API as React: `{ name, recipe }`, `withProvider` / `withContext`, `Context` / `useStyles`. Same naming as React: only `name` is required; `slot` / `part` derive from `name` when omitted (`ClearTrigger` → slot `clearTrigger` + part `clear-trigger`; `Root` → `base` / `root`). Pass `slot` / `part` only when they differ from those defaults. Emitted `data-part` / `data-scope` must match React. Prefer a **native** tag string (`"div"`) / `<div>` for layout hosts; use `ark.*` + `HTMLArkProps` only when `asChild` polymorphism is required; use Ark machine primitives for headless parts. Solid `HTMLArkProps` already includes `ref` — do not add a React-style `ArkComponentProps`. Thin non-style state uses package `createContext` from `utils` with getter values (Solid idiom). `withProvider` / `withContext` take the **full props type** as `P` (optional, defaults to `{}`): `withProvider<FooRootProps>("div", { name: "Root", slot: "base" })`, `withContext<FooTitleProps>("div", { name: "Title" })`. Define part props with `ComponentProps<"tag">` (+ root contract). Same call shape as React / Vue.
+Public helper at `src/utils/create-slot-context.tsx`, re-exported from `@pisagor/solid/utils`. Import from package utils (`../utils` / `../../utils`). Same API as React: `{ name, recipe }`, `withProvider` / `withContext`, `Context` / `useStyles`. Only `name` is required; `slot` / `part` derive from `name` when omitted. **Slot ≡ component name** (camelCase of `name`; no abbreviated slots like `value` for `ItemValue`). Emitted Ark v6 `data-{scope}-{part}` must match React. Prefer native `"div"` hosts; `ark.*` + `HTMLArkProps` only when `asChild` is required. Thin non-style state uses package `createContext` from `utils`. Prefer inferred props / inline `ComponentProps<"tag">` (+ root contract) — do **not** export thin `FooRootProps` / `FooTitleProps` aliases. Put `createSlotContext` inside `#region Anatomy` with prefix-free locals (`const Root = …`, not `AlertRoot`).
 
 ### Context file (`<name>.context.tsx`)
 
-Only for **foldered** multi-file components. Same rules as React — provide with `<FooContext value={…}>`. Single-file components keep `#region Context` in `<name>.tsx`.
+Only for **foldered** multi-file components. Same rules as React — provide with `<FooContext value={…}>`. Single-file components keep `#region Anatomy` in `<name>.tsx`.
 
 ### Public shared packages
 
@@ -87,16 +87,17 @@ Choose **closed**, **compound**, or **compound + shorthand** per component. Same
 | Model         | Public API                    | Barrel (`index.ts`)                        |
 | ------------- | ----------------------------- | ------------------------------------------ |
 | **Closed**    | `Foo`                         | `export * from "./foo"` / named `Foo`      |
-| **Compound**  | `Foo.Root`, `Foo.Title`, …    | `Object.assign(FooRoot, { … })`            |
+| **Compound**  | `Foo.Root`, `Foo.Title`, …    | `Object.assign(Root, { … })`               |
 | **Shorthand** | `FooShorthand` or root preset | `Object.assign(FooShorthand, { Root, … })` |
 
 ### Do
 
-- Name internals `{Name}Root`, `{Name}Item`, …; export via `Object.assign` on the barrel (same as React).
-- Public surface is `Foo.Root` / `Foo.Part` only — no flat `FooPart` siblings beside the namespace.
+- Anatomy locals are **prefix-free** (`Root`, `Title`); `createSlotContext` lives in `#region Anatomy`. Export via `Object.assign(FooShorthand, { Root, Title, … })` or `Object.assign(Root, { … })`.
+- Public surface is `Foo.Root` / `Foo.Part` only — no flat `FooRoot` / `FooPart` siblings beside the namespace.
 - Do not re-export `{name}Recipe` from the component barrel.
 - Closed multi-slot: private parts + context; barrel exports only `Foo` / `FooProps`.
-- Prefer owner `*Props` / Ark-exported `*Props` over inventing passthrough aliases.
+- No exported `FooRootProps` / thin part `FooTitleProps` aliases — shorthand extends `ComponentProps<typeof Root>` (or equivalent); bags use `ComponentProps<typeof Title>`.
+- Leave `classNames` in rest to Root; do not peel it to wire part `class={classNames?.title}`.
 
 ### Do not
 
@@ -116,6 +117,7 @@ Recipes (`tv()`) are owned by **`@pisagor/recipes`**. Components import them; th
 - Import from the recipes barrel: `import { buttonRecipe, type ButtonVariantProps } from "@pisagor/recipes"`.
 - Shared form-control shells: `import { formControlShellRecipe, … } from "@pisagor/recipes"`.
 - Pass `surfaceVariant: useFormControlSurface()` into shell recipes so soft fills stay visible on muted Surface / Frame chrome. Do **not** auto-resolve primary/secondary shell `variant` from Surface.
+- **Hand-rolled hosts (no `withProvider`):** declare `recipe?: typeof fooRecipe` on props and default with `local.recipe ?? fooRecipe` (e.g. `Separator`). `withProvider` already injects `recipe`; do not rely on contracts for it.
 - **`cn()`:** one logical concern per string; consumer `class` last.
 - Use **semantic tokens** (`bg-muted`, `text-muted-foreground`).
 - **Root** always accepts **`class`** — never `rootClassName` / React `className`.

@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={ctx.slots.inspectorFooter({ class: cn(className) })}
-  data-part="inspector-footer"
-  data-scope="app-shell"
+  data-app-shell-inspector-footer=""
 >
   {@render children?.()}
 </div>

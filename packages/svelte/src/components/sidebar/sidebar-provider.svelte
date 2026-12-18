@@ -33,7 +33,9 @@
     /** Called when the open state of the sidebar changes. */
     onOpenChange?: (open: boolean) => void;
     style?: string | undefined;
-  } & SidebarRootContract;
+  } & SidebarRootContract & {
+      recipe?: typeof sidebarRecipe;
+    };
 
   let {
     defaultOpen = true,
@@ -137,8 +139,7 @@
 <div
   {...rest}
   class={slots.wrapper({ class: cn(className) })}
-  data-part="wrapper"
-  data-scope="sidebar"
+  data-sidebar-wrapper=""
   style={wrapperStyle}
 >
   {@render children?.()}

@@ -8,10 +8,14 @@ import type { RowData, TableOptions } from "@tanstack/react-table";
 import { flexRender, useTable } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, ComponentProps, ReactNode } from "react";
+import type {
+  CSSProperties,
+  ComponentProps,
+  ComponentPropsWithRef,
+  ReactNode,
+} from "react";
 import { useLocale } from "../provider/context";
 import { Table } from "../table";
-import type { TableCellProps, TableHeadProps, TableRowProps } from "../table";
 import type {
   Cell,
   Column,
@@ -34,7 +38,6 @@ import {
 } from "./data-grid.context";
 import { type DataGridFeatures, dataGridFeatures } from "./data-grid.features";
 
-// #region Types
 /** @typeParam TData - Row shape passed to `columns` and `data`. */
 export type DataGridProps<TData extends RowData> = {
   children: ReactNode;
@@ -52,9 +55,9 @@ interface DataGridHeaderProps {
   children: ReactNode;
 }
 
-type DataGridHeaderRowProps = TableRowProps;
+type DataGridHeaderRowProps = ComponentProps<typeof Table.Row>;
 
-interface DataGridHeadProps extends TableHeadProps {
+interface DataGridHeadProps extends ComponentProps<typeof Table.Head> {
   /**
    * Renders a single column header.
    *
@@ -96,9 +99,9 @@ interface DataGridVirtualBodyProps extends DataGridBodyProps {
   viewportHeight?: string;
 }
 
-type DataGridRowProps = TableRowProps;
+type DataGridRowProps = ComponentProps<typeof Table.Row>;
 
-interface DataGridCellProps extends TableCellProps {
+interface DataGridCellProps extends ComponentProps<typeof Table.Cell> {
   /**
    * Renders a single column cell.
    *
@@ -108,22 +111,15 @@ interface DataGridCellProps extends TableCellProps {
   columnId?: string;
 }
 
-interface DataGridEmptyProps extends TableRowProps {
+interface DataGridEmptyProps extends ComponentProps<typeof Table.Row> {
   colSpan?: number;
   children?: ReactNode;
 }
-
-type DataGridColumnResizerProps = ComponentProps<"div">;
 
 interface DataGridRowProviderProps<TData extends RowData> {
   row: Row<DataGridFeatures, TData>;
   children: ReactNode;
 }
-
-type DataGridToolbarProps = ComponentProps<"div">;
-
-type DataGridFooterProps = ComponentProps<"div">;
-// #endregion
 
 // #region Hooks
 /**
@@ -185,12 +181,8 @@ function columnSizeStyle<TData extends RowData>(
     width: column.getSize(),
   };
 }
-// #endregion
 
-// #region Parts
-function DataGridHeader<TData extends RowData>({
-  children,
-}: DataGridHeaderProps) {
+function Header<TData extends RowData>({ children }: DataGridHeaderProps) {
   const table = useDataGridContext<TData>().table;
 
   return (
@@ -207,14 +199,11 @@ function DataGridHeader<TData extends RowData>({
   );
 }
 
-function DataGridHeaderRow(props: DataGridHeaderRowProps) {
-  return <Table.Row {...props} data-part="header-row" data-scope="data-grid" />;
+function HeaderRow(props: DataGridHeaderRowProps) {
+  return <Table.Row {...props} data-data-grid-header-row="" />;
 }
 
-function DataGridColumnResizer({
-  className,
-  ...rest
-}: DataGridColumnResizerProps) {
+function ColumnResizer({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { m } = useLocale();
   const headerCell = useDataGridHeaderCellContext();
   const { slots, table } = useDataGridContext();
@@ -240,8 +229,7 @@ function DataGridColumnResizer({
         className,
         resizing: header.column.getIsResizing(),
       })}
-      data-part="column-resizer"
-      data-scope="data-grid"
+      data-data-grid-column-resizer=""
       onDoubleClick={() => header.column.resetSize()}
       onKeyDown={(event) => {
         rest.onKeyDown?.(event);
@@ -273,7 +261,7 @@ function DataGridColumnResizer({
   );
 }
 
-function DataGridHeadCell<TData extends RowData>({
+function HeadCell<TData extends RowData>({
   header,
   children,
   className,
@@ -295,8 +283,7 @@ function DataGridHeadCell<TData extends RowData>({
           className: headClassName,
           sizing: sizingEnabled,
         })}
-        data-part="head"
-        data-scope="data-grid"
+        data-data-grid-head=""
         style={{
           ...columnSizeStyle(header.column, sizingEnabled),
           ...rest.style,
@@ -305,7 +292,7 @@ function DataGridHeadCell<TData extends RowData>({
         {children ?? (
           <>
             {flexRender(header.column.columnDef.header, header.getContext())}
-            {sizingEnabled ? <DataGridColumnResizer /> : null}
+            {sizingEnabled ? <ColumnResizer /> : null}
           </>
         )}
       </Table.Head>
@@ -313,7 +300,7 @@ function DataGridHeadCell<TData extends RowData>({
   );
 }
 
-function DataGridHead<TData extends RowData>({
+function Head<TData extends RowData>({
   columnId,
   children,
   className,
@@ -332,21 +319,16 @@ function DataGridHead<TData extends RowData>({
     }
 
     return (
-      <DataGridHeadCell
-        {...rest}
-        className={className}
-        filter={filter}
-        header={header}
-      >
+      <HeadCell {...rest} className={className} filter={filter} header={header}>
         {children}
-      </DataGridHeadCell>
+      </HeadCell>
     );
   }
 
   return (
     <>
       {headerGroup.headers.map((header) => (
-        <DataGridHeadCell
+        <HeadCell
           {...rest}
           className={className}
           filter={filter}
@@ -381,7 +363,7 @@ export function renderDataGridCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-function DataGridBody<TData extends RowData>({
+function Body<TData extends RowData>({
   children,
   empty = null,
 }: DataGridBodyProps) {
@@ -406,7 +388,7 @@ function DataGridBody<TData extends RowData>({
   );
 }
 
-function DataGridVirtualBody<TData extends RowData>({
+function VirtualBody<TData extends RowData>({
   children,
   empty = null,
   estimateSize = 40,
@@ -420,7 +402,7 @@ function DataGridVirtualBody<TData extends RowData>({
 
   useLayoutEffect(() => {
     const wrapper = anchorRef.current?.closest(
-      '[data-scope="table"][data-part="wrapper"]',
+      "[data-table-wrapper]",
     ) as HTMLElement | null;
 
     setScrollElement(wrapper);
@@ -461,7 +443,7 @@ function DataGridVirtualBody<TData extends RowData>({
   return (
     <>
       {paddingTop > 0 ? (
-        <tr data-part="virtual-spacer" data-scope="data-grid" ref={anchorRef}>
+        <tr data-data-grid-virtual-spacer="" ref={anchorRef}>
           <td
             colSpan={table.getAllColumns().length}
             style={{ height: paddingTop }}
@@ -487,7 +469,7 @@ function DataGridVirtualBody<TData extends RowData>({
         );
       })}
       {paddingBottom > 0 ? (
-        <tr data-part="virtual-spacer" data-scope="data-grid">
+        <tr data-data-grid-virtual-spacer="">
           <td
             colSpan={table.getAllColumns().length}
             style={{ height: paddingBottom }}
@@ -498,7 +480,7 @@ function DataGridVirtualBody<TData extends RowData>({
   );
 }
 
-function DataGridRowProvider<TData extends RowData>({
+function RowProvider<TData extends RowData>({
   row,
   children,
 }: DataGridRowProviderProps<TData>) {
@@ -509,7 +491,7 @@ function DataGridRowProvider<TData extends RowData>({
   );
 }
 
-function DataGridRow<TData extends RowData>({
+function Row<TData extends RowData>({
   className,
   style,
   ...rest
@@ -525,8 +507,7 @@ function DataGridRow<TData extends RowData>({
       data-depth={row.depth}
       data-expanded={row.getIsExpanded() ? "true" : undefined}
       data-grouped={row.getIsGrouped() ? "true" : undefined}
-      data-part="row"
-      data-scope="data-grid"
+      data-data-grid-row=""
       data-selected={row.getIsSelected() || undefined}
       data-state={row.getIsSelected() ? "selected" : undefined}
       style={style}
@@ -534,7 +515,7 @@ function DataGridRow<TData extends RowData>({
   );
 }
 
-function DataGridCell<TData extends RowData>({
+function Cell<TData extends RowData>({
   columnId,
   children,
   className,
@@ -558,8 +539,7 @@ function DataGridCell<TData extends RowData>({
       <Table.Cell
         {...rest}
         className={className}
-        data-part="cell"
-        data-scope="data-grid"
+        data-data-grid-cell=""
         style={{
           ...columnSizeStyle(cell.column, sizingEnabled),
           ...style,
@@ -576,8 +556,7 @@ function DataGridCell<TData extends RowData>({
         <Table.Cell
           {...rest}
           className={className}
-          data-part="cell"
-          data-scope="data-grid"
+          data-data-grid-cell=""
           key={cell.id}
           style={{
             ...columnSizeStyle(cell.column, sizingEnabled),
@@ -591,7 +570,7 @@ function DataGridCell<TData extends RowData>({
   );
 }
 
-function DataGridEmpty({
+function Empty({
   children: childrenProp,
   colSpan,
   className,
@@ -603,12 +582,7 @@ function DataGridEmpty({
   const span = colSpan ?? table.getAllColumns().length;
 
   return (
-    <Table.Row
-      {...rest}
-      className={className}
-      data-part="empty"
-      data-scope="data-grid"
-    >
+    <Table.Row {...rest} className={className} data-data-grid-empty="">
       <Table.Cell className={slots.empty()} colSpan={span}>
         {children}
       </Table.Cell>
@@ -616,33 +590,31 @@ function DataGridEmpty({
   );
 }
 
-function DataGridToolbar({ className, ...rest }: DataGridToolbarProps) {
+function Toolbar({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { slots } = useDataGridContext();
 
   return (
     <div
       {...rest}
       className={slots.toolbar({ className })}
-      data-part="toolbar"
-      data-scope="data-grid"
+      data-data-grid-toolbar=""
     />
   );
 }
 
-function DataGridFooter({ className, ...rest }: DataGridFooterProps) {
+function Footer({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { slots } = useDataGridContext();
 
   return (
     <div
       {...rest}
       className={slots.footer({ className })}
-      data-part="footer"
-      data-scope="data-grid"
+      data-data-grid-footer=""
     />
   );
 }
 
-function DataGridRoot<TData extends RowData>({
+function Root<TData extends RowData>({
   children,
   recipe = dataGridRecipe,
   className,
@@ -661,11 +633,7 @@ function DataGridRoot<TData extends RowData>({
 
   return (
     <DataGridContext value={contextValue as DataGridContextValue<RowData>}>
-      <div
-        className={slots.base({ className })}
-        data-part="root"
-        data-scope="data-grid"
-      >
+      <div className={slots.root({ className })} data-data-grid-root="">
         {children}
       </div>
     </DataGridContext>
@@ -673,46 +641,46 @@ function DataGridRoot<TData extends RowData>({
 }
 
 export function DataGrid<TData extends RowData>(props: DataGridProps<TData>) {
-  return DataGridRoot(props);
+  return Root(props);
 }
 
-DataGrid.Body = DataGridBody;
+DataGrid.Body = Body;
 
-DataGrid.Cell = DataGridCell;
+DataGrid.Cell = Cell;
 
-DataGrid.ColumnResizer = DataGridColumnResizer;
+DataGrid.ColumnResizer = ColumnResizer;
 
-DataGrid.Empty = DataGridEmpty;
+DataGrid.Empty = Empty;
 
-DataGrid.Footer = DataGridFooter;
+DataGrid.Footer = Footer;
 
-DataGrid.Head = DataGridHead;
+DataGrid.Head = Head;
 
-DataGrid.Header = DataGridHeader;
+DataGrid.Header = Header;
 
-DataGrid.HeaderRow = DataGridHeaderRow;
+DataGrid.HeaderRow = HeaderRow;
 
-DataGrid.Row = DataGridRow;
+DataGrid.Row = Row;
 
-DataGrid.RowProvider = DataGridRowProvider;
+DataGrid.RowProvider = RowProvider;
 
-DataGrid.Toolbar = DataGridToolbar;
+DataGrid.Toolbar = Toolbar;
 
-DataGrid.VirtualBody = DataGridVirtualBody;
+DataGrid.VirtualBody = VirtualBody;
 // #endregion
 
 // #region Display Names
-DataGridHeader.displayName = "DataGrid.Header";
-DataGridHeaderRow.displayName = "DataGrid.HeaderRow";
-DataGridColumnResizer.displayName = "DataGrid.ColumnResizer";
-DataGridHead.displayName = "DataGrid.Head";
-DataGridBody.displayName = "DataGrid.Body";
-DataGridVirtualBody.displayName = "DataGrid.VirtualBody";
-DataGridRowProvider.displayName = "DataGrid.RowProvider";
-DataGridRow.displayName = "DataGrid.Row";
-DataGridCell.displayName = "DataGrid.Cell";
-DataGridEmpty.displayName = "DataGrid.Empty";
-DataGridToolbar.displayName = "DataGrid.Toolbar";
-DataGridFooter.displayName = "DataGrid.Footer";
+Header.displayName = "DataGrid.Header";
+HeaderRow.displayName = "DataGrid.HeaderRow";
+ColumnResizer.displayName = "DataGrid.ColumnResizer";
+Head.displayName = "DataGrid.Head";
+Body.displayName = "DataGrid.Body";
+VirtualBody.displayName = "DataGrid.VirtualBody";
+RowProvider.displayName = "DataGrid.RowProvider";
+Row.displayName = "DataGrid.Row";
+Cell.displayName = "DataGrid.Cell";
+Empty.displayName = "DataGrid.Empty";
+Toolbar.displayName = "DataGrid.Toolbar";
+Footer.displayName = "DataGrid.Footer";
 DataGrid.displayName = "DataGrid";
 // #endregion

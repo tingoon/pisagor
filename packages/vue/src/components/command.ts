@@ -9,7 +9,6 @@ import type {
   CommandContract,
   CommandDialogContract,
   CommandPresetItem,
-  CommandRootContract,
 } from "@pisagor/contracts";
 import { commandRecipe } from "@pisagor/recipes";
 import {
@@ -20,28 +19,27 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Combobox, type ComboboxRootProps } from "./combobox";
-import { Dialog, type DialogRootProps } from "./dialog";
+import { Dialog as DialogPrimitive, type DialogRootProps } from "./dialog";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Command",
   recipe: commandRecipe,
 });
 // #endregion
 
 // #region Types
-export interface CommandRootProps<T extends CollectionItem = CollectionItem>
-  extends
-    Omit<
-      ComboboxRootProps<T>,
-      "emptyText" | "items" | "placeholder" | "recipe"
-    >,
-    CommandRootContract {}
+export interface CommandRootProps<
+  T extends CollectionItem = CollectionItem,
+> extends Omit<
+  ComboboxRootProps<T>,
+  "emptyText" | "items" | "placeholder" | "recipe"
+> {}
 
 export type CommandSeparatorProps = HTMLArkProps<"div">;
 
@@ -52,18 +50,6 @@ export type CommandFooterProps = HTMLArkProps<"div">;
 export interface CommandItem extends Omit<CommandPresetItem, "label" | "icon"> {
   icon?: VNodeChild;
   label: string;
-}
-
-export interface CommandProps
-  extends
-    Omit<CommandRootProps<CommandItem>, "collection">,
-    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
-  /** Text shown when no item matches. Also available as the `empty` slot. */
-  emptyText?: VNodeChild;
-  /** Items; grouped by `group` and filtered as the user types. */
-  items: CommandItem[];
-  /** Search input placeholder. */
-  placeholder?: string;
 }
 
 export interface CommandDialogProps
@@ -77,9 +63,6 @@ export interface CommandDialogProps
   /** Visually hidden dialog title. */
   title?: string;
 }
-// #endregion
-
-// #region Parts
 /** Always-open combobox tuned for command palettes. */
 const Root = withProvider<CommandRootProps>(Combobox.Root, {
   defaultProps: {
@@ -92,7 +75,7 @@ const Root = withProvider<CommandRootProps>(Combobox.Root, {
     showIndicator: false,
   },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Control = withContext(Combobox.Control, { name: "Control" });
@@ -157,6 +140,19 @@ const SearchInput = defineComponent({
 });
 
 /** Slots: `empty` (no-match content) and `footer` (keyboard hints, …). */
+
+export interface CommandProps
+  extends
+    Omit<CommandRootProps<CommandItem>, "collection">,
+    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
+  /** Text shown when no item matches. Also available as the `empty` slot. */
+  emptyText?: VNodeChild;
+  /** Items; grouped by `group` and filtered as the user types. */
+  items: CommandItem[];
+  /** Search input placeholder. */
+  placeholder?: string;
+}
+
 export const CommandShorthand = defineComponent({
   inheritAttrs: false,
   name: "Command",
@@ -276,24 +272,38 @@ export const CommandDialog = defineComponent({
     return () => {
       const recipeSlots = props.recipe();
 
-      return h(Dialog.Root, { size: "lg", ...attrs }, () => [
+      return h(DialogPrimitive.Root, { size: "lg", ...attrs }, () => [
         slots.trigger
-          ? h(Dialog.Trigger, { asChild: true }, { default: slots.trigger })
+          ? h(
+              DialogPrimitive.Trigger,
+              { asChild: true },
+              { default: slots.trigger },
+            )
           : null,
 
         h(Teleport, { to: "body" }, [
-          h(Dialog.Backdrop),
+          h(DialogPrimitive.Backdrop),
 
-          h(Dialog.Positioner, null, () =>
-            h(Dialog.Content, { class: recipeSlots.dialogContent() }, () => [
-              h(Dialog.Header, { class: recipeSlots.dialogHeader() }, () => [
-                h(Dialog.Title, null, () => m("command.title", props.title)),
-                h(Dialog.Description, null, () =>
-                  m("command.description", props.description),
+          h(DialogPrimitive.Positioner, null, () =>
+            h(
+              DialogPrimitive.Content,
+              { class: recipeSlots.dialogContent() },
+              () => [
+                h(
+                  DialogPrimitive.Header,
+                  { class: recipeSlots.dialogHeader() },
+                  () => [
+                    h(DialogPrimitive.Title, null, () =>
+                      m("command.title", props.title),
+                    ),
+                    h(DialogPrimitive.Description, null, () =>
+                      m("command.description", props.description),
+                    ),
+                  ],
                 ),
-              ]),
-              slots.default?.(),
-            ]),
+                slots.default?.(),
+              ],
+            ),
           ),
         ]),
       ]);

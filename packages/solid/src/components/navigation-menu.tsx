@@ -1,7 +1,7 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
 import type {
-  NavigationMenuRootContract,
   NavigationMenuContract,
+  NavigationMenuRootContract,
 } from "@pisagor/contracts";
 import { navigationMenuRecipe } from "@pisagor/recipes";
 import {
@@ -17,12 +17,12 @@ import {
   splitProps,
   useContext,
 } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { callEventHandler } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "NavigationMenu",
   recipe: navigationMenuRecipe,
 });
@@ -32,7 +32,7 @@ interface NavigationMenuState {
   setOpenId: (id: string | null) => void;
 }
 
-const NavigationMenuStateContext = createSolidContext<NavigationMenuState>({
+const StateContext = createSolidContext<NavigationMenuState>({
   openId: () => null,
   setOpenId: () => {},
 });
@@ -45,10 +45,10 @@ interface NavigationMenuItemState {
   setTrigger: (element: HTMLButtonElement) => void;
 }
 
-const NavigationMenuItemContext = createSolidContext<NavigationMenuItemState>();
+const ItemContext = createSolidContext<NavigationMenuItemState>();
 
 function useNavigationMenuItem(part: string) {
-  const item = useContext(NavigationMenuItemContext);
+  const item = useContext(ItemContext);
   if (!item) {
     throw new Error(
       `NavigationMenu.${part} must be used in NavigationMenu.Item`,
@@ -60,6 +60,7 @@ function useNavigationMenuItem(part: string) {
 // #endregion
 
 // #region Types
+export type NavigationMenuContentProps = ComponentProps<"ul">;
 export type NavigationMenuProps = ComponentProps<"nav"> &
   NavigationMenuRootContract &
   NavigationMenuContract;
@@ -69,41 +70,34 @@ export type NavigationMenuItemProps = ComponentProps<"li">;
 export type NavigationMenuTriggerProps = HTMLArkProps<"button">;
 
 export type NavigationMenuIndicatorProps = HTMLArkProps<"span">;
-export type NavigationMenuContentProps = ComponentProps<"ul">;
-
 export interface NavigationMenuLinkProps extends HTMLArkProps<"a"> {
   /** Whether the link represents the current page */
   active?: boolean;
 }
-// #endregion
-
-// #region Parts
-const NavigationMenuNav: Component<NavigationMenuProps> = withProvider<
+const Nav: Component<NavigationMenuProps> = withProvider<
   ComponentProps<"nav"> & NavigationMenuRootContract
 >("nav", { name: "Root" });
 
-export function NavigationMenuRoot(props: NavigationMenuProps): JSX.Element {
+function Root(props: NavigationMenuProps): JSX.Element {
   const { m } = useLocale();
   const [openId, setOpenId] = createSignal<string | null>(null);
 
   return (
-    <NavigationMenuStateContext.Provider value={{ openId, setOpenId }}>
-      <NavigationMenuNav aria-label={m("navigationMenu.label")} {...props} />
-    </NavigationMenuStateContext.Provider>
+    <StateContext.Provider value={{ openId, setOpenId }}>
+      <Nav aria-label={m("navigationMenu.label")} {...props} />
+    </StateContext.Provider>
   );
 }
 
-const NavigationMenuListBase: Component<NavigationMenuPartProps> = withContext<
+const ListBase: Component<NavigationMenuPartProps> = withContext<
   ComponentProps<"ul">
 >("ul", { name: "List" });
 
-export function NavigationMenuList(
-  props: NavigationMenuPartProps,
-): JSX.Element {
+function List(props: NavigationMenuPartProps): JSX.Element {
   const [local, rest] = splitProps(props, ["onKeyDown"]);
 
   return (
-    <NavigationMenuListBase
+    <ListBase
       {...rest}
       onKeyDown={(event) => {
         callEventHandler(local.onKeyDown, event);
@@ -115,15 +109,13 @@ export function NavigationMenuList(
   );
 }
 
-const NavigationMenuItemBase: Component<NavigationMenuItemProps> = withContext<
+const ItemBase: Component<NavigationMenuItemProps> = withContext<
   ComponentProps<"li">
 >("li", { name: "Item" });
 
-export function NavigationMenuItem(
-  props: NavigationMenuItemProps,
-): JSX.Element {
+function Item(props: NavigationMenuItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ["onFocusOut", "onKeyDown"]);
-  const state = useContext(NavigationMenuStateContext);
+  const state = useContext(StateContext);
   const id = createUniqueId();
   const contentId = `${id}-content`;
   let trigger: HTMLButtonElement | undefined;
@@ -131,7 +123,7 @@ export function NavigationMenuItem(
   const setOpen = (value: boolean) => state.setOpenId(value ? id : null);
 
   return (
-    <NavigationMenuItemContext.Provider
+    <ItemContext.Provider
       value={{
         contentId,
         focusTrigger: () => trigger?.focus(),
@@ -142,7 +134,7 @@ export function NavigationMenuItem(
         },
       }}
     >
-      <NavigationMenuItemBase
+      <ItemBase
         {...rest}
         onFocusOut={(event) => {
           callEventHandler(local.onFocusOut, event);
@@ -162,13 +154,11 @@ export function NavigationMenuItem(
           }
         }}
       />
-    </NavigationMenuItemContext.Provider>
+    </ItemContext.Provider>
   );
 }
 
-export function NavigationMenuTrigger(
-  props: NavigationMenuTriggerProps,
-): JSX.Element {
+function Trigger(props: NavigationMenuTriggerProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "class",
@@ -184,8 +174,7 @@ export function NavigationMenuTrigger(
       aria-controls={item.contentId}
       aria-expanded={item.open()}
       class={styles.slots.trigger({ class: local.class })}
-      data-part="trigger"
-      data-scope="navigation-menu"
+      data-navigation-menu-trigger=""
       onClick={(event) => {
         callEventHandler(local.onClick, event);
         item.setOpen(!item.open());
@@ -210,15 +199,12 @@ export function NavigationMenuTrigger(
 }
 
 /** Open-state indicator for a trigger; pass your own icon (e.g. a caret). */
-export const NavigationMenuIndicator =
-  withContext<NavigationMenuIndicatorProps>(ark.span, {
-    defaultProps: { "aria-hidden": true },
-    name: "Indicator",
-  });
+const Indicator = withContext<NavigationMenuIndicatorProps>(ark.span, {
+  defaultProps: { "aria-hidden": true },
+  name: "Indicator",
+});
 
-export function NavigationMenuContent(
-  props: NavigationMenuContentProps,
-): JSX.Element {
+function Content(props: NavigationMenuContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "onKeyDown"]);
   const styles = useStyles();
   const item = useNavigationMenuItem("Content");
@@ -227,8 +213,7 @@ export function NavigationMenuContent(
     <ul
       {...rest}
       class={styles.slots.content({ class: local.class })}
-      data-part="content"
-      data-scope="navigation-menu"
+      data-navigation-menu-content=""
       data-state={item.open() ? "open" : "closed"}
       hidden={!item.open()}
       id={item.contentId}
@@ -240,9 +225,7 @@ export function NavigationMenuContent(
   );
 }
 
-export function NavigationMenuLink(
-  props: NavigationMenuLinkProps,
-): JSX.Element {
+function Link(props: NavigationMenuLinkProps): JSX.Element {
   const [local, rest] = splitProps(props, ["active", "class"]);
   const styles = useStyles();
   const active = () => local.active ?? false;
@@ -253,18 +236,17 @@ export function NavigationMenuLink(
       aria-current={active() ? "page" : undefined}
       class={styles.slots.link({ class: local.class })}
       data-active={active()}
-      data-part="link"
-      data-scope="navigation-menu"
+      data-navigation-menu-link=""
     />
   );
 }
 // #endregion
 
-export const NavigationMenu = Object.assign(NavigationMenuRoot, {
-  Content: NavigationMenuContent,
-  Indicator: NavigationMenuIndicator,
-  Item: NavigationMenuItem,
-  Link: NavigationMenuLink,
-  List: NavigationMenuList,
-  Trigger: NavigationMenuTrigger,
+export const NavigationMenu = Object.assign(Root, {
+  Content,
+  Indicator,
+  Item,
+  Link,
+  List,
+  Trigger,
 });

@@ -93,10 +93,9 @@ export function AppShellRail({
           regionPositionClasses(slots, position, "column"),
           className,
         )}
-        data-part="rail"
+        data-app-shell-rail=""
         data-placement={placement}
         data-position={position}
-        data-scope="app-shell"
         style={{ gridArea: gridAreaFor(placement, "rail"), ...style }}
       >
         {children}
@@ -133,9 +132,8 @@ export function AppShellRailItem({
       className={slots.railItem({ className })}
       clickEffect={false}
       data-active={active}
-      data-part="rail-item"
+      data-app-shell-rail-item=""
       data-rail-id={railId}
-      data-scope="app-shell"
       onClick={(event) => {
         onClick?.(event);
         if (railId) {

@@ -1,10 +1,10 @@
 import TooltipShorthand from "./tooltip.svelte";
-import TooltipArrow from "./tooltip-arrow.svelte";
-import TooltipArrowTip from "./tooltip-arrow-tip.svelte";
-import TooltipContent from "./tooltip-content.svelte";
-import TooltipPositioner from "./tooltip-positioner.svelte";
-import TooltipRoot from "./tooltip-root.svelte";
-import TooltipTrigger from "./tooltip-trigger.svelte";
+import Arrow from "./tooltip-arrow.svelte";
+import ArrowTip from "./tooltip-arrow-tip.svelte";
+import Content from "./tooltip-content.svelte";
+import Positioner from "./tooltip-positioner.svelte";
+import Root from "./tooltip-root.svelte";
+import Trigger from "./tooltip-trigger.svelte";
 
 export type {
   TooltipArrowProps,
@@ -15,10 +15,10 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Tooltip = Object.assign(TooltipShorthand, {
-  Arrow: TooltipArrow,
-  ArrowTip: TooltipArrowTip,
-  Content: TooltipContent,
-  Positioner: TooltipPositioner,
-  Root: TooltipRoot,
-  Trigger: TooltipTrigger,
+  Arrow,
+  ArrowTip,
+  Content,
+  Positioner,
+  Root,
+  Trigger,
 });

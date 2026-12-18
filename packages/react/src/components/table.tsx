@@ -2,16 +2,8 @@ import type { TableRootContract } from "@pisagor/contracts";
 import { tableRecipe } from "@pisagor/recipes";
 import type { ComponentPropsWithRef } from "react";
 
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { Context: TableStylesContext, withContext } = createSlotRecipeContext({
-  name: "Table",
-  recipe: tableRecipe,
-});
-// #endregion
-
-// #region Types
 export interface TableProps
   extends ComponentPropsWithRef<"table">, TableRootContract {
   /**
@@ -26,19 +18,22 @@ export interface TableProps
    * @defaultValue true
    */
   isHoverable?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue tableRecipe
+   */
+  recipe?: typeof tableRecipe;
 }
 
-export type TableHeaderProps = ComponentPropsWithRef<"thead">;
-export type TableBodyProps = ComponentPropsWithRef<"tbody">;
-export type TableFooterProps = ComponentPropsWithRef<"tfoot">;
-export type TableRowProps = ComponentPropsWithRef<"tr">;
-export type TableHeadProps = ComponentPropsWithRef<"th">;
-export type TableCellProps = ComponentPropsWithRef<"td">;
-export type TableCaptionProps = ComponentPropsWithRef<"caption">;
-// #endregion
+// #region Anatomy
+const { Context: TableStylesContext, withContext } = createSlotContext({
+  name: "Table",
+  recipe: tableRecipe,
+});
 
-// #region Parts
-export function TableRoot({
+function Root({
   size = "md",
   variant = "plain",
   isHoverable = true,
@@ -50,13 +45,12 @@ export function TableRoot({
 
   return (
     <TableStylesContext value={{ slots, variants: {} as never }}>
-      <div className={slots.wrapper()} data-part="wrapper" data-scope="table">
+      <div className={slots.wrapper()} data-table-wrapper="">
         <table
           {...rest}
-          className={slots.base({ className })}
+          className={slots.root({ className })}
           data-hoverable={isHoverable}
-          data-part="root"
-          data-scope="table"
+          data-table-root=""
           data-variant={variant}
         />
       </div>
@@ -64,31 +58,25 @@ export function TableRoot({
   );
 }
 
-export const TableHeader = withContext<TableHeaderProps>("thead", {
-  name: "Header",
-});
-export const TableBody = withContext<TableBodyProps>("tbody", { name: "Body" });
-export const TableFooter = withContext<TableFooterProps>("tfoot", {
-  name: "Footer",
-});
-export const TableRow = withContext<TableRowProps>("tr", { name: "Row" });
-export const TableHead = withContext<TableHeadProps>("th", { name: "Head" });
-export const TableCell = withContext<TableCellProps>("td", { name: "Cell" });
-export const TableCaption = withContext<TableCaptionProps>("caption", {
-  name: "Caption",
-});
+const Header = withContext("thead", "header");
+const Body = withContext("tbody", "body");
+const Footer = withContext("tfoot", "footer");
+const Row = withContext("tr", "row");
+const Head = withContext("th", "head");
+const Cell = withContext("td", "cell");
+const Caption = withContext("caption", "caption");
 // #endregion
 
 // #region Display Names
-TableRoot.displayName = "Table";
+Root.displayName = "Table";
 // #endregion
 
-export const Table = Object.assign(TableRoot, {
-  Body: TableBody,
-  Caption: TableCaption,
-  Cell: TableCell,
-  Footer: TableFooter,
-  Head: TableHead,
-  Header: TableHeader,
-  Row: TableRow,
+export const Table = Object.assign(Root, {
+  Body,
+  Caption,
+  Cell,
+  Footer,
+  Head,
+  Header,
+  Row,
 });

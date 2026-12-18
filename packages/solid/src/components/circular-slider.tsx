@@ -12,18 +12,18 @@ import type {
   AngleSliderThumbProps,
   AngleSliderValueTextProps,
 } from "@ark-ui/solid";
+import { circularSliderRecipe } from "@pisagor/recipes";
+import type { JSX } from "solid-js";
+import { createMemo, For, Show, splitProps } from "solid-js";
+import { createSlotContext } from "../internal";
+import { createContext } from "../utils";
 import type {
   CircularSliderContract,
   CircularSliderRootContract,
 } from "@pisagor/contracts";
-import { circularSliderRecipe } from "@pisagor/recipes";
-import type { JSX } from "solid-js";
-import { createMemo, For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
-import { createContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "CircularSlider",
   recipe: circularSliderRecipe,
 });
@@ -65,32 +65,6 @@ export type CircularSliderRootProps = Omit<
   thickness?: number;
 };
 
-export interface CircularSliderProps
-  extends Omit<CircularSliderRootProps, "children">, CircularSliderContract {
-  /** Props forwarded to the hidden input element. */
-  hiddenInputProps?: Omit<CircularSliderHiddenInputProps, "class">;
-  /** Visible label rendered inside the slider. */
-  label?: JSX.Element;
-  /** Render markers: `true` for defaults, or explicit angles. */
-  markers?: boolean | number[];
-  /**
-   * With `markers`, place one marker per `step` instead of the clock defaults.
-   *
-   * @defaultValue false
-   */
-  markersAtSteps?: boolean;
-  /**
-   * Whether to render the current value in the center.
-   *
-   * @defaultValue false
-   */
-  showValue?: boolean;
-  /** Content rendered before the value (e.g. an icon). */
-  valuePrefix?: JSX.Element;
-  /** Content rendered after the value (e.g. `°`). */
-  valueSuffix?: JSX.Element;
-}
-
 export type CircularSliderControlProps = AngleSliderControlProps;
 
 export type CircularSliderHiddenInputProps = AngleSliderHiddenInputProps;
@@ -109,12 +83,9 @@ export type CircularSliderRingProps = Omit<
 export type CircularSliderThumbProps = AngleSliderThumbProps;
 
 export type CircularSliderValueTextProps = AngleSliderValueTextProps;
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<CircularSliderRootBaseProps>(
   AngleSliderPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 function styleObject(style: unknown): JSX.CSSProperties {
@@ -194,7 +165,7 @@ const HiddenInput = AngleSliderPrimitive.HiddenInput;
 
 const ValueTextBase = withContext<CircularSliderValueTextProps>(
   AngleSliderPrimitive.ValueText,
-  { name: "ValueText", slot: "value" },
+  { name: "ValueText", slot: "valueText" },
 );
 
 /** Value text; renders the numeric angle when no children are given. */
@@ -319,9 +290,33 @@ function Marker(props: CircularSliderMarkerProps): JSX.Element {
 // #region Shorthand
 const CLOCK_MARKER_ANGLES = [0, 60, 120, 180, 240, 300];
 
-export function CircularSliderShorthand(
-  props: CircularSliderProps,
-): JSX.Element {
+export interface CircularSliderProps
+  extends Omit<CircularSliderRootProps, "children">, CircularSliderContract {
+  /** Props forwarded to the hidden input element. */
+  hiddenInputProps?: Omit<CircularSliderHiddenInputProps, "class">;
+  /** Visible label rendered inside the slider. */
+  label?: JSX.Element;
+  /** Render markers: `true` for defaults, or explicit angles. */
+  markers?: boolean | number[];
+  /**
+   * With `markers`, place one marker per `step` instead of the clock defaults.
+   *
+   * @defaultValue false
+   */
+  markersAtSteps?: boolean;
+  /**
+   * Whether to render the current value in the center.
+   *
+   * @defaultValue false
+   */
+  showValue?: boolean;
+  /** Content rendered before the value (e.g. an icon). */
+  valuePrefix?: JSX.Element;
+  /** Content rendered after the value (e.g. `°`). */
+  valueSuffix?: JSX.Element;
+}
+
+function CircularSliderShorthand(props: CircularSliderProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "hiddenInputProps",
@@ -368,7 +363,7 @@ export function CircularSliderShorthand(
         <Label class={local.classNames?.label}>{local.label}</Label>
       </Show>
       <Show when={local.showValue}>
-        <ValueText class={local.classNames?.value}>
+        <ValueText class={local.classNames?.valueText}>
           {local.valuePrefix}
           <ValueNumber />
           {local.valueSuffix}

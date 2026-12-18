@@ -15,7 +15,7 @@ export const colorPickerRecipe = tv({
       "ring-border/64 outline-hidden",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
     ],
-    base: ["group/color-picker", "w-fit", "flex gap-2"],
+    root: ["group/color-picker", "w-fit", "flex gap-2"],
     channelInput: [],
     channelRow: ["flex items-center gap-3"],
     channelSlider: [
@@ -85,6 +85,7 @@ export const colorPickerRecipe = tv({
     ],
     inputSwatchSwatch: ["z-1 size-full"],
     label: ["text-foreground text-sm font-medium"],
+    channelSliderLabel: ["text-foreground text-sm font-medium"],
     positioner: [],
     swatch: [
       "size-full",
@@ -129,6 +130,7 @@ export const colorPickerRecipe = tv({
       "rounded-full border",
     ],
     valueText: ["text-sm font-medium"],
+    channelSliderValueText: ["text-sm font-medium"],
     view: ["relative flex size-full flex-1 flex-col gap-4"],
   },
 });

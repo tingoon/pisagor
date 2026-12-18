@@ -1,80 +1,69 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
-import type {
-  MenuContract,
-  MenuItemRootContract,
-  MenuRootContract,
-} from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
+import type { HTMLArkProps } from "@ark-ui/react/factory";
+import type { MenuItemRootContract } from "@pisagor/contracts";
 import { menuItemRecipe, menuRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { createContext, use } from "react";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Menu",
   recipe: menuRecipe,
 });
-// #endregion
 
-// #region Parts
-const MenuRootBase = withProvider<ComponentProps<"nav"> & MenuRootContract>(
-  "nav",
-  { name: "Root" },
-);
+const RootBase = withProvider("nav", "root");
 
-export function MenuRoot({
+function Root({
   "aria-label": ariaLabelProp,
   ...rest
-}: ComponentProps<typeof MenuRootBase>) {
+}: ComponentProps<typeof RootBase>) {
   const { m } = useLocale();
   const ariaLabel = m("menu.label", ariaLabelProp);
 
-  return <MenuRootBase {...rest} aria-label={ariaLabel} />;
+  return <RootBase {...rest} aria-label={ariaLabel} />;
 }
 
 /** True inside `Menu.List`, so separators render as `<li>`. */
-const MenuInsideListContext = createContext(false);
+const InsideListContext = createContext(false);
 
-const MenuListBase = withContext<ComponentProps<"ul">>("ul", {
+const ListBase = withContext("ul", {
+  slot: "list",
   defaultProps: { role: "list" },
-  name: "List",
 });
 
-export function MenuList(props: MenuListProps) {
+function List(props: ComponentProps<typeof ListBase>) {
   return (
-    <MenuInsideListContext value={true}>
-      <MenuListBase {...props} />
-    </MenuInsideListContext>
+    <InsideListContext value={true}>
+      <ListBase {...props} />
+    </InsideListContext>
   );
 }
 
-export const MenuGroup = withContext<ComponentProps<"div">>("div", {
+const Group = withContext("div", {
+  slot: "group",
   defaultProps: { role: "group" },
-  name: "Group",
 });
 
-export const MenuGroupLabel = withContext<ComponentProps<"div">>("div", {
-  name: "GroupLabel",
-});
+const GroupLabel = withContext("div", "groupLabel");
 
-export function MenuItem({
+function Item({
   variant = "default",
   type = "button",
   recipe = menuItemRecipe,
   className,
   ...rest
 }: MenuItemProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return (
-    <li className={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
+    <li className={slots.wrapper()} data-menu-item-wrapper="">
       <ark.button
         {...rest}
         className={cn(recipe({ variant }), className)}
-        data-part="item"
-        data-scope="menu"
+        data-menu-item=""
         data-variant={variant}
         type={type}
       />
@@ -82,86 +71,70 @@ export function MenuItem({
   );
 }
 
-export function MenuLink({
-  active = false,
-  className,
-  ...rest
-}: MenuLinkProps) {
-  const { slots } = useStyles();
+function Link({ active = false, className, ...rest }: MenuLinkProps) {
+  const slots = useSlots();
 
   return (
-    <li className={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
+    <li className={slots.wrapper()} data-menu-item-wrapper="">
       <ark.a
         {...rest}
         aria-current={active ? "page" : undefined}
         className={slots.link({ className })}
         data-active={active}
-        data-part="link"
-        data-scope="menu"
+        data-menu-link=""
       />
     </li>
   );
 }
 
-const MenuSeparatorDiv = withContext<ComponentProps<"div">>("div", {
+const SeparatorDiv = withContext("div", {
+  slot: "separator",
   defaultProps: { "aria-hidden": true, role: "separator" },
-  name: "Separator",
 });
 
-const MenuSeparatorItem = withContext<ComponentProps<"li">>("li", {
+const SeparatorItem = withContext("li", {
+  slot: "separator",
   defaultProps: { "aria-hidden": true, role: "separator" },
-  name: "Separator",
 });
 
-export function MenuSeparator(props: MenuSeparatorProps) {
-  const insideList = use(MenuInsideListContext);
+function Separator(props: ComponentPropsWithRef<"div">) {
+  const insideList = use(InsideListContext);
 
   return insideList ? (
-    <MenuSeparatorItem {...(props as ComponentPropsWithRef<"li">)} />
+    <SeparatorItem {...(props as ComponentPropsWithRef<"li">)} />
   ) : (
-    <MenuSeparatorDiv {...props} />
+    <SeparatorDiv {...props} />
   );
 }
 
-export const MenuShortcut = withContext<ComponentProps<"span">>("span", {
-  name: "Shortcut",
-});
+const Shortcut = withContext("span", "shortcut");
 // #endregion
 
-// #region Types
-export type MenuRootProps = ComponentProps<typeof MenuRoot>;
-export type MenuPartProps = ComponentPropsWithRef<"div">;
-export type MenuListProps = ComponentPropsWithRef<"ul">;
-
-export type MenuItemProps = HTMLArkProps<"button"> & MenuItemRootContract;
+export type MenuItemProps = HTMLArkProps<"button"> &
+  MenuItemRootContract & {
+    recipe?: typeof menuItemRecipe;
+  };
 
 export interface MenuLinkProps extends HTMLArkProps<"a"> {
   /** Whether the link represents the current page */
   active?: boolean;
 }
 
-export type MenuGroupLabelProps = ComponentPropsWithRef<"div">;
-export type MenuSeparatorProps = ComponentPropsWithRef<"div">;
-export type MenuShortcutProps = ComponentPropsWithRef<"span">;
-
-export type MenuProps = MenuRootProps & MenuContract;
-// #endregion
-
 // #region Display Names
-MenuRoot.displayName = "Menu";
-MenuItem.displayName = "Menu.Item";
-MenuLink.displayName = "Menu.Link";
-MenuList.displayName = "Menu.List";
-MenuSeparator.displayName = "Menu.Separator";
+Root.displayName = "Menu";
+Item.displayName = "Menu.Item";
+Link.displayName = "Menu.Link";
+List.displayName = "Menu.List";
+Separator.displayName = "Menu.Separator";
 // #endregion
 
-export const Menu = Object.assign(MenuRoot, {
-  Group: MenuGroup,
-  GroupLabel: MenuGroupLabel,
-  Item: MenuItem,
-  Link: MenuLink,
-  List: MenuList,
-  Root: MenuRoot,
-  Separator: MenuSeparator,
-  Shortcut: MenuShortcut,
+export const Menu = Object.assign(Root, {
+  Group,
+  GroupLabel,
+  Item,
+  Link,
+  List,
+  Root,
+  Separator,
+  Shortcut,
 });

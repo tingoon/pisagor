@@ -1,12 +1,8 @@
 import type { FileInputRootContract } from "@pisagor/contracts";
 import { fileInputRecipe } from "@pisagor/recipes";
 import { useRef, useState } from "react";
-import type {
-  ChangeEventHandler,
-  ComponentProps,
-  ComponentPropsWithRef,
-} from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ChangeEventHandler, ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import {
   InputGroupAddon,
   InputGroupButton,
@@ -14,43 +10,6 @@ import {
   type InputGroupTextProps,
 } from "./input-group/input-group-core";
 import { useLocale } from "./provider/context";
-
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
-  name: "FileInput",
-  recipe: fileInputRecipe,
-});
-// #endregion
-
-// #region Types
-type NativeFileInputProps = Omit<
-  ComponentProps<"input">,
-  "defaultValue" | "onChange" | "size" | "type" | "value"
->;
-
-type FileInputRootProps = ComponentPropsWithRef<"div"> &
-  FileInputRootContract & {
-    /** Disables the control and sets `data-disabled` on the root. */
-    disabled?: boolean;
-  };
-
-export interface FileInputProps
-  extends NativeFileInputProps, FileInputRootContract {
-  /** Marks the control invalid for styling and assistive tech. */
-  invalid?: boolean;
-  /** Label for the browse button. */
-  browseLabel?: string;
-  /** Text shown when no file is selected. */
-  placeholder?: string;
-  onChange?: ChangeEventHandler<HTMLInputElement>;
-  /** Called with accepted files when the selection changes. */
-  onFilesChange?: (files: File[]) => void;
-}
-
-type FileInputControlProps = ComponentProps<"input">;
-
-type FileInputLabelProps = InputGroupTextProps;
-// #endregion
 
 // #region Helpers
 function getSelectedFiles(input: HTMLInputElement): File[] {
@@ -68,38 +27,64 @@ function formatFileLabel(files: File[]): string | undefined {
 
   return `${files.length} files selected`;
 }
-// #endregion
 
-// #region Parts
-const RootBase = withProvider<FileInputRootProps>("div", {
+const { withContext, withProvider } = createSlotContext({
+  name: "FileInput",
+  recipe: fileInputRecipe,
+});
+
+const RootBase = withProvider("div", {
+  slot: "root",
   defaultProps: {
     role: "group",
   },
-  name: "Root",
-  slot: "root",
 });
 
-function Root({ disabled, ...rest }: FileInputRootProps) {
+function Root({
+  disabled,
+  ...rest
+}: ComponentProps<typeof RootBase> & {
+  /** Disables the control and sets `data-disabled` on the root. */
+  disabled?: boolean;
+}) {
   return <RootBase {...rest} data-disabled={disabled ? true : undefined} />;
 }
 
-const Control = withContext<FileInputControlProps>("input", {
+const Control = withContext("input", {
+  slot: "control",
   defaultProps: {
     type: "file",
   },
-  name: "Control",
 });
 
-const LabelBase = withContext<FileInputLabelProps>(InputGroupText, {
-  name: "Label",
-});
+const LabelBase = withContext(InputGroupText, "label");
 
 function Label(props: FileInputLabelProps) {
   return <LabelBase {...props} />;
 }
 // #endregion
 
+type NativeFileInputProps = Omit<
+  ComponentProps<"input">,
+  "defaultValue" | "onChange" | "size" | "type" | "value"
+>;
+
+type FileInputLabelProps = InputGroupTextProps;
+
 // #region Closed
+export interface FileInputProps
+  extends NativeFileInputProps, FileInputRootContract {
+  /** Marks the control invalid for styling and assistive tech. */
+  invalid?: boolean;
+  /** Label for the browse button. */
+  browseLabel?: string;
+  /** Text shown when no file is selected. */
+  placeholder?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  /** Called with accepted files when the selection changes. */
+  onFilesChange?: (files: File[]) => void;
+}
+
 function FileInputShorthand({
   size = "md",
   variant,

@@ -14,13 +14,13 @@ import { dialogRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Dialog",
   recipe: dialogRecipe,
 });
@@ -42,34 +42,9 @@ export type DialogFooterProps = HTMLArkProps<"div">;
 export type DialogTriggerRender =
   | JSX.Element
   | ((props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) => JSX.Element);
-
-export interface DialogProps
-  extends
-    Omit<DialogRootProps, "title">,
-    Omit<DialogContract, "actions" | "description" | "title" | "trigger"> {
-  actions?: JSX.Element;
-  description?: JSX.Element;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  title?: JSX.Element;
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<DialogRootProps>(DialogPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<DialogTriggerProps>(DialogPrimitive.Trigger, {
@@ -112,7 +87,7 @@ const CloseTrigger = withContext<DialogCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
   DialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
@@ -136,7 +111,29 @@ export function renderTrigger(
 // #endregion
 
 // #region Shorthand
-export function DialogShorthand(props: DialogProps): JSX.Element {
+export interface DialogProps
+  extends
+    Omit<DialogRootProps, "title">,
+    Omit<DialogContract, "actions" | "description" | "title" | "trigger"> {
+  actions?: JSX.Element;
+  description?: JSX.Element;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  title?: JSX.Element;
+  trigger?: DialogTriggerRender;
+}
+
+function DialogShorthand(props: DialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -205,7 +202,7 @@ export function DialogShorthand(props: DialogProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.inline}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

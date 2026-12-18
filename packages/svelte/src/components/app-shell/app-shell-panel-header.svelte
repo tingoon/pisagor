@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={ctx.slots.panelHeader({ class: cn(className) })}
-  data-part="panel-header"
-  data-scope="app-shell"
+  data-app-shell-panel-header=""
 >
   {@render children?.()}
 </div>

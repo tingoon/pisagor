@@ -1,7 +1,3 @@
-import type {
-  InputGroupControlRootContract,
-  InputGroupTextareaControlRootContract,
-} from "@pisagor/contracts";
 import {
   inputGroupControlRecipe,
   inputGroupTextareaControlRecipe,
@@ -9,24 +5,24 @@ import {
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../../internal";
-import { Input, type InputProps } from "../input/input";
-import { Textarea, type TextareaProps } from "../textarea";
+import { Input as InputField, type InputProps } from "../input/input";
+import { Textarea as TextareaField, type TextareaProps } from "../textarea";
 
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Types
-export interface InputGroupInputProps extends InputGroupControlRootContract {
+export interface InputGroupInputProps {
   class?: unknown;
 }
 
-export interface InputGroupTextareaProps extends InputGroupTextareaControlRootContract {
+export interface InputGroupTextareaProps {
   class?: unknown;
 }
 // #endregion
 
-export const InputGroupInput = defineComponent({
+export const Input = defineComponent({
   inheritAttrs: false,
-  name: "InputGroupInput",
+  name: "Input",
   props: {
     class: {
       default: undefined,
@@ -43,7 +39,7 @@ export const InputGroupInput = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(Input as ArkPart, {
+      h(InputField as ArkPart, {
         ...(attrs as object),
         class: cn(props.recipe(), props.class),
         classNames: {
@@ -54,9 +50,9 @@ export const InputGroupInput = defineComponent({
   },
 });
 
-export const InputGroupTextarea = defineComponent({
+export const Textarea = defineComponent({
   inheritAttrs: false,
-  name: "InputGroupTextarea",
+  name: "Textarea",
   props: {
     classNames: {
       default: undefined,
@@ -69,11 +65,11 @@ export const InputGroupTextarea = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(Textarea as ArkPart, {
+      h(TextareaField as ArkPart, {
         ...(attrs as object),
         classNames: {
           ...props.classNames,
-          rootLayout: cn(props.recipe(), props.classNames?.rootLayout),
+          clearableRoot: cn(props.recipe(), props.classNames?.clearableRoot),
         },
       });
   },

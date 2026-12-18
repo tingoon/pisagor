@@ -12,11 +12,11 @@ import type {
 import { progressRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Field } from "./field";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Progress",
   recipe: progressRecipe,
 });
@@ -41,25 +41,25 @@ export interface ProgressProps
   valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
 }
 
-const ProgressRoot: Component<ProgressRootProps> = withProvider<
+const Root: Component<ProgressRootProps> = withProvider<
   ComponentProps<typeof ProgressPrimitive.Root> & ProgressRootContract
 >(ProgressPrimitive.Root, { name: "Root" });
 
-const ProgressHeader: Component<ProgressHeaderProps> = withContext<
+const Header: Component<ProgressHeaderProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Header",
 });
 
-const ProgressValueText: Component<ProgressValueTextProps> = withContext<
+const ValueText: Component<ProgressValueTextProps> = withContext<
   ComponentProps<typeof ProgressPrimitive.ValueText>
 >(ProgressPrimitive.ValueText, { name: "ValueText" });
 
-const ProgressTrack: Component<ProgressTrackProps> = withContext<
+const Track: Component<ProgressTrackProps> = withContext<
   ComponentProps<typeof ProgressPrimitive.Track>
 >(ProgressPrimitive.Track, { name: "Track" });
 
-const ProgressRange: Component<ProgressRangeProps> = withContext<
+const Range: Component<ProgressRangeProps> = withContext<
   ComponentProps<typeof ProgressPrimitive.Range>
 >(ProgressPrimitive.Range, { name: "Range" });
 
@@ -82,7 +82,7 @@ export function Progress(props: ProgressProps): JSX.Element {
   const showHeader = () => Boolean(local.label || local.isValueVisible);
 
   return (
-    <ProgressRoot
+    <Root
       {...rest}
       class={local.class}
       defaultValue={local.defaultValue ?? 0}
@@ -90,14 +90,14 @@ export function Progress(props: ProgressProps): JSX.Element {
       value={local.indeterminate ? null : local.value}
     >
       <Show when={showHeader()}>
-        <ProgressHeader class={local.classNames?.header}>
+        <Header class={local.classNames?.header}>
           <Show when={local.label}>
             <Field.Label>{local.label}</Field.Label>
           </Show>
           <Show when={local.isValueVisible}>
             <Field.Label
               asChild={(labelProps) => (
-                <ProgressValueText
+                <ValueText
                   {...labelProps()}
                   {...local.valueProps}
                   class={local.classNames?.valueText}
@@ -105,13 +105,13 @@ export function Progress(props: ProgressProps): JSX.Element {
               )}
             />
           </Show>
-        </ProgressHeader>
+        </Header>
       </Show>
       {local.children}
-      <ProgressTrack {...local.trackProps} class={local.classNames?.track}>
-        <ProgressRange {...local.rangeProps} class={local.classNames?.range} />
-      </ProgressTrack>
-    </ProgressRoot>
+      <Track {...local.trackProps} class={local.classNames?.track}>
+        <Range {...local.rangeProps} class={local.classNames?.range} />
+      </Track>
+    </Root>
   );
 }
 

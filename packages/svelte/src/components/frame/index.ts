@@ -1,14 +1,14 @@
-import FrameDescription from "./frame-description.svelte";
-import FrameFooter from "./frame-footer.svelte";
-import FrameHeader from "./frame-header.svelte";
-import FramePanel from "./frame-panel.svelte";
-import FrameRoot from "./frame-root.svelte";
-import FrameTitle from "./frame-title.svelte";
+import Description from "./frame-description.svelte";
+import Footer from "./frame-footer.svelte";
+import Header from "./frame-header.svelte";
+import Panel from "./frame-panel.svelte";
+import Root from "./frame-root.svelte";
+import Title from "./frame-title.svelte";
 
-export const Frame = Object.assign(FrameRoot, {
-  Description: FrameDescription,
-  Footer: FrameFooter,
-  Header: FrameHeader,
-  Panel: FramePanel,
-  Title: FrameTitle,
+export const Frame = Object.assign(Root, {
+  Description,
+  Footer,
+  Header,
+  Panel,
+  Title,
 });

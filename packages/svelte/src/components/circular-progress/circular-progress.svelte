@@ -1,13 +1,13 @@
 <script lang="ts">
+  import type {
+    CircularProgressContract,
+    CircularProgressRootContract,
+  } from "@pisagor/contracts";
   import {
     type ProgressRootProps,
     type ProgressValueTextProps,
     useProgress,
   } from "@ark-ui/svelte";
-  import type {
-    CircularProgressContract,
-    CircularProgressRootContract,
-  } from "@pisagor/contracts";
 
   import type { Snippet } from "svelte";
   import type { SVGAttributes } from "svelte/elements";
@@ -18,37 +18,38 @@
   import CircularProgressValueText from "./circular-progress-value-text.svelte";
   import CircularProgressValueWrapper from "./circular-progress-value-wrapper.svelte";
 
-  type Props = Omit<ProgressRootProps, "children"> & {
-    children?: Snippet;
-    /**
-     * Whether to show indeterminate progress.
-     *
-     * @defaultValue false
-     */
-    indeterminate?: boolean;
-    /** When true, renders the numeric value text centered inside the circle. */
-    isValueVisible?: boolean;
-    /**
-     * Visual size preset for the progress circle.
-     *
-     * @defaultValue 32
-     */
-    size?: number;
-    /**
-     * Stroke thickness in pixels.
-     *
-     * @defaultValue 4
-     */
-    thickness?: number;
-    /** Extra props forwarded to the circular progress track element */
-    trackProps?: Omit<
-      SVGAttributes<SVGSVGElement>,
-      "class" | "height" | "viewBox" | "width"
-    >;
-    /** Extra props forwarded to the circular progress value element */
-    valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
-  } & CircularProgressRootContract &
-    CircularProgressContract;
+  type Props = Omit<ProgressRootProps, "children"> &
+    CircularProgressContract &
+    CircularProgressRootContract & {
+      children?: Snippet;
+      /**
+       * Whether to show indeterminate progress.
+       *
+       * @defaultValue false
+       */
+      indeterminate?: boolean;
+      /** When true, renders the numeric value text centered inside the circle. */
+      isValueVisible?: boolean;
+      /**
+       * Visual size preset for the progress circle.
+       *
+       * @defaultValue 32
+       */
+      size?: number;
+      /**
+       * Stroke thickness in pixels.
+       *
+       * @defaultValue 4
+       */
+      thickness?: number;
+      /** Extra props forwarded to the circular progress track element */
+      trackProps?: Omit<
+        SVGAttributes<SVGSVGElement>,
+        "class" | "height" | "viewBox" | "width"
+      >;
+      /** Extra props forwarded to the circular progress value element */
+      valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
+    };
 
   let {
     size = 32,

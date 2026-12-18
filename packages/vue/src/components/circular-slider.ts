@@ -2,22 +2,15 @@ import {
   AngleSlider as AngleSliderPrimitive,
   useAngleSliderContext,
 } from "@ark-ui/vue";
-import type {
-  CircularSliderContract,
-  CircularSliderRootContract,
-} from "@pisagor/contracts";
+import type { CircularSliderContract } from "@pisagor/contracts";
 import { circularSliderRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType, unref } from "vue";
-import {
-  type ClassValue,
-  createContext,
-  createSlotRecipeContext,
-} from "../internal";
+import { type ClassValue, createContext, createSlotContext } from "../internal";
 import { contentProp, slotOrProp } from "../internal/shorthand";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "CircularSlider",
   recipe: circularSliderRecipe,
 });
@@ -55,7 +48,7 @@ function useGeometry(): () => CircularSliderGeometry {
 // #region Types
 type ArkPart = Parameters<typeof h>[0];
 
-export interface CircularSliderRootProps extends CircularSliderRootContract {
+export interface CircularSliderRootProps {
   /** Called with the angle in degrees when the value changes. */
   onValueChange?: (value: number) => void;
   /**
@@ -74,28 +67,6 @@ export interface CircularSliderRootProps extends CircularSliderRootContract {
   value?: number;
 }
 
-export interface CircularSliderProps
-  extends CircularSliderRootProps, CircularSliderContract {
-  /** Props forwarded to the hidden input element. */
-  hiddenInputProps?: Record<string, unknown>;
-  /** Visible label rendered inside the slider; also the `label` slot. */
-  label?: string;
-  /** Render markers: `true` for defaults, or explicit angles. */
-  markers?: boolean | number[];
-  /**
-   * With `markers`, place one marker per `step` instead of the clock defaults.
-   *
-   * @defaultValue false
-   */
-  markersAtSteps?: boolean;
-  /**
-   * Whether to render the current value in the center.
-   *
-   * @defaultValue false
-   */
-  showValue?: boolean;
-}
-
 export type {
   AngleSliderControlProps as CircularSliderControlProps,
   AngleSliderHiddenInputProps as CircularSliderHiddenInputProps,
@@ -105,16 +76,13 @@ export type {
   AngleSliderThumbProps as CircularSliderThumbProps,
   AngleSliderValueTextProps as CircularSliderValueTextProps,
 } from "@ark-ui/vue";
-// #endregion
-
-// #region Parts
-const RootBase = withProvider<CircularSliderRootContract>(
-  AngleSliderPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+const RootBase = withProvider(AngleSliderPrimitive.Root, {
+  name: "Root",
+  slot: "root",
+});
 
 /** Root; provides ring geometry and passes the numeric angle to `onValueChange`. */
-export const CircularSliderRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Root",
   props: {
@@ -163,28 +131,27 @@ export const CircularSliderRoot = defineComponent({
   },
 });
 
-export const CircularSliderLabel = withContext(AngleSliderPrimitive.Label, {
+const Label = withContext(AngleSliderPrimitive.Label, {
   name: "Label",
 });
 
-export const CircularSliderControl = withContext(AngleSliderPrimitive.Control, {
+const Control = withContext(AngleSliderPrimitive.Control, {
   name: "Control",
 });
 
-export const CircularSliderMarkerGroup = withContext(
-  AngleSliderPrimitive.MarkerGroup,
-  { name: "MarkerGroup" },
-);
+const MarkerGroup = withContext(AngleSliderPrimitive.MarkerGroup, {
+  name: "MarkerGroup",
+});
 
-export const CircularSliderHiddenInput = AngleSliderPrimitive.HiddenInput;
+const HiddenInput = AngleSliderPrimitive.HiddenInput;
 
 const ValueTextBase = withContext(AngleSliderPrimitive.ValueText, {
   name: "ValueText",
-  slot: "value",
+  slot: "valueText",
 });
 
 /** Value text; renders the numeric angle when no children are given. */
-export const CircularSliderValueText = defineComponent({
+const ValueText = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.ValueText",
   setup(_, { attrs, slots }) {
@@ -200,7 +167,7 @@ export const CircularSliderValueText = defineComponent({
 });
 
 /** SVG progress ring (track + range) sized from the root geometry. */
-export const CircularSliderRing = defineComponent({
+const Ring = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Ring",
   props: {
@@ -256,7 +223,7 @@ export const CircularSliderRing = defineComponent({
 });
 
 /** Thumb positioned on the ring; renders its handle by default. */
-export const CircularSliderThumb = defineComponent({
+const Thumb = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Thumb",
   props: {
@@ -295,7 +262,7 @@ export const CircularSliderThumb = defineComponent({
 });
 
 /** Marker sized and offset from the ring geometry. */
-export const CircularSliderMarker = defineComponent({
+const Marker = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Marker",
   props: {
@@ -346,6 +313,28 @@ const ValueNumber = defineComponent({
   },
 });
 
+export interface CircularSliderProps
+  extends CircularSliderRootProps, CircularSliderContract {
+  /** Props forwarded to the hidden input element. */
+  hiddenInputProps?: Record<string, unknown>;
+  /** Visible label rendered inside the slider; also the `label` slot. */
+  label?: string;
+  /** Render markers: `true` for defaults, or explicit angles. */
+  markers?: boolean | number[];
+  /**
+   * With `markers`, place one marker per `step` instead of the clock defaults.
+   *
+   * @defaultValue false
+   */
+  markersAtSteps?: boolean;
+  /**
+   * Whether to render the current value in the center.
+   *
+   * @defaultValue false
+   */
+  showValue?: boolean;
+}
+
 export const CircularSliderShorthand = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider",
@@ -395,41 +384,32 @@ export const CircularSliderShorthand = defineComponent({
       const suffix = slotOrProp(slots.valueSuffix, props.valueSuffix);
       const markers = markerValues.value;
 
-      return h(
-        CircularSliderRoot as ArkPart,
-        { ...attrs, step: props.step },
-        () => [
-          h(CircularSliderControl, { class: classNames?.control }, () => [
-            h(CircularSliderRing, { class: classNames?.ring }),
-            markers
-              ? h(
-                  CircularSliderMarkerGroup,
-                  { class: classNames?.markerGroup },
-                  () =>
-                    markers.map((value) =>
-                      h(CircularSliderMarker, {
-                        class: classNames?.marker,
-                        key: value,
-                        value,
-                      }),
-                    ),
-                )
-              : null,
-            h(CircularSliderThumb, { class: classNames?.thumb }),
-          ]),
-          label
-            ? h(CircularSliderLabel, { class: classNames?.label }, label)
+      return h(Root as ArkPart, { ...attrs, step: props.step }, () => [
+        h(Control, { class: classNames?.control }, () => [
+          h(Ring, { class: classNames?.ring }),
+          markers
+            ? h(MarkerGroup, { class: classNames?.markerGroup }, () =>
+                markers.map((value) =>
+                  h(Marker, {
+                    class: classNames?.marker,
+                    key: value,
+                    value,
+                  }),
+                ),
+              )
             : null,
-          props.showValue
-            ? h(CircularSliderValueText, { class: classNames?.value }, () => [
-                prefix?.(),
-                h(ValueNumber),
-                suffix?.(),
-              ])
-            : null,
-          h(CircularSliderHiddenInput as ArkPart, props.hiddenInputProps),
-        ],
-      );
+          h(Thumb, { class: classNames?.thumb }),
+        ]),
+        label ? h(Label, { class: classNames?.label }, label) : null,
+        props.showValue
+          ? h(ValueText, { class: classNames?.valueText }, () => [
+              prefix?.(),
+              h(ValueNumber),
+              suffix?.(),
+            ])
+          : null,
+        h(HiddenInput as ArkPart, props.hiddenInputProps),
+      ]);
     };
   },
 });
@@ -437,13 +417,13 @@ export const CircularSliderShorthand = defineComponent({
 
 export const CircularSlider = Object.assign(CircularSliderShorthand, {
   Context: AngleSliderPrimitive.Context,
-  Control: CircularSliderControl,
-  HiddenInput: CircularSliderHiddenInput,
-  Label: CircularSliderLabel,
-  Marker: CircularSliderMarker,
-  MarkerGroup: CircularSliderMarkerGroup,
-  Ring: CircularSliderRing,
-  Root: CircularSliderRoot,
-  Thumb: CircularSliderThumb,
-  ValueText: CircularSliderValueText,
+  Control,
+  HiddenInput,
+  Label,
+  Marker,
+  MarkerGroup,
+  Ring,
+  Root,
+  Thumb,
+  ValueText,
 });

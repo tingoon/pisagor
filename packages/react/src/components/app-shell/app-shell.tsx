@@ -1,4 +1,4 @@
-import { useHotkey } from "@ark-ui/react";
+import { useHotkey } from "@ark-ui/react/hotkeys";
 import type { AppShellRootContract } from "@pisagor/contracts";
 import { appShellRecipe } from "@pisagor/recipes";
 import {
@@ -77,6 +77,13 @@ export interface AppShellRootProps
    * @defaultValue false
    */
   disableHotkey?: boolean;
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue appShellRecipe
+   */
+  recipe?: typeof appShellRecipe;
 }
 
 function useShellGridStyle(childSlots: AppShellSlots) {
@@ -201,10 +208,9 @@ export function AppShellRoot({
       <AppShellContext value={contextValue}>
         <div
           {...rest}
-          className={slots.base({ className })}
-          data-part="root"
+          className={slots.root({ className })}
+          data-app-shell-root=""
           data-resizing={regionResizing ? "" : undefined}
-          data-scope="app-shell"
           ref={shellRef}
           style={{ ...shellStyle, ...gridStyle, ...style }}
         >

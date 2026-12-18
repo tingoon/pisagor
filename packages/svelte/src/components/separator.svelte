@@ -4,15 +4,18 @@
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLDivElement> & {
-    orientation?: "horizontal" | "vertical";
-    /**
-     * Purely visual separator: hidden from assistive tech (`role="none"`).
-     *
-     * @defaultValue false
-     */
-    decorative?: boolean;
-  } & SeparatorRootContract;
+  type Props = HTMLAttributes<HTMLDivElement> &
+    SeparatorRootContract & {
+      orientation?: "horizontal" | "vertical";
+      /**
+       * Purely visual separator: hidden from assistive tech (`role="none"`).
+       *
+       * @defaultValue false
+       */
+      decorative?: boolean;
+    } & {
+      recipe?: typeof separatorRecipe;
+    };
 
   let {
     recipe = separatorRecipe,
@@ -28,8 +31,7 @@
     {...rest}
     class={recipe({ class: cn(className) })}
     data-orientation={orientation}
-    data-part="root"
-    data-scope="separator"
+    data-separator-root=""
     role="none"
   ></div>
 {:else}
@@ -39,8 +41,7 @@
     aria-orientation={orientation}
     class={recipe({ class: cn(className) })}
     data-orientation={orientation}
-    data-part="root"
-    data-scope="separator"
+    data-separator-root=""
     role="separator"
   ></div>
 {/if}

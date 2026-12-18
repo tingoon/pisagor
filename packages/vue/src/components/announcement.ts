@@ -1,45 +1,33 @@
 import { ark } from "@ark-ui/vue";
-import type {
-  AnnouncementContract,
-  AnnouncementRootContract,
-} from "@pisagor/contracts";
+import type { AnnouncementContract } from "@pisagor/contracts";
 import { announcementRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Announcement",
   recipe: announcementRecipe,
 });
-// #endregion
-
-// #region Parts
-export const AnnouncementRoot = withProvider<AnnouncementRootContract>(
-  ark.div,
-  {
-    defaultProps: {
-      role: "status",
-    },
-    name: "Root",
+const Root = withProvider(ark.div, {
+  defaultProps: {
+    role: "status",
   },
-);
+  name: "Root",
+});
 
-export const AnnouncementTitle = withContext("span", { name: "Title" });
+const Title = withContext("span", { name: "Title" });
 // #endregion
 
-// #region Types
-export interface AnnouncementProps
-  extends AnnouncementRootContract, AnnouncementContract {
+// #region Shorthand
+export interface AnnouncementProps extends AnnouncementContract {
   badge?: VNodeChild;
   title?: VNodeChild;
   class?: unknown;
   /** Extra props forwarded to the announcement title element */
   titleProps?: Record<string, unknown>;
 }
-// #endregion
 
-// #region Shorthand
 export const AnnouncementShorthand = defineComponent({
   inheritAttrs: false,
   name: "Announcement",
@@ -66,18 +54,16 @@ export const AnnouncementShorthand = defineComponent({
       const nodes: VNodeChild[] = [];
       if (props.badge !== undefined) nodes.push(props.badge);
       if (props.title !== undefined) {
-        nodes.push(
-          h(AnnouncementTitle, props.titleProps ?? null, () => props.title),
-        );
+        nodes.push(h(Title, props.titleProps ?? null, () => props.title));
       }
 
-      return h(AnnouncementRoot, { ...attrs, class: props.class }, () => nodes);
+      return h(Root, { ...attrs, class: props.class }, () => nodes);
     };
   },
 });
 // #endregion
 
 export const Announcement = Object.assign(AnnouncementShorthand, {
-  Root: AnnouncementRoot,
-  Title: AnnouncementTitle,
+  Root,
+  Title,
 });

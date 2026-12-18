@@ -12,8 +12,7 @@
 <div
   {...rest}
   class={slots.inputSwatch({ class: cn(className) })}
-  data-part="input-swatch"
-  data-scope="color-picker"
+  data-color-picker-input-swatch=""
 >
   <ColorPickerPrimitive.TransparencyGrid class={slots.inputSwatchGrid()} />
   <ColorPickerPrimitive.ValueSwatch class={slots.inputSwatchSwatch()} />

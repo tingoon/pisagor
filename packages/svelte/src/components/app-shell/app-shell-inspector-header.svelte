@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={ctx.slots.inspectorHeader({ class: cn(className) })}
-  data-part="inspector-header"
-  data-scope="app-shell"
+  data-app-shell-inspector-header=""
 >
   {@render children?.()}
 </div>

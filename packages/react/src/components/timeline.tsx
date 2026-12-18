@@ -1,23 +1,19 @@
 import type {
   TimelineContract,
-  TimelineItemContract,
-  TimelineItemRootContract,
   TimelinePresetItem as BaseTimelinePresetItem,
   TimelineRootContract,
 } from "@pisagor/contracts";
 import { timelineItemRecipe, timelineRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Timeline",
   recipe: timelineItemRecipe,
 });
-// #endregion
 
-// #region Parts
-export function TimelineRoot({
+function Root({
   orientation = "vertical",
   recipe = timelineRecipe,
   className,
@@ -28,56 +24,33 @@ export function TimelineRoot({
       {...rest}
       className={recipe({ className, orientation })}
       data-orientation={orientation}
-      data-part="root"
-      data-scope="timeline"
+      data-timeline-root=""
     />
   );
 }
 
-export const TimelineItem = withProvider<
-  ComponentProps<"li"> & TimelineItemRootContract
->("li", {
+const Item = withProvider("li", {
+  slot: "item",
   name: "Item",
-  slot: "base",
 });
 
-export const TimelineIndicator = withContext<ComponentProps<"div">>("div", {
-  name: "Indicator",
-});
+const Indicator = withContext("div", "indicator");
 
-export const TimelineSeparator = withContext<ComponentProps<"div">>("div", {
+const Separator = withContext("div", {
+  slot: "separator",
   defaultProps: {
     "aria-hidden": "true",
   },
-  name: "Separator",
 });
 
-export const TimelineContent = withContext<ComponentProps<"div">>("div", {
-  name: "Content",
-});
+const Content = withContext("div", "content");
 
-export const TimelineTitle = withContext<ComponentProps<"div">>("div", {
-  name: "Title",
-});
+const Title = withContext("div", "title");
 
-export const TimelineDescription = withContext<ComponentProps<"div">>("div", {
-  name: "Description",
-});
+const Description = withContext("div", "description");
 // #endregion
 
-// #region Types
-export type TimelineRootProps = ComponentProps<typeof TimelineRoot>;
-export type TimelineItemRootProps = ComponentProps<typeof TimelineItem>;
-export type TimelineItemProps = TimelineItemRootProps & TimelineItemContract;
-export type TimelineIndicatorProps = ComponentProps<typeof TimelineIndicator>;
-export type TimelineContentProps = ComponentProps<typeof TimelineContent>;
-export type TimelineTitleProps = ComponentProps<typeof TimelineTitle>;
-export type TimelineDescriptionProps = ComponentProps<
-  typeof TimelineDescription
->;
-export type TimelineSeparatorProps = ComponentProps<typeof TimelineSeparator>;
-
-export interface TimelinePresetItem extends Omit<
+export interface PresetItem extends Omit<
   BaseTimelinePresetItem,
   "title" | "description" | "indicator"
 > {
@@ -86,16 +59,24 @@ export interface TimelinePresetItem extends Omit<
   indicator?: ReactNode;
 }
 
-export interface TimelineProps
-  extends Omit<TimelineRootProps, "children">, TimelineContract {
-  items?: TimelinePresetItem[];
-}
-// #endregion
-
 // #region Shorthand
-export function TimelineShorthand({ items = [], ...rest }: TimelineProps) {
+export interface TimelineProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    TimelineContract {
+  items?: PresetItem[];
+
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue timelineRecipe
+   */
+  recipe?: typeof timelineRecipe;
+}
+
+function TimelineShorthand({ items = [], ...rest }: TimelineProps) {
   return (
-    <TimelineRoot {...rest}>
+    <Root {...rest}>
       {items.map((item, index) => {
         const key =
           item.id ??
@@ -104,34 +85,34 @@ export function TimelineShorthand({ items = [], ...rest }: TimelineProps) {
             : `timeline-item-${index}`);
 
         return (
-          <TimelineItem key={key}>
-            <TimelineSeparator />
+          <Item key={key}>
+            <Separator />
 
-            <TimelineIndicator>{item.indicator}</TimelineIndicator>
+            <Indicator>{item.indicator}</Indicator>
 
-            <TimelineContent>
-              <TimelineTitle>{item.title}</TimelineTitle>
+            <Content>
+              <Title>{item.title}</Title>
 
               {item.description ? (
-                <TimelineDescription>{item.description}</TimelineDescription>
+                <Description>{item.description}</Description>
               ) : null}
-            </TimelineContent>
-          </TimelineItem>
+            </Content>
+          </Item>
         );
       })}
-    </TimelineRoot>
+    </Root>
   );
 }
 
-TimelineRoot.displayName = "Timeline.Root";
+Root.displayName = "Timeline.Root";
 // #endregion
 
 export const Timeline = Object.assign(TimelineShorthand, {
-  Content: TimelineContent,
-  Description: TimelineDescription,
-  Indicator: TimelineIndicator,
-  Item: TimelineItem,
-  Root: TimelineRoot,
-  Separator: TimelineSeparator,
-  Title: TimelineTitle,
+  Content,
+  Description,
+  Indicator,
+  Item,
+  Root,
+  Separator,
+  Title,
 });

@@ -19,14 +19,67 @@ import {
   useRef,
   useState,
 } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { createContext as createNamedContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
-type SortableOrientation = "vertical" | "horizontal";
+export interface SortableRootProps
+  extends
+    Omit<ComponentPropsWithRef<"div">, "onDragStart" | "classNames">,
+    SortableRootContract {
+  /**
+   * Layout axis for drop indicators and keyboard moves.
+   *
+   * @defaultValue "vertical"
+   */
+  orientation?: Orientation;
+  /**
+   * Disables drag and keyboard reordering.
+   *
+   * @defaultValue false
+   */
+  disabled?: boolean;
+  children?: ReactNode;
+  /** Ordered item ids. Reorder callbacks receive a new array of the same ids. */
+  items: string[];
+  /** Called with the reordered ids after a successful drop or keyboard move. */
+  onValueChange?: (items: string[]) => void;
 
-interface SortableContextValue {
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue sortableRecipe
+   */
+  recipe?: typeof sortableRecipe;
+}
+
+export interface SortableItemProps
+  extends ComponentPropsWithRef<"div">, SortableItemRootContract {
+  /** Stable id matching an entry in `Sortable.Root` `items`. */
+  value: string;
+}
+
+// #region Hooks
+function reorder(list: string[], from: number, to: number) {
+  if (from === to || from < 0 || to < 0) {
+    return list;
+  }
+
+  const next = [...list];
+  const [moved] = next.splice(from, 1);
+
+  if (moved === undefined) {
+    return list;
+  }
+
+  next.splice(to, 0, moved);
+
+  return next;
+}
+
+type Orientation = "vertical" | "horizontal";
+
+interface ContextValue {
   activeId: string | null;
   disabled: boolean;
   endDrag: () => void;
@@ -47,100 +100,39 @@ interface SortableContextValue {
   };
   hasHandle: (id: string) => boolean;
   moveItem: (id: string, delta: -1 | 1) => void;
-  orientation: SortableOrientation;
+  orientation: Orientation;
   registerHandle: (id: string) => void;
   startDrag: (id: string, event: DragEvent) => void;
   unregisterHandle: (id: string) => void;
 }
 
 export const { SortableContext, useSortable } =
-  createNamedContext("Sortable")<SortableContextValue>();
+  createNamedContext("Sortable")<ContextValue>();
 
-const { Context: SortableItemStylesContext, useStyles } =
-  createSlotRecipeContext({
-    name: "Sortable",
-    recipe: sortableItemRecipe,
-  });
+const { Context: SortableItemStylesContext, useSlots } = createSlotContext({
+  name: "Sortable",
+  recipe: sortableItemRecipe,
+});
 
-interface SortableItemState {
+interface ItemState {
   id: string;
   isDragging: boolean;
 }
 
-const SortableItemStateContext = createContext<SortableItemState | undefined>(
-  undefined,
-);
-SortableItemStateContext.displayName = "SortableItemStateContext";
+const ItemStateContext = createContext<ItemState | undefined>(undefined);
+ItemStateContext.displayName = "ItemStateContext";
 
 function useSortableItem() {
-  const styles = useStyles();
-  const state = use(SortableItemStateContext);
+  const slots = useSlots();
+  const state = use(ItemStateContext);
   if (state === undefined) {
-    throw new Error(
-      "useSortableItem must be used within SortableItemStateContext.",
-    );
+    throw new Error("useSortableItem must be used within ItemStateContext.");
   }
 
-  return { ...styles, ...state };
-}
-// #endregion
-
-// #region Types
-export interface SortableRootProps
-  extends
-    Omit<ComponentPropsWithRef<"div">, "onDragStart">,
-    SortableRootContract {
-  /**
-   * Layout axis for drop indicators and keyboard moves.
-   *
-   * @defaultValue "vertical"
-   */
-  orientation?: SortableOrientation;
-  /**
-   * Disables drag and keyboard reordering.
-   *
-   * @defaultValue false
-   */
-  disabled?: boolean;
-  children?: ReactNode;
-  /** Ordered item ids. Reorder callbacks receive a new array of the same ids. */
-  items: string[];
-  /** Called with the reordered ids after a successful drop or keyboard move. */
-  onValueChange?: (items: string[]) => void;
+  return { slots, ...state };
 }
 
-export interface SortableItemProps
-  extends ComponentPropsWithRef<"div">, SortableItemRootContract {
-  /** Stable id matching an entry in `Sortable.Root` `items`. */
-  value: string;
-}
-
-export type SortableHandleProps = ComponentPropsWithRef<"div">;
-
-export type SortableItemContentProps = ComponentPropsWithRef<"div">;
-// #endregion
-
-// #region Hooks
-function reorder(list: string[], from: number, to: number) {
-  if (from === to || from < 0 || to < 0) {
-    return list;
-  }
-
-  const next = [...list];
-  const [moved] = next.splice(from, 1);
-
-  if (moved === undefined) {
-    return list;
-  }
-
-  next.splice(to, 0, moved);
-
-  return next;
-}
-// #endregion
-
-// #region Parts
-export function SortableRoot({
+function Root({
   orientation = "vertical",
   disabled = false,
   recipe = sortableRecipe,
@@ -375,8 +367,7 @@ export function SortableRoot({
         {...rest}
         className={recipe({ className, orientation })}
         data-orientation={orientation}
-        data-part="root"
-        data-scope="sortable"
+        data-sortable-root=""
         role="list"
       >
         {children}
@@ -392,7 +383,7 @@ export function SortableRoot({
   );
 }
 
-export function SortableItem({
+function Item({
   value,
   children,
   recipe = sortableItemRecipe,
@@ -406,27 +397,26 @@ export function SortableItem({
 
   return (
     <SortableItemStylesContext value={{ slots, variants: {} as never }}>
-      <SortableItemStateContext value={{ id: value, isDragging }}>
+      <ItemStateContext value={{ id: value, isDragging }}>
         <div
           {...rest}
           {...itemProps}
-          className={slots.base({ className, disabled })}
-          data-part="item"
-          data-scope="sortable"
+          className={slots.root({ className, disabled })}
+          data-sortable-item=""
           role="listitem"
         >
           {children}
         </div>
-      </SortableItemStateContext>
+      </ItemStateContext>
     </SortableItemStylesContext>
   );
 }
 
-export function SortableHandle({
+function Handle({
   children,
   className,
   ...rest
-}: SortableHandleProps) {
+}: ComponentPropsWithRef<"div">) {
   const { m } = useLocale();
   const { id, slots } = useSortableItem();
   const {
@@ -458,8 +448,7 @@ export function SortableHandle({
       }
       aria-label={m("sortable.dragHandle", rest["aria-label"])}
       className={slots.handle({ className, disabled })}
-      data-part="handle"
-      data-scope="sortable"
+      data-sortable-handle=""
       draggable={!disabled}
       onDragEnd={() => {
         endDrag();
@@ -503,33 +492,29 @@ export function SortableHandle({
   );
 }
 
-export function SortableItemContent({
-  className,
-  ...rest
-}: SortableItemContentProps) {
+function ItemContent({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const { slots } = useSortableItem();
 
   return (
     <div
       {...rest}
       className={slots.content({ className })}
-      data-part="item-content"
-      data-scope="sortable"
+      data-sortable-item-content=""
     />
   );
 }
 // #endregion
 
 // #region Display Names
-SortableRoot.displayName = "Sortable";
-SortableItem.displayName = "Sortable.Item";
-SortableHandle.displayName = "Sortable.Handle";
-SortableItemContent.displayName = "Sortable.ItemContent";
+Root.displayName = "Sortable";
+Item.displayName = "Sortable.Item";
+Handle.displayName = "Sortable.Handle";
+ItemContent.displayName = "Sortable.ItemContent";
 // #endregion
 
-export const Sortable = Object.assign(SortableRoot, {
-  Handle: SortableHandle,
-  Item: SortableItem,
-  ItemContent: SortableItemContent,
-  Root: SortableRoot,
+export const Sortable = Object.assign(Root, {
+  Handle,
+  Item,
+  ItemContent,
+  Root,
 });

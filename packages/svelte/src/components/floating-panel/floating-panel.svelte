@@ -1,10 +1,10 @@
 <script lang="ts">
+  import type { FloatingPanelRootContract } from "@pisagor/contracts";
   import {
     type FloatingPanelRootProps,
     type FloatingPanelTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type { FloatingPanelRootContract } from "@pisagor/contracts";
   import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
   import {
     ArrowsOutIcon,

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type {
-    ToolbarContract,
     ToolbarRootContract,
+    ToolbarContract,
   } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";

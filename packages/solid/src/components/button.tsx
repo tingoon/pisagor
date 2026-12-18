@@ -5,7 +5,10 @@ import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Spinner } from "./spinner";
 
-export type ButtonProps = HTMLArkProps<"button"> & ButtonRootContract;
+export type ButtonProps = HTMLArkProps<"button"> &
+  ButtonRootContract & {
+    recipe?: typeof buttonRecipe;
+  };
 
 export function Button(props: ButtonProps): JSX.Element {
   const [local, rest] = splitProps(props, [
@@ -37,8 +40,7 @@ export function Button(props: ButtonProps): JSX.Element {
       {...rest}
       aria-busy={loading() || undefined}
       class={slots().base({ class: local.class })}
-      data-part="root"
-      data-scope="button"
+      data-button-root=""
       data-size={local.size ?? "md"}
       data-state={loading() ? "loading" : "idle"}
       data-variant={local.variant ?? "default"}

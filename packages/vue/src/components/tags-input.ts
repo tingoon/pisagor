@@ -10,7 +10,7 @@ import type {
 } from "@pisagor/contracts";
 import { tagsInputItemRecipe, tagsInputRecipe } from "@pisagor/recipes";
 import { type Component, defineComponent, h, type PropType } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { InputGroup } from "./input-group";
 import type { InputGroupProps } from "./input-group/input-group-core";
 import { useLocale } from "./provider/context";
@@ -19,14 +19,14 @@ type FormControlVariant = "primary" | "secondary";
 type TagsInputSize = NonNullable<InputGroupProps["size"]>;
 type ArkPart = Parameters<typeof h>[0];
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "TagsInput",
   recipe: tagsInputRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "TagsInput",
     recipe: tagsInputItemRecipe,
   });
@@ -54,21 +54,6 @@ export type TagsInputItemProps = Omit<
   value: string;
 };
 
-export interface TagsInputProps
-  extends
-    TagsInputRootProps,
-    Pick<TagsInputRootContract, "variant">,
-    TagsInputContract {
-  /**
-   * Whether to show the clear-all button when there are tags.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Input placeholder. */
-  placeholder?: string;
-}
-
 export type {
   TagsInputClearTriggerProps,
   TagsInputControlProps,
@@ -79,18 +64,15 @@ export type {
   TagsInputItemTextProps,
   TagsInputLabelProps,
 } from "@ark-ui/vue";
-// #endregion
-
-// #region Parts
 export const TagsInputContext = TagsInputPrimitive.Context;
 
 const RootBase = withProvider(TagsInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; renders the hidden form input and exposes `data-size`. */
-export const TagsInputRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "TagsInput.Root",
   props: {
@@ -132,7 +114,7 @@ export const TagsInputRoot = defineComponent({
 
 const RootProviderBase = withProvider(TagsInputPrimitive.RootProvider, {
   name: "RootProvider",
-  slot: "base",
+  slot: "rootProvider",
 });
 
 /** Root for an external `useTagsInput` instance. */
@@ -157,28 +139,25 @@ export const TagsInputRootProvider = defineComponent({
   },
 });
 
-export const TagsInputLabel = withContext(TagsInputPrimitive.Label, {
+const Label = withContext(TagsInputPrimitive.Label, {
   name: "Label",
 });
 
-export const TagsInputControl = withContext(TagsInputPrimitive.Control, {
+const Control = withContext(TagsInputPrimitive.Control, {
   name: "Control",
 });
 
 // Cast: the Ark input props union is too complex for `withContext` to infer.
-export const TagsInputInput = withContext(
-  TagsInputPrimitive.Input as Component,
-  {
-    name: "Input",
-  },
-);
+const Input = withContext(TagsInputPrimitive.Input as Component, {
+  name: "Input",
+});
 
 const ClearTriggerBase = withContext(TagsInputPrimitive.ClearTrigger, {
   name: "ClearTrigger",
 });
 
 /** Clear-all trigger with a localized default `aria-label`. */
-export const TagsInputClearTrigger = defineComponent({
+const ClearTrigger = defineComponent({
   inheritAttrs: false,
   name: "TagsInput.ClearTrigger",
   setup(_, { attrs, slots }) {
@@ -193,28 +172,28 @@ export const TagsInputClearTrigger = defineComponent({
   },
 });
 
-export const TagsInputItem = withItemProvider(TagsInputPrimitive.Item, {
+const Item = withItemProvider(TagsInputPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
-export const TagsInputItemPreview = withItemContext(
-  TagsInputPrimitive.ItemPreview,
-  { name: "ItemPreview", slot: "preview" },
-);
+export const ItemPreview = withItemContext(TagsInputPrimitive.ItemPreview, {
+  name: "ItemPreview",
+  slot: "itemPreview",
+});
 
-export const TagsInputItemText = withItemContext(TagsInputPrimitive.ItemText, {
+const ItemText = withItemContext(TagsInputPrimitive.ItemText, {
   name: "ItemText",
-  slot: "text",
+  slot: "itemText",
 });
 
 const ItemDeleteTriggerBase = withItemContext(
   TagsInputPrimitive.ItemDeleteTrigger,
-  { name: "ItemDeleteTrigger", slot: "delete" },
+  { name: "ItemDeleteTrigger", slot: "itemDeleteTrigger" },
 );
 
 /** Delete trigger with a localized default `aria-label`. */
-export const TagsInputItemDeleteTrigger = defineComponent({
+export const ItemDeleteTrigger = defineComponent({
   inheritAttrs: false,
   name: "TagsInput.ItemDeleteTrigger",
   setup(_, { attrs, slots }) {
@@ -230,13 +209,28 @@ export const TagsInputItemDeleteTrigger = defineComponent({
 });
 
 // Cast: the Ark input props union is too complex for `withContext` to infer.
-export const TagsInputItemInput = withItemContext(
-  TagsInputPrimitive.ItemInput as Component,
-  { name: "ItemInput", slot: "input" },
-);
+const ItemInput = withItemContext(TagsInputPrimitive.ItemInput as Component, {
+  name: "ItemInput",
+  slot: "itemInput",
+});
 // #endregion
 
 // #region Shorthand
+export interface TagsInputProps
+  extends
+    TagsInputRootProps,
+    Pick<TagsInputRootContract, "variant">,
+    TagsInputContract {
+  /**
+   * Whether to show the clear-all button when there are tags.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Input placeholder. */
+  placeholder?: string;
+}
+
 export const TagsInputShorthand = defineComponent({
   inheritAttrs: false,
   name: "TagsInput",
@@ -257,8 +251,8 @@ export const TagsInputShorthand = defineComponent({
     return () => {
       const classNames = props.classNames;
 
-      return h(TagsInputRoot as ArkPart, { ...attrs, size: props.size }, () =>
-        h(TagsInputControl, { asChild: true, class: classNames?.control }, () =>
+      return h(Root as ArkPart, { ...attrs, size: props.size }, () =>
+        h(Control, { asChild: true, class: classNames?.control }, () =>
           h(
             InputGroup as ArkPart,
             { size: props.size, variant: props.variant },
@@ -266,37 +260,30 @@ export const TagsInputShorthand = defineComponent({
               h(TagsInputPrimitive.Context as ArkPart, null, {
                 default: (api: { value: string[] }) => [
                   ...api.value.map((value, index) =>
-                    h(
-                      TagsInputItem as ArkPart,
-                      { index, key: value, value },
-                      () => [
-                        h(TagsInputItemPreview, null, () => [
-                          h(TagsInputItemText, null, () => value),
-                          h(TagsInputItemDeleteTrigger, { asChild: true }, () =>
-                            h(
-                              InputGroup.Button as ArkPart,
-                              { size: "icon-xs", variant: "ghost" },
-                              () => h(PhX, { "aria-hidden": true }),
-                            ),
+                    h(Item as ArkPart, { index, key: value, value }, () => [
+                      h(ItemPreview, null, () => [
+                        h(ItemText, null, () => value),
+                        h(ItemDeleteTrigger, { asChild: true }, () =>
+                          h(
+                            InputGroup.Button as ArkPart,
+                            { size: "icon-xs", variant: "ghost" },
+                            () => h(PhX, { "aria-hidden": true }),
                           ),
-                        ]),
-                        h(TagsInputItemInput, { asChild: true }, () =>
-                          h(InputGroup.Input as ArkPart),
                         ),
-                      ],
-                    ),
+                      ]),
+                      h(ItemInput, { asChild: true }, () =>
+                        h(InputGroup.Input as ArkPart),
+                      ),
+                    ]),
                   ),
-                  h(
-                    TagsInputInput,
-                    { asChild: true, class: classNames?.input },
-                    () =>
-                      h(InputGroup.Input as ArkPart, {
-                        placeholder: props.placeholder,
-                      }),
+                  h(Input, { asChild: true, class: classNames?.input }, () =>
+                    h(InputGroup.Input as ArkPart, {
+                      placeholder: props.placeholder,
+                    }),
                   ),
                   props.clearable && api.value.length > 0
                     ? h(
-                        TagsInputClearTrigger,
+                        ClearTrigger,
                         { asChild: true, class: classNames?.clearTrigger },
                         () =>
                           h(
@@ -317,16 +304,16 @@ export const TagsInputShorthand = defineComponent({
 // #endregion
 
 export const TagsInput = Object.assign(TagsInputShorthand, {
-  ClearTrigger: TagsInputClearTrigger,
+  ClearTrigger,
   Context: TagsInputContext,
-  Control: TagsInputControl,
-  Input: TagsInputInput,
-  Item: TagsInputItem,
-  ItemDeleteTrigger: TagsInputItemDeleteTrigger,
-  ItemInput: TagsInputItemInput,
-  ItemPreview: TagsInputItemPreview,
-  ItemText: TagsInputItemText,
-  Label: TagsInputLabel,
-  Root: TagsInputRoot,
+  Control,
+  Input,
+  Item,
+  ItemDeleteTrigger,
+  ItemInput,
+  ItemPreview,
+  ItemText,
+  Label,
+  Root,
   RootProvider: TagsInputRootProvider,
 });

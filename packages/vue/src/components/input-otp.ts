@@ -16,19 +16,15 @@ import {
   type PropType,
   unref,
 } from "vue";
-import {
-  type ClassValue,
-  createContext,
-  createSlotRecipeContext,
-} from "../internal";
+import { type ClassValue, createContext, createSlotContext } from "../internal";
 import type { InputProps } from "./input";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 type FormControlVariant = "primary" | "secondary";
 type ArkPart = Parameters<typeof h>[0];
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "InputOTP",
   recipe: inputOtpRecipe,
 });
@@ -53,33 +49,19 @@ export interface InputOTPRootProps extends InputOtpRootContract {
   value?: string[];
 }
 
-export interface InputOTPProps extends InputOTPRootProps, InputOtpContract {
-  /** Insert a separator after every `groupSize` slots. */
-  groupSize?: number;
-  /**
-   * Number of input slots.
-   *
-   * @defaultValue 6
-   */
-  length?: number;
-}
-
 export type InputOTPInputProps = Pick<InputOtpRootContract, "size" | "variant">;
 
 export type {
   PinInputControlProps as InputOTPControlProps,
   PinInputLabelProps as InputOTPLabelProps,
 } from "@ark-ui/vue";
-// #endregion
-
-// #region Parts
 const RootBase = withProvider(PinInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Root; renders the hidden form input and shares `size` / `variant`. */
-export const InputOTPRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "InputOTP.Root",
   props: {
@@ -126,16 +108,16 @@ export const InputOTPRoot = defineComponent({
   },
 });
 
-export const InputOTPLabel = withContext(PinInputPrimitive.Label, {
+const Label = withContext(PinInputPrimitive.Label, {
   name: "Label",
 });
 
-export const InputOTPControl = withContext(PinInputPrimitive.Control, {
+const Control = withContext(PinInputPrimitive.Control, {
   name: "Control",
 });
 
 /** One character slot, styled like a form input. */
-export const InputOTPInput = defineComponent({
+const Input = defineComponent({
   inheritAttrs: false,
   name: "InputOTP.Input",
   props: {
@@ -178,10 +160,21 @@ export const InputOTPInput = defineComponent({
   },
 });
 
-export const InputOTPSeparator = withContext("hr", { name: "Separator" });
+const Separator = withContext("hr", { name: "Separator" });
 // #endregion
 
 // #region Shorthand
+export interface InputOTPProps extends InputOTPRootProps, InputOtpContract {
+  /** Insert a separator after every `groupSize` slots. */
+  groupSize?: number;
+  /**
+   * Number of input slots.
+   *
+   * @defaultValue 6
+   */
+  length?: number;
+}
+
 export const InputOTPShorthand = defineComponent({
   inheritAttrs: false,
   name: "InputOTP",
@@ -197,16 +190,16 @@ export const InputOTPShorthand = defineComponent({
     return () => {
       const classNames = props.classNames;
 
-      return h(InputOTPRoot as ArkPart, { ...attrs }, () =>
-        h(InputOTPControl, { class: classNames?.control }, () =>
+      return h(Root as ArkPart, { ...attrs }, () =>
+        h(Control, { class: classNames?.control }, () =>
           Array.from({ length: props.length }, (_, index) =>
             h(Fragment, { key: index }, [
               props.groupSize !== undefined &&
               index > 0 &&
               index % props.groupSize === 0
-                ? h(InputOTPSeparator, { class: classNames?.separator })
+                ? h(Separator, { class: classNames?.separator })
                 : null,
-              h(InputOTPInput as ArkPart, { class: classNames?.input, index }),
+              h(Input as ArkPart, { class: classNames?.input, index }),
             ]),
           ),
         ),
@@ -217,9 +210,9 @@ export const InputOTPShorthand = defineComponent({
 // #endregion
 
 export const InputOTP = Object.assign(InputOTPShorthand, {
-  Control: InputOTPControl,
-  Input: InputOTPInput,
-  Label: InputOTPLabel,
-  Root: InputOTPRoot,
-  Separator: InputOTPSeparator,
+  Control,
+  Input,
+  Label,
+  Root,
+  Separator,
 });

@@ -10,23 +10,25 @@
 
   type FormControlVariant = "primary" | "secondary";
 
-  type Props = Omit<FieldInputProps, "size"> & {
-    /**
-     * Whether to show a clear button when the input has a value.
-     *
-     * @defaultValue false
-     */
-    clearable?: boolean;
-    /** Called with the string value when the input changes. */
-    onValueChange?: (value: string) => void;
-    /**
-     * Clearable-slot style recipe.
-     *
-     * @defaultValue inputRecipe
-     */
-    slotRecipe?: typeof inputRecipe;
-  } & InputRootContract &
-    InputContract;
+  type Props = Omit<FieldInputProps, "size"> &
+    InputContract & {
+      /**
+       * Whether to show a clear button when the input has a value.
+       *
+       * @defaultValue false
+       */
+      clearable?: boolean;
+      /** Called with the string value when the input changes. */
+      onValueChange?: (value: string) => void;
+      /**
+       * Clearable-slot style recipe.
+       *
+       * @defaultValue inputRecipe
+       */
+      slotRecipe?: typeof inputRecipe;
+    } & InputRootContract & {
+      recipe?: typeof inputRootRecipe;
+    };
 
   let {
     size = "md",

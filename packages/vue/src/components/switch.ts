@@ -8,10 +8,10 @@ import type {
 import type { SwitchContract, SwitchRootContract } from "@pisagor/contracts";
 import { switchRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Switch",
   recipe: switchRecipe,
 });
@@ -21,19 +21,6 @@ type ArkPart = Parameters<typeof h>[0];
 
 // #region Types
 type SwitchRootProps = SwitchRootPrimitiveProps & SwitchRootContract;
-
-export interface SwitchProps
-  extends Omit<SwitchRootProps, "children">, SwitchContract {
-  /** Extra props forwarded to the switch control element */
-  controlProps?: Omit<SwitchControlProps, "children" | "class">;
-  /** Extra props forwarded to the hidden input element (e.g. tabIndex) */
-  hiddenInputProps?: Omit<SwitchHiddenInputProps, "class">;
-  /** Extra props forwarded to the switch thumb element */
-  thumbProps?: Omit<SwitchThumbProps, "children" | "class">;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<SwitchRootProps>(SwitchPrimitive.Root, {
   name: "Root",
 });
@@ -48,6 +35,16 @@ const Thumb = withContext<SwitchThumbProps>(SwitchPrimitive.Thumb, {
 // #endregion
 
 // #region Closed
+export interface SwitchProps
+  extends Omit<SwitchRootProps, "children">, SwitchContract {
+  /** Extra props forwarded to the switch control element */
+  controlProps?: Omit<SwitchControlProps, "children" | "class">;
+  /** Extra props forwarded to the hidden input element (e.g. tabIndex) */
+  hiddenInputProps?: Omit<SwitchHiddenInputProps, "class">;
+  /** Extra props forwarded to the switch thumb element */
+  thumbProps?: Omit<SwitchThumbProps, "children" | "class">;
+}
+
 const SwitchShorthand = defineComponent({
   emits: {
     checkedChange: (_details: { checked: boolean }) => true,

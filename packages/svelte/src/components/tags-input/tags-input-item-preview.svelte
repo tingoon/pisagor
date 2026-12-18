@@ -8,7 +8,7 @@
   let { children, ...rest }: TagsInputItemPreviewProps = $props();
   const part = withTagsInputItemContext(() => rest, {
     name: "ItemPreview",
-    slot: "preview",
+    slot: "itemPreview",
   });
 </script>
 

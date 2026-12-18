@@ -1,16 +1,14 @@
 import type {
-  TimelineItemRootContract,
-  TimelineItemContract,
   TimelinePresetItem as BaseTimelinePresetItem,
   TimelineRootContract,
   TimelineContract,
 } from "@pisagor/contracts";
 import { timelineItemRecipe, timelineRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
 // #region Slot recipe context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Timeline",
   recipe: timelineItemRecipe,
 });
@@ -32,25 +30,15 @@ export interface TimelineRootProps extends Omit<TimelineRootContract, "items"> {
   class?: unknown;
 }
 
-export interface TimelineProps
-  extends
-    TimelineRootProps,
-    Omit<TimelineRootContract, "items">,
-    TimelineContract {
-  class?: unknown;
-  items?: TimelinePresetItem[];
-}
-
-export interface TimelineItemProps
-  extends TimelineItemRootContract, TimelineItemContract {
+export interface TimelineItemProps {
   class?: unknown;
 }
 // #endregion
 
 // #region Parts
-export const TimelineRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "TimelineRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -84,25 +72,34 @@ export const TimelineRoot = defineComponent({
   },
 });
 
-export const TimelineItem = withProvider<TimelineItemRootContract>("li", {
+const Item = withProvider("li", {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
-export const TimelineIndicator = withContext("div", { name: "Indicator" });
+const Indicator = withContext("div", { name: "Indicator" });
 
-export const TimelineSeparator = withContext("div", {
+const Separator = withContext("div", {
   defaultProps: {
     "aria-hidden": "true",
   },
   name: "Separator",
 });
 
-export const TimelineContent = withContext("div", { name: "Content" });
+const Content = withContext("div", { name: "Content" });
 
-export const TimelineTitle = withContext("div", { name: "Title" });
+const Title = withContext("div", { name: "Title" });
 
-export const TimelineDescription = withContext("div", { name: "Description" });
+const Description = withContext("div", { name: "Description" });
+
+export interface TimelineProps
+  extends
+    TimelineRootProps,
+    Omit<TimelineRootContract, "items">,
+    TimelineContract {
+  class?: unknown;
+  items?: TimelinePresetItem[];
+}
 
 export const TimelineShorthand = defineComponent({
   inheritAttrs: false,
@@ -124,7 +121,7 @@ export const TimelineShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        TimelineRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -138,13 +135,13 @@ export const TimelineShorthand = defineComponent({
                 ? String(item.title)
                 : `timeline-item-${index}`) as string);
 
-            return h(TimelineItem, { key: titleKey }, () => [
-              h(TimelineSeparator),
-              h(TimelineIndicator, null, () => item.indicator),
-              h(TimelineContent, null, () => [
-                h(TimelineTitle, null, () => item.title),
+            return h(Item, { key: titleKey }, () => [
+              h(Separator),
+              h(Indicator, null, () => item.indicator),
+              h(Content, null, () => [
+                h(Title, null, () => item.title),
                 item.description
-                  ? h(TimelineDescription, null, () => item.description)
+                  ? h(Description, null, () => item.description)
                   : null,
               ]),
             ]);
@@ -152,15 +149,14 @@ export const TimelineShorthand = defineComponent({
       );
   },
 });
-
 // #endregion
 
 export const Timeline = Object.assign(TimelineShorthand, {
-  Content: TimelineContent,
-  Description: TimelineDescription,
-  Indicator: TimelineIndicator,
-  Item: TimelineItem,
-  Root: TimelineRoot,
-  Separator: TimelineSeparator,
-  Title: TimelineTitle,
+  Content,
+  Description,
+  Indicator,
+  Item,
+  Root,
+  Separator,
+  Title,
 });

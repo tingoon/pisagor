@@ -20,8 +20,7 @@
   {...rest}
   class={slots.separator({ class: cn(className) })}
   data-content={children ? "" : undefined}
-  data-part="separator"
-  data-scope="field"
+  data-field-separator=""
 >
   <Separator class={slots.inline()} />
   {#if children}

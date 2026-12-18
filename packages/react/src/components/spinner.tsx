@@ -1,12 +1,16 @@
 import { CircleNotchIcon } from "@phosphor-icons/react";
-import type { SpinnerRootContract } from "@pisagor/contracts";
 import { spinnerRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 import { useLocale } from "./provider/context";
 
-// #region Types
-export type SpinnerProps = ComponentProps<"svg"> & SpinnerRootContract;
-// #endregion
+type SpinnerProps = ComponentProps<"svg"> & {
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue spinnerRecipe
+   */
+  recipe?: typeof spinnerRecipe;
+};
 
 // #region Component
 export function Spinner({
@@ -22,8 +26,7 @@ export function Spinner({
       {...rest}
       aria-label={m("spinner.loading", ariaLabel)}
       className={recipe({ className })}
-      data-part="root"
-      data-scope="spinner"
+      data-spinner-root=""
       role="img"
     />
   );

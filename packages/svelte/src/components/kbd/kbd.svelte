@@ -6,7 +6,9 @@
 
   type Props = HTMLAttributes<HTMLElement> & {
     children?: import("svelte").Snippet;
-  } & KbdRootContract;
+  } & KbdRootContract & {
+      recipe?: typeof kbdRecipe;
+    };
 
   let {
     variant = "default",
@@ -21,8 +23,7 @@
 <kbd
   {...rest}
   class={recipe({ class: cn(className), size, variant })}
-  data-part="root"
-  data-scope="kbd"
+  data-kbd-root=""
 >
   {@render children?.()}
 </kbd>

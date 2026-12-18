@@ -12,7 +12,7 @@
   };
 
   let { children, visible = $bindable(), ...rest }: Props = $props();
-  const root = withProvider(() => rest, { name: "Root", slot: "base" });
+  const root = withProvider(() => rest, { name: "Root", slot: "root" });
 </script>
 
 <PasswordInputPrimitive.Root {...root.props} bind:visible>

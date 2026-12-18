@@ -1,9 +1,10 @@
 ---
-import type { InputGroupTextRootContract } from "@pisagor/contracts";
 import { inputGroupTextRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"span"> & InputGroupTextRootContract;
+type Props = HTMLAttributes<"span"> & {
+  recipe?: typeof inputGroupTextRecipe;
+};
 
 const {
   recipe = inputGroupTextRecipe,
@@ -12,11 +13,6 @@ const {
 } = Astro.props;
 ---
 
-<span
-  {...rest}
-  class={recipe({ className })}
-  data-part="text"
-  data-scope="input-group"
->
+<span {...rest} class={recipe({ className })} data-input-group-text="">
   <slot />
 </span>

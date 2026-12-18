@@ -9,12 +9,12 @@ export const itemRecipe = tv({
   },
   slots: {
     actions: ["flex items-center gap-2"],
-    base: [
+    root: [
       "[--space:--spacing(3)]",
       "group/item",
       "flex w-full flex-wrap items-center",
       "gap-(--space) p-(--space)",
-      "in-[[data-scope=menu][data-part=list]]:p-0",
+      "in-[[data-menu-list]]:p-0",
       "text-sm",
       "border-border/50 rounded-2xl border",
       "duration-fast transition-colors ease-out",
@@ -25,7 +25,7 @@ export const itemRecipe = tv({
     ],
     content: [
       "flex flex-1 flex-col gap-0.5",
-      "[&+[data-scope=item][data-part=content]]:flex-none",
+      "[&+[data-item-content]]:flex-none",
     ],
     description: [
       "text-muted-foreground line-clamp-2 text-start text-sm leading-relaxed font-normal",
@@ -40,7 +40,7 @@ export const itemRecipe = tv({
     ],
     media: [
       "flex shrink-0 items-center justify-center gap-2",
-      "group-has-[[data-scope=item][data-part=description]]/item:translate-y-0.5 group-has-[[data-scope=item][data-part=description]]/item:self-start",
+      "group-has-[[data-item-description]]/item:translate-y-0.5 group-has-[[data-item-description]]/item:self-start",
       "[&_svg]:pointer-events-none",
     ],
     separator: "my-2",
@@ -54,20 +54,20 @@ export const itemRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "text-base [--space:--spacing(4)]",
+        root: "text-base [--space:--spacing(4)]",
         description: "text-base",
         title: "text-base",
       },
       md: {},
       sm: {
-        base: "text-xs [--space:--spacing(2)]",
+        root: "text-xs [--space:--spacing(2)]",
         description: "text-xs",
         title: "text-xs",
       },
     },
     variant: {
       default: {
-        base: "border-transparent",
+        root: "border-transparent",
         media: "bg-transparent",
       },
       icon: {
@@ -82,10 +82,10 @@ export const itemRecipe = tv({
         ],
       },
       muted: {
-        base: "bg-muted/48 border-transparent shadow-xs",
+        root: "bg-muted/48 border-transparent shadow-xs",
       },
       outline: {
-        base: "border-border/50 shadow-xs",
+        root: "border-border/50 shadow-xs",
       },
     },
   },

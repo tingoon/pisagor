@@ -2,20 +2,17 @@ import {
   Pagination as PaginationPrimitive,
   usePaginationContext,
 } from "@ark-ui/vue";
+import type { PaginationContract } from "@pisagor/contracts";
 import { PhCaretLeft, PhCaretRight, PhDotsThree } from "@phosphor-icons/vue";
-import type {
-  PaginationContract,
-  PaginationRootContract,
-} from "@pisagor/contracts";
 import { buttonRecipe, paginationRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Pagination",
   recipe: paginationRecipe,
 });
@@ -25,10 +22,7 @@ type ArkPart = Parameters<typeof h>[0];
 type PageEntry = { type: "page"; value: number } | { type: "ellipsis" };
 
 // #region Types
-export type PaginationRootProps = PaginationRootContract;
-
-export interface PaginationProps
-  extends PaginationRootProps, PaginationContract {}
+export type PaginationRootProps = {};
 
 export interface PaginationItemLinkProps extends ButtonProps {
   /** The page number to link to. */
@@ -48,36 +42,31 @@ export type {
   PaginationNextTriggerProps,
   PaginationPrevTriggerProps,
 } from "@ark-ui/vue";
-// #endregion
+const Root = withProvider(PaginationPrimitive.Root, {
+  name: "Root",
+  slot: "root",
+});
 
-// #region Parts
-export const PaginationRoot = withProvider<PaginationRootContract>(
-  PaginationPrimitive.Root,
-  { name: "Root", slot: "base" },
-);
+const PrevTrigger = withContext(PaginationPrimitive.PrevTrigger, {
+  name: "PrevTrigger",
+});
 
-export const PaginationPrevTrigger = withContext(
-  PaginationPrimitive.PrevTrigger,
-  { name: "PrevTrigger" },
-);
+const NextTrigger = withContext(PaginationPrimitive.NextTrigger, {
+  name: "NextTrigger",
+});
 
-export const PaginationNextTrigger = withContext(
-  PaginationPrimitive.NextTrigger,
-  { name: "NextTrigger" },
-);
-
-export const PaginationItem = withContext(PaginationPrimitive.Item, {
+const Item = withContext(PaginationPrimitive.Item, {
   name: "Item",
 });
 
-export const PaginationEllipsis = withContext(PaginationPrimitive.Ellipsis, {
+const Ellipsis = withContext(PaginationPrimitive.Ellipsis, {
   name: "Ellipsis",
 });
 
 /** Link styled as a page button; for URL-driven pagination. Not an Ark part. */
-export const PaginationItemLink = defineComponent({
+const ItemLink = defineComponent({
   inheritAttrs: false,
-  name: "PaginationItemLink",
+  name: "ItemLink",
   props: {
     class: {
       default: undefined,
@@ -139,10 +128,12 @@ export const PaginationItemLink = defineComponent({
     };
   },
 });
-
 // #endregion
 
 // #region Shorthand
+export interface PaginationProps
+  extends PaginationRootProps, PaginationContract {}
+
 export const PaginationShorthand = defineComponent({
   inheritAttrs: false,
   name: "Pagination",
@@ -158,22 +149,19 @@ export const PaginationShorthand = defineComponent({
     return () => {
       const classNames = props.classNames;
 
-      return h(PaginationRoot as ArkPart, { ...attrs }, () => [
-        h(
-          PaginationPrevTrigger,
-          { asChild: true, class: classNames?.prevTrigger },
-          () =>
-            h(Button, { variant: "ghost" }, () => [
-              h(PhCaretLeft),
-              m("pagination.previous"),
-            ]),
+      return h(Root as ArkPart, { ...attrs }, () => [
+        h(PrevTrigger, { asChild: true, class: classNames?.prevTrigger }, () =>
+          h(Button, { variant: "ghost" }, () => [
+            h(PhCaretLeft),
+            m("pagination.previous"),
+          ]),
         ),
         h(PaginationPrimitive.Context as ArkPart, null, {
           default: ({ pages }: { pages: PageEntry[] }) =>
             pages.map((page, index) => {
               if (page.type === "page") {
                 return h(
-                  PaginationItem as ArkPart,
+                  Item as ArkPart,
                   {
                     asChild: true,
                     class: classNames?.item,
@@ -197,20 +185,17 @@ export const PaginationShorthand = defineComponent({
               const ellipsisKey = `ellipsis-${previousPage?.type === "page" ? previousPage.value : "start"}-${nextPage?.type === "page" ? nextPage.value : "end"}`;
 
               return h(
-                PaginationEllipsis as ArkPart,
+                Ellipsis as ArkPart,
                 { class: classNames?.ellipsis, index, key: ellipsisKey },
                 () => h(PhDotsThree),
               );
             }),
         }),
-        h(
-          PaginationNextTrigger,
-          { asChild: true, class: classNames?.nextTrigger },
-          () =>
-            h(Button, { variant: "ghost" }, () => [
-              m("pagination.next"),
-              h(PhCaretRight),
-            ]),
+        h(NextTrigger, { asChild: true, class: classNames?.nextTrigger }, () =>
+          h(Button, { variant: "ghost" }, () => [
+            m("pagination.next"),
+            h(PhCaretRight),
+          ]),
         ),
       ]);
     };
@@ -220,10 +205,10 @@ export const PaginationShorthand = defineComponent({
 
 export const Pagination = Object.assign(PaginationShorthand, {
   Context: PaginationPrimitive.Context,
-  Ellipsis: PaginationEllipsis,
-  Item: PaginationItem,
-  ItemLink: PaginationItemLink,
-  NextTrigger: PaginationNextTrigger,
-  PrevTrigger: PaginationPrevTrigger,
-  Root: PaginationRoot,
+  Ellipsis,
+  Item,
+  ItemLink,
+  NextTrigger,
+  PrevTrigger,
+  Root,
 });

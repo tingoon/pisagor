@@ -2,11 +2,11 @@ import type { ButtonGroupRootContract } from "@pisagor/contracts";
 import { buttonGroupRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
-import { Separator, type SeparatorProps } from "./separator";
+import { createSlotContext } from "../internal";
+import { Separator as SeparatorLine, type SeparatorProps } from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "ButtonGroup",
   recipe: buttonGroupRecipe,
 });
@@ -17,34 +17,30 @@ export type ButtonGroupProps = ComponentProps<"fieldset"> &
   ButtonGroupRootContract;
 
 export type ButtonGroupTextProps = ComponentProps<"div">;
-// #endregion
-
-// #region Parts
-export const ButtonGroupRoot: Component<ButtonGroupProps> = withProvider<
+const Root: Component<ButtonGroupProps> = withProvider<
   ComponentProps<"fieldset"> & ButtonGroupRootContract
 >("fieldset", { name: "Root" });
 
-export const ButtonGroupText = withContext<ComponentProps<"div">>("div", {
+const Text = withContext<ComponentProps<"div">>("div", {
   name: "Text",
 });
 
-export function ButtonGroupSeparator(props: SeparatorProps): JSX.Element {
+function Separator(props: SeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["orientation", "class"]);
   const styles = useStyles();
 
   return (
-    <Separator
+    <SeparatorLine
       {...rest}
       class={styles.slots.separator({ class: local.class })}
-      data-part="separator"
-      data-scope="button-group"
+      data-button-group-separator=""
       orientation={local.orientation ?? "vertical"}
     />
   );
 }
 // #endregion
 
-export const ButtonGroup = Object.assign(ButtonGroupRoot, {
-  Separator: ButtonGroupSeparator,
-  Text: ButtonGroupText,
+export const ButtonGroup = Object.assign(Root, {
+  Separator,
+  Text,
 });

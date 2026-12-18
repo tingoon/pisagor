@@ -11,7 +11,7 @@ export const toastRecipe = tv({
 export const toastItemRecipe = tv({
   slots: {
     actions: ["flex items-center gap-2"],
-    base: [
+    item: [
       "z-(--z-index) translate-x-(--x) translate-y-(--y)",
       "relative",
       "w-[calc(100%-var(--viewport-offset-left))] sm:w-(--width)",

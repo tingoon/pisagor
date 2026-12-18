@@ -4,7 +4,10 @@ import { buttonRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 import Spinner from "./spinner.astro";
 
-type Props = HTMLAttributes<"button"> & ButtonRootContract;
+type Props = HTMLAttributes<"button"> &
+  ButtonRootContract & {
+    recipe?: typeof buttonRecipe;
+  };
 
 const {
   clickEffect = true,
@@ -27,13 +30,12 @@ const content = loading ? await Astro.slots.render("default") : "";
   {...rest}
   aria-busy={loading || undefined}
   class={slots.base({ className })}
-  data-part="root"
-  data-scope="button"
   data-size={size}
   data-state={loading ? "loading" : "idle"}
   data-variant={variant}
   disabled={disabled || loading}
   type={type}
+  data-button-root=""
 >
   {loading ? (
     <>

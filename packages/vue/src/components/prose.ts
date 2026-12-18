@@ -1,11 +1,10 @@
-import type { ProseRootContract } from "@pisagor/contracts";
 import { proseRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 
 // #region Types
-export interface ProseProps extends ProseRootContract {
+export interface ProseProps {
   class?: unknown;
   /**
    * Trusted HTML content rendered as-is.

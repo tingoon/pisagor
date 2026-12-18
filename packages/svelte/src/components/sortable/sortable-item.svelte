@@ -5,9 +5,12 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { setSortableItemContext, useSortable } from "./sortable.context";
 
-  type Props = HTMLAttributes<HTMLLIElement> & {
-    value: string;
-  } & SortableItemRootContract;
+  type Props = HTMLAttributes<HTMLLIElement> &
+    SortableItemRootContract & {
+      value: string;
+    } & {
+      recipe?: typeof sortableItemRecipe;
+    };
 
   let {
     value,
@@ -38,9 +41,8 @@
 <li
   {...rest}
   {...itemProps}
-  class={slots.base({ class: cn(className), disabled: sortable.disabled })}
-  data-part="item"
-  data-scope="sortable"
+  class={slots.root({ class: cn(className), disabled: sortable.disabled })}
+  data-sortable-item=""
 >
   {@render children?.()}
 </li>

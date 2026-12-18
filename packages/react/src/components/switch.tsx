@@ -1,66 +1,49 @@
-import { Switch as SwitchPrimitive } from "@ark-ui/react";
-import type {
-  SwitchControlProps,
-  SwitchHiddenInputProps,
-  SwitchRootProps as SwitchRootPrimitiveProps,
-  SwitchThumbProps,
-} from "@ark-ui/react";
-import type { SwitchContract, SwitchRootContract } from "@pisagor/contracts";
+import { Switch as ArkSwitch } from "@ark-ui/react/switch";
 import { switchRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Switch",
   recipe: switchRecipe,
 });
-// #endregion
 
-// #region Types
-type SwitchRootProps = SwitchRootPrimitiveProps & SwitchRootContract;
+const Root = withProvider(ArkSwitch.Root, "root");
 
-export interface SwitchProps
-  extends Omit<SwitchRootProps, "children">, SwitchContract {
-  /** Extra props forwarded to the switch control element */
-  controlProps?: Omit<SwitchControlProps, "children" | "className">;
-  /** Extra props forwarded to the hidden input element (e.g. tabIndex) */
-  hiddenInputProps?: Omit<SwitchHiddenInputProps, "className">;
-  /** Extra props forwarded to the switch thumb element */
-  thumbProps?: Omit<SwitchThumbProps, "children" | "className">;
-}
-// #endregion
+const Control = withContext(ArkSwitch.Control, "control");
 
-// #region Parts
-const Root = withProvider<SwitchRootProps>(SwitchPrimitive.Root, {
-  name: "Root",
-});
+const Thumb = withContext(ArkSwitch.Thumb, "thumb");
 
-const Control = withContext<SwitchControlProps>(SwitchPrimitive.Control, {
-  name: "Control",
-});
-
-const Thumb = withContext<SwitchThumbProps>(SwitchPrimitive.Thumb, {
-  name: "Thumb",
-});
-
-function HiddenInput(props: SwitchHiddenInputProps) {
-  return <SwitchPrimitive.HiddenInput {...props} />;
+function HiddenInput(props: ArkSwitch.HiddenInputProps) {
+  return <ArkSwitch.HiddenInput {...props} />;
 }
 // #endregion
 
 // #region Closed
+export interface SwitchProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Extra props forwarded to the switch control element */
+  controlProps?: Omit<ArkSwitch.ControlProps, "children" | "className">;
+  /** Extra props forwarded to the hidden input element (e.g. tabIndex) */
+  hiddenInputProps?: Omit<ArkSwitch.HiddenInputProps, "className">;
+  /** Extra props forwarded to the switch thumb element */
+  thumbProps?: Omit<ArkSwitch.ThumbProps, "children" | "className">;
+}
+
 function SwitchShorthand({
   controlProps,
   hiddenInputProps,
   thumbProps,
   className,
-  classNames,
   ...rest
 }: SwitchProps) {
   return (
     <Root {...rest} className={className}>
-      <Control {...controlProps} className={classNames?.control}>
-        <Thumb {...thumbProps} className={classNames?.thumb} />
+      <Control {...controlProps}>
+        <Thumb {...thumbProps} />
       </Control>
 
       <HiddenInput {...hiddenInputProps} />
@@ -68,12 +51,6 @@ function SwitchShorthand({
   );
 }
 // #endregion
-
-export type {
-  SwitchControlProps,
-  SwitchHiddenInputProps,
-  SwitchThumbProps,
-} from "@ark-ui/react";
 
 export const Switch = Object.assign(SwitchShorthand, {
   Control,

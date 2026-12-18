@@ -11,64 +11,36 @@ import type {
   PopoverTitleProps,
   PopoverTriggerProps,
 } from "@ark-ui/solid";
-import type { PopoverContract, PopoverRootContract } from "@pisagor/contracts";
 import { popoverRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
+import type { PopoverContract } from "@pisagor/contracts";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Popover",
   recipe: popoverRecipe,
 });
 // #endregion
 
 // #region Types
-export type PopoverRootProps = PopoverRootPrimitiveProps & PopoverRootContract;
+export type PopoverRootProps = PopoverRootPrimitiveProps;
 
 export type PopoverHeaderProps = HTMLArkProps<"div">;
 
 export type PopoverBodyProps = HTMLArkProps<"div">;
 
 export type PopoverFooterProps = HTMLArkProps<"div">;
-
-export interface PopoverProps
-  extends Omit<PopoverRootProps, "title">, PopoverContract {
-  /** Footer action area. */
-  actions?: JSX.Element;
-  /** Supporting copy in the header. */
-  description?: JSX.Element;
-  /**
-   * Whether to render an arrow pointing at the trigger.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue false
-   */
-  showCloseButton?: boolean;
-  /** Popover title. */
-  title?: JSX.Element;
-  /** Trigger that opens the popover (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` styles the content surface.
 const Root = withProvider<PopoverRootProps>(PopoverPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<PopoverTriggerProps>(PopoverPrimitive.Trigger, {
@@ -86,7 +58,7 @@ const Positioner = withContext<PopoverPositionerProps>(
 
 const Content = withContext<PopoverContentProps>(PopoverPrimitive.Content, {
   name: "Content",
-  slot: "base",
+  slot: "content",
 });
 
 const Arrow = withContext<PopoverArrowProps>(PopoverPrimitive.Arrow, {
@@ -126,12 +98,36 @@ const CloseTrigger = withContext<PopoverCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<PopoverCloseTriggerProps>(
   PopoverPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
 // #region Shorthand
-export function PopoverShorthand(props: PopoverProps): JSX.Element {
+export interface PopoverProps
+  extends Omit<PopoverRootProps, "title">, PopoverContract {
+  /** Footer action area. */
+  actions?: JSX.Element;
+  /** Supporting copy in the header. */
+  description?: JSX.Element;
+  /**
+   * Whether to render an arrow pointing at the trigger.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue false
+   */
+  showCloseButton?: boolean;
+  /** Popover title. */
+  title?: JSX.Element;
+  /** Trigger that opens the popover (render fn preferred). */
+  trigger?: DialogTriggerRender;
+}
+
+function PopoverShorthand(props: PopoverProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -157,7 +153,7 @@ export function PopoverShorthand(props: PopoverProps): JSX.Element {
 
       <Portal>
         <Positioner class={local.classNames?.positioner}>
-          <Content class={local.classNames?.base}>
+          <Content class={local.classNames?.root}>
             <Show when={local.showArrow ?? false}>
               <Arrow class={local.classNames?.arrow}>
                 <ArrowTip class={local.classNames?.arrowTip} />
@@ -202,7 +198,7 @@ export function PopoverShorthand(props: PopoverProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.close}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

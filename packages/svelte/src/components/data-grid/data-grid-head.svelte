@@ -51,8 +51,7 @@
           class: cn(filter && slots.filterHead(), className),
           sizing: sizingEnabled,
         })}
-        data-part="head"
-        data-scope="data-grid"
+        data-data-grid-head=""
         style={[sizeStyle(header.column), style].filter(Boolean).join("; ")}
       >
         {#if children}
@@ -76,8 +75,7 @@
           class: cn(filter && slots.filterHead(), className),
           sizing: sizingEnabled,
         })}
-        data-part="head"
-        data-scope="data-grid"
+        data-data-grid-head=""
         style={[sizeStyle(header.column), style].filter(Boolean).join("; ")}
       >
         <FlexRender {header} />

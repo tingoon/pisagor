@@ -1,46 +1,79 @@
-import { Drawer as DrawerPrimitive, Portal } from "@ark-ui/react";
-import type {
-  DrawerBackdropProps,
-  DrawerCloseTriggerProps,
-  DrawerContentProps,
-  DrawerDescriptionProps,
-  DrawerGrabberIndicatorProps,
-  DrawerGrabberProps,
-  DrawerPositionerProps,
-  DrawerRootProps as DrawerRootPrimitiveProps,
-  DrawerTitleProps,
-  DrawerTriggerProps,
-} from "@ark-ui/react";
-import type { DrawerContract, DrawerRootContract } from "@pisagor/contracts";
+import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
+import { Portal } from "@ark-ui/react/portal";
 import { drawerRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../utils";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Drawer",
   recipe: drawerRecipe,
 });
-// #endregion
 
-// #region Types
+const SWIPE_DIRECTION_TO_PLACEMENT = {
+  down: "bottom",
+  end: "right",
+  start: "left",
+  up: "top",
+} as const;
+
+const RootBase = withProvider(ArkDrawer.Root, "root");
+
 /**
  * `placement` is not a prop: it always follows `swipeDirection` so the slide
  * animation and rounded edge match the dismiss gesture.
  */
-export type DrawerRootProps = DrawerRootPrimitiveProps &
-  Omit<DrawerRootContract, "placement">;
+function Root({
+  swipeDirection = "down",
+  ...rest
+}: Omit<ComponentProps<typeof RootBase>, "placement">) {
+  return (
+    <RootBase
+      {...rest}
+      placement={SWIPE_DIRECTION_TO_PLACEMENT[swipeDirection]}
+      swipeDirection={swipeDirection}
+    />
+  );
+}
 
-export type DrawerContentInnerProps = ComponentPropsWithRef<"div">;
+const Trigger = withContext(ArkDrawer.Trigger, "trigger");
 
-export type DrawerHeaderProps = ComponentPropsWithRef<"div">;
+const Backdrop = withContext(ArkDrawer.Backdrop, "backdrop");
 
-export type DrawerBodyProps = ComponentPropsWithRef<"div">;
+const Positioner = withContext(ArkDrawer.Positioner, "positioner");
 
-export type DrawerFooterProps = ComponentPropsWithRef<"div">;
+const Content = withContext(ArkDrawer.Content, "content");
 
-export interface DrawerProps extends DrawerRootProps, DrawerContract {
+// Ark semantics: `Grabber` is the padded drag hit area (`grabberWrapper` slot),
+// `GrabberIndicator` is the visible bar (`grabber` slot).
+const GrabberIndicator = withContext(ArkDrawer.GrabberIndicator, {
+  slot: "grabberIndicator",
+  name: "GrabberIndicator",
+});
+
+const Grabber = withContext(ArkDrawer.Grabber, {
+  slot: "grabber",
+  name: "Grabber",
+});
+
+const ContentInner = withContext("div", "contentInner");
+
+const Header = withContext("div", "header");
+
+const Title = withContext(ArkDrawer.Title, "title");
+
+const Description = withContext(ArkDrawer.Description, "description");
+
+const Body = withContext("div", "body");
+
+const Footer = withContext("div", "footer");
+
+const CloseTrigger = withContext(ArkDrawer.CloseTrigger, "closeTrigger");
+// #endregion
+
+// #region Shorthand
+export interface DrawerProps extends ComponentProps<typeof Root> {
   /** Footer action area. */
   actions?: ReactNode;
   /** Supporting copy in the header. */
@@ -54,92 +87,12 @@ export interface DrawerProps extends DrawerRootProps, DrawerContract {
   /** Drawer title. */
   title?: ReactNode;
   /** Trigger content that opens the drawer. */
-  trigger?: ReactNode;
-}
-// #endregion
-
-// #region Parts
-const SWIPE_DIRECTION_TO_PLACEMENT = {
-  down: "bottom",
-  end: "right",
-  start: "left",
-  up: "top",
-} as const;
-
-const RootBase = withProvider<
-  DrawerRootProps & Pick<DrawerRootContract, "placement">
->(DrawerPrimitive.Root, { name: "Root", slot: "base" });
-
-function Root({ swipeDirection = "down", ...rest }: DrawerRootProps) {
-  return (
-    <RootBase
-      {...rest}
-      placement={SWIPE_DIRECTION_TO_PLACEMENT[swipeDirection]}
-      swipeDirection={swipeDirection}
-    />
-  );
+  trigger?: ReactElement;
 }
 
-const Trigger = withContext<DrawerTriggerProps>(DrawerPrimitive.Trigger, {
-  name: "Trigger",
-});
-
-const Backdrop = withContext<DrawerBackdropProps>(DrawerPrimitive.Backdrop, {
-  name: "Backdrop",
-});
-
-const Positioner = withContext<DrawerPositionerProps>(
-  DrawerPrimitive.Positioner,
-  { name: "Positioner" },
-);
-
-const Content = withContext<DrawerContentProps>(DrawerPrimitive.Content, {
-  name: "Content",
-});
-
-// Ark semantics: `Grabber` is the padded drag hit area (`grabberWrapper` slot),
-// `GrabberIndicator` is the visible bar (`grabber` slot).
-const GrabberIndicator = withContext<DrawerGrabberIndicatorProps>(
-  DrawerPrimitive.GrabberIndicator,
-  { name: "GrabberIndicator", slot: "grabber" },
-);
-
-const Grabber = withContext<DrawerGrabberProps>(DrawerPrimitive.Grabber, {
-  defaultProps: { children: <GrabberIndicator /> },
-  name: "Grabber",
-  slot: "grabberWrapper",
-});
-
-const ContentInner = withContext<DrawerContentInnerProps>("div", {
-  name: "ContentInner",
-});
-
-const Header = withContext<DrawerHeaderProps>("div", { name: "Header" });
-
-const Title = withContext<DrawerTitleProps>(DrawerPrimitive.Title, {
-  name: "Title",
-});
-
-const Description = withContext<DrawerDescriptionProps>(
-  DrawerPrimitive.Description,
-  { name: "Description" },
-);
-
-const Body = withContext<DrawerBodyProps>("div", { name: "Body" });
-
-const Footer = withContext<DrawerFooterProps>("div", { name: "Footer" });
-
-const CloseTrigger = withContext<DrawerCloseTriggerProps>(
-  DrawerPrimitive.CloseTrigger,
-  { name: "CloseTrigger" },
-);
-// #endregion
-
-// #region Shorthand
-export function DrawerShorthand({
+function DrawerShorthand({
   actions,
   children,
-  classNames,
   description,
   scrollFade = false,
   title,
@@ -150,48 +103,38 @@ export function DrawerShorthand({
 
   return (
     <Root {...rest}>
-      {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
-      )}
+      {trigger !== undefined && <Trigger render={trigger} />}
 
       <Portal>
-        <Backdrop className={classNames?.backdrop} />
+        <Backdrop />
 
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
-            <Grabber className={classNames?.grabberWrapper}>
-              <GrabberIndicator className={classNames?.grabber} />
+        <Positioner>
+          <Content>
+            <Grabber>
+              <GrabberIndicator />
             </Grabber>
 
-            <ContentInner className={classNames?.contentInner}>
+            <ContentInner>
               {hasHeader && (
-                <Header className={classNames?.header}>
-                  {title !== undefined && (
-                    <Title className={classNames?.title}>{title}</Title>
-                  )}
+                <Header>
+                  {title !== undefined && <Title>{title}</Title>}
 
                   {description !== undefined && (
-                    <Description className={classNames?.description}>
-                      {description}
-                    </Description>
+                    <Description>{description}</Description>
                   )}
                 </Header>
               )}
 
               {children !== undefined && (
                 <ScrollArea scrollFade={scrollFade}>
-                  <Body className={classNames?.body}>{children}</Body>
+                  <Body>{children}</Body>
                 </ScrollArea>
               )}
             </ContentInner>
 
             {actions !== undefined && (
-              <Footer className={classNames?.footer}>
-                <ContentInner className={classNames?.contentInner}>
-                  {actions}
-                </ContentInner>
+              <Footer>
+                <ContentInner>{actions}</ContentInner>
               </Footer>
             )}
           </Content>
@@ -205,18 +148,6 @@ export function DrawerShorthand({
 // #region Display Names
 Root.displayName = "Drawer.Root";
 // #endregion
-
-export type {
-  DrawerBackdropProps,
-  DrawerCloseTriggerProps,
-  DrawerContentProps,
-  DrawerDescriptionProps,
-  DrawerGrabberIndicatorProps,
-  DrawerGrabberProps,
-  DrawerPositionerProps,
-  DrawerTitleProps,
-  DrawerTriggerProps,
-} from "@ark-ui/react";
 
 export const Drawer = Object.assign(DrawerShorthand, {
   Backdrop,

@@ -1,34 +1,43 @@
-import { ImageCropper as ImageCropperPrimitive } from "@ark-ui/react";
-import type {
-  ImageCropperGridProps,
-  ImageCropperHandleProps,
-  ImageCropperImageProps,
-  ImageCropperRootProps as ImageCropperRootPrimitiveProps,
-  ImageCropperSelectionProps,
-  ImageCropperViewportProps,
-} from "@ark-ui/react";
-import type {
-  ImageCropperContract,
-  ImageCropperRootContract,
-} from "@pisagor/contracts";
+import { ImageCropper as ArkImageCropper } from "@ark-ui/react/image-cropper";
 import { imageCropperRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "ImageCropper",
   recipe: imageCropperRecipe,
 });
-// #endregion
 
-// #region Types
-export type ImageCropperRootProps = ImageCropperRootPrimitiveProps &
-  ImageCropperRootContract;
+const Root = withProvider(ArkImageCropper.Root, "root");
+
+const Viewport = withContext(ArkImageCropper.Viewport, "viewport");
+
+const Image = withContext(ArkImageCropper.Image, "image");
+
+const Selection = withContext(ArkImageCropper.Selection, "selection");
+
+/** Resize handle with its visual grip. */
+function Handle({ children, className, ...rest }: ArkImageCropper.HandleProps) {
+  const slots = useSlots();
+
+  return (
+    <ArkImageCropper.Handle {...rest} className={slots.handle({ className })}>
+      {children ?? <span aria-hidden className={slots.handleGrip()} />}
+    </ArkImageCropper.Handle>
+  );
+}
+
+const Grid = withContext(ArkImageCropper.Grid, "grid");
+// #endregion
 
 const handlePositions = ["n", "e", "s", "w", "ne", "se", "sw", "nw"] as const;
 
-export interface ImageCropperProps
-  extends Omit<ImageCropperRootProps, "children">, ImageCropperContract {
+// #region Shorthand
+export interface ImageCropperProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
   /** Image URL. */
   src: string;
   /** Image alt text. */
@@ -40,74 +49,26 @@ export interface ImageCropperProps
    */
   axis?: "horizontal" | "vertical" | "both" | "none";
 }
-// #endregion
 
-// #region Parts
-const Root = withProvider<ImageCropperRootProps>(ImageCropperPrimitive.Root, {
-  name: "Root",
-  slot: "base",
-});
-
-const Viewport = withContext<ImageCropperViewportProps>(
-  ImageCropperPrimitive.Viewport,
-  { name: "Viewport" },
-);
-
-const Image = withContext<ImageCropperImageProps>(ImageCropperPrimitive.Image, {
-  name: "Image",
-});
-
-const Selection = withContext<ImageCropperSelectionProps>(
-  ImageCropperPrimitive.Selection,
-  { name: "Selection" },
-);
-
-/** Resize handle with its visual grip. */
-function Handle({ children, className, ...rest }: ImageCropperHandleProps) {
-  const { slots } = useStyles();
-
-  return (
-    <ImageCropperPrimitive.Handle
-      {...rest}
-      className={slots.handle({ className })}
-    >
-      {children ?? <span aria-hidden className={slots.handleGrip()} />}
-    </ImageCropperPrimitive.Handle>
-  );
-}
-
-const Grid = withContext<ImageCropperGridProps>(ImageCropperPrimitive.Grid, {
-  name: "Grid",
-});
-// #endregion
-
-// #region Shorthand
-export function ImageCropperShorthand({
+function ImageCropperShorthand({
   alt,
   axis = "both",
-  classNames,
   src,
   ...rest
 }: ImageCropperProps) {
   return (
     <Root {...rest}>
-      <Viewport className={classNames?.viewport}>
-        <Image alt={alt} className={classNames?.image} src={src} />
+      <Viewport>
+        <Image alt={alt} src={src} />
 
-        <Selection className={classNames?.selection}>
+        <Selection>
           {(axis === "horizontal" || axis === "both") && (
-            <Grid axis="horizontal" className={classNames?.grid} />
+            <Grid axis="horizontal" />
           )}
-          {(axis === "vertical" || axis === "both") && (
-            <Grid axis="vertical" className={classNames?.grid} />
-          )}
+          {(axis === "vertical" || axis === "both") && <Grid axis="vertical" />}
 
-          {handlePositions.map((position) => (
-            <Handle
-              className={classNames?.handle}
-              key={position}
-              position={position}
-            />
+          {handlePositions.map((placement) => (
+            <Handle key={placement} placement={placement} />
           ))}
         </Selection>
       </Viewport>
@@ -115,14 +76,6 @@ export function ImageCropperShorthand({
   );
 }
 // #endregion
-
-export type {
-  ImageCropperGridProps,
-  ImageCropperHandleProps,
-  ImageCropperImageProps,
-  ImageCropperSelectionProps,
-  ImageCropperViewportProps,
-} from "@ark-ui/react";
 
 export const ImageCropper = Object.assign(ImageCropperShorthand, {
   Grid,

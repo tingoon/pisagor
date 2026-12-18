@@ -1,48 +1,48 @@
-import { Accordion as AccordionPrimitive } from "@ark-ui/react";
-import type {
-  AccordionItemContentProps,
-  AccordionItemIndicatorProps,
-  AccordionItemProps as AccordionItemPrimitiveProps,
-  AccordionItemTriggerProps,
-  AccordionRootProps as AccordionRootPrimitiveProps,
-} from "@ark-ui/react";
+import { Accordion as ArkAccordion } from "@ark-ui/react/accordion";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import type {
   AccordionItemRootContract,
-  AccordionItemContract,
   AccordionPresetItem as BaseAccordionPresetItem,
-  AccordionRootContract,
   AccordionContract,
 } from "@pisagor/contracts";
 import { accordionItemRecipe, accordionRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withProvider: withAccordionProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withProvider: withAccordionProvider } = createSlotContext({
   name: "Accordion",
   recipe: accordionRecipe,
 });
 
-const { withContext, withProvider: withItemProvider } = createSlotRecipeContext(
-  {
-    name: "Accordion",
-    recipe: accordionItemRecipe,
-  },
-);
+const { withContext, withProvider: withItemProvider } = createSlotContext({
+  name: "Accordion",
+  recipe: accordionItemRecipe,
+});
+
+const Root = withAccordionProvider(ArkAccordion.Root, {
+  slot: "root",
+  defaultProps: { collapsible: true },
+});
+
+const Item = withItemProvider(ArkAccordion.Item, {
+  slot: "item",
+  name: "Item",
+});
+
+const ItemTrigger = withContext(ArkAccordion.ItemTrigger, "itemTrigger");
+
+const ItemIndicator = withContext(ArkAccordion.ItemIndicator, "itemIndicator");
+
+const ItemContent = withContext(ArkAccordion.ItemContent, "itemContent");
+
+const ItemBody = withContext("div", "itemBody");
 // #endregion
 
-// #region Types
-export type AccordionRootProps = AccordionRootPrimitiveProps &
-  AccordionRootContract;
+export type AccordionItemProps = ArkAccordion.ItemProps &
+  AccordionItemRootContract;
 
-export type AccordionItemProps = AccordionItemPrimitiveProps &
-  AccordionItemRootContract &
-  AccordionItemContract;
-
-export type AccordionItemBodyProps = ComponentProps<"div">;
-
-interface AccordionPresetItem extends Omit<
+interface PresetItem extends Omit<
   BaseAccordionPresetItem,
   "title" | "content"
 > {
@@ -50,52 +50,15 @@ interface AccordionPresetItem extends Omit<
   content: ReactNode;
 }
 
-export interface AccordionProps
-  extends Omit<AccordionRootProps, "children">, AccordionContract {
-  items?: AccordionPresetItem[];
-}
-// #endregion
-
-// #region Parts
-const Root = withAccordionProvider<AccordionRootProps>(
-  AccordionPrimitive.Root,
-  {
-    defaultProps: { collapsible: true },
-    name: "Root",
-    slot: "base",
-  },
-);
-
-const Item = withItemProvider<AccordionItemProps>(AccordionPrimitive.Item, {
-  name: "Item",
-  slot: "base",
-});
-
-const ItemTrigger = withContext<AccordionItemTriggerProps>(
-  AccordionPrimitive.ItemTrigger,
-  { name: "ItemTrigger" },
-);
-
-const ItemIndicator = withContext<AccordionItemIndicatorProps>(
-  AccordionPrimitive.ItemIndicator,
-  {
-    defaultProps: { children: <CaretDownIcon /> },
-    name: "ItemIndicator",
-  },
-);
-
-const ItemContent = withContext<AccordionItemContentProps>(
-  AccordionPrimitive.ItemContent,
-  { name: "ItemContent" },
-);
-
-const ItemBody = withContext<AccordionItemBodyProps>("div", {
-  name: "ItemBody",
-});
-// #endregion
-
 // #region Shorthand
-export function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
+export interface AccordionProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    AccordionContract {
+  items?: PresetItem[];
+}
+
+function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
   return (
     <Root {...rest}>
       {items?.map((item) => (
@@ -108,7 +71,9 @@ export function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
           <ItemTrigger>
             {item.title}
 
-            <ItemIndicator />
+            <ItemIndicator>
+              <CaretDownIcon />
+            </ItemIndicator>
           </ItemTrigger>
 
           <ItemContent>
@@ -120,12 +85,6 @@ export function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
   );
 }
 // #endregion
-
-export type {
-  AccordionItemContentProps,
-  AccordionItemIndicatorProps,
-  AccordionItemTriggerProps,
-} from "@ark-ui/react";
 
 export const Accordion = Object.assign(AccordionShorthand, {
   Item,

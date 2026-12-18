@@ -1,24 +1,9 @@
+import { Portal } from "@ark-ui/react/portal";
+import { Select as ArkSelect } from "@ark-ui/react/select";
 import {
-  Portal,
-  Select as SelectPrimitive,
   createListCollection,
-} from "@ark-ui/react";
-import type {
-  CollectionItem,
-  SelectClearTriggerProps,
-  SelectContentProps,
-  SelectControlProps,
-  SelectIndicatorProps,
-  SelectItemGroupLabelProps,
-  SelectItemGroupProps,
-  SelectItemIndicatorProps,
-  SelectItemProps,
-  SelectItemTextProps,
-  SelectPositionerProps,
-  SelectRootProps as SelectRootPrimitiveProps,
-  SelectTriggerProps,
-  SelectValueTextProps,
-} from "@ark-ui/react";
+  type CollectionItem,
+} from "@ark-ui/react/collection";
 import { CaretUpDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import type {
   SelectContract,
@@ -26,34 +11,119 @@ import type {
   SelectRootContract,
 } from "@pisagor/contracts";
 import { selectRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
+import { useFormControlSurface } from "./surface/use-form-control-surface";
 import { useLocale } from "./provider/context";
-import { Separator, type SeparatorProps } from "./separator";
+import { Separator } from "./separator";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { Context, withContext, useSlots } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });
-// #endregion
 
-// #region Types
-interface SelectPresetItem extends Omit<BaseSelectPresetItem, "label"> {
-  label: string;
-}
+const SelectContext = ArkSelect.Context;
 
 export type SelectRootProps<T extends CollectionItem = CollectionItem> = Omit<
-  SelectRootPrimitiveProps<T>,
+  ArkSelect.RootProps<T>,
   "onValueChange"
 > &
-  SelectRootContract & {
+  SelectRootContract &
+  Pick<SelectContract, "classNames"> & {
     onValueChange?: (value: string | string[]) => void;
   };
 
+function Root<T extends CollectionItem = CollectionItem>({
+  children,
+  onValueChange,
+  size = "md",
+  variant,
+  surfaceVariant,
+  recipe = selectRecipe,
+  classNames,
+  ...rest
+}: SelectRootProps<T>) {
+  const surfaceFromContext = useFormControlSurface();
+  const resolved = {
+    size,
+    surfaceVariant: surfaceVariant ?? surfaceFromContext,
+    variant,
+  };
+  const slots = recipe(resolved);
+
+  return (
+    <Context value={{ classNames, slots, variants: resolved as never }}>
+      <ArkSelect.Root
+        {...rest}
+        onValueChange={
+          onValueChange ? (details) => onValueChange(details.value) : undefined
+        }
+      >
+        {children}
+
+        <ArkSelect.HiddenSelect />
+      </ArkSelect.Root>
+    </Context>
+  );
+}
+
+const Control = withContext(ArkSelect.Control, "control");
+
+const Trigger = withContext(ArkSelect.Trigger, "trigger");
+
+function Indicator({ children, className, ...rest }: ArkSelect.IndicatorProps) {
+  const slots = useSlots();
+
+  return (
+    <div className={slots.triggerActions()}>
+      <ArkSelect.Indicator {...rest} className={className}>
+        {children}
+      </ArkSelect.Indicator>
+    </div>
+  );
+}
+
+const SeparatorPart = withContext(Separator, {
+  slot: "separator",
+  defaultProps: { "data-scope": "select" },
+});
+
+const ValueText = withContext(ArkSelect.ValueText, "valueText");
+
+function Positioner(props: ArkSelect.PositionerProps) {
+  return <ArkSelect.Positioner {...props} />;
+}
+
+const Content = withContext(ArkSelect.Content, "content");
+
+function ItemGroup(props: ArkSelect.ItemGroupProps) {
+  return <ArkSelect.ItemGroup {...props} />;
+}
+
+const ItemGroupLabel = withContext(ArkSelect.ItemGroupLabel, "itemGroupLabel");
+
+const Item = withContext(ArkSelect.Item, "item");
+
+const ItemText = withContext(ArkSelect.ItemText, "itemText");
+
+const ItemIndicator = withContext(ArkSelect.ItemIndicator, "itemIndicator");
+
+const ClearTrigger = withContext(ArkSelect.ClearTrigger, "clearTrigger");
+
+const Empty = withContext("div", {
+  slot: "empty",
+  defaultProps: { role: "presentation" },
+});
+// #endregion
+
+interface PresetItem extends Omit<BaseSelectPresetItem, "label"> {
+  label: string;
+}
+
+// #region Shorthand
 export interface SelectProps
   extends
-    Omit<SelectRootProps, "children" | "collection">,
+    Omit<SelectRootProps, "children" | "collection" | "classNames">,
     Omit<SelectContract, "items" | "placeholder"> {
   /**
    * Whether to show a clear button when a value is selected.
@@ -61,110 +131,10 @@ export interface SelectProps
    * @defaultValue false
    */
   clearable?: boolean;
-  items?: Array<SelectPresetItem | string>;
+  items?: Array<PresetItem | string>;
   placeholder?: string;
 }
 
-type SelectEmptyProps = ComponentPropsWithRef<"div">;
-// #endregion
-
-// #region Parts
-const SelectContext = SelectPrimitive.Context;
-
-const RootBase = withProvider<
-  SelectRootPrimitiveProps<CollectionItem> & SelectRootContract
->(SelectPrimitive.Root, { name: "Root", slot: "base" });
-
-function Root<T extends CollectionItem = CollectionItem>({
-  children,
-  onValueChange,
-  ...rest
-}: SelectRootProps<T>) {
-  return (
-    <RootBase
-      {...rest}
-      onValueChange={
-        onValueChange ? (details) => onValueChange(details.value) : undefined
-      }
-    >
-      {children}
-
-      <SelectPrimitive.HiddenSelect />
-    </RootBase>
-  );
-}
-
-const Control = withContext<SelectControlProps>(SelectPrimitive.Control, {
-  name: "Control",
-});
-
-const Trigger = withContext<SelectTriggerProps>(SelectPrimitive.Trigger, {
-  name: "Trigger",
-});
-
-function Indicator({ children, className, ...rest }: SelectIndicatorProps) {
-  const { slots } = useStyles();
-
-  return (
-    <div className={slots.triggerActions()}>
-      <SelectPrimitive.Indicator {...rest} className={className}>
-        {children}
-      </SelectPrimitive.Indicator>
-    </div>
-  );
-}
-
-const SeparatorPart = withContext<SeparatorProps>(Separator, {
-  defaultProps: { "data-scope": "select" },
-  name: "Separator",
-});
-
-const ValueText = withContext<SelectValueTextProps>(SelectPrimitive.ValueText, {
-  name: "ValueText",
-});
-
-function Positioner(props: SelectPositionerProps) {
-  return <SelectPrimitive.Positioner {...props} />;
-}
-
-const Content = withContext<SelectContentProps>(SelectPrimitive.Content, {
-  name: "Content",
-});
-
-function ItemGroup(props: SelectItemGroupProps) {
-  return <SelectPrimitive.ItemGroup {...props} />;
-}
-
-const ItemGroupLabel = withContext<SelectItemGroupLabelProps>(
-  SelectPrimitive.ItemGroupLabel,
-  { name: "ItemGroupLabel" },
-);
-
-const Item = withContext<SelectItemProps>(SelectPrimitive.Item, {
-  name: "Item",
-});
-
-const ItemText = withContext<SelectItemTextProps>(SelectPrimitive.ItemText, {
-  name: "ItemText",
-});
-
-const ItemIndicator = withContext<SelectItemIndicatorProps>(
-  SelectPrimitive.ItemIndicator,
-  { name: "ItemIndicator" },
-);
-
-const ClearTrigger = withContext<SelectClearTriggerProps>(
-  SelectPrimitive.ClearTrigger,
-  { name: "ClearTrigger" },
-);
-
-const Empty = withContext<SelectEmptyProps>("div", {
-  defaultProps: { role: "presentation" },
-  name: "Empty",
-});
-// #endregion
-
-// #region Shorthand
 function SelectShorthand({
   clearable = false,
   items = [],
@@ -218,21 +188,6 @@ Indicator.displayName = "Select.Indicator";
 Positioner.displayName = "Select.Positioner";
 ItemGroup.displayName = "Select.ItemGroup";
 // #endregion
-
-export type {
-  SelectClearTriggerProps,
-  SelectContentProps,
-  SelectControlProps,
-  SelectIndicatorProps,
-  SelectItemGroupLabelProps,
-  SelectItemGroupProps,
-  SelectItemIndicatorProps,
-  SelectItemProps,
-  SelectItemTextProps,
-  SelectPositionerProps,
-  SelectTriggerProps,
-  SelectValueTextProps,
-} from "@ark-ui/react";
 
 export const Select = Object.assign(SelectShorthand, {
   ClearTrigger,

@@ -119,7 +119,7 @@
       type={isImage ? "image/*" : ".*"}
     >
       {#if isImage}
-        <FileUploadItemPreviewImage class={itemClassNames?.previewImage} />
+        <FileUploadItemPreviewImage class={itemClassNames?.itemPreviewImage} />
       {:else}
         <span class={itemSlots.extension({ class: itemClassNames?.extension })}>
           {file.name.split(".").pop()}
@@ -127,15 +127,15 @@
       {/if}
     </FileUploadItemPreview>
     <div class={itemSlots.content({ class: itemClassNames?.content })}>
-      <FileUploadItemName class={itemClassNames?.name} />
-      <FileUploadItemSizeText class={itemClassNames?.sizeText} />
+      <FileUploadItemName class={itemClassNames?.itemName} />
+      <FileUploadItemSizeText class={itemClassNames?.itemSizeText} />
       {#each errors ?? [] as code (code)}
         <div class={itemSlots.error({ class: itemClassNames?.error })}>
           {m(`fileUpload.error.${code}` as MessageKey) ?? code}
         </div>
       {/each}
     </div>
-    <FileUploadItemDeleteTrigger class={itemClassNames?.deleteTrigger}>
+    <FileUploadItemDeleteTrigger class={itemClassNames?.itemDeleteTrigger}>
       {#snippet asChild(props)}
         <Button
           {...props({

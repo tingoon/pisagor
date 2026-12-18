@@ -21,7 +21,6 @@
 <div
   {...rest}
   class={ctx.slots.content({ class: cn(className) })}
-  data-part="content"
-  data-scope="rich-text-editor"
+  data-rich-text-editor-content=""
   use:register
 ></div>

@@ -1,16 +1,9 @@
 ---
-import type {
-  CircularProgressContract,
-  CircularProgressRootContract,
-} from "@pisagor/contracts";
 import { circularProgressRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 import { createSlotRecipeContext } from "../internal";
 
-interface Props
-  extends HTMLAttributes<"div">,
-    CircularProgressRootContract,
-    CircularProgressContract {
+interface Props extends HTMLAttributes<"div"> {
   /**
    * Diameter of the circular progress in pixels.
    *
@@ -124,31 +117,28 @@ const valuePart = withContext(
   <svg
     aria-hidden="true"
     class={slots.track({ class: classNames?.track })}
-    data-part="circle"
-    data-scope="circular-progress"
     height={size}
     viewBox={`0 0 ${size} ${size}`}
     width={size}
+    data-circular-progress-circle=""
   >
     <circle
       cx={size / 2}
       cy={size / 2}
-      data-part="track-bg"
-      data-scope="circular-progress"
       r={radius}
       stroke-width={thickness}
+      data-circular-progress-track-bg=""
     ></circle>
     <circle
       class={slots.range({ class: classNames?.range })}
       cx={size / 2}
       cy={size / 2}
-      data-part="range"
-      data-scope="circular-progress"
       r={radius}
       stroke-dasharray={circumference}
       stroke-dashoffset={strokeDashoffset}
       stroke-linecap="round"
       stroke-width={thickness}
+      data-circular-progress-range=""
     ></circle>
   </svg>
 </div>

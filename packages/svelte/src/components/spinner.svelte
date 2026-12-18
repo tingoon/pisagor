@@ -12,7 +12,9 @@
     class?: ClassValue;
     "aria-hidden"?: boolean | "true" | "false" | undefined;
     "aria-label"?: string | undefined;
-  } & SpinnerRootContract;
+  } & SpinnerRootContract & {
+      recipe?: typeof spinnerRecipe;
+    };
 
   let {
     "aria-hidden": ariaHidden,
@@ -26,7 +28,6 @@
   aria-hidden={ariaHidden}
   aria-label={ariaHidden ? undefined : m("spinner.loading", ariaLabel)}
   class={recipe({ class: cn(className) })}
-  data-part="root"
-  data-scope="spinner"
+  data-spinner-root=""
   role="img"
 />

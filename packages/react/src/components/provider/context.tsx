@@ -1,4 +1,4 @@
-import { useLocaleContext } from "@ark-ui/react";
+import { useLocaleContext } from "@ark-ui/react/locale";
 import {
   defaultLocale,
   defaultMotion,

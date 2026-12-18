@@ -1,36 +1,22 @@
-import { ark } from "@ark-ui/react";
-import type { AvatarGroupRootContract } from "@pisagor/contracts";
 import { avatarGroupRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../utils";
 import { Avatar } from "./avatar";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "AvatarGroup",
   recipe: avatarGroupRecipe,
 });
+
+const Root = withProvider("div", "root");
+
+const Count = withContext("div", "count");
 // #endregion
 
-// #region Parts
-export const AvatarGroupRoot = withProvider<
-  ComponentProps<"div"> & AvatarGroupRootContract
->("div", { name: "Root" });
-
-export const AvatarGroupCount = withContext<ComponentProps<typeof ark.div>>(
-  ark.div,
-  {
-    name: "Count",
-  },
-);
-// #endregion
-
-// #region Types
-export type AvatarGroupRootProps = ComponentProps<typeof AvatarGroupRoot>;
-export type AvatarGroupCountProps = ComponentProps<typeof AvatarGroupCount>;
-
+// #region Shorthand
 export interface AvatarGroupProps extends Omit<
-  AvatarGroupRootProps,
+  ComponentProps<typeof Root>,
   "children"
 > {
   /** Maximum number of avatars to show; excess shown as "+N". */
@@ -44,20 +30,14 @@ export interface AvatarGroupProps extends Omit<
     name?: string;
   }>;
 }
-// #endregion
 
-// #region Shorthand
-export function AvatarGroupShorthand({
-  max,
-  users,
-  ...rest
-}: AvatarGroupProps) {
+function AvatarGroupShorthand({ max, users, ...rest }: AvatarGroupProps) {
   const visibleUsers = max !== undefined ? users.slice(0, max) : users;
   const remainingCount =
     max !== undefined && users.length > max ? users.length - max : 0;
 
   return (
-    <AvatarGroupRoot {...rest}>
+    <Root {...rest}>
       {visibleUsers.map((user) => (
         <Avatar
           alt={user.name ?? ""}
@@ -66,10 +46,13 @@ export function AvatarGroupShorthand({
           src={user.src}
         />
       ))}
-      {remainingCount > 0 ? (
-        <AvatarGroupCount>+{remainingCount}</AvatarGroupCount>
-      ) : null}
-    </AvatarGroupRoot>
+      {remainingCount > 0 ? <Count>+{remainingCount}</Count> : null}
+    </Root>
   );
 }
 // #endregion
+
+export const AvatarGroup = Object.assign(AvatarGroupShorthand, {
+  Count,
+  Root,
+});

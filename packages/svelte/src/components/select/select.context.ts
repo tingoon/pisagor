@@ -1,7 +1,7 @@
 import { selectRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { Context, useStyles, withContext } = createSlotRecipeContext({
+export const { Context, useStyles, withContext } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });

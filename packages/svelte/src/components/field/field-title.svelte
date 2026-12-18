@@ -15,8 +15,7 @@
 <div
   {...rest}
   class={slots.title({ class: cn(className) })}
-  data-part="title"
-  data-scope="field"
+  data-field-title=""
 >
   {@render children?.()}
 </div>

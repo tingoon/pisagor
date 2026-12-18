@@ -17,7 +17,9 @@
     children?: import("svelte").Snippet;
     features?: DataTableFeatures;
   } & Omit<TableOptions<DataTableFeatures, RowData>, "features"> &
-    DataTableRootContract;
+    DataTableRootContract & {
+      recipe?: typeof dataTableRecipe;
+    };
 
   let {
     children,
@@ -58,10 +60,6 @@
   });
 </script>
 
-<div
-  class={slots.base({ class: cn(className) })}
-  data-part="root"
-  data-scope="data-table"
->
+<div class={slots.root({ class: cn(className) })} data-data-table-root="">
   {@render children?.()}
 </div>

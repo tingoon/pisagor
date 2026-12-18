@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { CircularSliderRootContract } from "@pisagor/contracts";
   import {
     AngleSlider as AngleSliderPrimitive,
     type AngleSliderRootProps,
   } from "@ark-ui/svelte";
-  import type { CircularSliderRootContract } from "@pisagor/contracts";
   import { circularSliderRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { setCircularSliderContext } from "./circular-slider.context";
@@ -24,6 +24,8 @@
        * @defaultValue 6
        */
       thickness?: number;
+    } & {
+      recipe?: typeof circularSliderRecipe;
     };
 
   let {
@@ -70,7 +72,7 @@
 <!-- Provides ring geometry; passes the numeric angle to `onValueChange`. -->
 <AngleSliderPrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   onValueChange={onValueChange ? handleValueChange : undefined}
   {step}
   style={`--thickness: ${thickness}px; height: ${size}px; width: ${size}px; ${style ?? ""}`}

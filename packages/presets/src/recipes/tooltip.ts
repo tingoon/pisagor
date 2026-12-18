@@ -7,7 +7,7 @@ export const tooltipRecipe = tv({
       "[--arrow-size:calc(1.5*var(--spacing))]",
     ],
     arrowTip: [],
-    base: [],
+    root: [],
     content: [
       "z-popover w-fit",
       "px-3 py-1.5",

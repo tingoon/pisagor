@@ -139,7 +139,7 @@
     {#if node.children}
       <TreeViewBranch class={branchClassNames?.base}>
         <TreeViewBranchControl class={classNames?.control}>
-          <TreeViewBranchIndicator class={branchClassNames?.indicator}>
+          <TreeViewBranchIndicator class={branchClassNames?.branchIndicator}>
             <CaretRightIcon />
           </TreeViewBranchIndicator>
           <TreeViewPrimitive.NodeContext>
@@ -147,7 +147,7 @@
               {#if nodeState().renaming}
                 <TreeViewNodeRenameInput class={itemClassNames?.renameInput} />
               {:else}
-                <TreeViewBranchText class={branchClassNames?.title}>
+                <TreeViewBranchText class={branchClassNames?.branchText}>
                   {@render nodeCheckbox()}
                   <TreeViewNodeIcon
                     class={itemClassNames?.icon}
@@ -159,7 +159,7 @@
             {/snippet}
           </TreeViewPrimitive.NodeContext>
         </TreeViewBranchControl>
-        <TreeViewBranchContent class={branchClassNames?.content}>
+        <TreeViewBranchContent class={branchClassNames?.branchContent}>
           <TreeViewBranchIndentGuide class={branchClassNames?.indentGuide} />
           {#each node.children as child, index (child.id)}
             {@render treeNode(child, [...indexPath, index])}

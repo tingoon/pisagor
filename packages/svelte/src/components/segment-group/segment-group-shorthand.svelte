@@ -25,7 +25,7 @@
   let { class: className, classNames, items, ...rest }: Props = $props();
 </script>
 
-<SegmentGroupRoot {...rest} class={cn(classNames?.base, className)}>
+<SegmentGroupRoot {...rest} class={cn(classNames?.root, className)}>
   <SegmentGroupIndicator class={classNames?.indicator} />
   {#each items ?? [] as item (item.value)}
     <SegmentGroupItem

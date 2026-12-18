@@ -1,7 +1,4 @@
-import type {
-  SortableItemRootContract,
-  SortableRootContract,
-} from "@pisagor/contracts";
+import type { SortableRootContract } from "@pisagor/contracts";
 import { sortableItemRecipe, sortableRecipe } from "@pisagor/recipes";
 import { cn, formatMessage } from "@pisagor/utils";
 import {
@@ -15,26 +12,19 @@ import {
   ref,
   watchEffect,
 } from "vue";
-import {
-  type ClassValue,
-  createContext,
-  createSlotRecipeContext,
-} from "../internal";
+import { type ClassValue, createContext, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   provideStyles: provideSortableItemStyles,
   useOptionalStyles: useOptionalSortableItemStyles,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sortable",
   recipe: sortableItemRecipe,
 });
 
-/**
- * Slots from the nearest SortableItem root, or the default recipe when used
- * standalone.
- */
+/** Slots from the nearest Item root, or the default recipe when used standalone. */
 function useSortableItemSlots() {
   const styles = useOptionalSortableItemStyles();
 
@@ -71,7 +61,7 @@ export interface SortableRootProps extends SortableRootContract {
   class?: unknown;
 }
 
-export interface SortableItemProps extends SortableItemRootContract {
+export interface SortableItemProps {
   value: string;
   class?: unknown;
 }
@@ -79,13 +69,11 @@ export interface SortableItemProps extends SortableItemRootContract {
 export interface SortableHandleProps {
   class?: unknown;
 }
-// #endregion
 
-// #region Context
 const [provideSortableContext, useSortableContext] =
   createContext("Sortable")<SortableContextValue>();
 const [provideSortableItemContext, useSortableItemContext] =
-  createContext("SortableItem")<SortableItemContextValue>();
+  createContext("Item")<SortableItemContextValue>();
 // #endregion
 
 // #region Helpers
@@ -104,12 +92,9 @@ function reorder(list: string[], from: number, to: number) {
 export function useSortable() {
   return useSortableContext();
 }
-// #endregion
-
-// #region Parts
-export const SortableRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "SortableRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -316,9 +301,9 @@ export const SortableRoot = defineComponent({
   },
 });
 
-export const SortableItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
-  name: "SortableItem",
+  name: "Item",
   props: {
     class: {
       default: undefined,
@@ -375,9 +360,9 @@ export const SortableItem = defineComponent({
   },
 });
 
-export const SortableHandle = defineComponent({
+const Handle = defineComponent({
   inheritAttrs: false,
-  name: "SortableHandle",
+  name: "Handle",
   props: {
     ariaLabel: { default: undefined, type: String },
     class: {
@@ -461,9 +446,9 @@ export const SortableHandle = defineComponent({
   },
 });
 
-export const SortableItemContent = defineComponent({
+const ItemContent = defineComponent({
   inheritAttrs: false,
-  name: "SortableItemContent",
+  name: "ItemContent",
   props: {
     class: {
       default: undefined,
@@ -495,9 +480,9 @@ export const SortableItemContent = defineComponent({
 });
 // #endregion
 
-export const Sortable = Object.assign(SortableRoot, {
-  Handle: SortableHandle,
-  Item: SortableItem,
-  ItemContent: SortableItemContent,
-  Root: SortableRoot,
+export const Sortable = Object.assign(Root, {
+  Handle,
+  Item,
+  ItemContent,
+  Root,
 });

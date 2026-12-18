@@ -27,13 +27,13 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 import { Separator, type SeparatorProps } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { Context, withContext, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { Context, withContext, useStyles } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });
@@ -51,20 +51,6 @@ type SelectRootProps<T extends CollectionItem = CollectionItem> = Omit<
   SelectRootContract & {
     onValueChange?: (value: string | string[]) => void;
   };
-
-export interface SelectProps
-  extends
-    Omit<SelectRootProps, "children" | "collection">,
-    Omit<SelectContract, "items" | "placeholder"> {
-  /**
-   * Whether to show a clear button when a value is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  items?: Array<SelectPresetItem | string>;
-  placeholder?: string;
-}
 
 type SelectTriggerProps = Omit<SelectTriggerPrimitiveProps, "size"> & {
   /**
@@ -355,6 +341,20 @@ const Empty = defineComponent({
 // #endregion
 
 // #region Shorthand
+export interface SelectProps
+  extends
+    Omit<SelectRootProps, "children" | "collection">,
+    Omit<SelectContract, "items" | "placeholder"> {
+  /**
+   * Whether to show a clear button when a value is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  items?: Array<SelectPresetItem | string>;
+  placeholder?: string;
+}
+
 const SelectShorthand = defineComponent({
   inheritAttrs: false,
   name: "Select",

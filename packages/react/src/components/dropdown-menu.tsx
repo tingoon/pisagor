@@ -1,204 +1,121 @@
-import { Menu as MenuPrimitive, Portal } from "@ark-ui/react";
-import type {
-  MenuArrowProps,
-  MenuArrowTipProps,
-  MenuCheckboxItemProps,
-  MenuContentProps,
-  MenuIndicatorProps,
-  MenuItemGroupLabelProps,
-  MenuItemGroupProps,
-  MenuItemIndicatorProps,
-  MenuItemProps,
-  MenuItemTextProps,
-  MenuPositionerProps,
-  MenuRadioItemGroupProps,
-  MenuRadioItemProps,
-  MenuRootProps,
-  MenuSeparatorProps,
-  MenuTriggerItemProps,
-  MenuTriggerProps,
-} from "@ark-ui/react";
-import type {
-  DropdownMenuContract,
-  DropdownMenuItemRootContract,
-  DropdownMenuRootContract,
-} from "@pisagor/contracts";
+import { Menu as ArkMenu } from "@ark-ui/react/menu";
+import { Portal } from "@ark-ui/react/portal";
+import type { DropdownMenuItemRootContract } from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotRecipeContext } from "../internal";
+import type {
+  ComponentProps,
+  CSSProperties,
+  ReactElement,
+  ReactNode,
+} from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useSlots, withContext, withProvider } = createSlotContext({
   name: "DropdownMenu",
   recipe: dropdownMenuRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "DropdownMenu",
     recipe: dropdownMenuItemRecipe,
   });
 
 /** Zag looks menu elements up by `[data-scope="menu"]`; keep the Ark scope. */
 const menuScope = { "data-scope": "menu" } as const;
-// #endregion
 
-// #region Types
-export type DropdownMenuRootProps = MenuRootProps & DropdownMenuRootContract;
-
-export type DropdownMenuTriggerProps = MenuTriggerProps;
-
-export type DropdownMenuIndicatorProps = MenuIndicatorProps;
-
-export type DropdownMenuPositionerProps = MenuPositionerProps;
-
-export type DropdownMenuContentProps = MenuContentProps;
-
-export type DropdownMenuArrowProps = MenuArrowProps;
-
-export type DropdownMenuArrowTipProps = MenuArrowTipProps;
-
-export type DropdownMenuItemGroupProps = MenuItemGroupProps;
-
-export type DropdownMenuItemGroupLabelProps = MenuItemGroupLabelProps;
-
-export type DropdownMenuRadioItemGroupProps = MenuRadioItemGroupProps;
-
-export type DropdownMenuSeparatorProps = MenuSeparatorProps;
-
-export type DropdownMenuItemRootProps = MenuItemProps &
-  DropdownMenuItemRootContract;
-
-export type DropdownMenuItemProps = DropdownMenuItemRootProps;
-
-export type DropdownMenuCheckboxItemProps = MenuCheckboxItemProps &
-  DropdownMenuItemRootContract;
-
-export type DropdownMenuRadioItemProps = MenuRadioItemProps &
-  DropdownMenuItemRootContract;
-
-export type DropdownMenuTriggerItemProps = MenuTriggerItemProps &
-  DropdownMenuItemRootContract;
-
-export type DropdownMenuItemTextProps = MenuItemTextProps;
-
-export type DropdownMenuItemIndicatorProps = MenuItemIndicatorProps;
-
-export type DropdownMenuShortcutProps = ComponentPropsWithRef<"span">;
-
-export interface DropdownMenuProps
-  extends DropdownMenuRootProps, DropdownMenuContract {
-  /** Menu items. */
-  children?: ReactNode;
-  /**
-   * Whether to render an arrow pointing at the trigger.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /** Trigger element that opens the menu. */
-  trigger?: ReactNode;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` is an empty slot.
-const Root = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
+const Root = withProvider(ArkMenu.Root, {
+  slot: "root",
   defaultProps: { positioning: { placement: "bottom-end" } },
-  name: "Root",
-  slot: "base",
 });
 
 /** Nested menu root; opens to the side of its `TriggerItem`. */
-const Sub = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
-  defaultProps: { positioning: { placement: "right-start" } },
+const Sub = withProvider(ArkMenu.Root, {
+  slot: "sub",
   name: "Sub",
-  slot: "base",
+  defaultProps: { positioning: { placement: "right-start" } },
 });
 
-const Trigger = withContext<DropdownMenuTriggerProps>(MenuPrimitive.Trigger, {
+const Trigger = withContext(ArkMenu.Trigger, {
+  slot: "trigger",
   defaultProps: menuScope,
-  name: "Trigger",
 });
 
-const Indicator = withContext<DropdownMenuIndicatorProps>(
-  MenuPrimitive.Indicator,
-  { defaultProps: menuScope, name: "Indicator" },
-);
-
-const Positioner = withContext<DropdownMenuPositionerProps>(
-  MenuPrimitive.Positioner,
-  { defaultProps: menuScope, name: "Positioner" },
-);
-
-const Content = withContext<DropdownMenuContentProps>(MenuPrimitive.Content, {
+const Indicator = withContext(ArkMenu.Indicator, {
+  slot: "indicator",
   defaultProps: menuScope,
-  name: "Content",
 });
 
-const ArrowTip = withContext<DropdownMenuArrowTipProps>(
-  MenuPrimitive.ArrowTip,
-  { defaultProps: menuScope, name: "ArrowTip" },
-);
-
-const Arrow = withContext<DropdownMenuArrowProps>(MenuPrimitive.Arrow, {
-  defaultProps: {
-    ...menuScope,
-    children: <ArrowTip />,
-    style: {
-      "--arrow-background": "var(--popover)",
-      "--arrow-size": "calc(1.5 * var(--spacing))",
-    },
-  },
-  name: "Arrow",
-});
-
-const ItemGroup = withContext<DropdownMenuItemGroupProps>(
-  MenuPrimitive.ItemGroup,
-  { defaultProps: menuScope, name: "ItemGroup" },
-);
-
-const ItemGroupLabel = withContext<DropdownMenuItemGroupLabelProps>(
-  MenuPrimitive.ItemGroupLabel,
-  { defaultProps: menuScope, name: "ItemGroupLabel" },
-);
-
-const RadioItemGroup = withContext<DropdownMenuRadioItemGroupProps>(
-  MenuPrimitive.RadioItemGroup,
-  { defaultProps: menuScope, name: "RadioItemGroup", part: "item-group" },
-);
-
-const Separator = withContext<DropdownMenuSeparatorProps>(
-  MenuPrimitive.Separator,
-  { defaultProps: menuScope, name: "Separator" },
-);
-
-const Shortcut = withContext<DropdownMenuShortcutProps>("span", {
-  name: "Shortcut",
-});
-
-const Item = withItemProvider<DropdownMenuItemProps>(MenuPrimitive.Item, {
+const Positioner = withContext(ArkMenu.Positioner, {
+  slot: "positioner",
   defaultProps: menuScope,
+});
+
+const Content = withContext(ArkMenu.Content, {
+  slot: "content",
+  defaultProps: menuScope,
+});
+
+const ArrowTip = withContext(ArkMenu.ArrowTip, {
+  slot: "arrowTip",
+  defaultProps: menuScope,
+});
+
+const Arrow = withContext(ArkMenu.Arrow, {
+  slot: "arrow",
+  defaultProps: menuScope,
+});
+
+const ItemGroup = withContext(ArkMenu.ItemGroup, {
+  slot: "itemGroup",
+  defaultProps: menuScope,
+});
+
+const ItemGroupLabel = withContext(ArkMenu.ItemGroupLabel, {
+  slot: "itemGroupLabel",
+  defaultProps: menuScope,
+});
+
+const RadioItemGroup = withContext(ArkMenu.RadioItemGroup, {
+  slot: "radioItemGroup",
+  part: "item-group",
+  defaultProps: menuScope,
+});
+
+const Separator = withContext(ArkMenu.Separator, {
+  slot: "separator",
+  defaultProps: menuScope,
+});
+
+const Shortcut = withContext("span", "shortcut");
+
+const Item = withItemProvider(ArkMenu.Item, {
+  slot: "item",
   name: "Item",
-  slot: "base",
+  defaultProps: menuScope,
 });
 
-const QuickItemBase = withItemProvider<DropdownMenuItemProps>(
-  MenuPrimitive.Item,
-  { defaultProps: menuScope, name: "QuickItem", part: "item", slot: "base" },
-);
+const QuickItemBase = withItemProvider(ArkMenu.Item, {
+  slot: "quickItem",
+  name: "QuickItem",
+  part: "item",
+  defaultProps: menuScope,
+});
 
 /** Stacked icon + label item for quick-action grids. */
 function QuickItem({ className, ...rest }: DropdownMenuItemProps) {
-  const { slots } = useStyles();
+  const slots = useSlots();
 
   return <QuickItemBase {...rest} className={slots.quickItem({ className })} />;
 }
 
-const CheckboxItemBase = withItemProvider<DropdownMenuCheckboxItemProps>(
-  MenuPrimitive.CheckboxItem,
-  { defaultProps: menuScope, name: "CheckboxItem", part: "item", slot: "base" },
-);
+const CheckboxItemBase = withItemProvider(ArkMenu.CheckboxItem, {
+  slot: "checkboxItem",
+  name: "CheckboxItem",
+  part: "item",
+  defaultProps: menuScope,
+});
 
 /** Checkbox item; inset by default to leave room for `ItemIndicator`. */
 function CheckboxItem({
@@ -208,62 +125,116 @@ function CheckboxItem({
   return <CheckboxItemBase {...rest} inset={inset} />;
 }
 
-const RadioItemBase = withItemProvider<DropdownMenuRadioItemProps>(
-  MenuPrimitive.RadioItem,
-  { defaultProps: menuScope, name: "RadioItem", part: "item", slot: "base" },
-);
+const RadioItemBase = withItemProvider(ArkMenu.RadioItem, {
+  slot: "radioItem",
+  name: "RadioItem",
+  part: "item",
+  defaultProps: menuScope,
+});
 
 /** Radio item; inset by default to leave room for `ItemIndicator`. */
 function RadioItem({ inset = true, ...rest }: DropdownMenuRadioItemProps) {
   return <RadioItemBase {...rest} inset={inset} />;
 }
 
-const TriggerItem = withItemProvider<DropdownMenuTriggerItemProps>(
-  MenuPrimitive.TriggerItem,
-  { defaultProps: menuScope, name: "TriggerItem", slot: "base" },
-);
+const TriggerItem = withItemProvider(ArkMenu.TriggerItem, {
+  slot: "triggerItem",
+  name: "TriggerItem",
+  defaultProps: menuScope,
+});
 
-const ItemText = withItemContext<DropdownMenuItemTextProps>(
-  MenuPrimitive.ItemText,
-  { defaultProps: menuScope, name: "ItemText", slot: "text" },
-);
+const ItemText = withItemContext(ArkMenu.ItemText, {
+  slot: "itemText",
+  name: "ItemText",
+  defaultProps: menuScope,
+});
 
-const ItemIndicator = withItemContext<DropdownMenuItemIndicatorProps>(
-  MenuPrimitive.ItemIndicator,
-  {
-    defaultProps: menuScope,
-    name: "ItemIndicator",
-    slot: "indicator",
-  },
-);
+const ItemIndicator = withItemContext(ArkMenu.ItemIndicator, {
+  slot: "itemIndicator",
+  name: "ItemIndicator",
+  defaultProps: menuScope,
+});
 
 QuickItem.displayName = "DropdownMenu.QuickItem";
 CheckboxItem.displayName = "DropdownMenu.CheckboxItem";
 RadioItem.displayName = "DropdownMenu.RadioItem";
 // #endregion
 
+export type DropdownMenuTriggerProps = ArkMenu.TriggerProps;
+
+export type DropdownMenuIndicatorProps = ArkMenu.IndicatorProps;
+
+export type DropdownMenuPositionerProps = ArkMenu.PositionerProps;
+
+export type DropdownMenuContentProps = ArkMenu.ContentProps;
+
+export type DropdownMenuArrowProps = ArkMenu.ArrowProps;
+
+export type DropdownMenuArrowTipProps = ArkMenu.ArrowTipProps;
+
+export type DropdownMenuItemGroupProps = ArkMenu.ItemGroupProps;
+
+export type DropdownMenuItemGroupLabelProps = ArkMenu.ItemGroupLabelProps;
+
+export type DropdownMenuRadioItemGroupProps = ArkMenu.RadioItemGroupProps;
+
+export type DropdownMenuSeparatorProps = ArkMenu.SeparatorProps;
+
+export type DropdownMenuItemRootProps = ArkMenu.ItemProps &
+  DropdownMenuItemRootContract;
+
+export type DropdownMenuItemProps = DropdownMenuItemRootProps;
+
+export type DropdownMenuCheckboxItemProps = ArkMenu.CheckboxItemProps &
+  DropdownMenuItemRootContract;
+
+export type DropdownMenuRadioItemProps = ArkMenu.RadioItemProps &
+  DropdownMenuItemRootContract;
+
+export type DropdownMenuTriggerItemProps = ArkMenu.TriggerItemProps &
+  DropdownMenuItemRootContract;
+
+export type DropdownMenuItemTextProps = ArkMenu.ItemTextProps;
+
+export type DropdownMenuItemIndicatorProps = ArkMenu.ItemIndicatorProps;
+
 // #region Shorthand
-export function DropdownMenuShorthand({
+export interface DropdownMenuProps extends ComponentProps<typeof Root> {
+  /** Menu items. */
+  children?: ReactNode;
+  /**
+   * Whether to render an arrow pointing at the trigger.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /** Trigger element that opens the menu. */
+  trigger?: ReactElement;
+}
+
+function DropdownMenuShorthand({
   children,
-  classNames,
   showArrow = false,
   trigger,
   ...rest
 }: DropdownMenuProps) {
   return (
     <Root {...rest}>
-      {trigger !== undefined && (
-        <Trigger asChild className={classNames?.trigger}>
-          {trigger}
-        </Trigger>
-      )}
+      {trigger !== undefined && <Trigger render={trigger} />}
 
       <Portal>
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
+        <Positioner>
+          <Content>
             {showArrow && (
-              <Arrow className={classNames?.arrow}>
-                <ArrowTip className={classNames?.arrowTip} />
+              <Arrow
+                style={
+                  {
+                    "--arrow-background": "var(--popover)",
+                    "--arrow-size": "calc(1.5 * var(--spacing))",
+                  } as CSSProperties
+                }
+              >
+                <ArrowTip />
               </Arrow>
             )}
 

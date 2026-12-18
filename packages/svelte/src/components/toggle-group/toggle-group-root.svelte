@@ -19,7 +19,9 @@
     spacing?: number;
     variant?: Extract<ButtonVariantProps["variant"], "outline" | "ghost">;
     style?: string | undefined;
-  } & Omit<ToggleGroupRootContract, "items">;
+  } & Omit<ToggleGroupRootContract, "items"> & {
+      recipe?: typeof toggleGroupRecipe;
+    };
 
   let {
     orientation = "horizontal",
@@ -67,7 +69,7 @@
 
 <ToggleGroupPrimitive.Root
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
   {multiple}
   onValueChange={onValueChange ? handleValueChange : undefined}
   {orientation}

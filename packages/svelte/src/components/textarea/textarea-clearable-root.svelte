@@ -20,8 +20,7 @@
 <Field.Textarea
   {...rest}
   class={styles.slots.clearableRoot({ class: cn(className), clearable })}
-  data-part="clearable-root"
-  data-scope="textarea"
+  data-textarea-clearable-root=""
   bind:value
 >
   {@render children?.()}

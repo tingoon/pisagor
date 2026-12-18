@@ -1,18 +1,18 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
 import type {
+  MenuContract,
   MenuItemRootContract,
   MenuRootContract,
-  MenuContract,
 } from "@pisagor/contracts";
 import { menuItemRecipe, menuRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createContext, splitProps, useContext } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Menu",
   recipe: menuRecipe,
 });
@@ -35,49 +35,51 @@ export type MenuGroupLabelProps = ComponentProps<"div">;
 export type MenuSeparatorProps = ComponentProps<"div">;
 export type MenuShortcutProps = ComponentProps<"span">;
 
-const MenuRootBase: Component<MenuRootProps> = withProvider<
+const RootBase: Component<MenuRootProps> = withProvider<
   ComponentProps<"nav"> & MenuRootContract
 >("nav", { name: "Root" });
 
-export function MenuRoot(props: MenuRootProps): JSX.Element {
+function Root(props: MenuRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["aria-label"]);
 
   return (
-    <MenuRootBase {...rest} aria-label={m("menu.label", local["aria-label"])} />
+    <RootBase {...rest} aria-label={m("menu.label", local["aria-label"])} />
   );
 }
 
 /** True inside `Menu.List`, so separators render as `<li>`. */
-const MenuInsideListContext = createContext(false);
+const InsideListContext = createContext(false);
 
-const MenuListBase: Component<MenuListProps> = withContext<
-  ComponentProps<"ul">
->("ul", {
-  defaultProps: { role: "list" },
-  name: "List",
-});
+const ListBase: Component<MenuListProps> = withContext<ComponentProps<"ul">>(
+  "ul",
+  {
+    defaultProps: { role: "list" },
+    name: "List",
+  },
+);
 
-export function MenuList(props: MenuListProps): JSX.Element {
+function List(props: MenuListProps): JSX.Element {
   return (
-    <MenuInsideListContext.Provider value={true}>
-      <MenuListBase {...props} />
-    </MenuInsideListContext.Provider>
+    <InsideListContext.Provider value={true}>
+      <ListBase {...props} />
+    </InsideListContext.Provider>
   );
 }
 
-export const MenuGroup: Component<MenuPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  defaultProps: { role: "group" },
-  name: "Group",
-});
+const Group: Component<MenuPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    defaultProps: { role: "group" },
+    name: "Group",
+  },
+);
 
-export const MenuGroupLabel: Component<MenuGroupLabelProps> = withContext<
+const GroupLabel: Component<MenuGroupLabelProps> = withContext<
   ComponentProps<"div">
 >("div", { name: "GroupLabel" });
 
-export function MenuItem(props: MenuItemProps): JSX.Element {
+function Item(props: MenuItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "type",
@@ -89,16 +91,11 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
   const recipe = () => local.recipe ?? menuItemRecipe;
 
   return (
-    <li
-      class={styles.slots.wrapper()}
-      data-part="item-wrapper"
-      data-scope="menu"
-    >
+    <li class={styles.slots.wrapper()} data-menu-item-wrapper="">
       <ark.button
         {...rest}
         class={cn(recipe()({ variant: variant() }), local.class)}
-        data-part="item"
-        data-scope="menu"
+        data-menu-item=""
         data-variant={variant()}
         type={local.type ?? "button"}
       />
@@ -106,66 +103,61 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
   );
 }
 
-export function MenuLink(props: MenuLinkProps): JSX.Element {
+function Link(props: MenuLinkProps): JSX.Element {
   const [local, rest] = splitProps(props, ["active", "class"]);
   const styles = useStyles();
   const active = () => local.active ?? false;
 
   return (
-    <li
-      class={styles.slots.wrapper()}
-      data-part="item-wrapper"
-      data-scope="menu"
-    >
+    <li class={styles.slots.wrapper()} data-menu-item-wrapper="">
       <ark.a
         {...rest}
         aria-current={active() ? "page" : undefined}
         class={styles.slots.link({ class: local.class })}
         data-active={active()}
-        data-part="link"
-        data-scope="menu"
+        data-menu-link=""
       />
     </li>
   );
 }
 
-const MenuSeparatorDiv: Component<MenuSeparatorProps> = withContext<
+const SeparatorDiv: Component<MenuSeparatorProps> = withContext<
   ComponentProps<"div">
 >("div", {
   defaultProps: { "aria-hidden": true, role: "separator" },
   name: "Separator",
 });
 
-const MenuSeparatorItem: Component<ComponentProps<"li">> = withContext<
+const SeparatorItem: Component<ComponentProps<"li">> = withContext<
   ComponentProps<"li">
 >("li", {
   defaultProps: { "aria-hidden": true, role: "separator" },
   name: "Separator",
 });
 
-export function MenuSeparator(props: MenuSeparatorProps): JSX.Element {
-  const insideList = useContext(MenuInsideListContext);
+function Separator(props: MenuSeparatorProps): JSX.Element {
+  const insideList = useContext(InsideListContext);
 
   return insideList ? (
-    <MenuSeparatorItem {...(props as ComponentProps<"li">)} />
+    <SeparatorItem {...(props as ComponentProps<"li">)} />
   ) : (
-    <MenuSeparatorDiv {...props} />
+    <SeparatorDiv {...props} />
   );
 }
 
-export const MenuShortcut: Component<MenuShortcutProps> = withContext<
+const Shortcut: Component<MenuShortcutProps> = withContext<
   ComponentProps<"span">
 >("span", {
   name: "Shortcut",
 });
 
-export const Menu = Object.assign(MenuRoot, {
-  Group: MenuGroup,
-  GroupLabel: MenuGroupLabel,
-  Item: MenuItem,
-  Link: MenuLink,
-  List: MenuList,
-  Root: MenuRoot,
-  Separator: MenuSeparator,
-  Shortcut: MenuShortcut,
+export const Menu = Object.assign(Root, {
+  Group,
+  GroupLabel,
+  Item,
+  Link,
+  List,
+  Root,
+  Separator,
+  Shortcut,
 });

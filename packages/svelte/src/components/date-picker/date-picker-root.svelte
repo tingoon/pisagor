@@ -1,20 +1,23 @@
 <script lang="ts">
+  import type { DatePickerRootContract } from "@pisagor/contracts";
   import {
     DatePicker as DatePickerPrimitive,
     type DatePickerRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
-  import type { DatePickerRootContract } from "@pisagor/contracts";
   import { calendarRecipe, datePickerRecipe } from "@pisagor/recipes";
   import { setCalendarSlotsContext } from "../calendar/calendar.context";
   import { setDatePickerSlotsContext } from "./date-picker.context";
 
   type FormControlVariant = "primary" | "secondary";
 
-  type Props = Omit<ArkRootProps, "onValueChange"> & {
-    calendarRecipe?: typeof calendarRecipe;
-    onValueChange?: (value: ArkRootProps["value"]) => void;
-    variant?: FormControlVariant;
-  } & DatePickerRootContract;
+  type Props = Omit<ArkRootProps, "onValueChange"> &
+    DatePickerRootContract & {
+      calendarRecipe?: typeof calendarRecipe;
+      onValueChange?: (value: ArkRootProps["value"]) => void;
+      variant?: FormControlVariant;
+    } & {
+      recipe?: typeof datePickerRecipe;
+    };
 
   let {
     variant,

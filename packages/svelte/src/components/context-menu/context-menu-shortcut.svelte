@@ -13,6 +13,5 @@
 <span
   {...rest}
   class={dropdownMenuRecipe().shortcut({ class: cn(className) })}
-  data-part="shortcut"
-  data-scope="context-menu">{@render children?.()}</span
+  data-context-menu-shortcut="">{@render children?.()}</span
 >

@@ -2,15 +2,15 @@ import type { FrameRootContract } from "@pisagor/contracts";
 import { frameRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { SurfaceContext } from "./surface/surface.context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: FrameStylesContext,
   useStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Frame",
   recipe: frameRecipe,
 });
@@ -18,16 +18,10 @@ const {
 
 // #region Types
 export type FrameRootProps = ComponentProps<"div"> & FrameRootContract;
-
-export type FramePanelProps = ComponentProps<"div">;
-export type FrameHeaderProps = ComponentProps<"header">;
-export type FrameTitleProps = ComponentProps<"div">;
-export type FrameDescriptionProps = ComponentProps<"div">;
-export type FrameFooterProps = ComponentProps<"footer">;
-// #endregion
-
-// #region Parts
-export function FrameRoot(props: FrameRootProps): JSX.Element {
+export type FramePanelProps = ComponentProps<"div"> & {
+  recipe?: typeof frameRecipe;
+};
+function Root(props: FrameRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "recipe",
@@ -51,8 +45,7 @@ export function FrameRoot(props: FrameRootProps): JSX.Element {
         <div
           {...rest}
           class={slots().base({ class: local.class })}
-          data-part="root"
-          data-scope="frame"
+          data-frame-root=""
         >
           {local.children}
         </div>
@@ -61,7 +54,7 @@ export function FrameRoot(props: FrameRootProps): JSX.Element {
   );
 }
 
-export function FramePanel(props: FramePanelProps): JSX.Element {
+function Panel(props: FramePanelProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
   const styles = useStyles();
 
@@ -69,8 +62,7 @@ export function FramePanel(props: FramePanelProps): JSX.Element {
     <div
       {...rest}
       class={styles.slots.panel({ class: local.class })}
-      data-part="panel"
-      data-scope="frame"
+      data-frame-panel=""
     >
       <SurfaceContext value={{ depth: 1, variant: "default" }}>
         {local.children}
@@ -79,35 +71,35 @@ export function FramePanel(props: FramePanelProps): JSX.Element {
   );
 }
 
-export const FrameHeader = withContext<ComponentProps<"header">>("header", {
+const Header = withContext<ComponentProps<"header">>("header", {
   name: "Header",
   part: "panel-header",
-  slot: "panelHeader",
+  slot: "header",
 });
 
-export const FrameTitle = withContext<ComponentProps<"div">>("div", {
+const Title = withContext<ComponentProps<"div">>("div", {
   name: "Title",
   part: "panel-title",
-  slot: "panelTitle",
+  slot: "title",
 });
 
-export const FrameDescription = withContext<ComponentProps<"div">>("div", {
+const Description = withContext<ComponentProps<"div">>("div", {
   name: "Description",
   part: "panel-description",
-  slot: "panelDescription",
+  slot: "description",
 });
 
-export const FrameFooter = withContext<ComponentProps<"footer">>("footer", {
+const Footer = withContext<ComponentProps<"footer">>("footer", {
   name: "Footer",
   part: "panel-footer",
-  slot: "panelFooter",
+  slot: "footer",
 });
 // #endregion
 
-export const Frame = Object.assign(FrameRoot, {
-  Description: FrameDescription,
-  Footer: FrameFooter,
-  Header: FrameHeader,
-  Panel: FramePanel,
-  Title: FrameTitle,
+export const Frame = Object.assign(Root, {
+  Description,
+  Footer,
+  Header,
+  Panel,
+  Title,
 });

@@ -4,9 +4,12 @@
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-  } & VisuallyHiddenRootContract;
+  type Props = HTMLAttributes<HTMLElement> &
+    VisuallyHiddenRootContract & {
+      children?: import("svelte").Snippet;
+    } & {
+      recipe?: typeof visuallyHiddenRecipe;
+    };
 
   let {
     recipe = visuallyHiddenRecipe,
@@ -19,8 +22,7 @@
 <span
   {...rest}
   class={recipe({ class: cn(className) })}
-  data-part="root"
-  data-scope="visually-hidden"
+  data-visually-hidden-root=""
 >
   {@render children?.()}
 </span>

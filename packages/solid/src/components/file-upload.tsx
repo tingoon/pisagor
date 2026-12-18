@@ -18,25 +18,24 @@ import type {
 } from "@ark-ui/solid";
 import type {
   FileUploadContract,
-  FileUploadItemRootContract,
   FileUploadRootContract,
 } from "@pisagor/contracts";
 import { fileUploadItemRecipe, fileUploadRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { UploadIcon, XIcon, createSlotRecipeContext } from "../internal";
+import { UploadIcon, XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { type MessageKey, useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "FileUpload",
   recipe: fileUploadRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "FileUploadItem",
     recipe: fileUploadItemRecipe,
   });
@@ -49,49 +48,7 @@ export type FileUploadRootProps = FileUploadRootPrimitiveProps &
     onValueChange?: (value: File[]) => void;
   };
 
-export type FileUploadItemProps = FileUploadItemPrimitiveProps &
-  FileUploadItemRootContract;
-
-export interface FileUploadProps
-  extends Omit<FileUploadRootProps, "children" | "title">, FileUploadContract {
-  /**
-   * Clear-all trigger. A render function receives the trigger props; plain
-   * content is wrapped.
-   */
-  clearTrigger?: DialogTriggerRender;
-  /** Secondary text in the dropzone. */
-  description?: JSX.Element;
-  /**
-   * Whether to render the dropzone. When `false`, only `trigger` and the file
-   * list render.
-   *
-   * @defaultValue true
-   */
-  dropzone?: boolean;
-  /** Helper text at the bottom of the dropzone. */
-  helper?: JSX.Element;
-  /**
-   * Dropzone icon. Pass `null` to hide it.
-   *
-   * @defaultValue <UploadIcon />
-   */
-  icon?: JSX.Element;
-  /** Visible label rendered above the dropzone. */
-  label?: JSX.Element;
-  /**
-   * Whether to render the accepted and rejected file list.
-   *
-   * @defaultValue true
-   */
-  showList?: boolean;
-  /** Primary text in the dropzone. */
-  title?: JSX.Element;
-  /**
-   * File picker trigger. A render function receives the trigger props; plain
-   * content is wrapped.
-   */
-  trigger?: DialogTriggerRender;
-}
+export type FileUploadItemProps = FileUploadItemPrimitiveProps;
 
 export type {
   FileUploadClearTriggerProps,
@@ -105,12 +62,9 @@ export type {
   FileUploadLabelProps,
   FileUploadTriggerProps,
 };
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<FileUploadRootPrimitiveProps>(
   FileUploadPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; renders the hidden input and passes accepted files to `onValueChange`. */
@@ -170,32 +124,32 @@ const ItemGroup = withContext<FileUploadItemGroupProps>(
 
 const Item = withItemProvider<FileUploadItemProps>(FileUploadPrimitive.Item, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
 const ItemPreview = withItemContext<FileUploadItemPreviewProps>(
   FileUploadPrimitive.ItemPreview,
-  { name: "ItemPreview", slot: "preview" },
+  { name: "ItemPreview", slot: "itemPreview" },
 );
 
 const ItemPreviewImage = withItemContext<FileUploadItemPreviewImageProps>(
   FileUploadPrimitive.ItemPreviewImage,
-  { name: "ItemPreviewImage", slot: "previewImage" },
+  { name: "ItemPreviewImage", slot: "itemPreviewImage" },
 );
 
 const ItemName = withItemContext<FileUploadItemNameProps>(
   FileUploadPrimitive.ItemName,
-  { name: "ItemName", slot: "name" },
+  { name: "ItemName", slot: "itemName" },
 );
 
 const ItemSizeText = withItemContext<FileUploadItemSizeTextProps>(
   FileUploadPrimitive.ItemSizeText,
-  { name: "ItemSizeText", slot: "sizeText" },
+  { name: "ItemSizeText", slot: "itemSizeText" },
 );
 
 const ItemDeleteTriggerBase = withItemContext<FileUploadItemDeleteTriggerProps>(
   FileUploadPrimitive.ItemDeleteTrigger,
-  { name: "ItemDeleteTrigger", slot: "deleteTrigger" },
+  { name: "ItemDeleteTrigger", slot: "itemDeleteTrigger" },
 );
 
 /** Item delete trigger with a localized default `aria-label`. */
@@ -244,14 +198,14 @@ function FileList(
             }
             when={isImage}
           >
-            <ItemPreviewImage class={props.itemClassNames?.previewImage} />
+            <ItemPreviewImage class={props.itemClassNames?.itemPreviewImage} />
           </Show>
         </ItemPreview>
         <div
           class={itemSlots.content({ class: props.itemClassNames?.content })}
         >
-          <ItemName class={props.itemClassNames?.name} />
-          <ItemSizeText class={props.itemClassNames?.sizeText} />
+          <ItemName class={props.itemClassNames?.itemName} />
+          <ItemSizeText class={props.itemClassNames?.itemSizeText} />
           <For each={errors}>
             {(code) => (
               <div
@@ -276,7 +230,7 @@ function FileList(
               <XIcon aria-hidden />
             </Button>
           )}
-          class={props.itemClassNames?.deleteTrigger}
+          class={props.itemClassNames?.itemDeleteTrigger}
         />
       </Item>
     );
@@ -316,7 +270,48 @@ function DropzoneText(props: {
   );
 }
 
-export function FileUploadShorthand(props: FileUploadProps): JSX.Element {
+export interface FileUploadProps
+  extends Omit<FileUploadRootProps, "children" | "title">, FileUploadContract {
+  /**
+   * Clear-all trigger. A render function receives the trigger props; plain
+   * content is wrapped.
+   */
+  clearTrigger?: DialogTriggerRender;
+  /** Secondary text in the dropzone. */
+  description?: JSX.Element;
+  /**
+   * Whether to render the dropzone. When `false`, only `trigger` and the file
+   * list render.
+   *
+   * @defaultValue true
+   */
+  dropzone?: boolean;
+  /** Helper text at the bottom of the dropzone. */
+  helper?: JSX.Element;
+  /**
+   * Dropzone icon. Pass `null` to hide it.
+   *
+   * @defaultValue <UploadIcon />
+   */
+  icon?: JSX.Element;
+  /** Visible label rendered above the dropzone. */
+  label?: JSX.Element;
+  /**
+   * Whether to render the accepted and rejected file list.
+   *
+   * @defaultValue true
+   */
+  showList?: boolean;
+  /** Primary text in the dropzone. */
+  title?: JSX.Element;
+  /**
+   * File picker trigger. A render function receives the trigger props; plain
+   * content is wrapped.
+   */
+  trigger?: DialogTriggerRender;
+}
+
+function FileUploadShorthand(props: FileUploadProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "clearTrigger",

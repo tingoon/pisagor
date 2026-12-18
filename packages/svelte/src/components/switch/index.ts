@@ -1,8 +1,8 @@
 import { Switch as SwitchPrimitive } from "@ark-ui/svelte";
 import SwitchShorthand from "./switch.svelte";
-import SwitchControl from "./switch-control.svelte";
-import SwitchRoot from "./switch-root.svelte";
-import SwitchThumb from "./switch-thumb.svelte";
+import Control from "./switch-control.svelte";
+import Root from "./switch-root.svelte";
+import Thumb from "./switch-thumb.svelte";
 
 export type {
   SwitchControlProps,
@@ -11,8 +11,8 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Switch = Object.assign(SwitchShorthand, {
-  Control: SwitchControl,
+  Control,
   HiddenInput: SwitchPrimitive.HiddenInput,
-  Root: SwitchRoot,
-  Thumb: SwitchThumb,
+  Root,
+  Thumb,
 });

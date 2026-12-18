@@ -11,6 +11,5 @@
 <Separator
   {...rest}
   class={ctx.slots.separator({ class: cn(className) })}
-  data-part="separator"
-  data-scope="action-bar"
+  data-action-bar-separator=""
 />

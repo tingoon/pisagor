@@ -11,7 +11,9 @@
     items: string[];
     onValueChange?: (items: string[]) => void;
     orientation?: "vertical" | "horizontal";
-  } & SortableRootContract;
+  } & SortableRootContract & {
+      recipe?: typeof sortableRecipe;
+    };
 
   let {
     orientation = "vertical",
@@ -179,8 +181,7 @@
   {...rest}
   class={recipe({ class: cn(className), orientation })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="sortable"
+  data-sortable-root=""
 >
   {@render children?.()}
 </ul>

@@ -19,25 +19,24 @@ import type {
   MenuTriggerProps,
 } from "@ark-ui/solid";
 import type {
-  DropdownMenuContract,
   DropdownMenuItemRootContract,
-  DropdownMenuRootContract,
+  DropdownMenuContract,
 } from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "DropdownMenu",
   recipe: dropdownMenuRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "DropdownMenu",
     recipe: dropdownMenuItemRecipe,
   });
@@ -47,7 +46,7 @@ const menuScope = { "data-scope": "menu" } as const;
 // #endregion
 
 // #region Types
-export type DropdownMenuRootProps = MenuRootProps & DropdownMenuRootContract;
+export type DropdownMenuRootProps = MenuRootProps;
 
 export type DropdownMenuTriggerProps = MenuTriggerProps;
 
@@ -88,35 +87,17 @@ export type DropdownMenuItemTextProps = MenuItemTextProps;
 export type DropdownMenuItemIndicatorProps = MenuItemIndicatorProps;
 
 export type DropdownMenuShortcutProps = HTMLArkProps<"span">;
-
-export interface DropdownMenuProps
-  extends DropdownMenuRootProps, DropdownMenuContract {
-  /** Menu items. */
-  children?: JSX.Element;
-  /**
-   * Whether to render an arrow pointing at the trigger.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /** Trigger element that opens the menu (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
   defaultProps: { positioning: { placement: "bottom-end" } },
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 /** Nested menu root; opens to the side of its `TriggerItem`. */
 const Sub = withProvider<DropdownMenuRootProps>(MenuPrimitive.Root, {
   defaultProps: { positioning: { placement: "right-start" } },
   name: "Sub",
-  slot: "base",
+  slot: "sub",
 });
 
 const Trigger = withContext<DropdownMenuTriggerProps>(MenuPrimitive.Trigger, {
@@ -182,12 +163,17 @@ const Shortcut = withContext<DropdownMenuShortcutProps>("span", {
 const Item = withItemProvider<DropdownMenuItemProps>(MenuPrimitive.Item, {
   defaultProps: menuScope,
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 
 const QuickItemBase = withItemProvider<DropdownMenuItemProps>(
   MenuPrimitive.Item,
-  { defaultProps: menuScope, name: "QuickItem", part: "item", slot: "base" },
+  {
+    defaultProps: menuScope,
+    name: "QuickItem",
+    part: "item",
+    slot: "quickItem",
+  },
 );
 
 /** Stacked icon + label item for quick-action grids. */
@@ -205,7 +191,12 @@ function QuickItem(props: DropdownMenuItemProps): JSX.Element {
 
 const CheckboxItemBase = withItemProvider<DropdownMenuCheckboxItemProps>(
   MenuPrimitive.CheckboxItem,
-  { defaultProps: menuScope, name: "CheckboxItem", part: "item", slot: "base" },
+  {
+    defaultProps: menuScope,
+    name: "CheckboxItem",
+    part: "item",
+    slot: "checkboxItem",
+  },
 );
 
 /** Checkbox item; inset by default to leave room for `ItemIndicator`. */
@@ -217,7 +208,12 @@ function CheckboxItem(props: DropdownMenuCheckboxItemProps): JSX.Element {
 
 const RadioItemBase = withItemProvider<DropdownMenuRadioItemProps>(
   MenuPrimitive.RadioItem,
-  { defaultProps: menuScope, name: "RadioItem", part: "item", slot: "base" },
+  {
+    defaultProps: menuScope,
+    name: "RadioItem",
+    part: "item",
+    slot: "radioItem",
+  },
 );
 
 /** Radio item; inset by default to leave room for `ItemIndicator`. */
@@ -229,22 +225,36 @@ function RadioItem(props: DropdownMenuRadioItemProps): JSX.Element {
 
 const TriggerItem = withItemProvider<DropdownMenuTriggerItemProps>(
   MenuPrimitive.TriggerItem,
-  { defaultProps: menuScope, name: "TriggerItem", slot: "base" },
+  { defaultProps: menuScope, name: "TriggerItem", slot: "triggerItem" },
 );
 
 const ItemText = withItemContext<DropdownMenuItemTextProps>(
   MenuPrimitive.ItemText,
-  { defaultProps: menuScope, name: "ItemText", slot: "text" },
+  { defaultProps: menuScope, name: "ItemText", slot: "itemText" },
 );
 
 const ItemIndicator = withItemContext<DropdownMenuItemIndicatorProps>(
   MenuPrimitive.ItemIndicator,
-  { defaultProps: menuScope, name: "ItemIndicator", slot: "indicator" },
+  { defaultProps: menuScope, name: "ItemIndicator", slot: "itemIndicator" },
 );
 // #endregion
 
 // #region Shorthand
-export function DropdownMenuShorthand(props: DropdownMenuProps): JSX.Element {
+export interface DropdownMenuProps
+  extends DropdownMenuRootProps, DropdownMenuContract {
+  /** Menu items. */
+  children?: JSX.Element;
+  /**
+   * Whether to render an arrow pointing at the trigger.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /** Trigger element that opens the menu (render fn preferred). */
+  trigger?: DialogTriggerRender;
+}
+
+function DropdownMenuShorthand(props: DropdownMenuProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

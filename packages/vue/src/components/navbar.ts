@@ -1,45 +1,44 @@
-import type { NavbarRootContract, NavbarContract } from "@pisagor/contracts";
 import { type NavbarRecipeSlot, navbarRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import {
   type ClassValue,
   type VariantClassNames,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Slot recipe context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Navbar",
   recipe: navbarRecipe,
 });
 // #endregion
 
 // #region Types
-export interface NavbarRootProps extends NavbarRootContract {
+export interface NavbarRootProps {
   class?: unknown;
 }
 
-export type NavbarProps = NavbarRootProps & NavbarContract;
+export type NavbarProps = NavbarRootProps;
 // #endregion
 
 // #region Parts
-export const NavbarRoot = withProvider<NavbarRootContract>("header", {
+const Root = withProvider("header", {
   name: "Root",
 });
 
-export const NavbarBrand = withContext("div", {
+const Brand = withContext("div", {
   name: "Brand",
 });
 
-export const NavbarContent = withContext("div", {
+const Content = withContext("div", {
   name: "Content",
 });
 
-export const NavbarNav = defineComponent({
+const Nav = defineComponent({
   inheritAttrs: false,
-  name: "NavbarNav",
+  name: "Nav",
   props: {
     ariaLabel: { default: undefined, type: String },
     class: {
@@ -75,15 +74,15 @@ export const NavbarNav = defineComponent({
   },
 });
 
-export const NavbarActions = withContext("div", {
+const Actions = withContext("div", {
   name: "Actions",
 });
 // #endregion
 
-export const Navbar = Object.assign(NavbarRoot, {
-  Actions: NavbarActions,
-  Brand: NavbarBrand,
-  Content: NavbarContent,
-  Nav: NavbarNav,
-  Root: NavbarRoot,
+export const Navbar = Object.assign(Root, {
+  Actions,
+  Brand,
+  Content,
+  Nav,
+  Root,
 });

@@ -10,17 +10,17 @@ import {
   useDataTableRowContext,
 } from "./data-table.context";
 import type { DataTableFeatures } from "./data-table.features";
-import DataTableBody from "./data-table-body.svelte";
-import DataTableCell from "./data-table-cell.svelte";
-import DataTableEmpty from "./data-table-empty.svelte";
-import DataTableFooter from "./data-table-footer.svelte";
-import DataTableHead from "./data-table-head.svelte";
-import DataTableHeader from "./data-table-header.svelte";
-import DataTableHeaderRow from "./data-table-header-row.svelte";
-import DataTableRoot from "./data-table-root.svelte";
-import DataTableRow from "./data-table-row.svelte";
-import DataTableRowProvider from "./data-table-row-provider.svelte";
-import DataTableToolbar from "./data-table-toolbar.svelte";
+import Body from "./data-table-body.svelte";
+import Cell from "./data-table-cell.svelte";
+import Empty from "./data-table-empty.svelte";
+import Footer from "./data-table-footer.svelte";
+import Head from "./data-table-head.svelte";
+import Header from "./data-table-header.svelte";
+import HeaderRow from "./data-table-header-row.svelte";
+import Root from "./data-table-root.svelte";
+import Row from "./data-table-row.svelte";
+import RowProvider from "./data-table-row-provider.svelte";
+import Toolbar from "./data-table-toolbar.svelte";
 
 export type {
   ColumnSizingState,
@@ -58,19 +58,17 @@ export type HeaderContext<
   TValue = unknown,
 > = TableHeaderContext<DataTableFeatures, TData, TValue>;
 
-export type DataTableProps = import("svelte").ComponentProps<
-  typeof DataTableRoot
->;
+export type DataTableProps = import("svelte").ComponentProps<typeof Root>;
 
-export const DataTable = Object.assign(DataTableRoot, {
-  Body: DataTableBody,
-  Cell: DataTableCell,
-  Empty: DataTableEmpty,
-  Footer: DataTableFooter,
-  Head: DataTableHead,
-  Header: DataTableHeader,
-  HeaderRow: DataTableHeaderRow,
-  Row: DataTableRow,
-  RowProvider: DataTableRowProvider,
-  Toolbar: DataTableToolbar,
+export const DataTable = Object.assign(Root, {
+  Body,
+  Cell,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Row,
+  RowProvider,
+  Toolbar,
 });

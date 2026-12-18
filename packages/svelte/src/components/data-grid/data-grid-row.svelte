@@ -20,8 +20,7 @@
   data-depth={row.depth}
   data-expanded={row.getIsExpanded() ? "true" : undefined}
   data-grouped={row.getIsGrouped() ? "true" : undefined}
-  data-part="row"
-  data-scope="data-grid"
+  data-data-grid-row=""
   data-selected={row.getIsSelected() || undefined}
   data-state={row.getIsSelected() ? "selected" : undefined}
 />

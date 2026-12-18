@@ -3,7 +3,10 @@ import type { TimelineRootContract } from "@pisagor/contracts";
 import { timelineRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"ol"> & Omit<TimelineRootContract, "items">;
+type Props = HTMLAttributes<"ol"> &
+  Omit<TimelineRootContract, "items"> & {
+    recipe?: typeof timelineRecipe;
+  };
 
 const {
   orientation = "vertical",
@@ -17,8 +20,7 @@ const {
   {...rest}
   class={recipe({ className, orientation })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="timeline"
+  data-timeline-root=""
 >
   <slot />
 </ol>

@@ -3,7 +3,7 @@ import {
   bottomNavigationRecipe,
 } from "@pisagor/recipes";
 import { getContext, setContext } from "svelte";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
@@ -11,7 +11,7 @@ export const {
   useStyles: useBottomNavigation,
   withContext: withBottomNavigationContext,
   withProvider: withBottomNavigationProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationRecipe,
 });
@@ -21,7 +21,7 @@ export const {
   useStyles: useBottomNavigationItem,
   withContext: withBottomNavigationItemContext,
   withProvider: withBottomNavigationItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationItemRecipe,
 });

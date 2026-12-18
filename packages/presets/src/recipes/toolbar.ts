@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 export const toolbarRecipe = tv({
   slots: {
     actions: ["flex shrink-0 flex-wrap items-center justify-end gap-2"],
-    base: [
+    root: [
       "group/toolbar",
       "flex w-full flex-wrap items-start justify-between gap-3",
     ],

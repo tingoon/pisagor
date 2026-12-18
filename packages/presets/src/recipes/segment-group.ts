@@ -6,7 +6,7 @@ export const segmentGroupRecipe = tv({
     size: "md",
   },
   slots: {
-    base: [
+    root: [
       "group/segment-group relative",
       "isolate inline-flex items-center gap-0.5",
       "bg-muted rounded-xl p-1.5",
@@ -55,12 +55,12 @@ export const segmentGroupRecipe = tv({
   variants: {
     size: {
       lg: {
-        base: "p-2",
+        root: "p-2",
         item: "h-10 px-4 text-base",
       },
       md: {},
       sm: {
-        base: "p-1",
+        root: "p-1",
         item: "h-7 px-2.5 text-xs",
       },
     },

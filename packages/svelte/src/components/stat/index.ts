@@ -1,14 +1,14 @@
 import StatShorthand from "./stat.svelte";
-import StatDescription from "./stat-description.svelte";
-import StatLabel from "./stat-label.svelte";
-import StatRoot from "./stat-root.svelte";
-import StatTrend from "./stat-trend.svelte";
-import StatValue from "./stat-value.svelte";
+import Description from "./stat-description.svelte";
+import Label from "./stat-label.svelte";
+import Root from "./stat-root.svelte";
+import Trend from "./stat-trend.svelte";
+import Value from "./stat-value.svelte";
 
 export const Stat = Object.assign(StatShorthand, {
-  Description: StatDescription,
-  Label: StatLabel,
-  Root: StatRoot,
-  Trend: StatTrend,
-  Value: StatValue,
+  Description,
+  Label,
+  Root,
+  Trend,
+  Value,
 });

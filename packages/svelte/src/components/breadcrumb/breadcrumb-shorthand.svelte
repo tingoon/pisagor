@@ -33,7 +33,7 @@
   }: Props = $props();
 </script>
 
-<BreadcrumbRoot {...rest} class={cn(classNames?.base, className)}>
+<BreadcrumbRoot {...rest} class={cn(classNames?.root, className)}>
   {#if items}
     <BreadcrumbList class={classNames?.list}>
       {#each items as item, index (`${index}:${item.href ?? item.label}`)}

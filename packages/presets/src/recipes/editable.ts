@@ -45,7 +45,7 @@ export const editableRecipe = tv({
   },
   slots: {
     area: "w-full",
-    base: [
+    root: [
       "group/editable",
       "relative",
       "w-full",
@@ -66,7 +66,7 @@ export const editableRecipe = tv({
       "duration-fast transition-colors ease-out",
       "dark:hover:bg-input/32",
       "data-placeholder-shown:text-muted-foreground",
-      "in-[[data-scope=editable][data-part=area]:has(textarea)]:items-start",
+      "in-[[data-editable-area]:has(textarea)]:items-start",
       "motion-reduce:transition-none!",
     ],
     submitTrigger: [],

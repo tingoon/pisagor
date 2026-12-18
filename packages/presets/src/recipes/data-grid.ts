@@ -9,7 +9,7 @@ export const dataGridRecipe = tv({
   },
   slots: {
     anchor: "hidden",
-    base: ["flex w-full flex-col gap-3"],
+    root: ["flex w-full flex-col gap-3"],
     columnResizer: [
       "absolute inset-e-0 top-0 z-10 h-full w-1 cursor-col-resize touch-none select-none",
       "hover:bg-primary/40 bg-transparent",
@@ -17,8 +17,8 @@ export const dataGridRecipe = tv({
     empty: ["text-muted-foreground py-6 text-center"],
     filterHead: [
       "h-auto min-h-10 py-2 align-top whitespace-normal",
-      "**:data-[scope=select]:data-[part=control]:w-full",
-      "**:data-[scope=select]:data-[part=trigger]:h-7 **:data-[scope=select]:data-[part=trigger]:w-full **:data-[scope=select]:data-[part=trigger]:max-w-none",
+      "**:data-[select-control]:w-full",
+      "**:data-[select-trigger]:h-7 **:data-[select-trigger]:w-full **:data-[select-trigger]:max-w-none",
     ],
     footer: ["flex flex-col gap-3"],
     head: "",

@@ -6,23 +6,35 @@ import type {
 import { announcementRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Announcement",
   recipe: announcementRecipe,
 });
 // #endregion
 
 // #region Types
+export type AnnouncementTitleProps = ComponentProps<"span">;
 export type AnnouncementRootProps = HTMLArkProps<"div"> &
   AnnouncementRootContract & {
     role?: "status" | "alert";
   };
 
-export type AnnouncementTitleProps = ComponentProps<"span">;
+const Root: Component<AnnouncementRootProps> = withProvider<
+  ComponentProps<typeof ark.div> & AnnouncementRootContract
+>(ark.div, {
+  defaultProps: { role: "status" },
+  name: "Root",
+});
 
+const Title = withContext<ComponentProps<"span">>("span", {
+  name: "Title",
+});
+// #endregion
+
+// #region Shorthand
 export interface AnnouncementProps
   extends
     Omit<AnnouncementRootProps, "children" | "title">,
@@ -32,23 +44,8 @@ export interface AnnouncementProps
   /** Extra props forwarded to the announcement title element */
   titleProps?: Omit<AnnouncementTitleProps, "children" | "class">;
 }
-// #endregion
 
-// #region Parts
-export const AnnouncementRoot: Component<AnnouncementRootProps> = withProvider<
-  ComponentProps<typeof ark.div> & AnnouncementRootContract
->(ark.div, {
-  defaultProps: { role: "status" },
-  name: "Root",
-});
-
-export const AnnouncementTitle = withContext<ComponentProps<"span">>("span", {
-  name: "Title",
-});
-// #endregion
-
-// #region Shorthand
-export function AnnouncementShorthand(props: AnnouncementProps): JSX.Element {
+function AnnouncementShorthand(props: AnnouncementProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "badge",
     "title",
@@ -57,22 +54,19 @@ export function AnnouncementShorthand(props: AnnouncementProps): JSX.Element {
   ]);
 
   return (
-    <AnnouncementRoot {...rest}>
+    <Root {...rest}>
       {local.badge}
       <Show when={local.title !== undefined}>
-        <AnnouncementTitle
-          {...local.titleProps}
-          class={local.classNames?.title}
-        >
+        <Title {...local.titleProps} class={local.classNames?.title}>
           {local.title}
-        </AnnouncementTitle>
+        </Title>
       </Show>
-    </AnnouncementRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Announcement = Object.assign(AnnouncementShorthand, {
-  Root: AnnouncementRoot,
-  Title: AnnouncementTitle,
+  Root,
+  Title,
 });

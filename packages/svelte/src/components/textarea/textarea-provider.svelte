@@ -7,6 +7,8 @@
 
   type Props = TextareaRootContract & {
     children?: Snippet;
+  } & {
+    recipe?: typeof textareaRecipe;
   };
 
   let {

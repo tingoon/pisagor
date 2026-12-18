@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { TimerRootContract } from "@pisagor/contracts";
   import {
     Timer as TimerPrimitive,
     type TimerRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
-  import type { TimerRootContract } from "@pisagor/contracts";
   import { withTimerProvider } from "./timer.context";
 
   type Props = ArkRootProps & TimerRootContract;

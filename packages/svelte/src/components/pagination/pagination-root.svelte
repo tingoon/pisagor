@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { PaginationRootContract } from "@pisagor/contracts";
   import {
     Pagination as PaginationPrimitive,
     type PaginationRootProps,
   } from "@ark-ui/svelte";
-  import type { PaginationRootContract } from "@pisagor/contracts";
   import { withProvider } from "./pagination.context";
 
   type Props = PaginationRootProps & PaginationRootContract;

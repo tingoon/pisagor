@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const navigationMenuRecipe = tv({
   slots: {
-    base: ["group/navigation-menu", "w-full"],
+    root: ["group/navigation-menu", "w-full"],
     content: [
       "absolute start-0 top-full z-50 mt-1",
       "flex min-w-48 flex-col gap-1",

@@ -8,25 +8,20 @@ import type {
   PasswordInputVisibilityTriggerProps as PasswordInputVisibilityTriggerPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
-  PasswordInputContract,
   PasswordInputRootContract,
+  PasswordInputContract,
 } from "@pisagor/contracts";
 import { passwordInputRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { useClearableInput } from "../hooks";
-import {
-  EyeIcon,
-  EyeSlashIcon,
-  XIcon,
-  createSlotRecipeContext,
-} from "../internal";
+import { EyeIcon, EyeSlashIcon, XIcon, createSlotContext } from "../internal";
 import { callEventHandler } from "../utils";
 import { InputGroup, type InputGroupButtonProps } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "PasswordInput",
   recipe: passwordInputRecipe,
 });
@@ -52,35 +47,9 @@ export type {
   PasswordInputInputProps,
   PasswordInputLabelProps,
 };
-
-export interface PasswordInputProps
-  extends
-    PasswordInputShorthandRootProps,
-    Omit<PasswordInputInputProps, "class" | "size">,
-    PasswordInputRootContract,
-    PasswordInputContract {
-  defaultValue?: string | number | readonly string[];
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @remarks
-   *   In controlled mode, pass `value` and update it via `onInput` or
-   *   `onValueChange` when clearing.
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Called with the string value when the input changes. */
-  onValueChange?: (value: string) => void;
-  clearButtonProps?: InputGroupButtonProps;
-  indicatorProps?: PasswordInputIndicatorProps;
-  visibilityTriggerProps?: Omit<PasswordInputVisibilityTriggerProps, "asChild">;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<PasswordInputRootProps>(PasswordInputPrimitive.Root, {
   name: "Root",
-  slot: "base",
+  slot: "root",
 });
 
 const Label = withContext<PasswordInputLabelProps>(
@@ -124,7 +93,30 @@ const Indicator = withContext<PasswordInputIndicatorProps>(
 // #endregion
 
 // #region Shorthand
-export function PasswordInputShorthand(props: PasswordInputProps): JSX.Element {
+export interface PasswordInputProps
+  extends
+    PasswordInputShorthandRootProps,
+    Omit<PasswordInputInputProps, "class" | "size">,
+    PasswordInputRootContract,
+    PasswordInputContract {
+  defaultValue?: string | number | readonly string[];
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @remarks
+   *   In controlled mode, pass `value` and update it via `onInput` or
+   *   `onValueChange` when clearing.
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Called with the string value when the input changes. */
+  onValueChange?: (value: string) => void;
+  clearButtonProps?: InputGroupButtonProps;
+  indicatorProps?: PasswordInputIndicatorProps;
+  visibilityTriggerProps?: Omit<PasswordInputVisibilityTriggerProps, "asChild">;
+}
+
+function PasswordInputShorthand(props: PasswordInputProps): JSX.Element {
   const { m } = useLocale();
   const [local, inputProps] = splitProps(props, [
     "size",
@@ -240,8 +232,7 @@ export function PasswordInputShorthand(props: PasswordInputProps): JSX.Element {
                 <InputGroup.Button
                   {...restClearButtonProps}
                   aria-label={m("passwordInput.clear")}
-                  data-part="clear-trigger"
-                  data-scope="password-input"
+                  data-password-input-clear-trigger=""
                   onClick={(event) => {
                     handleClear();
                     callEventHandler(clearLocal.onClick, event);

@@ -1,15 +1,11 @@
-import type {
-  AspectRatioRootContract,
-  AspectRatioContract,
-} from "@pisagor/contracts";
+import type { AspectRatioContract } from "@pisagor/contracts";
 import { aspectRatioRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 
 // #region Types
-export interface AspectRatioProps
-  extends AspectRatioRootContract, AspectRatioContract {
+export interface AspectRatioProps extends AspectRatioContract {
   class?: unknown;
 }
 // #endregion

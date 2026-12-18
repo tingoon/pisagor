@@ -1,13 +1,13 @@
 <script lang="ts">
+  import type {
+    HoverCardContract,
+    HoverCardRootContract,
+  } from "@pisagor/contracts";
   import {
     type HoverCardRootProps,
     type HoverCardTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type {
-    HoverCardContract,
-    HoverCardRootContract,
-  } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import HoverCardArrow from "./hover-card-arrow.svelte";
   import HoverCardArrowTip from "./hover-card-arrow-tip.svelte";
@@ -17,8 +17,8 @@
   import HoverCardTrigger from "./hover-card-trigger.svelte";
 
   type Props = Omit<HoverCardRootProps, "children"> &
-    HoverCardRootContract &
-    HoverCardContract & {
+    HoverCardContract &
+    HoverCardRootContract & {
       /** Card content. */
       children?: Snippet;
       /**

@@ -39,8 +39,7 @@
   aria-label={ariaLabel ?? m("sidebar.toggle")}
   {...rest}
   class={ctx.slots.trigger({ class: cn(className) })}
-  data-part="trigger"
-  data-scope="sidebar"
+  data-sidebar-trigger=""
   data-sidebar="trigger"
   onclick={handleClick}
   {size}

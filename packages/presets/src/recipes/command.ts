@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const commandRecipe = tv({
   slots: {
-    base: [
+    root: [
       "isolate",
       "flex min-h-0 flex-1 flex-col",
       "p-2",
@@ -16,7 +16,7 @@ export const commandRecipe = tv({
       "-me-2",
       "outline-hidden",
       "scrollbar-thumb-foreground/20 scrollbar-thin scrollbar-track-transparent overflow-auto overscroll-contain",
-      "[&:not(:has(+[data-scope=command][data-part=footer]))]:rounded-b-2xl [&:not(:has(+[data-scope=command][data-part=footer]))]:border-b",
+      "[&:not(:has(+[data-command-footer]))]:rounded-b-2xl [&:not(:has(+[data-command-footer]))]:border-b",
     ],
     control: [
       "group/combobox-control",

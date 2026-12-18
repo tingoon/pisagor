@@ -1,10 +1,13 @@
-import type { SeparatorRootContract } from "@pisagor/contracts";
 import { separatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-// #region Types
-export interface SeparatorProps
-  extends ComponentProps<"div">, SeparatorRootContract {
+export interface SeparatorProps extends ComponentProps<"div"> {
+  /**
+   * Style recipe override.
+   *
+   * @defaultValue separatorRecipe
+   */
+  recipe?: typeof separatorRecipe;
   /**
    * The orientation of the separator.
    *
@@ -18,7 +21,6 @@ export interface SeparatorProps
    */
   decorative?: boolean;
 }
-// #endregion
 
 // #region Component
 export function Separator({
@@ -34,8 +36,7 @@ export function Separator({
       aria-orientation={decorative ? undefined : orientation}
       className={recipe({ className })}
       data-orientation={orientation}
-      data-part="root"
-      data-scope="separator"
+      data-separator-root=""
       role={decorative ? "none" : "separator"}
     />
   );

@@ -12,7 +12,6 @@
   {...rest}
   aria-selected={row.getIsSelected()}
   class={className}
-  data-part="row"
-  data-scope="data-table"
+  data-data-table-row=""
   data-state={row.getIsSelected() ? "selected" : undefined}
 />

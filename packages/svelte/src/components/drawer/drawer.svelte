@@ -68,8 +68,8 @@
 
     <DrawerPositioner class={classNames?.positioner}>
       <DrawerContent class={classNames?.content}>
-        <DrawerGrabber class={classNames?.grabberWrapper}>
-          <DrawerGrabberIndicator class={classNames?.grabber} />
+        <DrawerGrabber class={classNames?.grabber}>
+          <DrawerGrabberIndicator class={classNames?.grabberIndicator} />
         </DrawerGrabber>
 
         <DrawerContentInner class={classNames?.contentInner}>

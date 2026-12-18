@@ -60,7 +60,7 @@ export const Button = defineComponent({
         {
           ...attrs,
           "aria-busy": props.loading || undefined,
-          class: slots.base({ class: props.class }),
+          class: slots.root({ class: props.class }),
           "data-part": "root",
           "data-scope": "button",
           "data-size": props.size,

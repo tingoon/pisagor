@@ -60,8 +60,7 @@
     class: cn(className),
     disabled: sortable.disabled,
   })}
-  data-part="handle"
-  data-scope="sortable"
+  data-sortable-handle=""
   disabled={sortable.disabled || undefined}
   draggable={!sortable.disabled}
   ondragend={() => sortable.endDrag()}

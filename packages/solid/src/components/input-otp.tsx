@@ -9,8 +9,8 @@ import type {
   PinInputRootProps,
 } from "@ark-ui/solid";
 import type {
-  InputOtpContract,
   InputOtpRootContract,
+  InputOtpContract,
 } from "@pisagor/contracts";
 import {
   type FormControlShellVariantProps,
@@ -19,12 +19,12 @@ import {
 } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { createContext } from "../utils";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "InputOTP",
   recipe: inputOtpRecipe,
 });
@@ -41,28 +41,13 @@ export type InputOTPRootProps = Omit<PinInputRootProps, "onValueChange"> &
     onValueChange?: (value: string[]) => void;
   };
 
-export interface InputOTPProps
-  extends Omit<InputOTPRootProps, "children">, InputOtpContract {
-  /**
-   * Number of input slots.
-   *
-   * @defaultValue 6
-   */
-  length?: number;
-  /** Insert a separator after every `groupSize` slots. */
-  groupSize?: number;
-}
-
 export type InputOTPInputProps = PinInputInputProps &
   Pick<InputOtpRootContract, "size" | "variant">;
 
 export type InputOTPSeparatorProps = HTMLArkProps<"hr">;
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<PinInputRootProps & InputOtpRootContract>(
   PinInputPrimitive.Root,
-  { name: "Root", slot: "base" },
+  { name: "Root", slot: "root" },
 );
 
 /** Root; renders the hidden form input and shares `size` / `variant`. */
@@ -143,7 +128,19 @@ const Separator = withContext<InputOTPSeparatorProps>("hr", {
 // #endregion
 
 // #region Shorthand
-export function InputOTPShorthand(props: InputOTPProps): JSX.Element {
+export interface InputOTPProps
+  extends Omit<InputOTPRootProps, "children">, InputOtpContract {
+  /**
+   * Number of input slots.
+   *
+   * @defaultValue 6
+   */
+  length?: number;
+  /** Insert a separator after every `groupSize` slots. */
+  groupSize?: number;
+}
+
+function InputOTPShorthand(props: InputOTPProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "groupSize",

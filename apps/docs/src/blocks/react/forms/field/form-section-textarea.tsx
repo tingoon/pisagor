@@ -18,8 +18,8 @@ export function FormSectionTextarea() {
   };
 
   return (
-    <Card asChild>
-      <form onSubmit={onSubmit}>
+    <form onSubmit={onSubmit}>
+      <Card>
         <Card.Content>
           <Field invalid={!!error}>
             <Field.Label>Message</Field.Label>
@@ -49,7 +49,7 @@ export function FormSectionTextarea() {
             </Button>
           </Field>
         </Card.Footer>
-      </form>
-    </Card>
+      </Card>
+    </form>
   );
 }

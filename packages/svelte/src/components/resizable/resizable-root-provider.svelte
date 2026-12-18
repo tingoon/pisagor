@@ -1,14 +1,17 @@
 <script lang="ts">
+  import type { ResizableRootContract } from "@pisagor/contracts";
   import {
     Splitter as SplitterPrimitive,
     type SplitterRootProviderProps,
   } from "@ark-ui/svelte";
-  import type { ResizableRootContract } from "@pisagor/contracts";
   import { resizableRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { Context } from "./resizable.context";
 
-  type Props = SplitterRootProviderProps & ResizableRootContract;
+  type Props = SplitterRootProviderProps &
+    ResizableRootContract & {
+      recipe?: typeof resizableRecipe;
+    };
 
   let {
     children,
@@ -26,7 +29,7 @@
 
 <SplitterPrimitive.RootProvider
   {...rest}
-  class={slots.base({ class: cn(className) })}
+  class={slots.root({ class: cn(className) })}
 >
   {@render children?.()}
 </SplitterPrimitive.RootProvider>

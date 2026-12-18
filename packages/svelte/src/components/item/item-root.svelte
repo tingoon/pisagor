@@ -10,7 +10,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: import("svelte").Snippet;
-  } & ItemRootContract;
+  } & ItemRootContract & {
+      recipe?: typeof itemRecipe;
+    };
 
   let {
     variant: variantProp,
@@ -38,9 +40,8 @@
 <Ark
   as="div"
   {...rest}
-  class={slots.base({ class: cn(className), variant })}
-  data-part="root"
-  data-scope="item"
+  class={slots.root({ class: cn(className), variant })}
+  data-item-root=""
   data-variant={variant}
 >
   {@render children?.()}

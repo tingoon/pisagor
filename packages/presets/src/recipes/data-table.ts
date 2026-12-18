@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const dataTableRecipe = tv({
   slots: {
-    base: ["flex w-full flex-col gap-3"],
+    root: ["flex w-full flex-col gap-3"],
     empty: ["text-muted-foreground py-6 text-center"],
     footer: ["flex flex-col gap-3"],
     toolbar: ["flex flex-col gap-3"],

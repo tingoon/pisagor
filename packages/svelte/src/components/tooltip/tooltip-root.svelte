@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { TooltipRootContract } from "@pisagor/contracts";
   import {
     Tooltip as TooltipPrimitive,
     type TooltipRootProps,
   } from "@ark-ui/svelte";
-  import type { TooltipRootContract } from "@pisagor/contracts";
   import { withProvider } from "./tooltip.context";
 
   type Props = TooltipRootProps & TooltipRootContract;

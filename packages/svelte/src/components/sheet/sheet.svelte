@@ -117,7 +117,7 @@
         {/if}
 
         {#if showCloseButton}
-          <SheetInlineCloseTrigger class={classNames?.inline}>
+          <SheetInlineCloseTrigger class={classNames?.inlineCloseTrigger}>
             {#snippet asChild(props)}
               <Button
                 {...props()}

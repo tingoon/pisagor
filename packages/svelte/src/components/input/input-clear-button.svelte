@@ -23,8 +23,7 @@
   aria-label={m("inputClearButton.clear")}
   {...rest}
   class={className}
-  data-part="clear-button"
-  data-scope="input"
+  data-input-clear-button=""
   onclick={onClear}
   size="icon-xs"
   type="button"

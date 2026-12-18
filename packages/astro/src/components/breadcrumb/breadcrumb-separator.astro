@@ -13,9 +13,8 @@ const hasDefault = Astro.slots.has("default");
   {...rest}
   aria-hidden="true"
   class={slots.separator({ class: className })}
-  data-part="separator"
-  data-scope="breadcrumb"
   role="presentation"
+  data-breadcrumb-separator=""
 >
   {hasDefault ? (
     <slot />

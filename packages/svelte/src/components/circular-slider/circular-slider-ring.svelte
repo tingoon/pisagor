@@ -23,8 +23,7 @@
   width={ctx.size}
   {...rest}
   class={ctx.slots.ring({ class: cn(className) })}
-  data-part="ring"
-  data-scope="circular-slider"
+  data-circular-slider-ring=""
 >
   <circle
     class={ctx.slots.ringTrack()}

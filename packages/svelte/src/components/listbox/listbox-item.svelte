@@ -16,7 +16,7 @@
   let { children, ...rest }: Props = $props();
   const item = withListboxItemProvider(() => rest, {
     name: "Item",
-    slot: "base",
+    slot: "item",
   });
 </script>
 

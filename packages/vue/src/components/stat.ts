@@ -8,11 +8,11 @@ import { statRecipe, statTrendRecipe } from "@pisagor/recipes";
 import type { StatTrendVariantProps, StatVariantProps } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { type MessageKey, useLocale } from "./provider/context";
 
 // #region Slot recipe context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Stat",
   recipe: statRecipe,
 });
@@ -21,20 +21,6 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 type StatVariant = NonNullable<StatVariantProps["variant"]>;
 type StatTrendVariant = NonNullable<StatTrendVariantProps["trend"]>;
-
-export interface StatProps extends StatRootContract, StatContract {
-  class?: unknown;
-
-  label?: VNodeChild;
-  value?: VNodeChild;
-  description?: VNodeChild;
-  trend?: VNodeChild;
-
-  labelProps?: Record<string, unknown>;
-  valueProps?: Record<string, unknown>;
-  descriptionProps?: Record<string, unknown>;
-  trendProps?: Record<string, unknown>;
-}
 
 export interface StatTrendProps extends StatTrendRootContract {
   class?: unknown;
@@ -47,13 +33,13 @@ export interface StatTrendProps extends StatTrendRootContract {
 // #endregion
 
 // #region Parts
-export const StatRoot = withProvider<StatRootContract>("div", { name: "Root" });
+const Root = withProvider<StatRootContract>("div", { name: "Root" });
 
-export const StatLabel = withContext("div", { name: "Label" });
+const Label = withContext("div", { name: "Label" });
 
-export const StatValue = withContext("div", { name: "Value" });
+const Value = withContext("div", { name: "Value" });
 
-export const StatDescription = withContext("p", { name: "Description" });
+const Description = withContext("p", { name: "Description" });
 
 const TREND_ICONS = {
   down: PhArrowDown,
@@ -61,9 +47,9 @@ const TREND_ICONS = {
   up: PhArrowUp,
 };
 
-export const StatTrend = defineComponent({
+export const Trend = defineComponent({
   inheritAttrs: false,
-  name: "StatTrend",
+  name: "Trend",
   props: {
     class: {
       default: undefined,
@@ -111,6 +97,20 @@ export const StatTrend = defineComponent({
     };
   },
 });
+
+export interface StatProps extends StatRootContract, StatContract {
+  class?: unknown;
+
+  label?: VNodeChild;
+  value?: VNodeChild;
+  description?: VNodeChild;
+  trend?: VNodeChild;
+
+  labelProps?: Record<string, unknown>;
+  valueProps?: Record<string, unknown>;
+  descriptionProps?: Record<string, unknown>;
+  trendProps?: Record<string, unknown>;
+}
 
 export const StatShorthand = defineComponent({
   inheritAttrs: false,
@@ -161,7 +161,7 @@ export const StatShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        StatRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -171,21 +171,21 @@ export const StatShorthand = defineComponent({
         () => [
           props.label !== undefined
             ? h(
-                StatLabel,
+                Label,
                 { ...(props.labelProps ?? {}), classNames: props.classNames },
                 () => props.label,
               )
             : null,
           props.value !== undefined
             ? h(
-                StatValue,
+                Value,
                 { ...(props.valueProps ?? {}), classNames: props.classNames },
                 () => props.value,
               )
             : null,
           props.description !== undefined
             ? h(
-                StatDescription,
+                Description,
                 {
                   ...(props.descriptionProps ?? {}),
                   classNames: props.classNames,
@@ -194,19 +194,18 @@ export const StatShorthand = defineComponent({
               )
             : null,
           props.trend !== undefined
-            ? h(StatTrend, { ...(props.trendProps ?? {}) }, () => props.trend)
+            ? h(Trend, { ...(props.trendProps ?? {}) }, () => props.trend)
             : null,
         ],
       );
   },
 });
-
 // #endregion
 
 export const Stat = Object.assign(StatShorthand, {
-  Description: StatDescription,
-  Label: StatLabel,
-  Root: StatRoot,
-  Trend: StatTrend,
-  Value: StatValue,
+  Description,
+  Label,
+  Root,
+  Trend,
+  Value,
 });

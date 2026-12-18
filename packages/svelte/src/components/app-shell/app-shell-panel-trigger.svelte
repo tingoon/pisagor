@@ -45,7 +45,7 @@
 <AppShellSideTrigger
   {...rest}
   class={className}
-  data-part="panel-trigger"
+  data-app-shell-panel-trigger=""
   {off}
   {on}
   {open}

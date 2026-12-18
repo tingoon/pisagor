@@ -1,10 +1,10 @@
 import type { ActionBarRecipe } from "@pisagor/recipes";
 import { actionBarRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "ActionBar",
     recipe: actionBarRecipe,
   });

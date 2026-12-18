@@ -22,7 +22,9 @@
     onWidthChange: (width: number) => void;
     placement: ResizableEdgePlacement;
     width: number;
-  } & ResizableEdgeHandleRootContract;
+  } & ResizableEdgeHandleRootContract & {
+      recipe?: typeof resizableEdgeHandleRecipe;
+    };
 
   let {
     placement,
@@ -144,8 +146,7 @@
   aria-valuenow={Math.round(width)}
   class={edgeHandle.base({ class: cn(className) })}
   data-handle-position={handlePosition}
-  data-part="edge-handle"
-  data-scope="resizable"
+  data-resizable-edge-handle=""
   ondblclick={handleDoubleClick}
   onkeydown={handleKeyDown}
   onlostpointercapture={handleLostPointerCapture}

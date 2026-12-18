@@ -8,7 +8,9 @@
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: Snippet;
-  } & FieldRootContract;
+  } & FieldRootContract & {
+      recipe?: typeof fieldRecipe;
+    };
 
   let {
     recipe = fieldRecipe,
@@ -27,8 +29,7 @@
 <div
   {...rest}
   class={slots.group({ class: cn(className) })}
-  data-part="group"
-  data-scope="field"
+  data-field-group=""
 >
   {@render children?.()}
 </div>

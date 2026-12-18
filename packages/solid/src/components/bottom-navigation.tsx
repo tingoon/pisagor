@@ -1,22 +1,22 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type {
-  BottomNavigationItemRootContract,
-  BottomNavigationRootContract,
-} from "@pisagor/contracts";
 import {
   bottomNavigationItemRecipe,
   bottomNavigationRecipe,
 } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createContext, splitProps, useContext } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
+import type {
+  BottomNavigationItemRootContract,
+  BottomNavigationRootContract,
+} from "@pisagor/contracts";
 
-// #region Context
+// #region Anatomy
 const {
   withContext: withBottomNavigationContext,
   withProvider: withBottomNavigationProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationRecipe,
 });
@@ -24,14 +24,12 @@ const {
 const {
   withContext: withBottomNavigationItemContext,
   withProvider: withBottomNavigationItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationItemRecipe,
 });
 
-const BottomNavigationValueContext = createContext<() => string | undefined>(
-  () => undefined,
-);
+const ValueContext = createContext<() => string | undefined>(() => undefined);
 // #endregion
 
 // #region Types
@@ -61,53 +59,45 @@ export interface BottomNavigationItemProps
 export type BottomNavigationItemIconProps = ComponentProps<"span">;
 
 export type BottomNavigationItemLabelProps = ComponentProps<"span">;
-// #endregion
+const Nav: Component<ComponentProps<"nav">> = withBottomNavigationProvider<
+  ComponentProps<"nav">
+>("nav", { name: "Root" });
 
-// #region Parts
-const BottomNavigationNav: Component<ComponentProps<"nav">> =
-  withBottomNavigationProvider<
-    ComponentProps<"nav"> & BottomNavigationRootContract
-  >("nav", { name: "Root" });
-
-export function BottomNavigationRoot(
-  props: BottomNavigationRootProps,
-): JSX.Element {
+function Root(props: BottomNavigationRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["value", "aria-label"]);
 
   return (
-    <BottomNavigationValueContext.Provider value={() => local.value}>
-      <BottomNavigationNav
+    <ValueContext.Provider value={() => local.value}>
+      <Nav
         {...rest}
         aria-label={m("bottomNavigation.label", local["aria-label"])}
       />
-    </BottomNavigationValueContext.Provider>
+    </ValueContext.Provider>
   );
 }
 
-export const BottomNavigationList: Component<BottomNavigationListProps> =
-  withBottomNavigationContext<ComponentProps<"div">>("div", {
-    name: "List",
-  });
+const List: Component<BottomNavigationListProps> = withBottomNavigationContext<
+  ComponentProps<"div">
+>("div", {
+  name: "List",
+});
 
-const BottomNavigationItemBase: Component<HTMLArkProps<"a">> =
-  withBottomNavigationItemProvider<
-    ComponentProps<typeof ark.a> & BottomNavigationItemRootContract
-  >(ark.a, {
-    name: "Item",
-    slot: "base",
-  });
+const ItemBase: Component<HTMLArkProps<"a">> = withBottomNavigationItemProvider<
+  ComponentProps<typeof ark.a>
+>(ark.a, {
+  name: "Item",
+  slot: "item",
+});
 
-export function BottomNavigationItem(
-  props: BottomNavigationItemProps,
-): JSX.Element {
+function Item(props: BottomNavigationItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "current",
     "disabled",
     "value",
     "tabIndex",
   ]);
-  const rootValue = useContext(BottomNavigationValueContext);
+  const rootValue = useContext(ValueContext);
   const isCurrent = () =>
     local.current ??
     (local.value !== undefined &&
@@ -115,7 +105,7 @@ export function BottomNavigationItem(
       local.value === rootValue());
 
   return (
-    <BottomNavigationItemBase
+    <ItemBase
       {...rest}
       aria-current={isCurrent() ? "page" : undefined}
       aria-disabled={local.disabled || undefined}
@@ -126,23 +116,23 @@ export function BottomNavigationItem(
   );
 }
 
-export const BottomNavigationItemIcon: Component<BottomNavigationItemIconProps> =
+const ItemIcon: Component<BottomNavigationItemIconProps> =
   withBottomNavigationItemContext<ComponentProps<"span">>("span", {
     defaultProps: { "aria-hidden": true },
     name: "ItemIcon",
-    slot: "icon",
+    slot: "itemIcon",
   });
 
-export const BottomNavigationItemLabel: Component<BottomNavigationItemLabelProps> =
+const ItemLabel: Component<BottomNavigationItemLabelProps> =
   withBottomNavigationItemContext<ComponentProps<"span">>("span", {
     name: "ItemLabel",
-    slot: "label",
+    slot: "itemLabel",
   });
 // #endregion
 
-export const BottomNavigation = Object.assign(BottomNavigationRoot, {
-  Item: BottomNavigationItem,
-  ItemIcon: BottomNavigationItemIcon,
-  ItemLabel: BottomNavigationItemLabel,
-  List: BottomNavigationList,
+export const BottomNavigation = Object.assign(Root, {
+  Item,
+  ItemIcon,
+  ItemLabel,
+  List,
 });

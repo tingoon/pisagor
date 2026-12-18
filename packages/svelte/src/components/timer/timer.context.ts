@@ -1,5 +1,5 @@
 import { timerItemGroupRecipe, timerRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
@@ -7,7 +7,7 @@ export const {
   useStyles: useTimer,
   withContext: withTimerContext,
   withProvider: withTimerProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Timer",
   recipe: timerRecipe,
 });
@@ -17,7 +17,7 @@ export const {
   useStyles: useTimerItemGroup,
   withContext: withTimerItemGroupContext,
   withProvider: withTimerItemGroupProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Timer",
   recipe: timerItemGroupRecipe,
 });

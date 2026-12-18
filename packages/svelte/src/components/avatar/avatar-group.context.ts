@@ -1,7 +1,7 @@
 import { avatarGroupRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { withContext, withProvider } = createSlotRecipeContext({
+export const { withContext, withProvider } = createSlotContext({
   name: "AvatarGroup",
   recipe: avatarGroupRecipe,
 });

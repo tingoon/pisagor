@@ -15,7 +15,6 @@ import type {
   HTMLArkProps,
 } from "@ark-ui/vue";
 import { PhArrowsOut, PhCornersIn, PhMinus, PhX } from "@phosphor-icons/vue";
-import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
 import {
@@ -25,69 +24,26 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "FloatingPanel",
   recipe: floatingPanelRecipe,
 });
 // #endregion
 
 // #region Types
-export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps &
-  FloatingPanelRootContract;
+export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps;
 
 export type FloatingPanelFooterProps = HTMLArkProps<"div">;
-
-/**
- * Slots: `trigger` (single element, rendered `as-child`), `icon` (leading
- * header content), `title`, `default` (scrollable body) and `actions`
- * (footer).
- */
-export interface FloatingPanelProps extends FloatingPanelRootProps {
-  /** Footer action area. Also available as the `actions` slot. */
-  actions?: VNodeChild;
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
-  /**
-   * Whether to render resize handles on every edge and corner.
-   *
-   * @defaultValue true
-   */
-  resizable?: boolean;
-  /**
-   * Whether to add a fade effect to the scrollable body.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show the close button in the header.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /**
-   * Whether to show minimize, maximize and restore buttons in the header.
-   *
-   * @defaultValue true
-   */
-  showStageControls?: boolean;
-  /** Panel title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<FloatingPanelRootProps>(FloatingPanelPrimitive.Root, {
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<FloatingPanelTriggerProps>(
@@ -198,6 +154,44 @@ const StageControls = defineComponent({
     ];
   },
 });
+
+/**
+ * Slots: `trigger` (single element, rendered `as-child`), `icon` (leading
+ * header content), `title`, `default` (scrollable body) and `actions`
+ * (footer).
+ */
+export interface FloatingPanelProps extends FloatingPanelRootProps {
+  /** Footer action area. Also available as the `actions` slot. */
+  actions?: VNodeChild;
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
+  /**
+   * Whether to render resize handles on every edge and corner.
+   *
+   * @defaultValue true
+   */
+  resizable?: boolean;
+  /**
+   * Whether to add a fade effect to the scrollable body.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show the close button in the header.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /**
+   * Whether to show minimize, maximize and restore buttons in the header.
+   *
+   * @defaultValue true
+   */
+  showStageControls?: boolean;
+  /** Panel title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
 
 export const FloatingPanelShorthand = defineComponent({
   inheritAttrs: false,

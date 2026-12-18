@@ -1,15 +1,15 @@
 import DialogShorthand from "./dialog.svelte";
-import DialogBackdrop from "./dialog-backdrop.svelte";
-import DialogBody from "./dialog-body.svelte";
-import DialogCloseTrigger from "./dialog-close-trigger.svelte";
-import DialogContent from "./dialog-content.svelte";
-import DialogDescription from "./dialog-description.svelte";
-import DialogFooter from "./dialog-footer.svelte";
-import DialogHeader from "./dialog-header.svelte";
-import DialogPositioner from "./dialog-positioner.svelte";
-import DialogRoot from "./dialog-root.svelte";
-import DialogTitle from "./dialog-title.svelte";
-import DialogTrigger from "./dialog-trigger.svelte";
+import Backdrop from "./dialog-backdrop.svelte";
+import Body from "./dialog-body.svelte";
+import CloseTrigger from "./dialog-close-trigger.svelte";
+import Content from "./dialog-content.svelte";
+import Description from "./dialog-description.svelte";
+import Footer from "./dialog-footer.svelte";
+import Header from "./dialog-header.svelte";
+import Positioner from "./dialog-positioner.svelte";
+import Root from "./dialog-root.svelte";
+import Title from "./dialog-title.svelte";
+import Trigger from "./dialog-trigger.svelte";
 
 export type {
   DialogBackdropProps,
@@ -22,17 +22,17 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Dialog = Object.assign(DialogShorthand, {
-  Backdrop: DialogBackdrop,
-  Body: DialogBody,
-  CloseTrigger: DialogCloseTrigger,
-  Content: DialogContent,
-  Description: DialogDescription,
-  Footer: DialogFooter,
-  Header: DialogHeader,
-  Positioner: DialogPositioner,
-  Root: DialogRoot,
-  Title: DialogTitle,
-  Trigger: DialogTrigger,
+  Backdrop,
+  Body,
+  CloseTrigger,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Positioner,
+  Root,
+  Title,
+  Trigger,
 });
 
 export { useDialog } from "./dialog.context";

@@ -1,34 +1,26 @@
-import { ark, type HTMLArkProps } from "@ark-ui/react";
-import type { LinkBoxRootContract } from "@pisagor/contracts";
+import { ark } from "@ark-ui/react/factory";
 import { linkBoxRecipe } from "@pisagor/recipes";
-import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "LinkBox",
   recipe: linkBoxRecipe,
 });
+
+/** Morphable root (`render` → article/section). */
+const Root = withProvider(ark.div, {
+  slot: "root",
+  defaultProps: { "data-link-box-root": "" },
+});
+
+/** Overlay link for router `Link` / `render`. */
+const LinkOverlayLink = withContext(ark.a, {
+  slot: "overlay",
+  defaultProps: { "data-link-box-overlay": "" },
+});
 // #endregion
 
-// #region Parts
-export const LinkBoxRoot = withProvider<
-  ComponentProps<typeof ark.div> & LinkBoxRootContract
->(ark.div, { name: "Root" }) as FunctionComponent<
-  HTMLArkProps<"div"> & LinkBoxRootContract
->;
-
-export const LinkOverlayLink = withContext<ComponentProps<typeof ark.a>>(
-  ark.a,
-  { name: "Overlay" },
-);
-// #endregion
-
-// #region Types
-export type LinkBoxRootProps = ComponentProps<typeof LinkBoxRoot>;
-export type LinkOverlayLinkProps = ComponentProps<typeof LinkOverlayLink>;
-// #endregion
-
-export const LinkBox = Object.assign(LinkBoxRoot, {
+export const LinkBox = Object.assign(Root, {
   Overlay: LinkOverlayLink,
 });

@@ -7,7 +7,7 @@ import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 import type { ComboboxProps, ComboboxRootProps } from "./combobox";
 import { Combobox } from "./combobox";
-import { Separator } from "./separator";
+import { Separator as SeparatorPrimitive } from "./separator";
 
 type FormControlVariant = "primary" | "secondary";
 
@@ -23,32 +23,14 @@ export type AutocompleteRootProps<T extends CollectionItem = CollectionItem> =
   } & {
     variant?: FormControlVariant;
   };
-
-export interface AutocompleteProps extends Omit<
-  AutocompleteRootProps,
-  "children" | "collection"
-> {
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  items?: Array<AutocompletePresetItem | string>;
-  placeholder?: string;
-  /** Input size. Defaults to `md`. */
-  size?: ComboboxProps["size"];
-  /** Visual shell variant. Defaults to `primary`. */
-  variant?: FormControlVariant;
-}
 // #endregion
 
 // #region Parts
 type ArkPart = Parameters<typeof h>[0];
 
-export const AutocompleteRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "AutocompleteRoot",
+  name: "Root",
   props: {
     onInputValueChange: {
       default: undefined,
@@ -72,31 +54,31 @@ export const AutocompleteRoot = defineComponent({
   },
 });
 
-export const AutocompleteControl = defineComponent({
+const Control = defineComponent({
   inheritAttrs: false,
-  name: "AutocompleteControl",
+  name: "Control",
   setup(_, { attrs, slots }) {
     return () =>
       h(Combobox.Control as ArkPart, { ...attrs }, () => slots.default?.());
   },
 });
 
-export const AutocompleteInput = Combobox.Input;
+const Input = Combobox.Input;
 
-export const AutocompleteItemGroup = Combobox.ItemGroup;
-export const AutocompleteItemGroupLabel = Combobox.ItemGroupLabel;
-export const AutocompleteItem = Combobox.Item;
-export const AutocompleteContent = Combobox.Content;
-export const AutocompleteTrigger = Combobox.Trigger;
-export const AutocompleteClearTrigger = Combobox.ClearTrigger;
-export const AutocompleteEmpty = Combobox.Empty;
+const ItemGroup = Combobox.ItemGroup;
+const ItemGroupLabel = Combobox.ItemGroupLabel;
+const Item = Combobox.Item;
+const Content = Combobox.Content;
+const Trigger = Combobox.Trigger;
+const ClearTrigger = Combobox.ClearTrigger;
+const Empty = Combobox.Empty;
 
-export const AutocompleteList = Combobox.List;
-export const AutocompleteCollection = Combobox.List;
+const List = Combobox.List;
+const Collection = Combobox.List;
 
-export const AutocompleteSeparator = defineComponent({
+const SeparatorPart = defineComponent({
   inheritAttrs: false,
-  name: "AutocompleteSeparator",
+  name: "Separator",
   props: {
     class: {
       default: undefined,
@@ -106,7 +88,7 @@ export const AutocompleteSeparator = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        Separator as ArkPart,
+        SeparatorPrimitive as ArkPart,
         {
           ...attrs,
           class: props.class,
@@ -117,6 +99,24 @@ export const AutocompleteSeparator = defineComponent({
       );
   },
 });
+
+export interface AutocompleteProps extends Omit<
+  AutocompleteRootProps,
+  "children" | "collection"
+> {
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  items?: Array<AutocompletePresetItem | string>;
+  placeholder?: string;
+  /** Input size. Defaults to `md`. */
+  size?: ComboboxProps["size"];
+  /** Visual shell variant. Defaults to `primary`. */
+  variant?: FormControlVariant;
+}
 
 export const AutocompleteShorthand = defineComponent({
   inheritAttrs: false,
@@ -143,17 +143,17 @@ export const AutocompleteShorthand = defineComponent({
 // #endregion
 
 export const Autocomplete = Object.assign(AutocompleteShorthand, {
-  ClearTrigger: AutocompleteClearTrigger,
-  Collection: AutocompleteCollection,
-  Content: AutocompleteContent,
-  Control: AutocompleteControl,
-  Empty: AutocompleteEmpty,
-  Input: AutocompleteInput,
-  Item: AutocompleteItem,
-  ItemGroup: AutocompleteItemGroup,
-  ItemGroupLabel: AutocompleteItemGroupLabel,
-  List: AutocompleteList,
-  Root: AutocompleteRoot,
-  Separator: AutocompleteSeparator,
-  Trigger: AutocompleteTrigger,
+  ClearTrigger,
+  Collection,
+  Content,
+  Control,
+  Empty,
+  Input,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  List,
+  Root,
+  Separator: SeparatorPart,
+  Trigger,
 });

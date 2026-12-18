@@ -1,9 +1,7 @@
 import { checkboxRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { useStyles, withContext, withProvider } = createSlotRecipeContext(
-  {
-    name: "Checkbox",
-    recipe: checkboxRecipe,
-  },
-);
+export const { useStyles, withContext, withProvider } = createSlotContext({
+  name: "Checkbox",
+  recipe: checkboxRecipe,
+});

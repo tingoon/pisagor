@@ -14,17 +14,17 @@
   import SignaturePadRoot from "./signature-pad-root.svelte";
   import SignaturePadSegment from "./signature-pad-segment.svelte";
 
-  type Props = Omit<SignaturePadRootProps, "children"> & {
-    /**
-     * Whether to show the clear button.
-     *
-     * @defaultValue true
-     */
-    clearable?: boolean;
-    /** Marks the control as invalid for styling and assistive tech. */
-    invalid?: boolean;
-  } & SignaturePadRootContract &
-    SignaturePadContract;
+  type Props = Omit<SignaturePadRootProps, "children"> &
+    SignaturePadContract & {
+      /**
+       * Whether to show the clear button.
+       *
+       * @defaultValue true
+       */
+      clearable?: boolean;
+      /** Marks the control as invalid for styling and assistive tech. */
+      invalid?: boolean;
+    } & SignaturePadRootContract;
 
   let {
     clearable = true,

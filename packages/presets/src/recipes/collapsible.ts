@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const collapsibleRecipe = tv({
   slots: {
-    base: "group/collapsible",
+    root: "group/collapsible",
     body: [],
     content: [
       "h-(--collapsed-height)",
@@ -23,7 +23,7 @@ export const collapsibleRecipe = tv({
     trigger: [
       "cursor-pointer",
       "data-disabled:pointer-events-none data-disabled:opacity-64",
-      "has-[[data-scope=collapsible][data-part=indicator]]:[button]:justify-between",
+      "has-[[data-collapsible-indicator]]:[button]:justify-between",
     ],
   },
 });

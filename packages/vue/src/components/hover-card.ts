@@ -13,10 +13,10 @@ import type {
 } from "@pisagor/contracts";
 import { hoverCardRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, Teleport } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "HoverCard",
   recipe: hoverCardRecipe,
 });
@@ -25,23 +25,6 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 export type HoverCardRootProps = HoverCardRootPrimitiveProps &
   HoverCardRootContract;
-
-/**
- * Slots: `trigger` (single element, rendered `as-child`) and `default` (card
- * content).
- */
-export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
-  /**
-   * Whether to render the arrow pointing at the trigger.
-   *
-   * @defaultValue true
-   */
-  showArrow?: boolean;
-}
-// #endregion
-
-// #region Parts
-// The root renders no element; `base` is an empty slot.
 const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   defaultProps: {
     closeDelay: 300,
@@ -50,7 +33,7 @@ const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   },
   name: "Root",
   renderless: true,
-  slot: "base",
+  slot: "root",
 });
 
 const Trigger = withContext<HoverCardTriggerProps>(HoverCardPrimitive.Trigger, {
@@ -95,6 +78,19 @@ const Arrow = defineComponent({
 // #endregion
 
 // #region Shorthand
+/**
+ * Slots: `trigger` (single element, rendered `as-child`) and `default` (card
+ * content).
+ */
+export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
+  /**
+   * Whether to render the arrow pointing at the trigger.
+   *
+   * @defaultValue true
+   */
+  showArrow?: boolean;
+}
+
 export const HoverCardShorthand = defineComponent({
   inheritAttrs: false,
   name: "HoverCard",

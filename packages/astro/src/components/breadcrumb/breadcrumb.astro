@@ -1,7 +1,6 @@
 ---
 import type {
   BreadcrumbPresetItem as BaseBreadcrumbPresetItem,
-  BreadcrumbRootContract,
   BreadcrumbContract,
 } from "@pisagor/contracts";
 import type { HTMLAttributes } from "astro/types";
@@ -16,10 +15,7 @@ interface BreadcrumbPresetItem extends Omit<BaseBreadcrumbPresetItem, "label"> {
   label: string;
 }
 
-interface Props
-  extends HTMLAttributes<"nav">,
-    BreadcrumbRootContract,
-    BreadcrumbContract {
+interface Props extends HTMLAttributes<"nav">, BreadcrumbContract {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *

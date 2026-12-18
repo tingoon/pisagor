@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={slots.footer({ class: cn(className) })}
-  data-part="footer"
-  data-scope="data-table"
+  data-data-table-footer=""
 >
   {@render children?.()}
 </div>
