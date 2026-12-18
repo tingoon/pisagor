@@ -29,9 +29,8 @@ export function AppShellBanner(props: AppShellBannerProps): JSX.Element {
         regionPositionClasses(styles.slots, position(), "row", "banner"),
         local.class,
       )}
-      data-part="banner"
+      data-app-shell-banner=""
       data-position={position()}
-      data-scope="app-shell"
       ref={(el) => {
         bannerEl = el;
       }}

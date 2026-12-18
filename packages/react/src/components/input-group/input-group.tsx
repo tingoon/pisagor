@@ -7,11 +7,7 @@ import { Input, type InputProps } from "../input/input";
 import { Textarea, type TextareaProps } from "../textarea";
 
 // #region Anatomy
-export function InputGroupInput({
-  className,
-  classNames,
-  ...rest
-}: InputProps) {
+export function Input({ className, classNames, ...rest }: InputProps) {
   return (
     <Input
       {...rest}
@@ -24,7 +20,7 @@ export function InputGroupInput({
   );
 }
 
-export function InputGroupTextarea({ classNames, ...rest }: TextareaProps) {
+export function Textarea({ classNames, ...rest }: TextareaProps) {
   return (
     <Textarea
       {...rest}
@@ -41,6 +37,6 @@ export function InputGroupTextarea({ classNames, ...rest }: TextareaProps) {
 // #endregion
 
 // #region Display Names
-InputGroupInput.displayName = "InputGroup.Input";
-InputGroupTextarea.displayName = "InputGroup.Textarea";
+Input.displayName = "InputGroup.Input";
+Textarea.displayName = "InputGroup.Textarea";
 // #endregion

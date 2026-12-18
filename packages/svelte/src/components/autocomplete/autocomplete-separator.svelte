@@ -5,4 +5,4 @@
   let { ...rest }: ComponentProps<typeof Separator> = $props();
 </script>
 
-<Separator {...rest} data-part="separator" data-scope="autocomplete" />
+<Separator {...rest} data-autocomplete-separator="" />

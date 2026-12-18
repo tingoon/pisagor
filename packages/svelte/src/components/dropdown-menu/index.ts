@@ -1,44 +1,43 @@
-import DropdownMenuShorthand from "./dropdown-menu.svelte";
-import DropdownMenuArrow from "./dropdown-menu-arrow.svelte";
-import DropdownMenuArrowTip from "./dropdown-menu-arrow-tip.svelte";
-import DropdownMenuCheckboxItem from "./dropdown-menu-checkbox-item.svelte";
-import DropdownMenuContent from "./dropdown-menu-content.svelte";
-import DropdownMenuIndicator from "./dropdown-menu-indicator.svelte";
-import DropdownMenuItem from "./dropdown-menu-item.svelte";
-import DropdownMenuItemGroup from "./dropdown-menu-item-group.svelte";
-import DropdownMenuItemGroupLabel from "./dropdown-menu-item-group-label.svelte";
-import DropdownMenuItemIndicator from "./dropdown-menu-item-indicator.svelte";
-import DropdownMenuItemText from "./dropdown-menu-item-text.svelte";
-import DropdownMenuPositioner from "./dropdown-menu-positioner.svelte";
-import DropdownMenuQuickItem from "./dropdown-menu-quick-item.svelte";
-import DropdownMenuRadioItem from "./dropdown-menu-radio-item.svelte";
-import DropdownMenuRadioItemGroup from "./dropdown-menu-radio-item-group.svelte";
-import DropdownMenuRoot from "./dropdown-menu-root.svelte";
-import DropdownMenuSeparator from "./dropdown-menu-separator.svelte";
-import DropdownMenuShortcut from "./dropdown-menu-shortcut.svelte";
-import DropdownMenuSub from "./dropdown-menu-sub.svelte";
-import DropdownMenuTrigger from "./dropdown-menu-trigger.svelte";
-import DropdownMenuTriggerItem from "./dropdown-menu-trigger-item.svelte";
-
+import Menu from "./dropdown-menu.svelte";
+import MenuArrow from "./dropdown-menu-arrow.svelte";
+import MenuArrowTip from "./dropdown-menu-arrow-tip.svelte";
+import MenuCheckboxItem from "./dropdown-menu-checkbox-item.svelte";
+import MenuContent from "./dropdown-menu-content.svelte";
+import MenuIndicator from "./dropdown-menu-indicator.svelte";
+import MenuItem from "./dropdown-menu-item.svelte";
+import MenuItemGroup from "./dropdown-menu-item-group.svelte";
+import MenuItemGroupLabel from "./dropdown-menu-item-group-label.svelte";
+import MenuItemIndicator from "./dropdown-menu-item-indicator.svelte";
+import MenuItemText from "./dropdown-menu-item-text.svelte";
+import MenuPositioner from "./dropdown-menu-positioner.svelte";
+import MenuQuickItem from "./dropdown-menu-quick-item.svelte";
+import MenuRadioItem from "./dropdown-menu-radio-item.svelte";
+import MenuRadioItemGroup from "./dropdown-menu-radio-item-group.svelte";
+import MenuRoot from "./dropdown-menu-root.svelte";
+import MenuSeparator from "./dropdown-menu-separator.svelte";
+import MenuShortcut from "./dropdown-menu-shortcut.svelte";
+import MenuSub from "./dropdown-menu-sub.svelte";
+import MenuTrigger from "./dropdown-menu-trigger.svelte";
+import MenuTriggerItem from "./dropdown-menu-trigger-item.svelte";
 export const DropdownMenu = Object.assign(DropdownMenuShorthand, {
-  Arrow: DropdownMenuArrow,
-  ArrowTip: DropdownMenuArrowTip,
-  CheckboxItem: DropdownMenuCheckboxItem,
-  Content: DropdownMenuContent,
-  Indicator: DropdownMenuIndicator,
-  Item: DropdownMenuItem,
-  ItemGroup: DropdownMenuItemGroup,
-  ItemGroupLabel: DropdownMenuItemGroupLabel,
-  ItemIndicator: DropdownMenuItemIndicator,
-  ItemText: DropdownMenuItemText,
-  Positioner: DropdownMenuPositioner,
-  QuickItem: DropdownMenuQuickItem,
-  RadioItem: DropdownMenuRadioItem,
-  RadioItemGroup: DropdownMenuRadioItemGroup,
-  Root: DropdownMenuRoot,
-  Separator: DropdownMenuSeparator,
-  Shortcut: DropdownMenuShortcut,
-  Sub: DropdownMenuSub,
-  Trigger: DropdownMenuTrigger,
-  TriggerItem: DropdownMenuTriggerItem,
+  Arrow: MenuArrow,
+  ArrowTip: MenuArrowTip,
+  CheckboxItem: MenuCheckboxItem,
+  Content: MenuContent,
+  Indicator: MenuIndicator,
+  Item: MenuCheckboxItem,
+  ItemGroup: MenuItemGroup,
+  ItemGroupLabel: MenuItemGroupLabel,
+  ItemIndicator: MenuItemIndicator,
+  ItemText: MenuItemText,
+  Positioner: MenuPositioner,
+  QuickItem: MenuQuickItem,
+  RadioItem: MenuRadioItem,
+  RadioItemGroup: MenuRadioItemGroup,
+  Root: MenuRoot,
+  Separator: MenuSeparator,
+  Shortcut: MenuShortcut,
+  Sub: MenuSub,
+  Trigger: MenuTrigger,
+  TriggerItem: MenuTriggerItem,
 });

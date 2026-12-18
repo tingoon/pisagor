@@ -1,9 +1,8 @@
 ---
-import type { ProseRootContract } from "@pisagor/contracts";
 import { proseRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<"div">, ProseRootContract {
+interface Props extends HTMLAttributes<"div"> {
   /**
    * Trusted HTML content. When set, the default slot is ignored.
    */
@@ -17,17 +16,11 @@ const { html, recipe = proseRecipe, class: className, ...rest } = Astro.props;
   <div
     {...rest}
     class={recipe({ className })}
-    data-part="root"
-    data-scope="prose"
     set:html={html}
+    data-prose-root=""
   />
 ) : (
-  <div
-    {...rest}
-    class={recipe({ className })}
-    data-part="root"
-    data-scope="prose"
-  >
+  <div {...rest} class={recipe({ className })} data-prose-root="">
     <slot />
   </div>
 )}

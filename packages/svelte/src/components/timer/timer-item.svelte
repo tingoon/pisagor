@@ -11,8 +11,7 @@
 </script>
 
 <TimerPrimitive.Item
-  data-part="item"
-  data-scope="timer"
+  data-timer-item=""
   {...rest}
   class={slots.item({ class: cn(className) })}
 />

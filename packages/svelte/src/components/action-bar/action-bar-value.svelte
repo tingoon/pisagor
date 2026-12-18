@@ -23,8 +23,7 @@
 <Badge
   {...rest}
   class={ctx.slots.value({ class: cn(className) })}
-  data-part="value"
-  data-scope="action-bar"
+  data-action-bar-value=""
   variant="secondary"
 >
   {#if children}

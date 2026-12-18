@@ -22,8 +22,7 @@
 <span
   {...rest}
   class={recipe({ class: cn(className), pill, size, variant })}
-  data-part="root"
-  data-scope="badge"
+  data-badge-root=""
   data-size={size}
   data-variant={variant}
 >

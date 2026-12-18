@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Field, type FieldInputProps } from "@ark-ui/svelte";
-  import type { InputContract, InputRootContract } from "@pisagor/contracts";
+  import type { InputRootContract } from "@pisagor/contracts";
   import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
@@ -25,8 +25,7 @@
      * @defaultValue inputRecipe
      */
     slotRecipe?: typeof inputRecipe;
-  } & InputRootContract &
-    InputContract;
+  } & InputRootContract;
 
   let {
     size = "md",

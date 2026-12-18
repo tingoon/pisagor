@@ -6,7 +6,7 @@
     SwitchRootProps,
     SwitchThumbProps,
   } from "@ark-ui/svelte";
-  import type { SwitchContract, SwitchRootContract } from "@pisagor/contracts";
+  import type { SwitchRootContract } from "@pisagor/contracts";
 
   import SwitchControl from "./switch-control.svelte";
   import SwitchRoot from "./switch-root.svelte";
@@ -20,8 +20,7 @@
     onValueChange?: (value: boolean) => void;
     /** Extra props forwarded to the switch thumb element */
     thumbProps?: Omit<SwitchThumbProps, "children" | "class">;
-  } & SwitchRootContract &
-    SwitchContract;
+  } & SwitchRootContract;
 
   let {
     controlProps,

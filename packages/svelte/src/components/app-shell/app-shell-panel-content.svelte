@@ -16,8 +16,7 @@
   <div
     {...rest}
     class={ctx.slots.panelContent({ class: cn(className) })}
-    data-part="panel-content"
-    data-scope="app-shell"
+    data-app-shell-panel-content=""
   >
     {@render children?.()}
   </div>

@@ -1,23 +1,20 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
 import type {
   BreadcrumbContract,
-  BreadcrumbItemContract,
-  BreadcrumbItemRootContract,
   BreadcrumbPresetItem as BaseBreadcrumbPresetItem,
-  BreadcrumbRootContract,
 } from "@pisagor/contracts";
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { CaretRightIcon, createSlotRecipeContext } from "../internal";
+import { CaretRightIcon, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   withContext: withBreadcrumbContext,
   withProvider: withBreadcrumbProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Breadcrumb",
   recipe: breadcrumbRecipe,
 });
@@ -25,8 +22,8 @@ const {
 const {
   withContext: withBreadcrumbItemContext,
   withProvider: withBreadcrumbItemProvider,
-} = createSlotRecipeContext({
-  name: "BreadcrumbItem",
+} = createSlotContext({
+  name: "Item",
   recipe: breadcrumbItemRecipe,
 });
 // #endregion
@@ -42,8 +39,7 @@ export type BreadcrumbPageProps = HTMLArkProps<"span">;
 export type BreadcrumbSeparatorProps = HTMLArkProps<"li">;
 export type BreadcrumbEllipsisProps = HTMLArkProps<"span">;
 
-export interface BreadcrumbRootProps
-  extends HTMLArkProps<"nav">, BreadcrumbRootContract {
+export interface BreadcrumbRootProps extends HTMLArkProps<"nav"> {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *
@@ -52,6 +48,73 @@ export interface BreadcrumbRootProps
   "aria-label"?: string;
 }
 
+export type BreadcrumbItemRootProps = HTMLArkProps<"li">;
+
+export type BreadcrumbItemProps = BreadcrumbItemRootProps;
+const RootBase = withBreadcrumbProvider<BreadcrumbRootProps>(ark.nav, {
+  name: "Root",
+  slot: "root",
+});
+
+/** Navigation landmark with a localized default `aria-label`. */
+function Root(props: BreadcrumbRootProps): JSX.Element {
+  const { m } = useLocale();
+  const [local, rest] = splitProps(props, ["aria-label"]);
+
+  return (
+    <RootBase
+      {...rest}
+      aria-label={m("breadcrumb.label", local["aria-label"])}
+    />
+  );
+}
+
+const List = withBreadcrumbContext<BreadcrumbListProps>(ark.ol, {
+  defaultProps: { role: "list" },
+  name: "List",
+});
+
+const Item = withBreadcrumbItemProvider<BreadcrumbItemRootProps>(ark.li, {
+  name: "Item",
+  slot: "item",
+});
+
+const Link = withBreadcrumbItemContext<BreadcrumbLinkProps>(ark.a, {
+  name: "Link",
+});
+
+const Page = withBreadcrumbItemContext<BreadcrumbPageProps>(ark.span, {
+  defaultProps: { "aria-current": "page" },
+  name: "Page",
+});
+
+const Separator = withBreadcrumbContext<BreadcrumbSeparatorProps>(ark.li, {
+  defaultProps: { "aria-hidden": "true", role: "presentation" },
+  name: "Separator",
+});
+
+const EllipsisBase = withBreadcrumbContext<BreadcrumbEllipsisProps>(ark.span, {
+  name: "Ellipsis",
+});
+
+/**
+ * Collapsed-items marker; render your icon inside. Adds localized screen-reader
+ * text.
+ */
+function Ellipsis(props: BreadcrumbEllipsisProps): JSX.Element {
+  const { m } = useLocale();
+  const [local, rest] = splitProps(props, ["children"]);
+
+  return (
+    <EllipsisBase {...rest}>
+      {local.children}
+      <span class="sr-only">{m("breadcrumb.more")}</span>
+    </EllipsisBase>
+  );
+}
+// #endregion
+
+// #region Shorthand
 export interface BreadcrumbProps
   extends Omit<BreadcrumbRootProps, "children">, BreadcrumbContract {
   items?: BreadcrumbPresetItem[];
@@ -63,85 +126,6 @@ export interface BreadcrumbProps
   separator?: JSX.Element;
 }
 
-export type BreadcrumbItemRootProps = HTMLArkProps<"li"> &
-  BreadcrumbItemRootContract;
-
-export type BreadcrumbItemProps = BreadcrumbItemRootProps &
-  BreadcrumbItemContract;
-// #endregion
-
-// #region Parts
-const BreadcrumbRootBase = withBreadcrumbProvider<BreadcrumbRootProps>(
-  ark.nav,
-  {
-    name: "Root",
-    slot: "root",
-  },
-);
-
-/** Navigation landmark with a localized default `aria-label`. */
-function BreadcrumbRoot(props: BreadcrumbRootProps): JSX.Element {
-  const { m } = useLocale();
-  const [local, rest] = splitProps(props, ["aria-label"]);
-
-  return (
-    <BreadcrumbRootBase
-      {...rest}
-      aria-label={m("breadcrumb.label", local["aria-label"])}
-    />
-  );
-}
-
-const BreadcrumbList = withBreadcrumbContext<BreadcrumbListProps>(ark.ol, {
-  defaultProps: { role: "list" },
-  name: "List",
-});
-
-const BreadcrumbItem = withBreadcrumbItemProvider<BreadcrumbItemRootProps>(
-  ark.li,
-  { name: "Item", slot: "root" },
-);
-
-const BreadcrumbLink = withBreadcrumbItemContext<BreadcrumbLinkProps>(ark.a, {
-  name: "Link",
-});
-
-const BreadcrumbPage = withBreadcrumbItemContext<BreadcrumbPageProps>(
-  ark.span,
-  { defaultProps: { "aria-current": "page" }, name: "Page" },
-);
-
-const BreadcrumbSeparator = withBreadcrumbContext<BreadcrumbSeparatorProps>(
-  ark.li,
-  {
-    defaultProps: { "aria-hidden": "true", role: "presentation" },
-    name: "Separator",
-  },
-);
-
-const BreadcrumbEllipsisBase = withBreadcrumbContext<BreadcrumbEllipsisProps>(
-  ark.span,
-  { name: "Ellipsis" },
-);
-
-/**
- * Collapsed-items marker; render your icon inside. Adds localized screen-reader
- * text.
- */
-function BreadcrumbEllipsis(props: BreadcrumbEllipsisProps): JSX.Element {
-  const { m } = useLocale();
-  const [local, rest] = splitProps(props, ["children"]);
-
-  return (
-    <BreadcrumbEllipsisBase {...rest}>
-      {local.children}
-      <span class="sr-only">{m("breadcrumb.more")}</span>
-    </BreadcrumbEllipsisBase>
-  );
-}
-// #endregion
-
-// #region Shorthand
 export function BreadcrumbShorthand(props: BreadcrumbProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "class",
@@ -153,49 +137,47 @@ export function BreadcrumbShorthand(props: BreadcrumbProps): JSX.Element {
     "separator" in local ? local.separator : <CaretRightIcon />;
 
   return (
-    <BreadcrumbRoot {...rest} class={cn(local.classNames?.root, local.class)}>
+    <Root {...rest} class={cn(local.classNames?.root, local.class)}>
       <Show when={local.items}>
         {(items) => (
-          <BreadcrumbList class={local.classNames?.list}>
+          <List class={local.classNames?.list}>
             <For each={items()}>
               {(item, index) => (
                 <>
                   <Show when={index() > 0}>
-                    <BreadcrumbSeparator class={local.classNames?.separator}>
+                    <Separator class={local.classNames?.separator}>
                       {separator()}
-                    </BreadcrumbSeparator>
+                    </Separator>
                   </Show>
-                  <BreadcrumbItem>
+                  <Item>
                     <Show
                       fallback={
                         <Show fallback={item.label} when={item.href}>
-                          <BreadcrumbLink href={item.href}>
-                            {item.label}
-                          </BreadcrumbLink>
+                          <Link href={item.href}>{item.label}</Link>
                         </Show>
                       }
                       when={item.isCurrentPage}
                     >
-                      <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                      <Page>{item.label}</Page>
                     </Show>
-                  </BreadcrumbItem>
+                  </Item>
                 </>
               )}
             </For>
-          </BreadcrumbList>
+          </List>
         )}
       </Show>
-    </BreadcrumbRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Breadcrumb = Object.assign(BreadcrumbShorthand, {
-  Ellipsis: BreadcrumbEllipsis,
-  Item: BreadcrumbItem,
-  Link: BreadcrumbLink,
-  List: BreadcrumbList,
-  Page: BreadcrumbPage,
-  Root: BreadcrumbRoot,
-  Separator: BreadcrumbSeparator,
+  Ellipsis,
+  Item,
+  Link,
+  List,
+  Page,
+  Root,
+  Separator,
 });

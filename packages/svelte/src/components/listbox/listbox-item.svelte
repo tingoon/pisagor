@@ -3,20 +3,15 @@
     Listbox as ListboxPrimitive,
     type ListboxItemProps as ArkListboxItemProps,
   } from "@ark-ui/svelte";
-  import type {
-    ListboxItemContract,
-    ListboxItemRootContract,
-  } from "@pisagor/contracts";
+  import type { ListboxItemRootContract } from "@pisagor/contracts";
   import { withListboxItemProvider } from "./listbox.context";
 
-  type Props = ArkListboxItemProps &
-    ListboxItemRootContract &
-    ListboxItemContract;
+  type Props = ArkListboxItemProps & ListboxItemRootContract;
 
   let { children, ...rest }: Props = $props();
   const item = withListboxItemProvider(() => rest, {
     name: "Item",
-    slot: "root",
+    slot: "item",
   });
 </script>
 

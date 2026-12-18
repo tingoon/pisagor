@@ -2,6 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const tagsInputRecipe = tv({
   slots: {
+    rootProvider: [],
     root: ["group/tags-input", "flex w-full flex-col gap-2"],
     clearTrigger: [
       "text-muted-foreground hover:text-foreground ms-auto shrink-0 self-center",
@@ -25,7 +26,7 @@ export const tagsInputRecipe = tv({
 
 export const tagsInputItemRecipe = tv({
   slots: {
-    root: [
+    item: [
       "h-6 max-w-full in-data-[size=lg]:h-7 in-data-[size=sm]:h-5",
       "ps-1.5 pe-0.5 in-data-[size=lg]:ps-2 in-data-[size=sm]:ps-1",
       "inline-flex shrink-0 items-center gap-1",
@@ -34,7 +35,7 @@ export const tagsInputItemRecipe = tv({
       "rounded-sm border outline-hidden",
       "data-highlighted:border-primary/30 data-highlighted:bg-primary/10",
     ],
-    delete: [
+    itemDeleteTrigger: [
       "size-5 in-data-[size=lg]:size-6 in-data-[size=sm]:size-4",
       "shrink-0",
       "text-muted-foreground",
@@ -45,9 +46,12 @@ export const tagsInputItemRecipe = tv({
       "active:scale-97",
       "motion-reduce:transition-none! motion-reduce:active:scale-100",
     ],
-    input: ["px-1 text-xs", "h-6 in-data-[size=lg]:h-7 in-data-[size=sm]:h-5"],
-    preview: ["inline-flex max-w-full items-center gap-1"],
-    text: "truncate",
+    itemInput: [
+      "px-1 text-xs",
+      "h-6 in-data-[size=lg]:h-7 in-data-[size=sm]:h-5",
+    ],
+    itemPreview: ["inline-flex max-w-full items-center gap-1"],
+    itemText: "truncate",
   },
 });
 

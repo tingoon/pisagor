@@ -1,18 +1,17 @@
-import BreadcrumbEllipsis from "./breadcrumb-ellipsis.svelte";
-import BreadcrumbItem from "./breadcrumb-item.svelte";
-import BreadcrumbLink from "./breadcrumb-link.svelte";
-import BreadcrumbList from "./breadcrumb-list.svelte";
-import BreadcrumbPage from "./breadcrumb-page.svelte";
-import BreadcrumbRoot from "./breadcrumb-root.svelte";
-import BreadcrumbSeparator from "./breadcrumb-separator.svelte";
-import BreadcrumbShorthand from "./breadcrumb-shorthand.svelte";
-
-export const Breadcrumb = Object.assign(BreadcrumbShorthand, {
-  Ellipsis: BreadcrumbEllipsis,
-  Item: BreadcrumbItem,
-  Link: BreadcrumbLink,
-  List: BreadcrumbList,
-  Page: BreadcrumbPage,
-  Root: BreadcrumbRoot,
-  Separator: BreadcrumbSeparator,
+import Ellipsis from "./breadcrumb-ellipsis.svelte";
+import Item from "./breadcrumb-item.svelte";
+import Link from "./breadcrumb-link.svelte";
+import List from "./breadcrumb-list.svelte";
+import Page from "./breadcrumb-page.svelte";
+import Root from "./breadcrumb-root.svelte";
+import Separator from "./breadcrumb-separator.svelte";
+import Shorthand from "./breadcrumb-shorthand.svelte";
+export const Breadcrumb = Object.assign(Root, {
+  Ellipsis,
+  Item,
+  Link,
+  List,
+  Page,
+  Root,
+  Separator,
 });

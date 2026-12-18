@@ -10,10 +10,6 @@ import {
   PhClock,
   PhX,
 } from "@phosphor-icons/vue";
-import type {
-  DatePickerContract,
-  DatePickerRootContract,
-} from "@pisagor/contracts";
 import { calendarRecipe, datePickerRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, ref, Teleport, unref } from "vue";
@@ -21,8 +17,8 @@ import type { Component, PropType } from "vue";
 import {
   type LoosePropValue,
   createContext,
-  createSlotRecipeContext,
-} from "../internal";
+  createSlotContext,
+} from "../utils";
 import { Button } from "./button";
 import { Calendar, provideCalendarStyles } from "./calendar";
 import type { InputProps } from "./input";
@@ -33,13 +29,13 @@ import { useLocale } from "./provider/context";
 type FormControlVariant = "primary" | "secondary";
 type ClassValue = Parameters<typeof cn>[0];
 
-// #region Context
+// #region Anatomy
 const {
   Context: DatePickerStylesContext,
   useOptionalStyles: useOptionalDatePickerStyles,
   withContext,
   useStyles,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "DatePicker",
   recipe: datePickerRecipe,
 });
@@ -50,7 +46,7 @@ const [provideDatePickerVariant, , useDatePickerVariantRef] = createContext(
 // #endregion
 
 // #region Types
-export interface DatePickerRootProps extends DatePickerRootContract {
+export interface DatePickerRootProps {
   /** Calendar style recipe for `Calendar.*` parts inside the picker. */
   calendarRecipe?: typeof calendarRecipe;
   variant?: FormControlVariant;
@@ -62,22 +58,6 @@ export interface DatePickerRootProps extends DatePickerRootContract {
 
 export interface DatePickerTimeInputProps extends InputProps {
   clearable?: boolean;
-}
-
-export interface DatePickerProps
-  extends DatePickerRootProps, DatePickerContract {
-  /**
-   * Whether to show a clear button when a date is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Props forwarded to the text input. */
-  inputProps?: Record<string, unknown>;
-  /** Input placeholder. */
-  placeholder?: string;
-  /** Input size. */
-  size?: InputProps["size"];
 }
 // #endregion
 
@@ -430,6 +410,21 @@ const ShorthandField = defineComponent({
       );
   },
 });
+
+export interface DatePickerProps extends DatePickerRootProps {
+  /**
+   * Whether to show a clear button when a date is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Props forwarded to the text input. */
+  inputProps?: Record<string, unknown>;
+  /** Input placeholder. */
+  placeholder?: string;
+  /** Input size. */
+  size?: InputProps["size"];
+}
 
 export const DatePickerShorthand = defineComponent({
   inheritAttrs: false,

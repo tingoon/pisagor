@@ -1,16 +1,14 @@
 import { Swap as ArkSwap } from "@ark-ui/react/swap";
-import type { SwapIndicatorProps, SwapRootProps } from "@ark-ui/react/swap";
 import type { SwapRootContract, SwapContract } from "@pisagor/contracts";
 import { swapRecipe } from "@pisagor/recipes";
 import type { ReactNode } from "react";
 
-// #region Types
-export type SwapOnIndicatorProps = SwapIndicatorProps;
+export type SwapOnIndicatorProps = ArkSwap.IndicatorProps;
 
-export type SwapOffIndicatorProps = SwapIndicatorProps;
+export type SwapOffIndicatorProps = ArkSwap.IndicatorProps;
 
 export interface SwapProps
-  extends SwapRootProps, SwapRootContract, SwapContract {
+  extends ArkSwap.RootProps, SwapRootContract, SwapContract {
   off?: ReactNode;
   on?: ReactNode;
   /** Extra props forwarded to the off indicator element */
@@ -24,7 +22,6 @@ export interface SwapProps
     "children" | "type" | "className"
   >;
 }
-// #endregion
 
 // #region Component
 export function Swap({
@@ -57,5 +54,3 @@ export function Swap({
   );
 }
 // #endregion
-
-export type { SwapIndicatorProps } from "@ark-ui/react/swap";

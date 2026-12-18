@@ -29,8 +29,7 @@
 <div
   {...rest}
   class={slots.group({ class: cn(className) })}
-  data-part="group"
-  data-scope="item"
+  data-item-group=""
   data-variant={variant}
 >
   {@render children?.()}

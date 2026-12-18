@@ -1,9 +1,6 @@
 <script lang="ts">
   import type { SignaturePadRootProps } from "@ark-ui/svelte";
-  import type {
-    SignaturePadContract,
-    SignaturePadRootContract,
-  } from "@pisagor/contracts";
+  import type { SignaturePadRootContract } from "@pisagor/contracts";
 
   import { ArrowCounterClockwiseIcon } from "phosphor-svelte";
   import Button from "../button.svelte";
@@ -23,8 +20,7 @@
     clearable?: boolean;
     /** Marks the control as invalid for styling and assistive tech. */
     invalid?: boolean;
-  } & SignaturePadRootContract &
-    SignaturePadContract;
+  } & SignaturePadRootContract;
 
   let {
     clearable = true,

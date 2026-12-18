@@ -22,8 +22,7 @@
 <div
   {...rest}
   class={slots.root({ class: cn(className) })}
-  data-part="root"
-  data-scope="skeleton"
+  data-skeleton-root=""
 >
   {@render children?.()}
 </div>

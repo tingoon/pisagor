@@ -1,49 +1,29 @@
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 import { Portal } from "@ark-ui/react/portal";
-import type { MenuContextTriggerProps } from "@ark-ui/react/menu";
-import type {
-  ContextMenuRootContract,
-  DropdownMenuContract,
-} from "@pisagor/contracts";
 import { contextMenuRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
 import type {
-  DropdownMenuRootProps,
-  DropdownMenuShortcutProps,
-} from "./dropdown-menu";
+  ComponentProps,
+  ComponentPropsWithRef,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { DropdownMenu } from "./dropdown-menu";
-
-// #region Types
-export type ContextMenuRootProps = DropdownMenuRootProps;
-
-export type ContextMenuContextTriggerProps = MenuContextTriggerProps &
-  ContextMenuRootContract;
-
-export interface ContextMenuProps
-  extends ContextMenuRootProps, DropdownMenuContract {
-  /** Menu items. */
-  children?: ReactNode;
-  /** Area that opens the menu on right-click or long press. */
-  trigger?: ReactNode;
-}
-// #endregion
 
 // #region Anatomy
 function ContextTrigger({
   recipe = contextMenuRecipe,
   className,
   ...rest
-}: ContextMenuContextTriggerProps) {
+}: ArkMenu.ContextTriggerProps) {
   return <ArkMenu.ContextTrigger {...rest} className={recipe({ className })} />;
 }
 
-function Shortcut({ className, ...rest }: DropdownMenuShortcutProps) {
+function Shortcut({ className, ...rest }: ComponentPropsWithRef<"span">) {
   return (
     <span
       {...rest}
       className={dropdownMenuRecipe().shortcut({ className })}
-      data-part="shortcut"
-      data-scope="context-menu"
+      data-context-menu-shortcut=""
     />
   );
 }
@@ -53,25 +33,27 @@ Shortcut.displayName = "ContextMenu.Shortcut";
 // #endregion
 
 // #region Shorthand
-export function ContextMenuShorthand({
+export interface ContextMenuProps extends ComponentProps<
+  typeof DropdownMenu.Root
+> {
+  /** Menu items. */
+  children?: ReactNode;
+  /** Area that opens the menu on right-click or long press. */
+  trigger?: ReactElement;
+}
+
+function ContextMenuShorthand({
   children,
-  classNames,
   trigger,
   ...rest
 }: ContextMenuProps) {
   return (
     <DropdownMenu.Root {...rest}>
-      {trigger !== undefined && (
-        <ContextTrigger className={classNames?.trigger}>
-          {trigger}
-        </ContextTrigger>
-      )}
+      {trigger !== undefined && <ContextTrigger>{trigger}</ContextTrigger>}
 
       <Portal>
-        <DropdownMenu.Positioner className={classNames?.positioner}>
-          <DropdownMenu.Content className={classNames?.content}>
-            {children}
-          </DropdownMenu.Content>
+        <DropdownMenu.Positioner>
+          <DropdownMenu.Content>{children}</DropdownMenu.Content>
         </DropdownMenu.Positioner>
       </Portal>
     </DropdownMenu.Root>

@@ -28,13 +28,13 @@ import {
   CaretUpDownIcon,
   CheckIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { useLocale } from "./provider/context";
 import { Separator, type SeparatorProps } from "./separator";
 
-// #region Context
-const { Context, withContext, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { Context, withContext, useStyles } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });
@@ -53,20 +53,6 @@ export type SelectRootProps<T extends CollectionItem = CollectionItem> = Omit<
     onValueChange?: (value: string | string[]) => void;
   };
 
-export interface SelectProps
-  extends
-    Omit<SelectRootProps, "children" | "collection">,
-    Omit<SelectContract, "items" | "placeholder"> {
-  /**
-   * Whether to show a clear button when a value is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  items?: Array<SelectPresetItem | string>;
-  placeholder?: string;
-}
-
 type SelectTriggerProps = Omit<SelectTriggerPrimitiveProps, "size"> & {
   /**
    * Whether to show a clear button when a value is selected.
@@ -82,9 +68,6 @@ type SelectItemGroupProps = SelectItemGroupPrimitiveProps &
   };
 
 type SelectEmptyProps = ComponentProps<"div">;
-// #endregion
-
-// #region Parts
 const SelectContext = SelectPrimitive.Context;
 
 function Root<T extends CollectionItem = CollectionItem>(
@@ -273,6 +256,20 @@ function Empty(props: SelectEmptyProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
+export interface SelectProps
+  extends
+    Omit<SelectRootProps, "children" | "collection">,
+    Omit<SelectContract, "items" | "placeholder"> {
+  /**
+   * Whether to show a clear button when a value is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  items?: Array<SelectPresetItem | string>;
+  placeholder?: string;
+}
+
 function SelectShorthand(props: SelectProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "clearable",

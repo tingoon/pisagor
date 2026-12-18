@@ -6,41 +6,28 @@ import type {
   CheckboxLabelProps,
   CheckboxRootProps as CheckboxRootPrimitiveProps,
 } from "@ark-ui/solid";
-import type {
-  CheckboxContract,
-  CheckboxGroupRootContract,
-  CheckboxRootContract,
-} from "@pisagor/contracts";
+import type { CheckboxRootContract } from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { CheckIcon, MinusIcon, createSlotRecipeContext } from "../internal";
+import { CheckIcon, MinusIcon, createSlotContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Checkbox",
   recipe: checkboxRecipe,
 });
 // #endregion
 
 // #region Types
-export interface CheckboxGroupProps
-  extends
-    Omit<CheckboxGroupPrimitiveProps, "onValueChange">,
-    CheckboxGroupRootContract {
+export interface CheckboxGroupProps extends Omit<
+  CheckboxGroupPrimitiveProps,
+  "onValueChange"
+> {
   onValueChange?: (value: string[]) => void;
 }
 
 type CheckboxRootProps = CheckboxRootPrimitiveProps & CheckboxRootContract;
-
-export interface CheckboxProps
-  extends Omit<CheckboxRootProps, "children">, CheckboxContract {
-  /** Visible label rendered next to the control. */
-  label?: JSX.Element;
-}
-// #endregion
-
-// #region Parts
 function Group(props: CheckboxGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["onValueChange", "recipe", "class"]);
 
@@ -91,6 +78,11 @@ const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
 // #endregion
 
 // #region Shorthand
+export interface CheckboxProps extends Omit<CheckboxRootProps, "children"> {
+  /** Visible label rendered next to the control. */
+  label?: JSX.Element;
+}
+
 export function CheckboxShorthand(props: CheckboxProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames", "label", "tabIndex"]);
 

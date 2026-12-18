@@ -9,7 +9,7 @@ export const ratingRecipe = tv({
   },
   slots: {
     root: [
-      "**:data-[scope=rating]:data-[part=item-indicator]:size-6",
+      "**:data-[rating-item-indicator]:size-6",
       "text-warning",
       "data-readonly:pointer-events-none",
     ],
@@ -35,11 +35,11 @@ export const ratingRecipe = tv({
   variants: {
     size: {
       lg: {
-        root: "**:data-[scope=rating]:data-[part=item-indicator]:size-8",
+        root: "**:data-[rating-item-indicator]:size-8",
       },
       md: {},
       sm: {
-        root: "**:data-[scope=rating]:data-[part=item-indicator]:size-4",
+        root: "**:data-[rating-item-indicator]:size-4",
       },
     },
     variant: {

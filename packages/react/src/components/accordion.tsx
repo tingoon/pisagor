@@ -1,21 +1,15 @@
 import { Accordion as ArkAccordion } from "@ark-ui/react/accordion";
-import type {
-  AccordionItemProps as AccordionItemPrimitiveProps,
-  AccordionRootProps as AccordionRootPrimitiveProps,
-} from "@ark-ui/react/accordion";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import type {
   AccordionItemRootContract,
-  AccordionItemContract,
   AccordionPresetItem as BaseAccordionPresetItem,
-  AccordionRootContract,
   AccordionContract,
 } from "@pisagor/contracts";
 import { accordionItemRecipe, accordionRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withProvider: withAccordionProvider } = createSlotContext({
   name: "Accordion",
   recipe: accordionRecipe,
@@ -25,40 +19,14 @@ const { withContext, withProvider: withItemProvider } = createSlotContext({
   name: "Accordion",
   recipe: accordionItemRecipe,
 });
-// #endregion
 
-// #region Types
-export type AccordionRootProps = AccordionRootPrimitiveProps &
-  AccordionRootContract;
-
-export type AccordionItemProps = AccordionItemPrimitiveProps &
-  AccordionItemRootContract &
-  AccordionItemContract;
-
-export type AccordionItemBodyProps = ComponentProps<"div">;
-
-interface AccordionPresetItem extends Omit<
-  BaseAccordionPresetItem,
-  "title" | "content"
-> {
-  title: ReactNode;
-  content: ReactNode;
-}
-
-export interface AccordionProps
-  extends Omit<AccordionRootProps, "children">, AccordionContract {
-  items?: AccordionPresetItem[];
-}
-// #endregion
-
-// #region Anatomy
 const Root = withAccordionProvider(ArkAccordion.Root, {
   slot: "root",
   defaultProps: { collapsible: true },
 });
 
 const Item = withItemProvider(ArkAccordion.Item, {
-  slot: "root",
+  slot: "item",
   name: "Item",
 });
 
@@ -71,8 +39,24 @@ const ItemContent = withContext(ArkAccordion.ItemContent, "itemContent");
 const ItemBody = withContext("div", "itemBody");
 // #endregion
 
+export type AccordionItemProps = ArkAccordion.ItemProps &
+  AccordionItemRootContract;
+
+interface PresetItem extends Omit<
+  BaseAccordionPresetItem,
+  "title" | "content"
+> {
+  title: ReactNode;
+  content: ReactNode;
+}
+
 // #region Shorthand
-export function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
+export interface AccordionProps
+  extends Omit<ComponentProps<typeof Root>, "children">, AccordionContract {
+  items?: PresetItem[];
+}
+
+function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
   return (
     <Root {...rest}>
       {items?.map((item) => (
@@ -99,12 +83,6 @@ export function AccordionShorthand({ items, size, ...rest }: AccordionProps) {
   );
 }
 // #endregion
-
-export type {
-  AccordionItemContentProps,
-  AccordionItemIndicatorProps,
-  AccordionItemTriggerProps,
-} from "@ark-ui/react/accordion";
 
 export const Accordion = Object.assign(AccordionShorthand, {
   Item,

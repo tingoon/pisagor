@@ -22,13 +22,13 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "AlertDialog",
   recipe: alertDialogRecipe,
 });
@@ -54,33 +54,6 @@ export interface AlertDialogActionProps extends Omit<ButtonProps, "variant"> {
 }
 
 export type AlertDialogCancelProps = Omit<ButtonProps, "variant">;
-
-export interface AlertDialogProps
-  extends
-    Omit<AlertDialogRootProps, "title">,
-    Omit<AlertDialogContract, "actions" | "description" | "title" | "trigger"> {
-  /** Footer action area. Also available as the `actions` slot. */
-  actions?: VNodeChild;
-  /** Supporting copy in the header. Also available as the `description` slot. */
-  description?: VNodeChild;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue false
-   */
-  showCloseButton?: boolean;
-  /** Alert dialog title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<AlertDialogRootProps>(AlertDialogPrimitive.Root, {
   defaultProps: { role: "alertdialog" },
   name: "Root",
@@ -131,7 +104,7 @@ const CloseTrigger = withContext<DialogCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
   AlertDialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 
 /** Confirming action: a close trigger rendered as a `Button`. */
@@ -178,6 +151,31 @@ const Cancel = defineComponent({
  * Slots: `trigger` (single element, rendered `as-child`), `title`,
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
+
+export interface AlertDialogProps
+  extends
+    Omit<AlertDialogRootProps, "title">,
+    Omit<AlertDialogContract, "actions" | "description" | "title" | "trigger"> {
+  /** Footer action area. Also available as the `actions` slot. */
+  actions?: VNodeChild;
+  /** Supporting copy in the header. Also available as the `description` slot. */
+  description?: VNodeChild;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue false
+   */
+  showCloseButton?: boolean;
+  /** Alert dialog title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
+
 export const AlertDialogShorthand = defineComponent({
   inheritAttrs: false,
   name: "AlertDialog",

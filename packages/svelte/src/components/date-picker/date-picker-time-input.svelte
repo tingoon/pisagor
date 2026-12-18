@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { DatePickerRootContract } from "@pisagor/contracts";
   import { datePickerRecipe, inputGroupControlRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { ClockIcon } from "phosphor-svelte";
@@ -13,7 +12,7 @@
     size?: "sm" | "md" | "lg";
     value?: string | undefined;
     variant?: "primary" | "secondary";
-  } & DatePickerRootContract;
+  };
 
   let {
     size = "md",

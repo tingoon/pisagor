@@ -21,8 +21,7 @@
 <kbd
   {...rest}
   class={recipe({ class: cn(className), size, variant })}
-  data-part="root"
-  data-scope="kbd"
+  data-kbd-root=""
 >
   {@render children?.()}
 </kbd>

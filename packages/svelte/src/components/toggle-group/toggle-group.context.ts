@@ -4,11 +4,11 @@ import type {
   ToggleVariantProps,
 } from "@pisagor/recipes";
 import { toggleGroupRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "ToggleGroup",
     recipe: toggleGroupRecipe,
   });

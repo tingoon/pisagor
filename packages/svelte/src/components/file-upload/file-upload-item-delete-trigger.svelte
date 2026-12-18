@@ -12,7 +12,7 @@
     () => ({ "aria-label": m("fileUpload.removeFile"), ...rest }),
     {
       name: "ItemDeleteTrigger",
-      slot: "deleteTrigger",
+      slot: "itemDeleteTrigger",
     },
   );
 </script>

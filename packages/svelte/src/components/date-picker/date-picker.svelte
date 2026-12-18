@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Portal, useDatePickerContext } from "@ark-ui/svelte";
-  import type { DatePickerContract } from "@pisagor/contracts";
   import type { FormControlGroupShellVariantProps } from "@pisagor/recipes";
   import {
     CalendarIcon,
@@ -25,26 +24,25 @@
 
   type InputProps = ComponentProps<typeof Input>;
 
-  type Props = Omit<ComponentProps<typeof DatePickerRoot>, "children"> &
-    DatePickerContract & {
-      /** Calendar content; defaults to month/year navigation and the day grid. */
-      children?: Snippet;
-      /**
-       * Whether to show a clear button when a date is selected.
-       *
-       * @defaultValue false
-       */
-      clearable?: boolean;
-      /** Props forwarded to the text input. */
-      inputProps?: Omit<
-        InputProps,
-        "clearable" | "placeholder" | "size" | "variant"
-      >;
-      /** Input placeholder. */
-      placeholder?: string;
-      /** Input size. */
-      size?: FormControlGroupShellVariantProps["size"];
-    };
+  type Props = Omit<ComponentProps<typeof DatePickerRoot>, "children"> & {
+    /** Calendar content; defaults to month/year navigation and the day grid. */
+    children?: Snippet;
+    /**
+     * Whether to show a clear button when a date is selected.
+     *
+     * @defaultValue false
+     */
+    clearable?: boolean;
+    /** Props forwarded to the text input. */
+    inputProps?: Omit<
+      InputProps,
+      "clearable" | "placeholder" | "size" | "variant"
+    >;
+    /** Input placeholder. */
+    placeholder?: string;
+    /** Input size. */
+    size?: FormControlGroupShellVariantProps["size"];
+  };
 
   let {
     children,

@@ -4,10 +4,6 @@
     type ProgressValueTextProps,
     useProgress,
   } from "@ark-ui/svelte";
-  import type {
-    CircularProgressContract,
-    CircularProgressRootContract,
-  } from "@pisagor/contracts";
 
   import type { Snippet } from "svelte";
   import type { SVGAttributes } from "svelte/elements";
@@ -47,8 +43,7 @@
     >;
     /** Extra props forwarded to the circular progress value element */
     valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
-  } & CircularProgressRootContract &
-    CircularProgressContract;
+  };
 
   let {
     size = 32,

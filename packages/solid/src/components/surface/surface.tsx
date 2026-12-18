@@ -51,8 +51,7 @@ export function Surface(props: SurfaceProps): JSX.Element {
           variant: surface().variant,
         })}
         data-depth={surface().depth}
-        data-part="root"
-        data-scope="surface"
+        data-surface-root=""
         data-variant={surface().variant}
       >
         {local.children}

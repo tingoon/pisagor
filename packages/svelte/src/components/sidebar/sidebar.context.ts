@@ -1,6 +1,6 @@
 import type { SidebarRecipe } from "@pisagor/recipes";
 import { sidebarRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export const {
@@ -8,7 +8,7 @@ export const {
   useStyles,
   withContext,
   withProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sidebar",
   recipe: sidebarRecipe,
 });

@@ -1,8 +1,4 @@
 <script lang="ts">
-  import type {
-    DataListItemContract,
-    DataListItemRootContract,
-  } from "@pisagor/contracts";
   import { dataListItemRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { Snippet } from "svelte";
@@ -15,8 +11,7 @@
   type Props = HTMLAttributes<HTMLDivElement> & {
     children?: Snippet;
     value?: string | Snippet;
-  } & DataListItemRootContract &
-    DataListItemContract;
+  };
 
   let {
     value,
@@ -39,8 +34,7 @@
 <div
   {...rest}
   class={slots.root({ class: cn(className) })}
-  data-part="item"
-  data-scope="data-list"
+  data-data-list-item=""
 >
   {#if children}
     <DataListItemLabel class={classNames?.label}>

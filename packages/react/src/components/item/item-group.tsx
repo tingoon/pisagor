@@ -5,14 +5,13 @@ import type { ComponentPropsWithRef } from "react";
 import { Separator, type SeparatorProps } from "../separator";
 import { ItemGroupContext } from "./item-group.context";
 
-// #region Types
 export type ItemGroupProps = ComponentPropsWithRef<"div"> & ItemRootContract;
 
 export type ItemSeparatorProps = Omit<SeparatorProps, "recipe"> &
   ItemRootContract;
-// #endregion
 
 // #region Anatomy
+/** @internal Composed onto `Item.Group`. */
 export function ItemGroup({
   variant = "default",
   children,
@@ -27,8 +26,7 @@ export function ItemGroup({
       <div
         {...rest}
         className={slots.group({ className })}
-        data-part="group"
-        data-scope="item"
+        data-item-group=""
         data-variant={variant}
       >
         {children}
@@ -37,6 +35,7 @@ export function ItemGroup({
   );
 }
 
+/** @internal Composed onto `Item.Separator`. */
 export function ItemSeparator({
   recipe = itemRecipe,
   className,
@@ -48,8 +47,7 @@ export function ItemSeparator({
     <Separator
       {...rest}
       className={slots.separator({ className })}
-      data-part="separator"
-      data-scope="item"
+      data-item-separator=""
       orientation="horizontal"
     />
   );

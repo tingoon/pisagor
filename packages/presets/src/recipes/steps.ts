@@ -22,12 +22,12 @@ export const stepsRecipe = tv({
 
 export const stepsItemRecipe = tv({
   slots: {
-    root: [
+    item: [
       "group/step",
       "relative flex flex-1",
       "data-[orientation=vertical]:items-start",
       "data-[orientation=horizontal]:items-center",
-      "last:flex-initial last:**:data-[scope=steps]:data-[part=separator]:hidden",
+      "last:flex-initial last:**:data-[steps-separator]:hidden",
     ],
     check: ["hidden group-data-complete/step:block"],
     description: ["text-muted-foreground text-xs"],

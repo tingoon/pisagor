@@ -1,8 +1,7 @@
-import ToggleGroupShorthand from "./toggle-group.svelte";
-import ToggleGroupItem from "./toggle-group-item.svelte";
-import ToggleGroupRoot from "./toggle-group-root.svelte";
-
+import Group from "./toggle-group.svelte";
+import GroupItem from "./toggle-group-item.svelte";
+import GroupRoot from "./toggle-group-root.svelte";
 export const ToggleGroup = Object.assign(ToggleGroupShorthand, {
-  Item: ToggleGroupItem,
-  Root: ToggleGroupRoot,
+  Item: GroupItem,
+  Root: GroupRoot,
 });

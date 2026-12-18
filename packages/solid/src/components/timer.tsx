@@ -96,7 +96,7 @@ const TimerItemGroupBase = withTimerItemGroupProvider<TimerItemGroupProps>(
   "div",
   {
     name: "ItemGroup",
-    slot: "root",
+    slot: "itemGroup",
   },
 );
 
@@ -107,7 +107,7 @@ function TimerItemGroup(props: TimerItemGroupProps): JSX.Element {
     <TimerItemGroupBase
       {...rest}
       data-orientation={local.orientation ?? "vertical"}
-      data-part="item-group"
+      data-timer-item-group=""
     />
   );
 }
@@ -123,8 +123,7 @@ function TimerItem(props: TimerItemProps): JSX.Element {
 
   return (
     <TimerPrimitive.Item
-      data-part="item"
-      data-scope="timer"
+      data-timer-item=""
       {...rest}
       class={slots().item({ class: local.class })}
     />
@@ -133,7 +132,7 @@ function TimerItem(props: TimerItemProps): JSX.Element {
 
 const TimerItemLabel = withTimerItemGroupContext<TimerItemLabelProps>("div", {
   name: "ItemLabel",
-  slot: "label",
+  slot: "itemLabel",
 });
 
 const TimerSeparator = withTimerContext<TimerSeparatorProps>(

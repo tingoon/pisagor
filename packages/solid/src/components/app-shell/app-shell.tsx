@@ -152,9 +152,8 @@ export function AppShellRoot(props: AppShellRootProps): JSX.Element {
         <div
           {...rest}
           class={slots().base({ class: local.class })}
-          data-part="root"
+          data-app-shell-root=""
           data-resizing={regionResizing() ? "" : undefined}
-          data-scope="app-shell"
           ref={(el) => {
             shellRef.current = el;
           }}

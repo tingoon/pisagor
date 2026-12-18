@@ -1,9 +1,5 @@
 import { ToggleGroup as ArkToggleGroup } from "@ark-ui/react/toggle-group";
 import type {
-  ToggleGroupItemProps,
-  ToggleGroupRootProps as ToggleGroupRootPrimitiveProps,
-} from "@ark-ui/react/toggle-group";
-import type {
   ToggleGroupPresetItem as BaseToggleGroupPresetItem,
   ToggleGroupRootContract,
   ToggleGroupContract,
@@ -16,10 +12,22 @@ import {
 import { cn } from "@pisagor/utils";
 import type { ReactNode } from "react";
 import { createContext, use, useMemo } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import type { ToggleProps } from "./toggle";
 
-// #region Context
+interface PresetItem extends Omit<BaseToggleGroupPresetItem, "content"> {
+  content: ReactNode;
+}
+
+export interface ToggleGroupRootProps
+  extends
+    Omit<ArkToggleGroup.RootProps, "onValueChange">,
+    ItemOptions,
+    Omit<ToggleGroupRootContract, "items"> {
+  onValueChange?: (value: string | string[]) => void;
+}
+
+// #region Anatomy
 const {
   Context: ToggleGroupStylesContext,
   useSlots,
@@ -29,10 +37,7 @@ const {
   recipe: toggleGroupRecipe,
 });
 
-export interface ToggleGroupItemOptions extends Pick<
-  ToggleProps,
-  "variant" | "size"
-> {
+export interface ItemOptions extends Pick<ToggleProps, "variant" | "size"> {
   /**
    * Gap between items.
    *
@@ -41,7 +46,7 @@ export interface ToggleGroupItemOptions extends Pick<
   spacing?: number;
 }
 
-const ToggleGroupItemOptionsContext = createContext<ToggleGroupItemOptions>({
+const ItemOptionsContext = createContext<ItemOptions>({
   size: "md",
   spacing: 0,
   variant: "ghost",
@@ -50,39 +55,12 @@ const ToggleGroupItemOptionsContext = createContext<ToggleGroupItemOptions>({
 function useToggleGroup() {
   const slots = useSlots();
   const variants = useVariants();
-  const options = use(ToggleGroupItemOptionsContext);
+  const options = use(ItemOptionsContext);
 
   return { slots, variants, ...options };
 }
-// #endregion
 
-// #region Types
-interface ToggleGroupPresetItem extends Omit<
-  BaseToggleGroupPresetItem,
-  "content"
-> {
-  content: ReactNode;
-}
-
-export interface ToggleGroupRootProps
-  extends
-    Omit<ToggleGroupRootPrimitiveProps, "onValueChange">,
-    ToggleGroupItemOptions,
-    Omit<ToggleGroupRootContract, "items"> {
-  onValueChange?: (value: string | string[]) => void;
-}
-
-export interface ToggleGroupProps
-  extends
-    Omit<ToggleGroupRootProps, "children" | "recipe">,
-    ToggleGroupRootContract,
-    ToggleGroupContract {
-  items?: ToggleGroupPresetItem[];
-}
-// #endregion
-
-// #region Anatomy
-export function ToggleGroupRoot({
+function Root({
   orientation = "horizontal",
   size = "md",
   variant = "ghost",
@@ -101,7 +79,7 @@ export function ToggleGroupRoot({
     <ToggleGroupStylesContext
       value={{ slots, variants: { orientation } as never }}
     >
-      <ToggleGroupItemOptionsContext value={{ size, spacing, variant }}>
+      <ItemOptionsContext value={{ size, spacing, variant }}>
         <ArkToggleGroup.Root
           {...rest}
           className={slots.root({ className })}
@@ -119,13 +97,13 @@ export function ToggleGroupRoot({
         >
           {children}
         </ArkToggleGroup.Root>
-      </ToggleGroupItemOptionsContext>
+      </ItemOptionsContext>
     </ToggleGroupStylesContext>
   );
 }
 
 /** Item; styled like `Toggle` from the group's `variant` / `size`. */
-export function ToggleGroupItem({ className, ...rest }: ToggleGroupItemProps) {
+function Item({ className, ...rest }: ArkToggleGroup.ItemProps) {
   const { slots, variant, size, spacing } = useToggleGroup();
 
   return (
@@ -144,38 +122,33 @@ export function ToggleGroupItem({ className, ...rest }: ToggleGroupItemProps) {
 // #endregion
 
 // #region Shorthand
-export function ToggleGroupShorthand({
-  classNames,
-  className,
-  items,
-  ...rest
-}: ToggleGroupProps) {
+export interface ToggleGroupProps
+  extends
+    Omit<ToggleGroupRootProps, "children" | "recipe">,
+    ToggleGroupRootContract,
+    ToggleGroupContract {
+  items?: PresetItem[];
+}
+
+function ToggleGroupShorthand({ className, items, ...rest }: ToggleGroupProps) {
   return (
-    <ToggleGroupRoot {...rest} className={cn(classNames?.root, className)}>
+    <Root {...rest} className={className}>
       {items?.map((item) => (
-        <ToggleGroupItem
-          className={classNames?.item}
-          disabled={item.disabled}
-          key={item.value}
-          value={item.value}
-        >
+        <Item disabled={item.disabled} key={item.value} value={item.value}>
           {item.content}
-        </ToggleGroupItem>
+        </Item>
       ))}
-    </ToggleGroupRoot>
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-ToggleGroupRoot.displayName = "ToggleGroup.Root";
-ToggleGroupItem.displayName = "ToggleGroup.Item";
-
+Root.displayName = "ToggleGroup.Root";
+Item.displayName = "ToggleGroup.Item";
 // #endregion
 
-export type { ToggleGroupItemProps } from "@ark-ui/react/toggle-group";
-
 export const ToggleGroup = Object.assign(ToggleGroupShorthand, {
-  Item: ToggleGroupItem,
-  Root: ToggleGroupRoot,
+  Item,
+  Root,
 });

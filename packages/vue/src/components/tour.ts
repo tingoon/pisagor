@@ -18,7 +18,6 @@ import type {
   UseTourProps,
 } from "@ark-ui/vue";
 import { PhCaretLeft, PhCaretRight, PhX } from "@phosphor-icons/vue";
-import type { TourRootContract } from "@pisagor/contracts";
 import { type TourRecipeSlot, tourRecipe } from "@pisagor/recipes";
 import {
   computed,
@@ -28,12 +27,12 @@ import {
   Teleport,
   watchEffect,
 } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Tour",
   recipe: tourRecipe,
 });
@@ -42,32 +41,11 @@ const { withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 export type TourStepType = TourStepDetails;
 
-export type TourRootProps = TourRootPrimitiveProps & TourRootContract;
+export type TourRootProps = TourRootPrimitiveProps;
 
 export type TourHeaderProps = HTMLArkProps<"div">;
 
 export type TourBodyProps = HTMLArkProps<"div">;
-
-export interface TourProps
-  extends UseTourProps, Omit<TourRootPrimitiveProps, "tour">, TourRootContract {
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<TourRecipeSlot, string>>;
-  /**
-   * Whether to render an arrow on tooltip steps.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<TourRootProps>(TourPrimitive.Root, {
   name: "Root",
   renderless: true,
@@ -139,7 +117,7 @@ const CloseTrigger = withContext<TourCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<TourCloseTriggerProps>(
   TourPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
@@ -164,6 +142,25 @@ type TourEmit = NonNullable<Parameters<typeof useTour>[1]>;
  * usually the step targets). Root events (`@status-change`, `@step-change`, …)
  * are forwarded.
  */
+
+export interface TourProps
+  extends UseTourProps, Omit<TourRootPrimitiveProps, "tour"> {
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<TourRecipeSlot, string>>;
+  /**
+   * Whether to render an arrow on tooltip steps.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+}
+
 export const TourShorthand = defineComponent({
   inheritAttrs: false,
   name: "Tour",
@@ -321,12 +318,12 @@ export const TourShorthand = defineComponent({
                 props.showCloseButton
                   ? h(
                       InlineCloseTrigger,
-                      { asChild: true, class: classNames?.close },
+                      { asChild: true, class: classNames?.inlineCloseTrigger },
                       () =>
                         h(
                           Button,
                           {
-                            class: classNames?.closeButton,
+                            class: classNames?.inlineCloseTriggerButton,
                             size: "icon-md",
                             variant: "ghost",
                           },

@@ -2,32 +2,18 @@ import {
   AngleSlider as ArkAngleSlider,
   useAngleSliderContext,
 } from "@ark-ui/react/angle-slider";
-import type {
-  AngleSliderControlProps,
-  AngleSliderHiddenInputProps,
-  AngleSliderLabelProps,
-  AngleSliderMarkerGroupProps,
-  AngleSliderMarkerProps,
-  AngleSliderRootProps,
-  AngleSliderThumbProps,
-  AngleSliderValueTextProps,
-} from "@ark-ui/react/angle-slider";
-import type {
-  CircularSliderContract,
-  CircularSliderRootContract,
-} from "@pisagor/contracts";
 import { circularSliderRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react";
 import { createContext, use, useMemo } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider, useSlots } = createSlotContext({
   name: "CircularSlider",
   recipe: circularSliderRecipe,
 });
 
-export interface CircularSliderGeometry {
+export interface Geometry {
   ringCircumference: number;
   ringRadius: number;
   size: number;
@@ -35,13 +21,11 @@ export interface CircularSliderGeometry {
   thumbSize: number;
 }
 
-const CircularSliderGeometryContext = createContext<
-  CircularSliderGeometry | undefined
->(undefined);
-CircularSliderGeometryContext.displayName = "CircularSliderGeometryContext";
+const GeometryContext = createContext<Geometry | undefined>(undefined);
+GeometryContext.displayName = "GeometryContext";
 
 function useCircularSliderGeometry() {
-  const geometry = use(CircularSliderGeometryContext);
+  const geometry = use(GeometryContext);
   if (geometry === undefined) {
     throw new Error(
       "useCircularSliderGeometry must be used within CircularSlider.Root.",
@@ -50,16 +34,18 @@ function useCircularSliderGeometry() {
 
   return geometry;
 }
-// #endregion
 
-// #region Types
-type CircularSliderRootBaseProps = AngleSliderRootProps &
-  CircularSliderRootContract;
+const RootBase = withProvider(ArkAngleSlider.Root, "root");
 
-export type CircularSliderRootProps = Omit<
-  CircularSliderRootBaseProps,
-  "onValueChange"
-> & {
+/** Root; provides ring geometry and passes the numeric angle to `onValueChange`. */
+function Root({
+  onValueChange,
+  size = 100,
+  step = 1,
+  style,
+  thickness = 6,
+  ...rest
+}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
   /** Called with the angle in degrees when the value changes. */
   onValueChange?: (value: number) => void;
   /**
@@ -74,66 +60,7 @@ export type CircularSliderRootProps = Omit<
    * @defaultValue 6
    */
   thickness?: number;
-};
-
-export interface CircularSliderProps
-  extends Omit<CircularSliderRootProps, "children">, CircularSliderContract {
-  /** Props forwarded to the hidden input element. */
-  hiddenInputProps?: Omit<CircularSliderHiddenInputProps, "className">;
-  /** Visible label rendered inside the slider. */
-  label?: ReactNode;
-  /** Render markers: `true` for defaults, or explicit angles. */
-  markers?: boolean | number[];
-  /**
-   * With `markers`, place one marker per `step` instead of the clock defaults.
-   *
-   * @defaultValue false
-   */
-  markersAtSteps?: boolean;
-  /**
-   * Whether to render the current value in the center.
-   *
-   * @defaultValue false
-   */
-  showValue?: boolean;
-  /** Content rendered before the value (e.g. an icon). */
-  valuePrefix?: ReactNode;
-  /** Content rendered after the value (e.g. `°`). */
-  valueSuffix?: ReactNode;
-}
-
-export type CircularSliderControlProps = AngleSliderControlProps;
-
-export type CircularSliderHiddenInputProps = AngleSliderHiddenInputProps;
-
-export type CircularSliderLabelProps = AngleSliderLabelProps;
-
-export type CircularSliderMarkerGroupProps = AngleSliderMarkerGroupProps;
-
-export type CircularSliderMarkerProps = AngleSliderMarkerProps;
-
-export type CircularSliderRingProps = Omit<
-  ComponentPropsWithRef<"svg">,
-  "children"
->;
-
-export type CircularSliderThumbProps = AngleSliderThumbProps;
-
-export type CircularSliderValueTextProps = AngleSliderValueTextProps;
-// #endregion
-
-// #region Anatomy
-const RootBase = withProvider(ArkAngleSlider.Root, "root");
-
-/** Root; provides ring geometry and passes the numeric angle to `onValueChange`. */
-function Root({
-  onValueChange,
-  size = 100,
-  step = 1,
-  style,
-  thickness = 6,
-  ...rest
-}: CircularSliderRootProps) {
+}) {
   const geometry = useMemo(
     () => ({
       ringCircumference: 2 * Math.PI * (size / 2 - thickness / 2),
@@ -146,7 +73,7 @@ function Root({
   );
 
   return (
-    <CircularSliderGeometryContext value={geometry}>
+    <GeometryContext value={geometry}>
       <RootBase
         {...rest}
         onValueChange={
@@ -160,7 +87,7 @@ function Root({
           ...style,
         }}
       />
-    </CircularSliderGeometryContext>
+    </GeometryContext>
   );
 }
 
@@ -173,7 +100,7 @@ const MarkerGroup = withContext(ArkAngleSlider.MarkerGroup, "markerGroup");
 const HiddenInput = ArkAngleSlider.HiddenInput;
 
 const ValueTextBase = withContext(ArkAngleSlider.ValueText, {
-  slot: "value",
+  slot: "valueText",
   name: "ValueText",
 });
 
@@ -275,11 +202,57 @@ function Marker({ className, style, ...props }: CircularSliderMarkerProps) {
 }
 // #endregion
 
+export type CircularSliderControlProps = ArkAngleSlider.ControlProps;
+
+export type CircularSliderHiddenInputProps = ArkAngleSlider.HiddenInputProps;
+
+export type CircularSliderLabelProps = ArkAngleSlider.LabelProps;
+
+export type CircularSliderMarkerGroupProps = ArkAngleSlider.MarkerGroupProps;
+
+export type CircularSliderMarkerProps = ArkAngleSlider.MarkerProps;
+
+export type CircularSliderRingProps = Omit<
+  ComponentPropsWithRef<"svg">,
+  "children"
+>;
+
+export type CircularSliderThumbProps = ArkAngleSlider.ThumbProps;
+
+export type CircularSliderValueTextProps = ArkAngleSlider.ValueTextProps;
+
 // #region Shorthand
 const CLOCK_MARKER_ANGLES = [0, 60, 120, 180, 240, 300];
 
-export function CircularSliderShorthand({
-  classNames,
+export interface CircularSliderProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Props forwarded to the hidden input element. */
+  hiddenInputProps?: Omit<CircularSliderHiddenInputProps, "className">;
+  /** Visible label rendered inside the slider. */
+  label?: ReactNode;
+  /** Render markers: `true` for defaults, or explicit angles. */
+  markers?: boolean | number[];
+  /**
+   * With `markers`, place one marker per `step` instead of the clock defaults.
+   *
+   * @defaultValue false
+   */
+  markersAtSteps?: boolean;
+  /**
+   * Whether to render the current value in the center.
+   *
+   * @defaultValue false
+   */
+  showValue?: boolean;
+  /** Content rendered before the value (e.g. an icon). */
+  valuePrefix?: ReactNode;
+  /** Content rendered after the value (e.g. `°`). */
+  valueSuffix?: ReactNode;
+}
+
+function CircularSliderShorthand({
   hiddenInputProps,
   label,
   markers,
@@ -305,24 +278,20 @@ export function CircularSliderShorthand({
 
   return (
     <Root {...rest} step={step}>
-      <Control className={classNames?.control}>
-        <Ring className={classNames?.ring} />
+      <Control>
+        <Ring />
         {markerValues ? (
-          <MarkerGroup className={classNames?.markerGroup}>
+          <MarkerGroup>
             {markerValues.map((value) => (
-              <Marker
-                className={classNames?.marker}
-                key={value}
-                value={value}
-              />
+              <Marker key={value} value={value} />
             ))}
           </MarkerGroup>
         ) : null}
-        <Thumb className={classNames?.thumb} />
+        <Thumb />
       </Control>
-      {label ? <Label className={classNames?.label}>{label}</Label> : null}
+      {label ? <Label>{label}</Label> : null}
       {showValue ? (
-        <ValueText className={classNames?.value}>
+        <ValueText>
           {valuePrefix}
           <ValueNumber />
           {valueSuffix}

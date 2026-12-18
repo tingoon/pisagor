@@ -53,8 +53,7 @@
       class={ctx.slots.menuButton({ class: cn(className) })}
       {clickEffect}
       data-active={isActive}
-      data-part="menu-button"
-      data-scope="sidebar"
+      data-sidebar-menu-button=""
       data-sidebar="menu-button"
       data-size={size}
       {size}
@@ -69,8 +68,7 @@
     class={ctx.slots.menuButton({ class: cn(className) })}
     {clickEffect}
     data-active={isActive}
-    data-part="menu-button"
-    data-scope="sidebar"
+    data-sidebar-menu-button=""
     data-sidebar="menu-button"
     data-size={size}
     {size}

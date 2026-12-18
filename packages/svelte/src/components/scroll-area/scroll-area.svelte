@@ -5,10 +5,7 @@
     ScrollAreaThumbProps,
     ScrollAreaViewportProps,
   } from "@ark-ui/svelte";
-  import type {
-    ScrollAreaContract,
-    ScrollAreaRootContract,
-  } from "@pisagor/contracts";
+  import type { ScrollAreaRootContract } from "@pisagor/contracts";
 
   import type { Snippet } from "svelte";
 
@@ -24,8 +21,7 @@
     scrollbarProps?: Omit<ScrollAreaScrollbarProps, "children" | "orientation">;
     thumbProps?: Omit<ScrollAreaThumbProps, "children">;
     viewportProps?: Omit<ScrollAreaViewportProps, "children">;
-  } & ScrollAreaRootContract &
-    ScrollAreaContract;
+  } & ScrollAreaRootContract;
 
   let {
     scrollFade,

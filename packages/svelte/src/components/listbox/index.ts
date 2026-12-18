@@ -1,15 +1,14 @@
 import ListboxShorthand from "./listbox.svelte";
-import ListboxContent from "./listbox-content.svelte";
-import ListboxEmpty from "./listbox-empty.svelte";
-import ListboxItem from "./listbox-item.svelte";
-import ListboxItemGroup from "./listbox-item-group.svelte";
-import ListboxItemGroupLabel from "./listbox-item-group-label.svelte";
-import ListboxItemIndicator from "./listbox-item-indicator.svelte";
-import ListboxItemText from "./listbox-item-text.svelte";
-import ListboxRoot from "./listbox-root.svelte";
-import ListboxShortcut from "./listbox-shortcut.svelte";
-import ListboxValueText from "./listbox-value-text.svelte";
-
+import Content from "./listbox-content.svelte";
+import Empty from "./listbox-empty.svelte";
+import Item from "./listbox-item.svelte";
+import ItemGroup from "./listbox-item-group.svelte";
+import ItemGroupLabel from "./listbox-item-group-label.svelte";
+import ItemIndicator from "./listbox-item-indicator.svelte";
+import ItemText from "./listbox-item-text.svelte";
+import Root from "./listbox-root.svelte";
+import Shortcut from "./listbox-shortcut.svelte";
+import ValueText from "./listbox-value-text.svelte";
 export type {
   ListboxContentProps,
   ListboxEmptyProps,
@@ -21,14 +20,14 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Listbox = Object.assign(ListboxShorthand, {
-  Content: ListboxContent,
-  Empty: ListboxEmpty,
-  Item: ListboxItem,
-  ItemGroup: ListboxItemGroup,
-  ItemGroupLabel: ListboxItemGroupLabel,
-  ItemIndicator: ListboxItemIndicator,
-  ItemText: ListboxItemText,
-  Root: ListboxRoot,
-  Shortcut: ListboxShortcut,
-  ValueText: ListboxValueText,
+  Content,
+  Empty,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  ItemIndicator,
+  ItemText,
+  Root,
+  Shortcut,
+  ValueText,
 });

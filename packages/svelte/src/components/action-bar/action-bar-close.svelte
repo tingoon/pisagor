@@ -28,8 +28,7 @@
   as="button"
   {...rest}
   class={ctx.slots.close({ class: cn(className) })}
-  data-part="close"
-  data-scope="action-bar"
+  data-action-bar-close=""
   data-state={ctx.isOpen ? "open" : "closed"}
   onclick={handleClick}
   type="button"

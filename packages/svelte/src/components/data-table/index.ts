@@ -10,18 +10,17 @@ import {
   useDataTableRowContext,
 } from "./data-table.context";
 import type { DataTableFeatures } from "./data-table.features";
-import DataTableBody from "./data-table-body.svelte";
-import DataTableCell from "./data-table-cell.svelte";
-import DataTableEmpty from "./data-table-empty.svelte";
-import DataTableFooter from "./data-table-footer.svelte";
-import DataTableHead from "./data-table-head.svelte";
-import DataTableHeader from "./data-table-header.svelte";
-import DataTableHeaderRow from "./data-table-header-row.svelte";
-import DataTableRoot from "./data-table-root.svelte";
-import DataTableRow from "./data-table-row.svelte";
-import DataTableRowProvider from "./data-table-row-provider.svelte";
-import DataTableToolbar from "./data-table-toolbar.svelte";
-
+import TableBody from "./data-table-body.svelte";
+import TableCell from "./data-table-cell.svelte";
+import TableEmpty from "./data-table-empty.svelte";
+import TableFooter from "./data-table-footer.svelte";
+import TableHead from "./data-table-head.svelte";
+import TableHeader from "./data-table-header.svelte";
+import TableHeaderRow from "./data-table-header-row.svelte";
+import TableRoot from "./data-table-root.svelte";
+import TableRow from "./data-table-row.svelte";
+import TableRowProvider from "./data-table-row-provider.svelte";
+import TableToolbar from "./data-table-toolbar.svelte";
 export type {
   ColumnSizingState,
   ColumnVisibilityState as VisibilityState,
@@ -63,14 +62,14 @@ export type DataTableProps = import("svelte").ComponentProps<
 >;
 
 export const DataTable = Object.assign(DataTableRoot, {
-  Body: DataTableBody,
-  Cell: DataTableCell,
-  Empty: DataTableEmpty,
-  Footer: DataTableFooter,
-  Head: DataTableHead,
-  Header: DataTableHeader,
-  HeaderRow: DataTableHeaderRow,
-  Row: DataTableRow,
-  RowProvider: DataTableRowProvider,
-  Toolbar: DataTableToolbar,
+  Body: TableBody,
+  Cell: TableCell,
+  Empty: TableEmpty,
+  Footer: TableFooter,
+  Head: TableHead,
+  Header: TableHeader,
+  HeaderRow: TableHeaderRow,
+  Row: TableHeaderRow,
+  RowProvider: TableRowProvider,
+  Toolbar: TableToolbar,
 });

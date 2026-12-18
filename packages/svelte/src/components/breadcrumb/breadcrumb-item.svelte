@@ -1,20 +1,14 @@
 <script lang="ts">
-  import type {
-    BreadcrumbItemRootContract,
-    BreadcrumbItemContract,
-  } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { withBreadcrumbItemProvider } from "./breadcrumb.context";
 
-  type Props = HTMLAttributes<HTMLLIElement> &
-    BreadcrumbItemRootContract &
-    BreadcrumbItemContract;
+  type Props = HTMLAttributes<HTMLLIElement>;
 
   let { children, ...rest }: Props = $props();
 
   const item = withBreadcrumbItemProvider(() => rest, {
     name: "Item",
-    slot: "root",
+    slot: "item",
   });
 </script>
 

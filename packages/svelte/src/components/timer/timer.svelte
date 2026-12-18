@@ -1,6 +1,5 @@
 <script lang="ts">
   import { useTimerContext } from "@ark-ui/svelte";
-  import type { TimerContract } from "@pisagor/contracts";
   import type { MessageKey } from "@pisagor/utils";
   import {
     ArrowCounterClockwiseIcon,
@@ -22,21 +21,20 @@
 
   type TimerUnit = "days" | "hours" | "minutes" | "seconds";
 
-  type Props = Omit<ComponentProps<typeof TimerRoot>, "children"> &
-    TimerContract & {
-      /**
-       * Whether to render play/pause and reset buttons.
-       *
-       * @defaultValue false
-       */
-      showControls?: boolean;
-      /**
-       * Units to render, each with a localized label.
-       *
-       * @defaultValue ["hours", "minutes", "seconds"]
-       */
-      units?: TimerUnit[];
-    };
+  type Props = Omit<ComponentProps<typeof TimerRoot>, "children"> & {
+    /**
+     * Whether to render play/pause and reset buttons.
+     *
+     * @defaultValue false
+     */
+    showControls?: boolean;
+    /**
+     * Units to render, each with a localized label.
+     *
+     * @defaultValue ["hours", "minutes", "seconds"]
+     */
+    units?: TimerUnit[];
+  };
 
   let {
     classNames,

@@ -22,8 +22,7 @@
 <div
   {...rest}
   class={slots.circle({ class: cn(className) })}
-  data-part="circle"
-  data-scope="skeleton"
+  data-skeleton-circle=""
 >
   {@render children?.()}
 </div>

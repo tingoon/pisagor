@@ -10,18 +10,15 @@ import type {
   SignaturePadSegmentProps,
 } from "@ark-ui/vue";
 import { PhArrowCounterClockwise } from "@phosphor-icons/vue";
-import type {
-  SignaturePadContract,
-  SignaturePadRootContract,
-} from "@pisagor/contracts";
+import type { SignaturePadRootContract } from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "SignaturePad",
   recipe: signaturePadRecipe,
 });
@@ -32,22 +29,6 @@ type ArkPart = Parameters<typeof h>[0];
 // #region Types
 type SignaturePadRootProps = SignaturePadRootPrimitiveProps &
   SignaturePadRootContract;
-
-export interface SignaturePadProps
-  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
-  /**
-   * Whether to show the clear button.
-   *
-   * @defaultValue true
-   */
-  clearable?: boolean;
-  /** Marks the control as invalid for styling and assistive tech. */
-  invalid?: boolean;
-}
-
-// #endregion
-
-// #region Parts
 const Root = withProvider<SignaturePadRootProps>(SignaturePadPrimitive.Root, {
   name: "Root",
 });
@@ -77,6 +58,20 @@ const ClearTrigger = withContext<SignaturePadClearTriggerProps>(
 // #endregion
 
 // #region Closed
+export interface SignaturePadProps extends Omit<
+  SignaturePadRootProps,
+  "children"
+> {
+  /**
+   * Whether to show the clear button.
+   *
+   * @defaultValue true
+   */
+  clearable?: boolean;
+  /** Marks the control as invalid for styling and assistive tech. */
+  invalid?: boolean;
+}
+
 const SignaturePadShorthand = defineComponent({
   inheritAttrs: false,
   name: "SignaturePad",

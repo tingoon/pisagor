@@ -1,9 +1,4 @@
 import { Menu as MenuPrimitive } from "@ark-ui/vue";
-import type { MenuContextTriggerProps } from "@ark-ui/vue";
-import type {
-  ContextMenuRootContract,
-  DropdownMenuContract,
-} from "@pisagor/contracts";
 import { contextMenuRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, Teleport } from "vue";
 import type { ClassValue } from "../internal";
@@ -13,15 +8,7 @@ import { DropdownMenu } from "./dropdown-menu";
 // #region Types
 export type ContextMenuRootProps = DropdownMenuRootProps;
 
-export type ContextMenuContextTriggerProps = MenuContextTriggerProps &
-  ContextMenuRootContract;
-
-/**
- * Slots: `trigger` (area that opens the menu on right-click or long press) and
- * `default` (menu items).
- */
-export interface ContextMenuProps
-  extends ContextMenuRootProps, DropdownMenuContract {}
+export type ContextMenuContextTriggerProps = MenuPrimitive.ContextTriggerProps;
 // #endregion
 
 const classProp = {
@@ -71,6 +58,12 @@ const Shortcut = defineComponent({
 // #endregion
 
 // #region Shorthand
+/**
+ * Slots: `trigger` (area that opens the menu on right-click or long press) and
+ * `default` (menu items).
+ */
+export interface ContextMenuProps extends ContextMenuRootProps {}
+
 export const ContextMenuShorthand = defineComponent({
   inheritAttrs: false,
   name: "ContextMenu",

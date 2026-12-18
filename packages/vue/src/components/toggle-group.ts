@@ -18,15 +18,11 @@ import {
   type PropType,
   type VNodeChild,
 } from "vue";
-import {
-  type ClassValue,
-  createContext,
-  createSlotRecipeContext,
-} from "../internal";
+import { type ClassValue, createContext, createSlotContext } from "../internal";
 
 // #region Slot recipe context
 const { provideStyles: provideToggleGroupStyles, useStyles } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "ToggleGroup",
     recipe: toggleGroupRecipe,
   });
@@ -69,23 +65,15 @@ export interface ToggleGroupPresetItem extends Omit<
 
 export type { ToggleGroupItemProps } from "@ark-ui/vue";
 
-export interface ToggleGroupProps
-  extends
-    Omit<ToggleGroupRootProps, "children">,
-    ToggleGroupRootContract,
-    ToggleGroupContract {
-  items?: ToggleGroupPresetItem[];
-}
-
 type ArkPart = Parameters<typeof h>[0];
 
 const [ToggleGroupContextProvider, useToggleGroupContext] = createContext(
   "ToggleGroup",
 )<ToggleGroupContextValue>({ strict: false });
 
-export const ToggleGroupRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "ToggleGroupRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -174,7 +162,7 @@ export const ToggleGroupRoot = defineComponent({
 });
 
 /** Item; styled like `Toggle` from the group's `variant` / `size`. */
-export const ToggleGroupItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "ToggleGroup.Item",
   props: {
@@ -207,6 +195,14 @@ export const ToggleGroupItem = defineComponent({
     };
   },
 });
+
+export interface ToggleGroupProps
+  extends
+    Omit<ToggleGroupRootProps, "children">,
+    ToggleGroupRootContract,
+    ToggleGroupContract {
+  items?: ToggleGroupPresetItem[];
+}
 
 export const ToggleGroupShorthand = defineComponent({
   inheritAttrs: false,
@@ -245,7 +241,7 @@ export const ToggleGroupShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        ToggleGroupRoot as ArkPart,
+        Root as ArkPart,
         {
           ...(attrs as object),
           class: cn(props.classNames?.root, attrs.class as ClassValue),
@@ -262,7 +258,7 @@ export const ToggleGroupShorthand = defineComponent({
         () =>
           props.items?.map((item) =>
             h(
-              ToggleGroupItem as ArkPart,
+              Item as ArkPart,
               {
                 class: props.classNames?.item,
                 disabled: item.disabled,
@@ -277,6 +273,6 @@ export const ToggleGroupShorthand = defineComponent({
 });
 
 export const ToggleGroup = Object.assign(ToggleGroupShorthand, {
-  Item: ToggleGroupItem,
-  Root: ToggleGroupRoot,
+  Item,
+  Root,
 });

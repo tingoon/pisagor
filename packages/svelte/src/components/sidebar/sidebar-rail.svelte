@@ -16,8 +16,7 @@
   as="button"
   {...rest}
   class={ctx.slots.rail({ class: cn(className) })}
-  data-part="rail"
-  data-scope="sidebar"
+  data-sidebar-rail=""
   data-sidebar="rail"
   onclick={() => ctx.toggleSidebar()}
   tabindex={-1}

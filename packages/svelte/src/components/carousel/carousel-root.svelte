@@ -3,10 +3,9 @@
     Carousel as CarouselPrimitive,
     type CarouselRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
-  import type { CarouselRootContract } from "@pisagor/contracts";
   import { withProvider } from "./carousel.context";
 
-  type Props = ArkRootProps & Omit<CarouselRootContract, "slides">;
+  type Props = ArkRootProps & Omit<"slides">;
 
   let {
     children,

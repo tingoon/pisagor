@@ -16,9 +16,7 @@ import type {
 } from "@ark-ui/solid";
 import type {
   ListboxItemRootContract,
-  ListboxItemContract,
   ListboxPresetItem as BaseListboxPresetItem,
-  ListboxRootContract,
   ListboxContract,
 } from "@pisagor/contracts";
 import {
@@ -28,13 +26,13 @@ import {
 } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { createMemo, For, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import type { DropdownMenuShortcutProps } from "./dropdown-menu";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { Context: ListboxStylesContext, withContext: withListboxContext } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Listbox",
     recipe: listboxRecipe,
   });
@@ -42,7 +40,7 @@ const { Context: ListboxStylesContext, withContext: withListboxContext } =
 const {
   withContext: withListboxItemContext,
   withProvider: withListboxItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Listbox",
   recipe: listboxItemRecipe,
 });
@@ -59,23 +57,11 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
   "onValueChange"
 > & {
   onValueChange?: (value: string | string[]) => void;
-} & Omit<ListboxRootContract, "emptyText" | "items">;
-
-export interface ListboxProps
-  extends Omit<ListboxRootProps, "children" | "collection">, ListboxContract {
-  collection?: ListboxRootProps["collection"];
-  emptyText?: JSX.Element;
-  items?: ListboxPresetItem[];
-}
+} & Omit<"emptyText" | "items">;
 
 export type ListboxItemProps = ListboxItemPrimitiveProps &
-  ListboxItemRootContract &
-  ListboxItemContract;
-
-// #endregion
-
-// #region Parts
-export function ListboxRoot<T extends CollectionItem = CollectionItem>(
+  ListboxItemRootContract;
+export function Root<T extends CollectionItem = CollectionItem>(
   props: ListboxRootProps<T>,
 ): JSX.Element {
   const [local, rest] = splitProps(props as ListboxRootProps, [
@@ -108,78 +94,78 @@ export function ListboxRoot<T extends CollectionItem = CollectionItem>(
   );
 }
 
-export const ListboxContent = withListboxContext<ListboxContentProps>(
+const Content = withListboxContext<ListboxContentProps>(
   ListboxPrimitive.Content,
   { name: "Content" },
 );
 
-export const ListboxItem = withListboxItemProvider<ListboxItemProps>(
-  ListboxPrimitive.Item,
-  { name: "Item", slot: "root" },
-);
+const Item = withListboxItemProvider<ListboxItemProps>(ListboxPrimitive.Item, {
+  name: "Item",
+  slot: "item",
+});
 
-export const ListboxItemText = withListboxItemContext<ListboxItemTextProps>(
+export const ItemText = withListboxItemContext<ListboxItemTextProps>(
   ListboxPrimitive.ItemText,
-  { name: "ItemText", slot: "text" },
+  { name: "ItemText", slot: "itemText" },
 );
 
-export const ListboxItemGroup =
-  withListboxContext<ListboxItemGroupPrimitiveProps>(
-    ListboxPrimitive.ItemGroup,
-    { name: "ItemGroup" },
-  );
+export const ItemGroup = withListboxContext<ListboxItemGroupPrimitiveProps>(
+  ListboxPrimitive.ItemGroup,
+  { name: "ItemGroup" },
+);
 
-export const ListboxItemGroupLabel =
-  withListboxContext<ListboxItemGroupLabelProps>(
-    ListboxPrimitive.ItemGroupLabel,
-    { name: "ItemGroupLabel" },
-  );
+export const ItemGroupLabel = withListboxContext<ListboxItemGroupLabelProps>(
+  ListboxPrimitive.ItemGroupLabel,
+  { name: "ItemGroupLabel" },
+);
 
-export const ListboxValueText = withListboxContext<ListboxValueTextProps>(
+export const ValueText = withListboxContext<ListboxValueTextProps>(
   ListboxPrimitive.ValueText,
   { name: "ValueText" },
 );
 
 /** Selected-item indicator; render your own icon inside. */
-export const ListboxItemIndicator =
-  withListboxItemContext<ListboxItemIndicatorProps>(
-    ListboxPrimitive.ItemIndicator,
-    { name: "ItemIndicator", slot: "indicator" },
-  );
+export const ItemIndicator = withListboxItemContext<ListboxItemIndicatorProps>(
+  ListboxPrimitive.ItemIndicator,
+  { name: "ItemIndicator", slot: "itemIndicator" },
+);
 
-const ListboxEmptyBase = withListboxContext<ListboxEmptyProps>(
+const EmptyBase = withListboxContext<ListboxEmptyProps>(
   ListboxPrimitive.Empty,
   { name: "Empty" },
 );
 
 /** Empty state with localized default text. */
-export function ListboxEmpty(props: ListboxEmptyProps): JSX.Element {
+export function Empty(props: ListboxEmptyProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["children"]);
 
   return (
-    <ListboxEmptyBase {...rest}>
-      {local.children || m("listbox.empty")}
-    </ListboxEmptyBase>
+    <EmptyBase {...rest}>{local.children || m("listbox.empty")}</EmptyBase>
   );
 }
 
-export function ListboxShortcut(props: DropdownMenuShortcutProps): JSX.Element {
+export function Shortcut(props: DropdownMenuShortcutProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
 
   return (
     <span
       {...rest}
       class={dropdownMenuRecipe().shortcut({ class: local.class })}
-      data-part="shortcut"
-      data-scope="listbox"
+      data-listbox-shortcut=""
     />
   );
 }
-
 // #endregion
 
 // #region Shorthand
+export interface ListboxProps
+  extends Omit<ListboxRootProps, "children" | "collection">, ListboxContract {
+  collection?: ListboxRootProps["collection"];
+  emptyText?: JSX.Element;
+  items?: ListboxPresetItem[];
+}
+
 export function ListboxShorthand(props: ListboxProps): JSX.Element {
   const [local, rest] = splitProps(props, ["collection", "items", "emptyText"]);
   const items = createMemo(() => local.items ?? []);
@@ -194,18 +180,18 @@ export function ListboxShorthand(props: ListboxProps): JSX.Element {
   );
 
   return (
-    <ListboxRoot {...rest} collection={collection()}>
-      <ListboxContent>
-        <ListboxEmpty>{local.emptyText}</ListboxEmpty>
+    <Root {...rest} collection={collection()}>
+      <Content>
+        <Empty>{local.emptyText}</Empty>
         <For each={items()}>
           {(item) => (
-            <ListboxItem item={item}>
-              <ListboxItemText>{item.label}</ListboxItemText>
-            </ListboxItem>
+            <Item item={item}>
+              <ItemText>{item.label}</ItemText>
+            </Item>
           )}
         </For>
-      </ListboxContent>
-    </ListboxRoot>
+      </Content>
+    </Root>
   );
 }
 // #endregion
@@ -222,14 +208,14 @@ export {
 } from "@ark-ui/solid";
 
 export const Listbox = Object.assign(ListboxShorthand, {
-  Content: ListboxContent,
-  Empty: ListboxEmpty,
-  Item: ListboxItem,
-  ItemGroup: ListboxItemGroup,
-  ItemGroupLabel: ListboxItemGroupLabel,
-  ItemIndicator: ListboxItemIndicator,
-  ItemText: ListboxItemText,
-  Root: ListboxRoot,
-  Shortcut: ListboxShortcut,
-  ValueText: ListboxValueText,
+  Content,
+  Empty,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  ItemIndicator,
+  ItemText,
+  Root,
+  Shortcut,
+  ValueText,
 });

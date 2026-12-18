@@ -15,8 +15,7 @@
 <span
   {...rest}
   class={slots.shortcut({ class: cn(className) })}
-  data-part="shortcut"
-  data-scope="listbox"
+  data-listbox-shortcut=""
 >
   {@render children?.()}
 </span>

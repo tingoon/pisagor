@@ -1,6 +1,6 @@
 import type { SortableItemRecipe } from "@pisagor/recipes";
 import { sortableItemRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export interface SortableContextValue {
@@ -25,7 +25,7 @@ export const {
   useStyles,
   withContext: withSortableItemContext,
   withProvider: withSortableItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Sortable",
   recipe: sortableItemRecipe,
 });

@@ -1,5 +1,4 @@
 import { Toggle as ArkToggle } from "@ark-ui/react/toggle";
-import type { ToggleRootProps } from "@ark-ui/react/toggle";
 import type { ToggleRootContract } from "@pisagor/contracts";
 import {
   type ButtonVariantProps,
@@ -9,8 +8,7 @@ import {
 
 import { cn } from "@pisagor/utils";
 
-// #region Types
-export interface ToggleProps extends ToggleRootProps, ToggleRootContract {
+export interface ToggleProps extends ArkToggle.RootProps, ToggleRootContract {
   /**
    * The variant of the toggle
    *
@@ -25,7 +23,6 @@ export interface ToggleProps extends ToggleRootProps, ToggleRootContract {
    */
   buttonRecipe?: typeof buttonRecipe;
 }
-// #endregion
 
 // #region Component
 export function Toggle({

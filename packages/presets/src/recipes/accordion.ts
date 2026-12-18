@@ -16,7 +16,7 @@ export const accordionItemRecipe = tv({
     size: "md",
   },
   slots: {
-    root: [
+    item: [
       "[overflow-anchor:none]",
       "data-[orientation=vertical]:border-b data-[orientation=vertical]:last:border-b-0",
       "data-[orientation=horizontal]:flex data-[orientation=horizontal]:border-e",

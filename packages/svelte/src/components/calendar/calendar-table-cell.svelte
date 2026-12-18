@@ -4,13 +4,11 @@
     type DatePickerTableCellProps,
     type DatePickerTableCellTriggerProps,
   } from "@ark-ui/svelte";
-  import type { CalendarTableCellRootContract } from "@pisagor/contracts";
   import { calendarTableCellRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
   type Props = Omit<DatePickerTableCellTriggerProps, "value"> &
-    Pick<DatePickerTableCellProps, "value" | "visibleRange"> &
-    CalendarTableCellRootContract;
+    Pick<DatePickerTableCellProps, "value" | "visibleRange">;
 
   let {
     value,

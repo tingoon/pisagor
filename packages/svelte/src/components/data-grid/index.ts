@@ -10,20 +10,19 @@ import {
   useDataGridRowContext,
 } from "./data-grid.context";
 import type { DataGridFeatures } from "./data-grid.features";
-import DataGridBody from "./data-grid-body.svelte";
-import DataGridCell from "./data-grid-cell.svelte";
-import DataGridColumnResizer from "./data-grid-column-resizer.svelte";
-import DataGridEmpty from "./data-grid-empty.svelte";
-import DataGridFooter from "./data-grid-footer.svelte";
-import DataGridHead from "./data-grid-head.svelte";
-import DataGridHeader from "./data-grid-header.svelte";
-import DataGridHeaderRow from "./data-grid-header-row.svelte";
-import DataGridRoot from "./data-grid-root.svelte";
-import DataGridRow from "./data-grid-row.svelte";
-import DataGridRowProvider from "./data-grid-row-provider.svelte";
-import DataGridToolbar from "./data-grid-toolbar.svelte";
-import DataGridVirtualBody from "./data-grid-virtual-body.svelte";
-
+import GridBody from "./data-grid-body.svelte";
+import GridCell from "./data-grid-cell.svelte";
+import GridColumnResizer from "./data-grid-column-resizer.svelte";
+import GridEmpty from "./data-grid-empty.svelte";
+import GridFooter from "./data-grid-footer.svelte";
+import GridHead from "./data-grid-head.svelte";
+import GridHeader from "./data-grid-header.svelte";
+import GridHeaderRow from "./data-grid-header-row.svelte";
+import GridRoot from "./data-grid-root.svelte";
+import GridRow from "./data-grid-row.svelte";
+import GridRowProvider from "./data-grid-row-provider.svelte";
+import GridToolbar from "./data-grid-toolbar.svelte";
+import GridVirtualBody from "./data-grid-virtual-body.svelte";
 export type {
   ColumnSizingState,
   ColumnVisibilityState as VisibilityState,
@@ -65,16 +64,16 @@ export type DataGridProps = import("svelte").ComponentProps<
 >;
 
 export const DataGrid = Object.assign(DataGridRoot, {
-  Body: DataGridBody,
-  Cell: DataGridCell,
-  ColumnResizer: DataGridColumnResizer,
-  Empty: DataGridEmpty,
-  Footer: DataGridFooter,
-  Head: DataGridHead,
-  Header: DataGridHeader,
-  HeaderRow: DataGridHeaderRow,
-  Row: DataGridRow,
-  RowProvider: DataGridRowProvider,
-  Toolbar: DataGridToolbar,
-  VirtualBody: DataGridVirtualBody,
+  Body: GridBody,
+  Cell: GridCell,
+  ColumnResizer: GridColumnResizer,
+  Empty: GridEmpty,
+  Footer: GridFooter,
+  Head: GridHead,
+  Header: GridHeader,
+  HeaderRow: GridHeaderRow,
+  Row: GridHeaderRow,
+  RowProvider: GridRowProvider,
+  Toolbar: GridToolbar,
+  VirtualBody: GridVirtualBody,
 });

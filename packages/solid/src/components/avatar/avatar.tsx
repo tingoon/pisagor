@@ -9,16 +9,28 @@ import { avatarRecipe } from "@pisagor/recipes";
 import { getInitials } from "@pisagor/utils";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Avatar",
   recipe: avatarRecipe,
 });
 // #endregion
 
 type AvatarRootProps = AvatarRootPrimitiveProps & AvatarRootContract;
+
+const Root: Component<AvatarRootProps> = withProvider<
+  ComponentProps<typeof AvatarPrimitive.Root> & AvatarRootContract
+>(AvatarPrimitive.Root, { name: "Root" });
+
+const Image: Component<AvatarImageProps> = withContext<
+  ComponentProps<typeof AvatarPrimitive.Image>
+>(AvatarPrimitive.Image, { name: "Image" });
+
+const Fallback: Component<AvatarFallbackProps> = withContext<
+  ComponentProps<typeof AvatarPrimitive.Fallback>
+>(AvatarPrimitive.Fallback, { name: "Fallback" });
 
 export interface AvatarProps
   extends Omit<AvatarRootProps, "children">, AvatarContract {
@@ -28,18 +40,6 @@ export interface AvatarProps
   fallbackProps?: Omit<AvatarFallbackProps, "children" | "class">;
   imageProps?: Omit<AvatarImageProps, "alt" | "class" | "src">;
 }
-
-const AvatarRoot: Component<AvatarRootProps> = withProvider<
-  ComponentProps<typeof AvatarPrimitive.Root> & AvatarRootContract
->(AvatarPrimitive.Root, { name: "Root" });
-
-const AvatarImage: Component<AvatarImageProps> = withContext<
-  ComponentProps<typeof AvatarPrimitive.Image>
->(AvatarPrimitive.Image, { name: "Image" });
-
-const AvatarFallback: Component<AvatarFallbackProps> = withContext<
-  ComponentProps<typeof AvatarPrimitive.Fallback>
->(AvatarPrimitive.Fallback, { name: "Fallback" });
 
 function AvatarShorthand(props: AvatarProps): JSX.Element {
   const [local, rest] = splitProps(props, [
@@ -59,9 +59,9 @@ function AvatarShorthand(props: AvatarProps): JSX.Element {
       : local.fallback;
 
   return (
-    <AvatarRoot {...rest} shape={local.shape} size={local.size}>
+    <Root {...rest} shape={local.shape} size={local.size}>
       <Show when={local.src}>
-        <AvatarImage
+        <Image
           {...local.imageProps}
           alt={local.alt ?? local.name}
           class={local.classNames?.image}
@@ -69,19 +69,16 @@ function AvatarShorthand(props: AvatarProps): JSX.Element {
         />
       </Show>
       <Show when={fallback() !== undefined}>
-        <AvatarFallback
-          {...local.fallbackProps}
-          class={local.classNames?.fallback}
-        >
+        <Fallback {...local.fallbackProps} class={local.classNames?.fallback}>
           {fallback()}
-        </AvatarFallback>
+        </Fallback>
       </Show>
-    </AvatarRoot>
+    </Root>
   );
 }
 
 export const Avatar = Object.assign(AvatarShorthand, {
-  Fallback: AvatarFallback,
-  Image: AvatarImage,
-  Root: AvatarRoot,
+  Fallback,
+  Image,
+  Root,
 });

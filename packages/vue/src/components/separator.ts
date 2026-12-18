@@ -1,10 +1,9 @@
-import type { SeparatorRootContract } from "@pisagor/contracts";
 import { separatorRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 
-export interface SeparatorProps extends SeparatorRootContract {
+export interface SeparatorProps {
   class?: unknown;
   dataPart?: string;
   dataScope?: string;
@@ -17,7 +16,7 @@ export interface SeparatorProps extends SeparatorRootContract {
   decorative?: boolean;
 }
 
-export const Separator = defineComponent({
+const Separator = defineComponent({
   inheritAttrs: false,
   name: "PisagorSeparator",
   props: {

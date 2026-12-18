@@ -1,78 +1,20 @@
 import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
-import type {
-  PasswordInputControlProps,
-  PasswordInputIndicatorProps,
-  PasswordInputInputProps,
-  PasswordInputLabelProps,
-  PasswordInputRootProps as PasswordInputRootPrimitiveProps,
-  PasswordInputVisibilityTriggerProps as PasswordInputVisibilityTriggerPrimitiveProps,
-} from "@ark-ui/react/password-input";
 import { EyeIcon, EyeSlashIcon, XIcon } from "@phosphor-icons/react";
-import type {
-  PasswordInputContract,
-  PasswordInputRootContract,
-} from "@pisagor/contracts";
+import type { PasswordInputRootContract } from "@pisagor/contracts";
 import { passwordInputRecipe } from "@pisagor/recipes";
-import type { RefAttributes } from "react";
+import type { ComponentProps, RefAttributes } from "react";
 import { useClearableInput } from "../hooks";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { InputGroup, type InputGroupButtonProps } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotContext({
-  name: "PasswordInput",
-  recipe: passwordInputRecipe,
-});
-// #endregion
-
-// #region Types
-
-export type PasswordInputRootProps = PasswordInputRootPrimitiveProps & {
-  /** Style recipe override. */
-  recipe?: PasswordInputRootContract["recipe"];
-};
-
-type PasswordInputShorthandRootProps = Pick<
-  PasswordInputRootPrimitiveProps,
-  "className" | "defaultVisible" | "invalid" | "onVisibilityChange" | "visible"
->;
-
-export type PasswordInputVisibilityTriggerProps =
-  PasswordInputVisibilityTriggerPrimitiveProps;
-
-export type {
-  PasswordInputControlProps,
-  PasswordInputIndicatorProps,
-  PasswordInputInputProps,
-  PasswordInputLabelProps,
-};
-
-export interface PasswordInputProps
-  extends
-    PasswordInputShorthandRootProps,
-    Omit<PasswordInputInputProps, "className" | "size">,
-    RefAttributes<HTMLInputElement>,
-    PasswordInputRootContract,
-    PasswordInputContract {
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @remarks
-   *   In controlled mode, pass `value` and update it via `onChange` or
-   *   `onValueChange` when clearing.
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Called with the string value when the input changes. */
-  onValueChange?: (value: string) => void;
-  clearButtonProps?: InputGroupButtonProps;
-  indicatorProps?: PasswordInputIndicatorProps;
-  visibilityTriggerProps?: PasswordInputVisibilityTriggerProps;
-}
-// #endregion
-
 // #region Anatomy
+const { useClassNames, useSlots, withContext, withProvider } =
+  createSlotContext({
+    name: "PasswordInput",
+    recipe: passwordInputRecipe,
+  });
+
 const Root = withProvider(ArkPasswordInput.Root, "root");
 
 const Label = withContext(ArkPasswordInput.Label, "label");
@@ -101,11 +43,154 @@ function VisibilityTrigger(props: PasswordInputVisibilityTriggerProps) {
 const Indicator = withContext(ArkPasswordInput.Indicator, "indicator");
 // #endregion
 
+export type PasswordInputVisibilityTriggerProps =
+  ArkPasswordInput.VisibilityTriggerProps;
+
 // #region Shorthand
-export function PasswordInputShorthand({
+export interface PasswordInputProps
+  extends
+    Pick<
+      ComponentProps<typeof Root>,
+      | "className"
+      | "classNames"
+      | "defaultVisible"
+      | "invalid"
+      | "onVisibilityChange"
+      | "recipe"
+      | "visible"
+    >,
+    Omit<ArkPasswordInput.InputProps, "className" | "size">,
+    RefAttributes<HTMLInputElement>,
+    PasswordInputRootContract {
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @remarks
+   *   In controlled mode, pass `value` and update it via `onChange` or
+   *   `onValueChange` when clearing.
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Called with the string value when the input changes. */
+  onValueChange?: (value: string) => void;
+  clearButtonProps?: InputGroupButtonProps;
+  indicatorProps?: ArkPasswordInput.IndicatorProps;
+  visibilityTriggerProps?: PasswordInputVisibilityTriggerProps;
+}
+
+function Field({
+  canClear,
+  clearButtonChildren,
+  clearable,
+  defaultValue,
+  disabled,
+  fallback,
+  handleChange,
+  handleClear,
+  indicatorChildren,
+  inputProps,
+  mergedRef,
+  onClearClick,
+  readOnly,
+  restClearButtonProps,
+  restIndicatorProps,
+  size,
+  value,
+  variant,
+  visibilityTriggerProps,
+}: {
+  canClear: boolean;
+  clearButtonChildren: InputGroupButtonProps["children"];
+  clearable: boolean;
+  defaultValue: PasswordInputProps["defaultValue"];
+  disabled: PasswordInputProps["disabled"];
+  fallback: ArkPasswordInput.IndicatorProps["fallback"];
+  handleChange: ReturnType<typeof useClearableInput>["handleChange"];
+  handleClear: ReturnType<typeof useClearableInput>["handleClear"];
+  indicatorChildren: ArkPasswordInput.IndicatorProps["children"];
+  inputProps: Omit<ArkPasswordInput.InputProps, "className" | "size">;
+  mergedRef: ReturnType<typeof useClearableInput>["mergedRef"];
+  onClearClick: InputGroupButtonProps["onClick"];
+  readOnly: PasswordInputProps["readOnly"];
+  restClearButtonProps: Omit<InputGroupButtonProps, "children" | "onClick">;
+  restIndicatorProps: Omit<
+    ArkPasswordInput.IndicatorProps,
+    "children" | "fallback"
+  >;
+  size: NonNullable<PasswordInputProps["size"]>;
+  value: PasswordInputProps["value"];
+  variant: PasswordInputProps["variant"];
+  visibilityTriggerProps: PasswordInputVisibilityTriggerProps | undefined;
+}) {
+  const { m } = useLocale();
+  const classNames = useClassNames();
+  const slots = useSlots();
+
+  return (
+    <Control
+      render={
+        <InputGroup
+          data-clearable={clearable || undefined}
+          size={size}
+          variant={variant}
+        >
+          <Input
+            {...inputProps}
+            defaultValue={defaultValue}
+            disabled={disabled}
+            onChange={handleChange}
+            readOnly={readOnly}
+            ref={mergedRef}
+            value={value}
+            render={<InputGroup.Input clearable={false} />}
+          />
+          {canClear ? (
+            <InputGroup.Addon
+              align="inline-end"
+              className={slots.clearAddon({
+                className: classNames?.clearAddon,
+              })}
+            >
+              <InputGroup.Button
+                {...restClearButtonProps}
+                aria-label={m("passwordInput.clear")}
+                data-password-input-clear-trigger=""
+                onClick={(event) => {
+                  handleClear();
+                  onClearClick?.(event);
+                }}
+                size="icon-xs"
+                type="button"
+                variant="ghost"
+              >
+                {clearButtonChildren ?? <XIcon />}
+              </InputGroup.Button>
+            </InputGroup.Addon>
+          ) : null}
+          <InputGroup.Addon align="inline-end">
+            <VisibilityTrigger
+              {...visibilityTriggerProps}
+              render={
+                <InputGroup.Button size="icon-xs" variant="ghost">
+                  <Indicator
+                    {...restIndicatorProps}
+                    fallback={fallback ?? <EyeSlashIcon />}
+                  >
+                    {indicatorChildren ?? <EyeIcon />}
+                  </Indicator>
+                </InputGroup.Button>
+              }
+            />
+          </InputGroup.Addon>
+        </InputGroup>
+      }
+    />
+  );
+}
+
+function PasswordInputShorthand({
   size = "md",
   variant,
-  classNames,
   clearable = false,
   defaultValue,
   defaultVisible,
@@ -123,19 +208,17 @@ export function PasswordInputShorthand({
   onVisibilityChange,
   recipe = passwordInputRecipe,
   className,
+  classNames,
   // InputGroup reads the surface from context; keep it off the DOM input.
   surfaceVariant: _surfaceVariant,
   ...inputProps
 }: PasswordInputProps) {
-  const { m } = useLocale();
   const { fallback, children, ...restIndicatorProps } = indicatorProps ?? {};
   const {
     onClick: onClearClick,
     children: clearButtonChildren,
     ...restClearButtonProps
   } = clearButtonProps ?? {};
-
-  const slots = recipe();
 
   const { canClear, handleChange, handleClear, mergedRef } = useClearableInput({
     clearable,
@@ -151,6 +234,7 @@ export function PasswordInputShorthand({
   return (
     <Root
       className={className}
+      classNames={classNames}
       data-size={size}
       defaultVisible={defaultVisible}
       invalid={invalid}
@@ -158,68 +242,26 @@ export function PasswordInputShorthand({
       recipe={recipe}
       visible={visible}
     >
-      <Control
-        className={classNames?.control}
-        render={
-          <InputGroup
-            data-clearable={clearable || undefined}
-            size={size}
-            variant={variant}
-          >
-            <Input
-              {...inputProps}
-              className={classNames?.input}
-              defaultValue={defaultValue}
-              disabled={disabled}
-              onChange={handleChange}
-              readOnly={readOnly}
-              ref={mergedRef}
-              value={value}
-              render={<InputGroup.Input clearable={false} />}
-            />
-            {canClear ? (
-              <InputGroup.Addon
-                align="inline-end"
-                className={slots.clearAddon({
-                  className: classNames?.clearAddon,
-                })}
-              >
-                <InputGroup.Button
-                  {...restClearButtonProps}
-                  aria-label={m("passwordInput.clear")}
-                  data-part="clear-trigger"
-                  data-scope="password-input"
-                  onClick={(event) => {
-                    handleClear();
-                    onClearClick?.(event);
-                  }}
-                  size="icon-xs"
-                  type="button"
-                  variant="ghost"
-                >
-                  {clearButtonChildren ?? <XIcon />}
-                </InputGroup.Button>
-              </InputGroup.Addon>
-            ) : null}
-            <InputGroup.Addon align="inline-end">
-              <VisibilityTrigger
-                {...visibilityTriggerProps}
-                className={classNames?.visibilityTrigger}
-                render={
-                  <InputGroup.Button size="icon-xs" variant="ghost">
-                    <Indicator
-                      {...restIndicatorProps}
-                      className={classNames?.indicator}
-                      fallback={fallback ?? <EyeSlashIcon />}
-                    >
-                      {children ?? <EyeIcon />}
-                    </Indicator>
-                  </InputGroup.Button>
-                }
-              />
-            </InputGroup.Addon>
-          </InputGroup>
-        }
+      <Field
+        canClear={canClear}
+        clearButtonChildren={clearButtonChildren}
+        clearable={clearable}
+        defaultValue={defaultValue}
+        disabled={disabled}
+        fallback={fallback}
+        handleChange={handleChange}
+        handleClear={handleClear}
+        indicatorChildren={children}
+        inputProps={inputProps}
+        mergedRef={mergedRef}
+        onClearClick={onClearClick}
+        readOnly={readOnly}
+        restClearButtonProps={restClearButtonProps}
+        restIndicatorProps={restIndicatorProps}
+        size={size}
+        value={value}
+        variant={variant}
+        visibilityTriggerProps={visibilityTriggerProps}
       />
     </Root>
   );

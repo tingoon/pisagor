@@ -1,4 +1,3 @@
-import type { ScrollspyRootContract } from "@pisagor/contracts";
 import { scrollspyRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import {
@@ -18,7 +17,7 @@ const SCROLLSPY_ANCHOR = "data-scrollspy-anchor";
 const SCROLLSPY_OFFSET = "data-scrollspy-offset";
 const SCROLLSPY_ANCHOR_SELECTOR = `[${SCROLLSPY_ANCHOR}]`;
 
-export interface ScrollspyProps extends ScrollspyRootContract {
+export interface ScrollspyProps {
   class?: unknown;
   /**
    * Whether to update the URL hash when the active section changes.
@@ -65,9 +64,7 @@ function resolveScrollElement(target: ScrollTarget): HTMLElement | null {
     return document.documentElement;
   }
 
-  const viewport = target.querySelector(
-    '[data-scope="scroll-area"][data-part="viewport"]',
-  );
+  const viewport = target.querySelector("[data-scroll-area-viewport]");
   if (viewport instanceof HTMLElement) {
     return viewport;
   }
@@ -81,9 +78,7 @@ function resolveScrollTarget(target: ScrollTarget): HTMLElement | Window {
   }
 
   if (target instanceof HTMLElement) {
-    const viewport = target.querySelector(
-      '[data-scope="scroll-area"][data-part="viewport"]',
-    );
+    const viewport = target.querySelector("[data-scroll-area-viewport]");
     if (viewport instanceof HTMLElement) {
       return viewport;
     }

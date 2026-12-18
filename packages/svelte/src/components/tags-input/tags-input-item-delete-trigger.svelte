@@ -12,7 +12,7 @@
     () => ({ "aria-label": m("tagsInput.removeTag"), ...rest }),
     {
       name: "ItemDeleteTrigger",
-      slot: "delete",
+      slot: "itemDeleteTrigger",
     },
   );
 </script>

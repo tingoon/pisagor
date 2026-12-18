@@ -5,10 +5,7 @@
     ProgressTrackProps,
     ProgressValueTextProps,
   } from "@ark-ui/svelte";
-  import type {
-    ProgressContract,
-    ProgressRootContract,
-  } from "@pisagor/contracts";
+  import type { ProgressContract } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import { Field } from "../field";
   import ProgressHeader from "./progress-header.svelte";
@@ -17,31 +14,30 @@
   import ProgressTrack from "./progress-track.svelte";
   import ProgressValueText from "./progress-value-text.svelte";
 
-  type Props = Omit<ProgressRootProps, "children" | "value"> &
-    ProgressRootContract & {
-      children?: Snippet;
-      /**
-       * Whether to show indeterminate progress.
-       *
-       * @defaultValue false
-       */
-      indeterminate?: boolean;
-      /** When true, renders the numeric value text beside the label. */
-      isValueVisible?: boolean;
-      label?: string;
-      /** Extra props forwarded to the progress range element */
-      rangeProps?: Omit<ProgressRangeProps, "children" | "class">;
-      /** Extra props forwarded to the progress track element */
-      trackProps?: Omit<ProgressTrackProps, "children" | "class">;
-      /**
-       * The value of the progress bar
-       *
-       * @defaultValue 0
-       */
-      value?: number;
-      /** Extra props forwarded to the progress value text element */
-      valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
-    } & ProgressContract;
+  type Props = Omit<ProgressRootProps, "children" | "value"> & {
+    children?: Snippet;
+    /**
+     * Whether to show indeterminate progress.
+     *
+     * @defaultValue false
+     */
+    indeterminate?: boolean;
+    /** When true, renders the numeric value text beside the label. */
+    isValueVisible?: boolean;
+    label?: string;
+    /** Extra props forwarded to the progress range element */
+    rangeProps?: Omit<ProgressRangeProps, "children" | "class">;
+    /** Extra props forwarded to the progress track element */
+    trackProps?: Omit<ProgressTrackProps, "children" | "class">;
+    /**
+     * The value of the progress bar
+     *
+     * @defaultValue 0
+     */
+    value?: number;
+    /** Extra props forwarded to the progress value text element */
+    valueProps?: Omit<ProgressValueTextProps, "children" | "class">;
+  } & ProgressContract;
 
   let {
     orientation = "horizontal",

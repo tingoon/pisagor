@@ -3,10 +3,9 @@
     Pagination as PaginationPrimitive,
     type PaginationRootProps,
   } from "@ark-ui/svelte";
-  import type { PaginationRootContract } from "@pisagor/contracts";
   import { withProvider } from "./pagination.context";
 
-  type Props = PaginationRootProps & PaginationRootContract;
+  type Props = PaginationRootProps;
 
   let { children, ...rest }: Props = $props();
   const root = withProvider(() => rest, { name: "Root" });

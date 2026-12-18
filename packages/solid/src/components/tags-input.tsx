@@ -13,25 +13,24 @@ import type {
   TagsInputRootProviderProps as TagsInputRootProviderPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
-  TagsInputContract,
   TagsInputItemRootContract,
   TagsInputRootContract,
 } from "@pisagor/contracts";
 import { tagsInputItemRecipe, tagsInputRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "TagsInput",
   recipe: tagsInputRecipe,
 });
 
 const { withContext: withItemContext, withProvider: withItemProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "TagsInput",
     recipe: tagsInputItemRecipe,
   });
@@ -54,24 +53,6 @@ export type TagsInputRootProviderProps = TagsInputRootProviderPrimitiveProps &
 
 export type TagsInputItemProps = Omit<TagsInputItemPrimitiveProps, "size"> &
   Omit<TagsInputItemRootContract, "size" | "variant">;
-
-export interface TagsInputProps
-  extends
-    Omit<TagsInputRootProps, "children">,
-    Pick<TagsInputRootContract, "variant">,
-    TagsInputContract {
-  /**
-   * Whether to show the clear-all button when there are tags.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Input placeholder. */
-  placeholder?: string;
-}
-// #endregion
-
-// #region Parts
 export const TagsInputContext = TagsInputPrimitive.Context;
 
 const RootBase = withProvider<
@@ -108,7 +89,10 @@ function Root(props: TagsInputRootProps): JSX.Element {
 
 const RootProviderBase = withProvider<
   Omit<TagsInputRootProviderPrimitiveProps, "size"> & TagsInputRootBaseContract
->(TagsInputPrimitive.RootProvider, { name: "RootProvider", slot: "root" });
+>(TagsInputPrimitive.RootProvider, {
+  name: "RootProvider",
+  slot: "rootProvider",
+});
 
 /** Root for an external `useTagsInput` instance. */
 function RootProvider(props: TagsInputRootProviderProps): JSX.Element {
@@ -151,22 +135,22 @@ function ClearTrigger(props: TagsInputClearTriggerProps): JSX.Element {
 
 const Item = withItemProvider<TagsInputItemProps>(TagsInputPrimitive.Item, {
   name: "Item",
-  slot: "root",
+  slot: "item",
 });
 
 const ItemPreview = withItemContext<TagsInputItemPreviewProps>(
   TagsInputPrimitive.ItemPreview,
-  { name: "ItemPreview", slot: "preview" },
+  { name: "ItemPreview", slot: "itemPreview" },
 );
 
 const ItemText = withItemContext<TagsInputItemTextProps>(
   TagsInputPrimitive.ItemText,
-  { name: "ItemText", slot: "text" },
+  { name: "ItemText", slot: "itemText" },
 );
 
 const ItemDeleteTriggerBase = withItemContext<TagsInputItemDeleteTriggerProps>(
   TagsInputPrimitive.ItemDeleteTrigger,
-  { name: "ItemDeleteTrigger", slot: "delete" },
+  { name: "ItemDeleteTrigger", slot: "itemDeleteTrigger" },
 );
 
 /** Delete trigger with a localized default `aria-label`. */
@@ -182,11 +166,25 @@ function ItemDeleteTrigger(
 
 const ItemInput = withItemContext<TagsInputItemInputProps>(
   TagsInputPrimitive.ItemInput,
-  { name: "ItemInput", slot: "input" },
+  { name: "ItemInput", slot: "itemInput" },
 );
 // #endregion
 
 // #region Shorthand
+export interface TagsInputProps
+  extends
+    Omit<TagsInputRootProps, "children">,
+    Pick<TagsInputRootContract, "variant"> {
+  /**
+   * Whether to show the clear-all button when there are tags.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Input placeholder. */
+  placeholder?: string;
+}
+
 export function TagsInputShorthand(props: TagsInputProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",

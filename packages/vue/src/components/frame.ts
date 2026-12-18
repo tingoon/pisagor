@@ -1,7 +1,7 @@
 import type { FrameRootContract } from "@pisagor/contracts";
 import { frameRecipe } from "@pisagor/recipes";
 import { computed, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import {
   provideSurfaceContext,
   type SurfaceVariant,
@@ -13,7 +13,7 @@ const {
   provideStyles: provideFrameStyles,
   useStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Frame",
   recipe: frameRecipe,
 });
@@ -26,9 +26,9 @@ export interface FrameRootProps extends FrameRootContract {
 // #endregion
 
 // #region Parts
-export const FrameRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "FrameRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -79,9 +79,9 @@ export const FrameRoot = defineComponent({
   },
 });
 
-export const FramePanel = defineComponent({
+const Panel = defineComponent({
   inheritAttrs: false,
-  name: "FramePanel",
+  name: "Panel",
   props: {
     class: {
       default: undefined,
@@ -117,35 +117,35 @@ export const FramePanel = defineComponent({
   },
 });
 
-export const FrameTitle = withContext("div", {
+const Title = withContext("div", {
   name: "Title",
   part: "panel-title",
-  slot: "panelTitle",
+  slot: "title",
 });
 
-export const FrameDescription = withContext("div", {
+const Description = withContext("div", {
   name: "Description",
   part: "panel-description",
-  slot: "panelDescription",
+  slot: "description",
 });
 
-export const FrameHeader = withContext("header", {
+const Header = withContext("header", {
   name: "Header",
   part: "panel-header",
-  slot: "panelHeader",
+  slot: "header",
 });
 
-export const FrameFooter = withContext("footer", {
+const Footer = withContext("footer", {
   name: "Footer",
   part: "panel-footer",
-  slot: "panelFooter",
+  slot: "footer",
 });
 // #endregion
 
-export const Frame = Object.assign(FrameRoot, {
-  Description: FrameDescription,
-  Footer: FrameFooter,
-  Header: FrameHeader,
-  Panel: FramePanel,
-  Title: FrameTitle,
+export const Frame = Object.assign(Root, {
+  Description,
+  Footer,
+  Header,
+  Panel,
+  Title,
 });

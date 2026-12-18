@@ -15,9 +15,9 @@ export interface SkeletonProps extends SkeletonRootContract {
 // #endregion
 
 // #region Parts
-export const SkeletonRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "SkeletonRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -50,9 +50,9 @@ export const SkeletonRoot = defineComponent({
   },
 });
 
-export const SkeletonCircle = defineComponent({
+export const Circle = defineComponent({
   inheritAttrs: false,
-  name: "SkeletonCircle",
+  name: "Circle",
   props: {
     class: {
       default: undefined,
@@ -81,9 +81,9 @@ export const SkeletonCircle = defineComponent({
   },
 });
 
-export const SkeletonText = defineComponent({
+const Text = defineComponent({
   inheritAttrs: false,
-  name: "SkeletonText",
+  name: "Text",
   props: {
     class: {
       default: undefined,
@@ -124,7 +124,7 @@ export const SkeletonText = defineComponent({
 });
 // #endregion
 
-export const Skeleton = Object.assign(SkeletonRoot, {
-  Circle: SkeletonCircle,
-  Text: SkeletonText,
+export const Skeleton = Object.assign(Root, {
+  Circle,
+  Text,
 });

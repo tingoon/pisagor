@@ -4,7 +4,7 @@ export const passwordInputRecipe = tv({
   slots: {
     root: ["group/password-input flex w-full flex-col items-start gap-2"],
     clearAddon: [
-      "hidden [[data-scope=password-input][data-part=control]:has(input:not(:placeholder-shown))_&]:flex",
+      "hidden [[data-password-input-control]:has(input:not(:placeholder-shown))_&]:flex",
     ],
     control: [
       "in-data-[size=lg]:h-9 in-data-[size=sm]:h-7",

@@ -24,8 +24,7 @@
 <ul
   {...rest}
   class={styles.slots.content({ class: className as string | undefined })}
-  data-part="content"
-  data-scope="navigation-menu"
+  data-navigation-menu-content=""
   data-state={item.open ? "open" : "closed"}
   hidden={!item.open}
   id={item.contentId}

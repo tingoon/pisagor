@@ -1,10 +1,8 @@
-import type { VisuallyHiddenRootContract } from "@pisagor/contracts";
 import { visuallyHiddenRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export type VisuallyHiddenProps = ComponentProps<"span"> &
-  VisuallyHiddenRootContract;
+export type VisuallyHiddenProps = ComponentProps<"span">;
 
 export function VisuallyHidden(props: VisuallyHiddenProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "recipe"]);
@@ -14,8 +12,7 @@ export function VisuallyHidden(props: VisuallyHiddenProps): JSX.Element {
     <span
       {...rest}
       class={recipeFn()({ class: local.class })}
-      data-part="root"
-      data-scope="visually-hidden"
+      data-visually-hidden-root=""
     />
   );
 }

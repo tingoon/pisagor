@@ -70,10 +70,9 @@ export function AppShellRail(props: AppShellRailProps): JSX.Element {
           regionPositionClasses(styles.slots, position(), "column"),
           local.class,
         )}
-        data-part="rail"
+        data-app-shell-rail=""
         data-placement={placement()}
         data-position={position()}
-        data-scope="app-shell"
         style={{
           "grid-area": gridAreaFor(placement(), "rail"),
           ...(typeof local.style === "object" &&
@@ -121,9 +120,8 @@ export function AppShellRailItem(props: AppShellRailItemProps): JSX.Element {
       class={styles.slots.railItem({ class: local.class })}
       clickEffect={false}
       data-active={active()}
-      data-part="rail-item"
+      data-app-shell-rail-item=""
       data-rail-id={local.railId}
-      data-scope="app-shell"
       onClick={(event) => {
         if (typeof local.onClick === "function") local.onClick(event);
         if (local.railId) setActiveRailId(local.railId);

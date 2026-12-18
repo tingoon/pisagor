@@ -1,7 +1,6 @@
-import FormatByte from "./format-byte.svelte";
-import FormatNumber from "./format-number.svelte";
-import FormatRelativeTime from "./format-relative-time.svelte";
-
+import Byte from "./format-byte.svelte";
+import Number from "./format-number.svelte";
+import RelativeTime from "./format-relative-time.svelte";
 export type {
   FormatByteProps,
   FormatNumberProps,

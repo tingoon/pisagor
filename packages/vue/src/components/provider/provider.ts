@@ -121,7 +121,7 @@ export const ToasterProvider = defineComponent({
   },
 });
 
-const ProviderRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "PisagorProvider",
   props: {
@@ -175,7 +175,7 @@ const ProviderRoot = defineComponent({
   },
 });
 
-export const Provider = Object.assign(ProviderRoot, {
+export const Provider = Object.assign(Root, {
   Locale: LocaleProvider,
   Motion: MotionProvider,
   Toaster: ToasterProvider,

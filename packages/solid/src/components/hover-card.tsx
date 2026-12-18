@@ -7,46 +7,22 @@ import type {
   HoverCardRootProps as HoverCardRootPrimitiveProps,
   HoverCardTriggerProps,
 } from "@ark-ui/solid";
-import type {
-  HoverCardContract,
-  HoverCardRootContract,
-} from "@pisagor/contracts";
 import { hoverCardRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "HoverCard",
   recipe: hoverCardRecipe,
 });
 // #endregion
 
 // #region Types
-export type HoverCardRootProps = HoverCardRootPrimitiveProps &
-  HoverCardRootContract;
-
-export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
-  /** Card content. */
-  children?: JSX.Element;
-  /**
-   * Whether to render the arrow pointing at the trigger.
-   *
-   * @defaultValue true
-   */
-  showArrow?: boolean;
-  /**
-   * Trigger element that opens the card on hover or focus (render fn
-   * preferred).
-   */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
+export type HoverCardRootProps = HoverCardRootPrimitiveProps;
 const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   defaultProps: {
     closeDelay: 300,
@@ -87,6 +63,22 @@ const ArrowTip = withContext<HoverCardArrowTipProps>(
 // #endregion
 
 // #region Shorthand
+export interface HoverCardProps extends HoverCardRootProps {
+  /** Card content. */
+  children?: JSX.Element;
+  /**
+   * Whether to render the arrow pointing at the trigger.
+   *
+   * @defaultValue true
+   */
+  showArrow?: boolean;
+  /**
+   * Trigger element that opens the card on hover or focus (render fn
+   * preferred).
+   */
+  trigger?: DialogTriggerRender;
+}
+
 export function HoverCardShorthand(props: HoverCardProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",

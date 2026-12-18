@@ -16,7 +16,6 @@ import type {
   FloatingPanelTitleProps,
   FloatingPanelTriggerProps,
 } from "@ark-ui/solid";
-import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
@@ -27,70 +26,24 @@ import {
   CornersInIcon,
   MinusIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "FloatingPanel",
   recipe: floatingPanelRecipe,
 });
 // #endregion
 
 // #region Types
-export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps &
-  FloatingPanelRootContract;
+export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps;
 
 export type FloatingPanelFooterProps = HTMLArkProps<"div">;
-
-export interface FloatingPanelProps extends Omit<
-  FloatingPanelRootProps,
-  "title"
-> {
-  /** Footer action area. */
-  actions?: JSX.Element;
-  /** Panel body content. */
-  children?: JSX.Element;
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
-  /** Leading header content, such as an icon. */
-  icon?: JSX.Element;
-  /**
-   * Whether to render resize handles on every edge and corner.
-   *
-   * @defaultValue true
-   */
-  resizable?: boolean;
-  /**
-   * Whether to add a fade effect to the scrollable body.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show the close button in the header.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /**
-   * Whether to show minimize, maximize and restore buttons in the header.
-   *
-   * @defaultValue true
-   */
-  showStageControls?: boolean;
-  /** Panel title. */
-  title?: JSX.Element;
-  /** Trigger element that opens the panel (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<FloatingPanelRootProps>(FloatingPanelPrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -206,6 +159,48 @@ function StageControls(): JSX.Element {
       />
     </>
   );
+}
+
+export interface FloatingPanelProps extends Omit<
+  FloatingPanelRootProps,
+  "title"
+> {
+  /** Footer action area. */
+  actions?: JSX.Element;
+  /** Panel body content. */
+  children?: JSX.Element;
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
+  /** Leading header content, such as an icon. */
+  icon?: JSX.Element;
+  /**
+   * Whether to render resize handles on every edge and corner.
+   *
+   * @defaultValue true
+   */
+  resizable?: boolean;
+  /**
+   * Whether to add a fade effect to the scrollable body.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show the close button in the header.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /**
+   * Whether to show minimize, maximize and restore buttons in the header.
+   *
+   * @defaultValue true
+   */
+  showStageControls?: boolean;
+  /** Panel title. */
+  title?: JSX.Element;
+  /** Trigger element that opens the panel (render fn preferred). */
+  trigger?: DialogTriggerRender;
 }
 
 export function FloatingPanelShorthand(props: FloatingPanelProps): JSX.Element {

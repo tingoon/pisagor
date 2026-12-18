@@ -7,8 +7,8 @@
 
   let { children, ...rest }: DialogCloseTriggerProps = $props();
   const part = withContext(() => rest, {
-    name: "CloseTrigger",
-    slot: "inline",
+    name: "InlineCloseTrigger",
+    slot: "inlineCloseTrigger",
   });
 </script>
 

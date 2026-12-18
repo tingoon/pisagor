@@ -1,56 +1,48 @@
-import { ark } from "@ark-ui/react/factory";
 import type { EmptyStateContract } from "@pisagor/contracts";
 import { emptyStateRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "EmptyState",
   recipe: emptyStateRecipe,
 });
+
+const Root = withProvider("div", "root");
+
+const Media = withContext("div", "media");
+
+const Title = withContext("h3", "title");
+
+const Description = withContext("p", "description");
+
+const Actions = withContext("div", "actions");
 // #endregion
 
-// #region Anatomy
-export const EmptyStateRoot = withProvider(ark.div, "root");
-
-export const EmptyStateMedia = withContext("div", "media");
-
-export const EmptyStateTitle = withContext(ark.h3, "title");
-
-export const EmptyStateDescription = withContext("p", "description");
-
-export const EmptyStateActions = withContext("div", "actions");
-// #endregion
-
-// #region Types
-export type EmptyStateRootProps = ComponentProps<typeof EmptyStateRoot>;
-export type EmptyStateMediaProps = ComponentProps<typeof EmptyStateMedia>;
-export type EmptyStateTitleProps = ComponentProps<typeof EmptyStateTitle>;
-export type EmptyStateDescriptionProps = ComponentProps<
-  typeof EmptyStateDescription
->;
-export type EmptyStateActionsProps = ComponentProps<typeof EmptyStateActions>;
-
+// #region Shorthand
 export interface EmptyStateProps
-  extends Omit<EmptyStateRootProps, "children" | "title">, EmptyStateContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    EmptyStateContract {
   actions?: ReactNode;
   description?: ReactNode;
   media?: ReactNode;
   title?: ReactNode;
   /** Extra props forwarded to the actions element */
-  actionsProps?: Omit<EmptyStateActionsProps, "children" | "className">;
+  actionsProps?: Omit<ComponentProps<typeof Actions>, "children" | "className">;
   /** Extra props forwarded to the description element */
-  descriptionProps?: Omit<EmptyStateDescriptionProps, "children" | "className">;
+  descriptionProps?: Omit<
+    ComponentProps<typeof Description>,
+    "children" | "className"
+  >;
   /** Extra props forwarded to the media element */
-  mediaProps?: Omit<EmptyStateMediaProps, "children" | "className">;
+  mediaProps?: Omit<ComponentProps<typeof Media>, "children" | "className">;
   /** Extra props forwarded to the title element */
-  titleProps?: Omit<EmptyStateTitleProps, "children" | "className">;
+  titleProps?: Omit<ComponentProps<typeof Title>, "children" | "className">;
 }
-// #endregion
 
-// #region Shorthand
-export function EmptyStateShorthand({
+function EmptyStateShorthand({
   actions,
   actionsProps,
   description,
@@ -60,46 +52,28 @@ export function EmptyStateShorthand({
   title,
   titleProps,
   className,
-  classNames,
   ...rest
 }: EmptyStateProps) {
   return (
-    <EmptyStateRoot {...rest} className={className}>
-      {media !== undefined && (
-        <EmptyStateMedia {...mediaProps} className={classNames?.media}>
-          {media}
-        </EmptyStateMedia>
-      )}
+    <Root {...rest} className={className}>
+      {media !== undefined && <Media {...mediaProps}>{media}</Media>}
 
-      {title !== undefined && (
-        <EmptyStateTitle {...titleProps} className={classNames?.title}>
-          {title}
-        </EmptyStateTitle>
-      )}
+      {title !== undefined && <Title {...titleProps}>{title}</Title>}
 
       {description !== undefined && (
-        <EmptyStateDescription
-          {...descriptionProps}
-          className={classNames?.description}
-        >
-          {description}
-        </EmptyStateDescription>
+        <Description {...descriptionProps}>{description}</Description>
       )}
 
-      {actions !== undefined && (
-        <EmptyStateActions {...actionsProps} className={classNames?.actions}>
-          {actions}
-        </EmptyStateActions>
-      )}
-    </EmptyStateRoot>
+      {actions !== undefined && <Actions {...actionsProps}>{actions}</Actions>}
+    </Root>
   );
 }
 // #endregion
 
 export const EmptyState = Object.assign(EmptyStateShorthand, {
-  Actions: EmptyStateActions,
-  Description: EmptyStateDescription,
-  Media: EmptyStateMedia,
-  Root: EmptyStateRoot,
-  Title: EmptyStateTitle,
+  Actions,
+  Description,
+  Media,
+  Root,
+  Title,
 });

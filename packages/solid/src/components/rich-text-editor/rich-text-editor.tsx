@@ -18,7 +18,7 @@ import {
   TextBIcon,
   TextItalicIcon,
   TextStrikethroughIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../../internal";
 import { useLocale } from "../provider/context";
 import { Toggle } from "../toggle";
@@ -28,8 +28,8 @@ import {
   useRichTextEditorState,
 } from "./rich-text-editor.context";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "RichTextEditor",
   recipe: richTextEditorRecipe,
 });
@@ -81,9 +81,6 @@ type RichTextEditorRootProps = Omit<
 type RichTextEditorToolbarProps = ComponentProps<"div">;
 
 type RichTextEditorContentProps = ComponentProps<"div">;
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<RichTextEditorRootProps>("div", {
   defaultProps: {
     role: "group",
@@ -346,7 +343,7 @@ export type {
   RichTextEditorToolbarProps,
 };
 
-export const RichTextEditorRoot = Root;
-export const RichTextEditorToolbar = Toolbar;
-export const RichTextEditorContent = Content;
+const Root = Root;
+const Toolbar = Toolbar;
+const Content = Content;
 export { RichTextEditorShorthand };

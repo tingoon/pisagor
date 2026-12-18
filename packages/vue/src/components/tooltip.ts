@@ -7,7 +7,7 @@ import type {
   TooltipRootProps as TooltipRootPrimitiveProps,
   TooltipTriggerProps,
 } from "@ark-ui/vue";
-import type { TooltipContract, TooltipRootContract } from "@pisagor/contracts";
+import type { TooltipContract } from "@pisagor/contracts";
 import { tooltipRecipe } from "@pisagor/recipes";
 import {
   defineComponent,
@@ -16,22 +16,67 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Tooltip",
   recipe: tooltipRecipe,
 });
 // #endregion
 
 // #region Types
-export type TooltipRootProps = TooltipRootPrimitiveProps & TooltipRootContract;
+export type TooltipRootProps = TooltipRootPrimitiveProps;
 
 export type TooltipTriggerHandle = (
   props: Record<string, unknown>,
 ) => VNodeChild;
+// #endregion
 
+type ArkPart = Parameters<typeof h>[0];
+
+function isTriggerHandle(
+  children: VNodeChild | TooltipTriggerHandle,
+): children is TooltipTriggerHandle {
+  return typeof children === "function";
+}
+
+// #region Parts
+const Root = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
+  defaultProps: {
+    closeDelay: 150,
+    openDelay: 400,
+    positioning: { placement: "top" },
+  },
+  name: "Root",
+  renderless: true,
+  slot: "root",
+});
+
+const Trigger = withContext<TooltipTriggerProps>(TooltipPrimitive.Trigger, {
+  defaultProps: { asChild: true },
+  name: "Trigger",
+});
+
+const Positioner = withContext<TooltipPositionerProps>(
+  TooltipPrimitive.Positioner,
+  { name: "Positioner" },
+);
+
+const Content = withContext<TooltipContentProps>(TooltipPrimitive.Content, {
+  name: "Content",
+});
+
+const Arrow = withContext<TooltipArrowProps>(TooltipPrimitive.Arrow, {
+  name: "Arrow",
+});
+
+const ArrowTip = withContext<TooltipArrowTipProps>(TooltipPrimitive.ArrowTip, {
+  name: "ArrowTip",
+});
+// #endregion
+
+// #region Shorthand
 /**
  * The default slot is the trigger element; it can also be passed as `children`,
  * either as an element or as a render function that receives the trigger props
@@ -58,54 +103,7 @@ export interface TooltipProps
   /** Extra props forwarded to the tooltip trigger element */
   triggerProps?: Omit<TooltipTriggerProps, "asChild">;
 }
-// #endregion
 
-type ArkPart = Parameters<typeof h>[0];
-
-function isTriggerHandle(
-  children: VNodeChild | TooltipTriggerHandle,
-): children is TooltipTriggerHandle {
-  return typeof children === "function";
-}
-
-// #region Parts
-const TooltipRoot = withProvider<TooltipRootProps>(TooltipPrimitive.Root, {
-  defaultProps: {
-    closeDelay: 150,
-    openDelay: 400,
-    positioning: { placement: "top" },
-  },
-  name: "Root",
-  renderless: true,
-  slot: "root",
-});
-
-const TooltipTrigger = withContext<TooltipTriggerProps>(
-  TooltipPrimitive.Trigger,
-  { defaultProps: { asChild: true }, name: "Trigger" },
-);
-
-const TooltipPositioner = withContext<TooltipPositionerProps>(
-  TooltipPrimitive.Positioner,
-  { name: "Positioner" },
-);
-
-const TooltipContent = withContext<TooltipContentProps>(
-  TooltipPrimitive.Content,
-  { name: "Content" },
-);
-
-const TooltipArrow = withContext<TooltipArrowProps>(TooltipPrimitive.Arrow, {
-  name: "Arrow",
-});
-
-const TooltipArrowTip = withContext<TooltipArrowTipProps>(
-  TooltipPrimitive.ArrowTip,
-  { name: "ArrowTip" },
-);
-// #endregion
-
-// #region Shorthand
 const TooltipShorthand = defineComponent({
   inheritAttrs: false,
   name: "Tooltip",
@@ -160,17 +158,17 @@ const TooltipShorthand = defineComponent({
               getTriggerProps: () => Record<string, unknown>;
             }) => (children as TooltipTriggerHandle)(api.getTriggerProps()),
           })
-        : h(TooltipTrigger, props.triggerProps, () => children);
+        : h(Trigger, props.triggerProps, () => children);
 
-      return h(TooltipRoot, { ...attrs }, () => [
+      return h(Root, { ...attrs }, () => [
         trigger,
         h(Teleport, { to: "body" }, [
           h(
-            TooltipPositioner,
+            Positioner,
             { ...props.positionerProps, class: props.classNames?.positioner },
             () =>
               h(
-                TooltipContent,
+                Content,
                 {
                   ...props.contentProps,
                   class: [props.class, props.classNames?.content],
@@ -178,10 +176,10 @@ const TooltipShorthand = defineComponent({
                 () => [
                   props.showArrow
                     ? h(
-                        TooltipArrow,
+                        Arrow,
                         { ...props.arrowProps, class: props.classNames?.arrow },
                         () =>
-                          h(TooltipArrowTip, {
+                          h(ArrowTip, {
                             class: props.classNames?.arrowTip,
                           }),
                       )
@@ -206,10 +204,10 @@ export type {
 } from "@ark-ui/vue";
 
 export const Tooltip = Object.assign(TooltipShorthand, {
-  Arrow: TooltipArrow,
-  ArrowTip: TooltipArrowTip,
-  Content: TooltipContent,
-  Positioner: TooltipPositioner,
-  Root: TooltipRoot,
-  Trigger: TooltipTrigger,
+  Arrow,
+  ArrowTip,
+  Content,
+  Positioner,
+  Root,
+  Trigger,
 });

@@ -1,8 +1,7 @@
-import ButtonGroupRoot from "./button-group-root.svelte";
-import ButtonGroupSeparator from "./button-group-separator.svelte";
-import ButtonGroupText from "./button-group-text.svelte";
-
+import GroupRoot from "./button-group-root.svelte";
+import GroupSeparator from "./button-group-separator.svelte";
+import GroupText from "./button-group-text.svelte";
 export const ButtonGroup = Object.assign(ButtonGroupRoot, {
-  Separator: ButtonGroupSeparator,
-  Text: ButtonGroupText,
+  Separator: GroupSeparator,
+  Text: GroupText,
 });

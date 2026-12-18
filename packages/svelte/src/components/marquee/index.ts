@@ -1,10 +1,9 @@
-import MarqueeContent from "./marquee-content.svelte";
-import MarqueeEdge from "./marquee-edge.svelte";
-import MarqueeItem from "./marquee-item.svelte";
-import MarqueeRoot from "./marquee-root.svelte";
-import MarqueeShorthand from "./marquee-shorthand.svelte";
-import MarqueeViewport from "./marquee-viewport.svelte";
-
+import Content from "./marquee-content.svelte";
+import Edge from "./marquee-edge.svelte";
+import Item from "./marquee-item.svelte";
+import Root from "./marquee-root.svelte";
+import Shorthand from "./marquee-shorthand.svelte";
+import Viewport from "./marquee-viewport.svelte";
 export type {
   MarqueeContentProps,
   MarqueeEdgeProps,
@@ -12,10 +11,10 @@ export type {
   MarqueeViewportProps,
 } from "@ark-ui/svelte";
 
-export const Marquee = Object.assign(MarqueeShorthand, {
-  Content: MarqueeContent,
-  Edge: MarqueeEdge,
-  Item: MarqueeItem,
-  Root: MarqueeRoot,
-  Viewport: MarqueeViewport,
+export const Marquee = Object.assign(Root, {
+  Content,
+  Edge,
+  Item,
+  Root,
+  Viewport,
 });

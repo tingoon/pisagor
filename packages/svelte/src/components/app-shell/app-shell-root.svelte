@@ -1,6 +1,5 @@
 <script lang="ts">
   import { useHotkey } from "@ark-ui/svelte";
-  import type { AppShellRootContract } from "@pisagor/contracts";
   import { appShellRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { untrack } from "svelte";
@@ -29,7 +28,7 @@
      * @defaultValue false
      */
     disableHotkey?: boolean;
-  } & AppShellRootContract;
+  };
 
   let {
     disableHotkey = false,
@@ -195,11 +194,10 @@
 <div
   {...rest}
   class={slots.root({ class: cn(className) })}
-  data-part="root"
   data-resizing={regionResizing ? "" : undefined}
-  data-scope="app-shell"
   style={shellStyle}
   bind:this={shellElement}
+  data-app-shell-root=""
 >
   {@render children?.()}
 </div>

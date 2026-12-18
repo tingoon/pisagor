@@ -20,14 +20,14 @@ import {
 import {
   type ClassValue,
   createContext,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../../internal";
 import { useLocale } from "../provider/context";
 import { Toggle } from "../toggle";
 import { VisuallyHidden } from "../visually-hidden";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "RichTextEditor",
   recipe: richTextEditorRecipe,
 });
@@ -115,7 +115,7 @@ const RootBase = withProvider<RichTextEditorRootProps>("div", {
   name: "Root",
 });
 
-export const RichTextEditorRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Root",
   props: richTextEditorRootProps,
@@ -234,7 +234,7 @@ const ToolbarBase = withContext<RichTextEditorToolbarProps>("div", {
   name: "Toolbar",
 });
 
-export const RichTextEditorToolbar = defineComponent({
+const Toolbar = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Toolbar",
   props: {
@@ -339,7 +339,7 @@ const ContentBase = withContext<RichTextEditorContentProps>("div", {
   name: "Content",
 });
 
-export const RichTextEditorContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Content",
   props: {
@@ -368,10 +368,7 @@ export const RichTextEditorShorthand = defineComponent({
   props: richTextEditorRootProps,
   setup(props, { attrs }) {
     return () =>
-      h(RichTextEditorRoot, { ...attrs, ...props }, () => [
-        h(RichTextEditorToolbar),
-        h(RichTextEditorContent),
-      ]);
+      h(Root, { ...attrs, ...props }, () => [h(Toolbar), h(Content)]);
   },
 });
 // #endregion

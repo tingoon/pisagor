@@ -2,7 +2,7 @@ import type { FileInputRootContract } from "@pisagor/contracts";
 import { fileInputRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { createSignal, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import {
   InputGroupAddon,
   InputGroupButton,
@@ -11,8 +11,8 @@ import {
 } from "./input-group/input-group-core";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "FileInput",
   recipe: fileInputRecipe,
 });
@@ -29,24 +29,6 @@ type FileInputRootProps = ComponentProps<"div"> &
     /** Disables the control and sets `data-disabled` on the root. */
     disabled?: boolean;
   };
-
-export interface FileInputProps
-  extends NativeFileInputProps, FileInputRootContract {
-  /** Marks the control invalid for styling and assistive tech. */
-  invalid?: boolean;
-  /** Label for the browse button. */
-  browseLabel?: string;
-  /** Text shown when no file is selected. */
-  placeholder?: string;
-  onChange?: (
-    event: Event & {
-      currentTarget: HTMLInputElement;
-      target: HTMLInputElement;
-    },
-  ) => void;
-  /** Called with accepted files when the selection changes. */
-  onFilesChange?: (files: File[]) => void;
-}
 
 type FileInputControlProps = ComponentProps<"input">;
 
@@ -69,9 +51,6 @@ function formatFileLabel(files: File[]): string | undefined {
 
   return `${files.length} files selected`;
 }
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<FileInputRootProps>("div", {
   defaultProps: {
     role: "group",
@@ -105,6 +84,24 @@ function Label(props: FileInputLabelProps): JSX.Element {
 // #endregion
 
 // #region Closed
+export interface FileInputProps
+  extends NativeFileInputProps, FileInputRootContract {
+  /** Marks the control invalid for styling and assistive tech. */
+  invalid?: boolean;
+  /** Label for the browse button. */
+  browseLabel?: string;
+  /** Text shown when no file is selected. */
+  placeholder?: string;
+  onChange?: (
+    event: Event & {
+      currentTarget: HTMLInputElement;
+      target: HTMLInputElement;
+    },
+  ) => void;
+  /** Called with accepted files when the selection changes. */
+  onFilesChange?: (files: File[]) => void;
+}
+
 function FileInputShorthand(props: FileInputProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [

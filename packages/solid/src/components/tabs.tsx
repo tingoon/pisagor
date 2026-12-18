@@ -13,10 +13,10 @@ import type {
 import { type TabsVariantProps, tabsRecipe } from "@pisagor/recipes";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Tabs",
   recipe: tabsRecipe,
 });
@@ -41,22 +41,11 @@ export type TabsListProps = TabListProps &
 export type TabsTriggerProps = TabTriggerProps;
 export type TabsContentProps = TabContentProps;
 
-export interface TabsProps
-  extends Omit<LocalTabsRootProps, "children">, TabsContract {
-  items?: TabsPresetItem[];
-  /**
-   * Whether to render the animated active-tab indicator.
-   *
-   * @defaultValue true
-   */
-  showIndicator?: boolean;
-}
-
-export const TabsRoot: Component<LocalTabsRootProps> = withProvider<
+export const Root: Component<LocalTabsRootProps> = withProvider<
   ComponentProps<typeof TabsPrimitive.Root> & TabsRootContract
 >(TabsPrimitive.Root, { name: "Root" });
 
-export function TabsList(props: TabsListProps): JSX.Element {
+export function List(props: TabsListProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "children",
@@ -81,13 +70,24 @@ export function TabsList(props: TabsListProps): JSX.Element {
   );
 }
 
-export const TabsTrigger: Component<TabsTriggerProps> = withContext<
+export const Trigger: Component<TabsTriggerProps> = withContext<
   ComponentProps<typeof TabsPrimitive.Trigger>
 >(TabsPrimitive.Trigger, { name: "Trigger" });
 
-export const TabsContent: Component<TabsContentProps> = withContext<
+export const Content: Component<TabsContentProps> = withContext<
   ComponentProps<typeof TabsPrimitive.Content>
 >(TabsPrimitive.Content, { name: "Content" });
+
+export interface TabsProps
+  extends Omit<LocalTabsRootProps, "children">, TabsContract {
+  items?: TabsPresetItem[];
+  /**
+   * Whether to render the animated active-tab indicator.
+   *
+   * @defaultValue true
+   */
+  showIndicator?: boolean;
+}
 
 export function TabsShorthand(props: TabsProps): JSX.Element {
   const [local, rest] = splitProps(props, [
@@ -97,28 +97,28 @@ export function TabsShorthand(props: TabsProps): JSX.Element {
   ]);
 
   return (
-    <TabsRoot {...rest}>
-      <TabsList showIndicator={local.showIndicator} variant={local.variant}>
+    <Root {...rest}>
+      <List showIndicator={local.showIndicator} variant={local.variant}>
         <For each={local.items}>
           {(tab) => (
-            <TabsTrigger disabled={tab.disabled} value={tab.value}>
+            <Trigger disabled={tab.disabled} value={tab.value}>
               {tab.label}
-            </TabsTrigger>
+            </Trigger>
           )}
         </For>
-      </TabsList>
+      </List>
       <For each={local.items}>
-        {(tab) => <TabsContent value={tab.value}>{tab.content}</TabsContent>}
+        {(tab) => <Content value={tab.value}>{tab.content}</Content>}
       </For>
-    </TabsRoot>
+    </Root>
   );
 }
 
 export type { TabsRootProps } from "@ark-ui/solid";
 
 export const Tabs = Object.assign(TabsShorthand, {
-  Content: TabsContent,
-  List: TabsList,
-  Root: TabsRoot,
-  Trigger: TabsTrigger,
+  Content,
+  List,
+  Root,
+  Trigger,
 });

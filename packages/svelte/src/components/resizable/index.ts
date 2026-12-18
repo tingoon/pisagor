@@ -11,15 +11,14 @@ import type {
   UseSplitterProps,
   UseSplitterReturn,
 } from "@ark-ui/svelte";
-import ResizableContext from "./resizable-context.svelte";
-import ResizableEdgeHandle from "./resizable-edge-handle.svelte";
-import ResizablePanel from "./resizable-panel.svelte";
-import ResizableResizeTrigger from "./resizable-resize-trigger.svelte";
-import ResizableResizeTriggerHandle from "./resizable-resize-trigger-handle.svelte";
-import ResizableResizeTriggerIndicator from "./resizable-resize-trigger-indicator.svelte";
-import ResizableRoot from "./resizable-root.svelte";
-import ResizableRootProvider from "./resizable-root-provider.svelte";
-
+import Context from "./resizable-context.svelte";
+import EdgeHandle from "./resizable-edge-handle.svelte";
+import Panel from "./resizable-panel.svelte";
+import ResizeTrigger from "./resizable-resize-trigger.svelte";
+import ResizeTriggerHandle from "./resizable-resize-trigger-handle.svelte";
+import ResizeTriggerIndicator from "./resizable-resize-trigger-indicator.svelte";
+import Root from "./resizable-root.svelte";
+import RootProvider from "./resizable-root-provider.svelte";
 export type ExpandCollapseDetails = SplitterExpandCollapseDetails;
 export type PanelData = SplitterPanelData;
 export type ResizeDetails = SplitterResizeDetails;
@@ -28,13 +27,13 @@ export type { UseSplitterProps, UseSplitterReturn };
 
 export { createRegistry, useSplitter, useSplitterContext };
 
-export const Resizable = Object.assign(ResizableRoot, {
-  Context: ResizableContext,
-  EdgeHandle: ResizableEdgeHandle,
-  Panel: ResizablePanel,
-  ResizeTrigger: ResizableResizeTrigger,
-  ResizeTriggerHandle: ResizableResizeTriggerHandle,
-  ResizeTriggerIndicator: ResizableResizeTriggerIndicator,
-  Root: ResizableRoot,
-  RootProvider: ResizableRootProvider,
+export const Resizable = Object.assign(Root, {
+  Context,
+  EdgeHandle,
+  Panel,
+  ResizeTrigger,
+  ResizeTriggerHandle,
+  ResizeTriggerIndicator,
+  Root,
+  RootProvider,
 });

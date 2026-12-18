@@ -17,7 +17,6 @@ import {
   useResolvedLocale,
 } from "./context";
 
-// #region Types
 export interface ProviderProps extends LocaleConfig {
   children: ReactNode;
   /** Animation settings merged over the parent `Provider`. */
@@ -30,7 +29,6 @@ export type LocaleProviderProps = PropsWithChildren<LocaleConfig>;
 export type MotionProviderProps = PropsWithChildren<Partial<MotionConfig>>;
 
 export type ToasterProviderProps = ToasterProps;
-// #endregion
 
 // #region Anatomy
 /** Mirrors Phosphor icons and sets `dir` from the nearest Ark locale. */
@@ -46,12 +44,7 @@ function LocaleDir({ children }: { children: ReactNode }) {
         weight: "regular",
       }}
     >
-      <div
-        className="contents"
-        data-part="locale"
-        data-scope="provider"
-        dir={dir}
-      >
+      <div className="contents" data-provider-locale="" dir={dir}>
         {children}
       </div>
     </IconContext>
@@ -62,11 +55,7 @@ function LocaleDir({ children }: { children: ReactNode }) {
  * Override the locale and/or UI messages for a subtree. Feeds Ark's
  * `LocaleProvider`, which derives `dir`.
  */
-export function LocaleProvider({
-  children,
-  locale,
-  messages,
-}: LocaleProviderProps) {
+function LocaleProvider({ children, locale, messages }: LocaleProviderProps) {
   const parentLocale = useResolvedLocale();
 
   const value = useMemo(
@@ -84,7 +73,7 @@ export function LocaleProvider({
 }
 
 /** Override only motion settings for a subtree. */
-export function MotionProvider({ children, disabled }: MotionProviderProps) {
+function MotionProvider({ children, disabled }: MotionProviderProps) {
   const parentMotion = useMotion();
 
   const config = useMemo(
@@ -101,8 +90,7 @@ export function MotionProvider({ children, disabled }: MotionProviderProps) {
       <div
         className="contents"
         data-motion={config.disabled ? "disabled" : "enabled"}
-        data-part="motion"
-        data-scope="provider"
+        data-provider-motion=""
       >
         {children}
       </div>
@@ -111,11 +99,11 @@ export function MotionProvider({ children, disabled }: MotionProviderProps) {
 }
 
 /** Renders the library toaster portal (mounted once on the root `Provider`). */
-export function ToasterProvider(props: ToasterProviderProps) {
+function ToasterProvider(props: ToasterProviderProps) {
   return <Toaster {...props} />;
 }
 
-function ProviderRoot({ children, locale, messages, motion }: ProviderProps) {
+function Root({ children, locale, messages, motion }: ProviderProps) {
   const parentConfig = useProvider();
   const parentMotion = useMotion();
   const parentLocale = useResolvedLocale();
@@ -145,7 +133,7 @@ function ProviderRoot({ children, locale, messages, motion }: ProviderProps) {
 }
 // #endregion
 
-export const Provider = Object.assign(ProviderRoot, {
+export const Provider = Object.assign(Root, {
   Locale: LocaleProvider,
   Motion: MotionProvider,
   Toaster: ToasterProvider,

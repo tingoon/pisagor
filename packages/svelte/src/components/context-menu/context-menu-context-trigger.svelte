@@ -3,11 +3,10 @@
     Menu as MenuPrimitive,
     type MenuContextTriggerProps,
   } from "@ark-ui/svelte";
-  import type { ContextMenuRootContract } from "@pisagor/contracts";
   import { contextMenuRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
-  type Props = MenuContextTriggerProps & ContextMenuRootContract;
+  type Props = MenuContextTriggerProps;
 
   let {
     recipe = contextMenuRecipe,

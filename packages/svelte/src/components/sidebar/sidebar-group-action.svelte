@@ -39,8 +39,7 @@
     ctx.slots.groupAction(),
     className,
   )}
-  data-part="group-action"
-  data-scope="sidebar"
+  data-sidebar-group-action=""
   data-sidebar="group-action"
   {type}
 >

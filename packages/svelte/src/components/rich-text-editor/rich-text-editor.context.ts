@@ -3,15 +3,13 @@ import {
   richTextEditorRecipe,
 } from "@pisagor/recipes";
 import type { Editor } from "@tiptap/core";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
-export const { withContext, withProvider, useStyles } = createSlotRecipeContext(
-  {
-    name: "RichTextEditor",
-    recipe: richTextEditorRecipe,
-  },
-);
+export const { withContext, withProvider, useStyles } = createSlotContext({
+  name: "RichTextEditor",
+  recipe: richTextEditorRecipe,
+});
 
 export interface RichTextEditorContextValue {
   editor: Editor | undefined;

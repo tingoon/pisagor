@@ -14,12 +14,12 @@ import type { FieldRootContract } from "@pisagor/contracts";
 import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, Show, splitProps, useContext } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { Separator } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { Context: FieldStylesContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { Context: FieldStylesContext, withProvider } = createSlotContext({
   name: "Field",
   recipe: fieldRecipe,
 });
@@ -47,16 +47,15 @@ export type FieldErrorProps = FieldErrorTextProps;
 
 export type FieldGroupProps = ComponentProps<"div"> & FieldRootContract;
 
-export type FieldContentProps = ComponentProps<"div">;
 export type FieldRequiredIndicatorProps = ComponentProps<"span">;
-export type FieldTitleProps = ComponentProps<"div">;
-export type FieldDescriptionProps = ComponentProps<"p">;
 export type FieldSeparatorProps = ComponentProps<"div">;
 
-export const FieldRoot: Component<FieldRootProps> =
-  withProvider<FieldRootContract>(FieldPrimitive.Root, { name: "Root" });
+export const Root: Component<FieldRootProps> = withProvider<FieldRootContract>(
+  FieldPrimitive.Root,
+  { name: "Root" },
+);
 
-function FieldSetElement(props: FieldsetRootProps): JSX.Element {
+function SetElement(props: FieldsetRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -68,7 +67,7 @@ function FieldSetElement(props: FieldsetRootProps): JSX.Element {
   );
 }
 
-export function FieldSet(props: FieldSetProps): JSX.Element {
+export function Set(props: FieldSetProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe"]);
   const slots = createMemo(() => (local.recipe ?? fieldRecipe)());
 
@@ -81,12 +80,12 @@ export function FieldSet(props: FieldSetProps): JSX.Element {
         variants: {},
       }}
     >
-      <FieldSetElement {...rest} />
+      <SetElement {...rest} />
     </FieldStylesContext>
   );
 }
 
-export function FieldLegend(props: FieldLegendProps): JSX.Element {
+export function Legend(props: FieldLegendProps): JSX.Element {
   const [local, rest] = splitProps(props, ["variant", "class"]);
   const slots = useFieldSlots();
 
@@ -99,7 +98,7 @@ export function FieldLegend(props: FieldLegendProps): JSX.Element {
   );
 }
 
-function FieldGroupElement(props: ComponentProps<"div">): JSX.Element {
+function GroupElement(props: ComponentProps<"div">): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -107,13 +106,12 @@ function FieldGroupElement(props: ComponentProps<"div">): JSX.Element {
     <div
       {...rest}
       class={slots().group({ class: local.class })}
-      data-part="group"
-      data-scope="field"
+      data-field-group=""
     />
   );
 }
 
-export function FieldGroup(props: FieldGroupProps): JSX.Element {
+export function Group(props: FieldGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe"]);
   const slots = createMemo(() => (local.recipe ?? fieldRecipe)());
 
@@ -126,12 +124,12 @@ export function FieldGroup(props: FieldGroupProps): JSX.Element {
         variants: {},
       }}
     >
-      <FieldGroupElement {...rest} />
+      <GroupElement {...rest} />
     </FieldStylesContext>
   );
 }
 
-export function FieldContent(props: FieldContentProps): JSX.Element {
+export function Content(props: FieldContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -139,13 +137,12 @@ export function FieldContent(props: FieldContentProps): JSX.Element {
     <div
       {...rest}
       class={slots().content({ class: local.class })}
-      data-part="content"
-      data-scope="field"
+      data-field-content=""
     />
   );
 }
 
-export function FieldLabel(props: FieldLabelProps): JSX.Element {
+export function Label(props: FieldLabelProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -157,7 +154,7 @@ export function FieldLabel(props: FieldLabelProps): JSX.Element {
   );
 }
 
-export function FieldRequiredIndicator(
+export function RequiredIndicator(
   props: FieldRequiredIndicatorProps,
 ): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
@@ -174,7 +171,7 @@ export function FieldRequiredIndicator(
   );
 }
 
-export function FieldTitle(props: FieldTitleProps): JSX.Element {
+export function Title(props: FieldTitleProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -182,13 +179,12 @@ export function FieldTitle(props: FieldTitleProps): JSX.Element {
     <div
       {...rest}
       class={slots().title({ class: local.class })}
-      data-part="title"
-      data-scope="field"
+      data-field-title=""
     />
   );
 }
 
-export function FieldDescription(props: FieldDescriptionProps): JSX.Element {
+export function Description(props: FieldDescriptionProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -196,13 +192,12 @@ export function FieldDescription(props: FieldDescriptionProps): JSX.Element {
     <p
       {...rest}
       class={slots().description({ class: local.class })}
-      data-part="description"
-      data-scope="field"
+      data-field-description=""
     />
   );
 }
 
-export function FieldSeparator(props: FieldSeparatorProps): JSX.Element {
+export function Separator(props: FieldSeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
   const slots = useFieldSlots();
   const surfaceVariant = useFormControlSurface();
@@ -212,8 +207,7 @@ export function FieldSeparator(props: FieldSeparatorProps): JSX.Element {
       {...rest}
       class={slots().separator({ class: local.class })}
       data-content={!!local.children}
-      data-part="separator"
-      data-scope="field"
+      data-field-separator=""
     >
       <Separator class={slots().inline()} />
       <Show when={!!local.children}>
@@ -230,7 +224,7 @@ export function FieldSeparator(props: FieldSeparatorProps): JSX.Element {
   );
 }
 
-export function FieldHelper(props: FieldHelperProps): JSX.Element {
+export function Helper(props: FieldHelperProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -242,7 +236,7 @@ export function FieldHelper(props: FieldHelperProps): JSX.Element {
   );
 }
 
-export function FieldError(props: FieldErrorProps): JSX.Element {
+export function Error(props: FieldErrorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -256,16 +250,16 @@ export function FieldError(props: FieldErrorProps): JSX.Element {
 
 export type { FieldLabelProps } from "@ark-ui/solid";
 
-export const Field = Object.assign(FieldRoot, {
-  Content: FieldContent,
-  Description: FieldDescription,
-  Error: FieldError,
-  Group: FieldGroup,
-  Helper: FieldHelper,
-  Label: FieldLabel,
-  Legend: FieldLegend,
-  RequiredIndicator: FieldRequiredIndicator,
-  Separator: FieldSeparator,
-  Set: FieldSet,
-  Title: FieldTitle,
+export const Field = Object.assign(Root, {
+  Content,
+  Description,
+  Error,
+  Group,
+  Helper,
+  Label,
+  Legend,
+  RequiredIndicator,
+  Separator,
+  Set,
+  Title,
 });

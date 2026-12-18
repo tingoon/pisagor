@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { TimerItemGroupRootContract } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { withTimerItemGroupProvider } from "./timer.context";
 
@@ -10,15 +9,15 @@
      * @defaultValue "vertical"
      */
     orientation?: "horizontal" | "vertical";
-  } & TimerItemGroupRootContract;
+  };
 
   let { orientation = "vertical", children, ...rest }: Props = $props();
   const root = withTimerItemGroupProvider(() => rest, {
     name: "ItemGroup",
-    slot: "root",
+    slot: "itemGroup",
   });
 </script>
 
-<div {...root.props} data-orientation={orientation} data-part="item-group">
+<div {...root.props} data-orientation={orientation}>
   {@render children?.()}
 </div>

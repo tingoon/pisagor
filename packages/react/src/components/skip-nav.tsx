@@ -1,41 +1,36 @@
 import { ark } from "@ark-ui/react/factory";
 import type { HTMLArkProps } from "@ark-ui/react/factory";
-import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
 import { useLocale } from "./provider/context";
 
-// #region Types
-export interface SkipNavLinkProps
-  extends HTMLArkProps<"a">, SkipNavRootContract {
+export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
   /**
    * The id of the element to skip to.
    *
    * @remarks
-   *   Must match the `id` on the paired `SkipNavContent`.
+   *   Must match the `id` on the paired `Content`.
    * @defaultValue "skip-nav-content"
    */
   id?: string;
 }
 
-export interface SkipNavContentProps
-  extends ComponentProps<"div">, SkipNavRootContract {
+export interface SkipNavContentProps extends ComponentProps<"div"> {
   /**
-   * The id that SkipNavLink links to.
+   * The id that Link links to.
    *
    * @remarks
-   *   Must match the `id` passed to the paired `SkipNavLink`.
+   *   Must match the `id` passed to the paired `Link`.
    * @defaultValue "skip-nav-content"
    */
   id?: string;
 }
-// #endregion
 
 // #region Anatomy
 const SKIP_NAV_ID = "skip-nav-content";
 
-export function SkipNavLink({
+export function Link({
   children,
   id = SKIP_NAV_ID,
   recipe = skipNavRecipe,
@@ -49,8 +44,7 @@ export function SkipNavLink({
     <ark.a
       {...rest}
       className={slots.link({ className })}
-      data-part="link"
-      data-scope="skip-nav"
+      data-skip-nav-link=""
       href={`#${id}`}
     >
       {m("skipNav.label", children)}
@@ -58,7 +52,7 @@ export function SkipNavLink({
   );
 }
 
-export function SkipNavContent({
+export function Content({
   id = SKIP_NAV_ID,
   recipe = skipNavRecipe,
   className,
@@ -70,8 +64,7 @@ export function SkipNavContent({
     <div
       {...rest}
       className={slots.content({ className })}
-      data-part="content"
-      data-scope="skip-nav"
+      data-skip-nav-content=""
       id={id}
       tabIndex={-1}
     />
@@ -80,11 +73,11 @@ export function SkipNavContent({
 // #endregion
 
 // #region Display Names
-SkipNavLink.displayName = "SkipNav.Link";
-SkipNavContent.displayName = "SkipNav.Content";
+Link.displayName = "SkipNav.Link";
+Content.displayName = "SkipNav.Content";
 // #endregion
 
 export const SkipNav = {
-  Content: SkipNavContent,
-  Link: SkipNavLink,
+  Content,
+  Link,
 };

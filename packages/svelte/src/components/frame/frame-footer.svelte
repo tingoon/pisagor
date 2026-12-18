@@ -11,7 +11,7 @@
   const part = withContext(() => rest, {
     name: "Footer",
     part: "panel-footer",
-    slot: "panelFooter",
+    slot: "footer",
   });
 </script>
 

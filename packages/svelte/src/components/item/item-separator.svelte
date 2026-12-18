@@ -15,7 +15,6 @@
 <Separator
   {...rest}
   class={slots.separator({ class: cn(className) })}
-  data-part="separator"
-  data-scope="item"
+  data-item-separator=""
   orientation="horizontal"
 />

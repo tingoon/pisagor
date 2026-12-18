@@ -1,7 +1,7 @@
 import { clipboardRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { Context, withContext } = createSlotRecipeContext({
+export const { Context, withContext } = createSlotContext({
   name: "Clipboard",
   recipe: clipboardRecipe,
 });

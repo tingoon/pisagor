@@ -8,7 +8,7 @@
   let { children, ...rest }: ListboxItemTextProps = $props();
   const part = withListboxItemContext(() => rest, {
     name: "ItemText",
-    slot: "text",
+    slot: "itemText",
   });
 </script>
 

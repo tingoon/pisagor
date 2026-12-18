@@ -12,11 +12,6 @@ import type {
   ToastTitleProps,
   ToasterProps as ToasterPrimitiveProps,
 } from "@ark-ui/solid";
-import type {
-  ToastItemContract,
-  ToastItemRootContract,
-  ToastRootContract,
-} from "@pisagor/contracts";
 import { toastItemRecipe, toastRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -27,14 +22,14 @@ import {
   WarningCircleIcon,
   WarningIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
 
-// #region Context
-const { useStyles, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withProvider } = createSlotContext({
   name: "Toast",
   recipe: toastItemRecipe,
 });
@@ -43,16 +38,15 @@ const { useStyles, withProvider } = createSlotRecipeContext({
 export type ToasterRootProps = Omit<
   ToasterPrimitiveProps,
   "toaster" | "children"
-> &
-  ToastRootContract;
+>;
 
 export interface ToasterProps extends ToasterRootProps {
   toaster?: CreateToasterReturn<JSX.Element>;
 }
 
-export type ToastItemRootProps = ToastRootProps & ToastItemRootContract;
+export type ToastItemRootProps = ToastRootProps;
 
-export interface ToastItemProps extends ToastItemRootProps, ToastItemContract {
+export interface ToastItemProps extends ToastItemRootProps {
   actionsProps?: Omit<ComponentProps<"div">, "class">;
   actionTriggerProps?: Omit<
     ToastActionTriggerProps,
@@ -97,7 +91,7 @@ export function ToasterRoot(props: ToasterProps): JSX.Element {
         }}
         toaster={toasterInstance()}
       >
-        {(toastItem) => <ToastItem toast={toastItem()} />}
+        {(toastItem) => <Item toast={toastItem()} />}
       </ToasterPrimitive>
     </Portal>
   );
@@ -111,13 +105,15 @@ const TOAST_ICONS = {
   warning: () => <WarningIcon />,
 } as const;
 
-const ToastItemRoot: Component<ToastItemRootProps> =
-  withProvider<ToastItemRootContract>(ToastPrimitive.Root, {
+const ItemRoot: Component<ToastItemRootProps> = withProvider(
+  ToastPrimitive.Root,
+  {
     name: "Item",
-    slot: "root",
-  });
+    slot: "item",
+  },
+);
 
-function ToastItemContent(
+function ItemContent(
   props: Omit<ToastItemProps, keyof ToastItemRootProps> &
     Pick<ToastItemProps, "toast" | "classNames">,
 ): JSX.Element {
@@ -148,8 +144,7 @@ function ToastItemContent(
         <div
           {...local.iconProps}
           class={styles.slots.icon({ class: local.classNames?.icon })}
-          data-part="icon"
-          data-scope="toast"
+          data-toast-icon=""
         >
           {ToastIcon()}
         </div>
@@ -213,7 +208,7 @@ function ToastItemContent(
   );
 }
 
-export function ToastItem(props: ToastItemProps): JSX.Element {
+export function Item(props: ToastItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actionsProps",
     "actionTriggerProps",
@@ -227,8 +222,8 @@ export function ToastItem(props: ToastItemProps): JSX.Element {
   ]);
 
   return (
-    <ToastItemRoot {...rest} class={local.class}>
-      <ToastItemContent
+    <ItemRoot {...rest} class={local.class}>
+      <ItemContent
         actionsProps={local.actionsProps}
         actionTriggerProps={local.actionTriggerProps}
         classNames={local.classNames}
@@ -238,7 +233,7 @@ export function ToastItem(props: ToastItemProps): JSX.Element {
         titleProps={local.titleProps}
         toast={local.toast}
       />
-    </ToastItemRoot>
+    </ItemRoot>
   );
 }
 
@@ -250,5 +245,5 @@ export type {
 } from "@ark-ui/solid";
 
 export const Toaster = Object.assign(ToasterRoot, {
-  Item: ToastItem,
+  Item,
 });

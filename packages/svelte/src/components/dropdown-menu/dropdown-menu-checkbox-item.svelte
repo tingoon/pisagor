@@ -14,7 +14,7 @@
     defaultProps: { "data-scope": "menu" },
     name: "CheckboxItem",
     part: "item",
-    slot: "root",
+    slot: "checkboxItem",
   });
 </script>
 

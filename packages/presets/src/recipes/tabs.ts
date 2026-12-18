@@ -68,7 +68,7 @@ export const tabsRecipe = tv({
         list: [
           "data-[orientation=vertical]:px-1",
           "data-[orientation=horizontal]:py-1",
-          "*:data-[scope=tabs]:data-[part=trigger]:hover:bg-muted",
+          "*:data-[tabs-trigger]:hover:bg-muted",
         ],
       },
     },

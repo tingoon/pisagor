@@ -1,9 +1,8 @@
 ---
-import type { LinkBoxRootContract } from "@pisagor/contracts";
 import type { HTMLAttributes } from "astro/types";
 import { withProvider } from "./link-box.context";
 
-type Props = HTMLAttributes<"div"> & LinkBoxRootContract;
+type Props = HTMLAttributes<"div">;
 
 const root = withProvider(Astro.props, { name: "Root" });
 ---

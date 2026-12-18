@@ -1,8 +1,5 @@
 <script lang="ts">
-  import type {
-    ToolbarContract,
-    ToolbarRootContract,
-  } from "@pisagor/contracts";
+  import type { ToolbarContract } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import ToolbarActions from "./toolbar-actions.svelte";
@@ -11,12 +8,11 @@
   import ToolbarRoot from "./toolbar-root.svelte";
   import ToolbarTitle from "./toolbar-title.svelte";
 
-  type Props = Omit<HTMLAttributes<HTMLDivElement>, "children" | "title"> &
-    ToolbarRootContract & {
-      actions?: Snippet;
-      description?: Snippet | string;
-      title?: Snippet | string;
-    } & ToolbarContract;
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "children" | "title"> & {
+    actions?: Snippet;
+    description?: Snippet | string;
+    title?: Snippet | string;
+  } & ToolbarContract;
 
   let {
     actions,

@@ -1,43 +1,20 @@
 import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible";
-import type { CollapsibleRootProps as CollapsibleRootPrimitiveProps } from "@ark-ui/react/collapsible";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import type {
-  CollapsibleContract,
-  CollapsibleRootContract,
-} from "@pisagor/contracts";
 import { collapsibleRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import type {
+  ComponentProps,
+  ComponentPropsWithRef,
+  ReactElement,
+  ReactNode,
+} from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Collapsible",
   recipe: collapsibleRecipe,
 });
-// #endregion
 
-// #region Types
-export type CollapsibleRootProps = CollapsibleRootPrimitiveProps &
-  CollapsibleRootContract;
-
-export type CollapsibleBodyProps = ComponentPropsWithRef<"div">;
-
-export interface CollapsibleProps
-  extends Omit<CollapsibleRootProps, "children">, CollapsibleContract {
-  /** Content revealed when open. */
-  children?: ReactNode;
-  /** Trigger label. */
-  trigger?: ReactNode;
-  /**
-   * Whether to render the caret indicator inside the trigger.
-   *
-   * @defaultValue true
-   */
-  showIndicator?: boolean;
-}
-// #endregion
-
-// #region Anatomy
 const RootBase = withProvider(ArkCollapsible.Root, "root");
 
 /** Root; `collapsedHeight` keeps content mounted for partial collapse. */
@@ -46,7 +23,7 @@ function Root({
   lazyMount,
   unmountOnExit,
   ...rest
-}: CollapsibleRootProps) {
+}: ComponentProps<typeof RootBase>) {
   const partial = collapsedHeight !== undefined;
 
   return (
@@ -70,9 +47,24 @@ const Body = withContext("div", "body");
 // #endregion
 
 // #region Shorthand
-export function CollapsibleShorthand({
+export interface CollapsibleProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Content revealed when open. */
+  children?: ReactNode;
+  /** Trigger label. */
+  trigger?: ReactElement;
+  /**
+   * Whether to render the caret indicator inside the trigger.
+   *
+   * @defaultValue true
+   */
+  showIndicator?: boolean;
+}
+
+function CollapsibleShorthand({
   children,
-  classNames,
   showIndicator = true,
   trigger,
   ...rest
@@ -80,30 +72,24 @@ export function CollapsibleShorthand({
   return (
     <Root {...rest}>
       {trigger !== undefined && (
-        <Trigger className={classNames?.trigger}>
+        <Trigger>
           {trigger}
 
           {showIndicator && (
-            <Indicator className={classNames?.indicator}>
+            <Indicator>
               <CaretDownIcon />
             </Indicator>
           )}
         </Trigger>
       )}
 
-      <Content className={classNames?.content}>
-        <Body className={classNames?.body}>{children}</Body>
+      <Content>
+        <Body>{children}</Body>
       </Content>
     </Root>
   );
 }
 // #endregion
-
-export type {
-  CollapsibleContentProps,
-  CollapsibleIndicatorProps,
-  CollapsibleTriggerProps,
-} from "@ark-ui/react/collapsible";
 
 export const Collapsible = Object.assign(CollapsibleShorthand, {
   Body,

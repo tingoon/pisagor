@@ -4,22 +4,19 @@ import {
   type EditableValueChangeDetails,
 } from "@ark-ui/vue";
 import { PhCheck, PhX } from "@phosphor-icons/vue";
-import type {
-  EditableContract,
-  EditableRootContract,
-} from "@pisagor/contracts";
+import type { EditableRootContract } from "@pisagor/contracts";
 import { buttonRecipe, editableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { type Component, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { Input as TextInput, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
 import { Textarea } from "./textarea";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Editable",
   recipe: editableRecipe,
 });
@@ -91,19 +88,6 @@ export interface EditablePreviewProps {
    * @defaultValue buttonRecipe
    */
   buttonRecipe?: typeof buttonRecipe;
-}
-export interface EditableShorthandProps
-  extends EditableProps, EditableContract {
-  /** Render a `Textarea` instead of a single-line `Input`. */
-  multiline?: boolean;
-  /**
-   * Whether to render cancel and submit buttons.
-   *
-   * @defaultValue true
-   */
-  showControls?: boolean;
-  /** Input and preview size. */
-  size?: InputProps["size"];
 }
 // #endregion
 
@@ -273,6 +257,19 @@ const SubmitTrigger = withContext(EditablePrimitive.SubmitTrigger, {
 
 // #region Shorthand
 const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
+
+export interface EditableShorthandProps extends EditableProps {
+  /** Render a `Textarea` instead of a single-line `Input`. */
+  multiline?: boolean;
+  /**
+   * Whether to render cancel and submit buttons.
+   *
+   * @defaultValue true
+   */
+  showControls?: boolean;
+  /** Input and preview size. */
+  size?: InputProps["size"];
+}
 
 export const EditableShorthand = defineComponent({
   inheritAttrs: false,

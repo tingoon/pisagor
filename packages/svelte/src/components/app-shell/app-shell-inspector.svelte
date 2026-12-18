@@ -122,12 +122,11 @@
     open ? "opacity-100" : "pointer-events-none opacity-0",
     className,
   )}
-  data-part="inspector"
   data-placement={placement}
   data-position={position}
-  data-scope="app-shell"
   data-state={open ? "open" : "closed"}
   style={`grid-area: ${gridAreaFor(placement, "inspector")}; ${style ?? ""}`}
+  data-app-shell-inspector=""
 >
   {#if open && resizableProps.enabled}
     <Resizable.EdgeHandle

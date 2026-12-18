@@ -17,7 +17,7 @@ import {
   splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { createContext } from "../utils";
 import { Badge, type BadgeProps } from "./badge";
 import { Button } from "./button";
@@ -25,12 +25,12 @@ import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { Separator, type SeparatorProps } from "./separator";
 
-// #region Context
+// #region Anatomy
 const {
   Context: ActionBarStylesContext,
   useStyles,
   withContext,
-} = createSlotRecipeContext({ name: "ActionBar", recipe: actionBarRecipe });
+} = createSlotContext({ name: "ActionBar", recipe: actionBarRecipe });
 
 interface ActionBarPositioning {
   /**
@@ -103,24 +103,6 @@ export interface ActionBarRootProps
   onOpenChange?: (open: boolean) => void;
 }
 
-export interface ActionBarProps
-  extends Omit<ActionBarRootProps, "children">, ActionBarContract {
-  /** Action buttons built from data, rendered in the body. */
-  actions?: ActionBarActionItem[];
-  /** Extra toolbar content, rendered in the body after `actions`. */
-  children?: JSX.Element;
-  /** Selected item count shown at the start of the bar. */
-  count?: number;
-  /**
-   * Whether to show the close button.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Element that opens the bar (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-
 export type ActionBarTriggerProps = HTMLArkProps<"button">;
 
 export type ActionBarPositionerProps = HTMLArkProps<"div">;
@@ -142,10 +124,7 @@ export type ActionBarBodyProps = HTMLArkProps<"div">;
 
 // #region Constants
 const defaultPositioning = { gutter: "16px", placement: "bottom" } as const;
-// #endregion
-
-// #region Parts
-export function ActionBarRoot(props: ActionBarRootProps): JSX.Element {
+export function Root(props: ActionBarRootProps): JSX.Element {
   const [uncontrolledOpen, setUncontrolledOpen] = createSignal(
     props.defaultOpen ?? false,
   );
@@ -222,7 +201,7 @@ export function ActionBarRoot(props: ActionBarRootProps): JSX.Element {
   );
 }
 
-export function ActionBarTrigger(props: ActionBarTriggerProps): JSX.Element {
+export function Trigger(props: ActionBarTriggerProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "onClick"]);
   const styles = useStyles();
   const state = useActionBarState();
@@ -232,8 +211,7 @@ export function ActionBarTrigger(props: ActionBarTriggerProps): JSX.Element {
       {...rest}
       aria-expanded={state.isOpen()}
       class={styles.slots.trigger({ class: local.class })}
-      data-part="trigger"
-      data-scope="action-bar"
+      data-action-bar-trigger=""
       data-state={state.isOpen() ? "open" : "closed"}
       onClick={(event) => {
         state.onOpen();
@@ -246,9 +224,7 @@ export function ActionBarTrigger(props: ActionBarTriggerProps): JSX.Element {
   );
 }
 
-export function ActionBarPositioner(
-  props: ActionBarPositionerProps,
-): JSX.Element {
+export function Positioner(props: ActionBarPositionerProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "style"]);
   const styles = useStyles();
   const state = useActionBarState();
@@ -259,13 +235,12 @@ export function ActionBarPositioner(
         <ark.div
           {...presenceProps(rest)}
           class={styles.slots.positioner({ class: local.class })}
-          data-part="positioner"
           data-placement={state.positioning.placement}
-          data-scope="action-bar"
           style={{
             "--gutter": state.positioning.gutter,
             ...(typeof local.style === "object" ? local.style : {}),
           }}
+          data-action-bar-positioner=""
         />
       )}
       lazyMount={state.lazyMount}
@@ -275,7 +250,7 @@ export function ActionBarPositioner(
   );
 }
 
-export function ActionBarContent(props: ActionBarContentProps): JSX.Element {
+export function Content(props: ActionBarContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
@@ -284,15 +259,12 @@ export function ActionBarContent(props: ActionBarContentProps): JSX.Element {
       role="toolbar"
       {...rest}
       class={styles.slots.content({ class: local.class })}
-      data-part="content"
-      data-scope="action-bar"
+      data-action-bar-content=""
     />
   );
 }
 
-export function ActionBarSeparator(
-  props: ActionBarSeparatorProps,
-): JSX.Element {
+export function Separator(props: ActionBarSeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
@@ -300,14 +272,13 @@ export function ActionBarSeparator(
     <Separator
       {...rest}
       class={styles.slots.separator({ class: local.class })}
-      data-part="separator"
-      data-scope="action-bar"
+      data-action-bar-separator=""
       orientation="vertical"
     />
   );
 }
 
-export function ActionBarClose(props: ActionBarCloseProps): JSX.Element {
+export function Close(props: ActionBarCloseProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["onClick", "class"]);
   const styles = useStyles();
@@ -318,8 +289,7 @@ export function ActionBarClose(props: ActionBarCloseProps): JSX.Element {
       aria-label={m("actionBar.close")}
       {...rest}
       class={styles.slots.close({ class: local.class })}
-      data-part="close"
-      data-scope="action-bar"
+      data-action-bar-close=""
       data-state={state.isOpen() ? "open" : "closed"}
       onClick={(event) => {
         state.onClose();
@@ -332,7 +302,7 @@ export function ActionBarClose(props: ActionBarCloseProps): JSX.Element {
   );
 }
 
-export function ActionBarValue(props: ActionBarValueProps): JSX.Element {
+export function Value(props: ActionBarValueProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "count",
     "children",
@@ -345,8 +315,7 @@ export function ActionBarValue(props: ActionBarValueProps): JSX.Element {
     <Badge
       {...rest}
       class={styles.slots.value({ class: local.class })}
-      data-part="value"
-      data-scope="action-bar"
+      data-action-bar-value=""
       variant="secondary"
     >
       {local.children ?? local.label ?? local.count ?? 0}
@@ -354,11 +323,29 @@ export function ActionBarValue(props: ActionBarValueProps): JSX.Element {
   );
 }
 
-export const ActionBarBody: Component<ActionBarBodyProps> =
+export const Body: Component<ActionBarBodyProps> =
   withContext<ActionBarBodyProps>("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
+export interface ActionBarProps
+  extends Omit<ActionBarRootProps, "children">, ActionBarContract {
+  /** Action buttons built from data, rendered in the body. */
+  actions?: ActionBarActionItem[];
+  /** Extra toolbar content, rendered in the body after `actions`. */
+  children?: JSX.Element;
+  /** Selected item count shown at the start of the bar. */
+  count?: number;
+  /**
+   * Whether to show the close button.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Element that opens the bar (render fn preferred). */
+  trigger?: DialogTriggerRender;
+}
+
 export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
@@ -374,30 +361,27 @@ export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
   const showClose = () => local.showCloseButton ?? true;
 
   return (
-    <ActionBarRoot {...rest}>
+    <Root {...rest}>
       <Show when={local.trigger !== undefined}>
-        <ActionBarTrigger
+        <Trigger
           asChild={renderTrigger(local.trigger)}
           class={local.classNames?.trigger}
         />
       </Show>
 
       <Portal>
-        <ActionBarPositioner class={local.classNames?.positioner}>
-          <ActionBarContent class={local.classNames?.content}>
+        <Positioner class={local.classNames?.positioner}>
+          <Content class={local.classNames?.content}>
             <Show when={local.count !== undefined}>
-              <ActionBarValue
-                class={local.classNames?.value}
-                count={local.count ?? 0}
-              />
+              <Value class={local.classNames?.value} count={local.count ?? 0} />
             </Show>
 
             <Show when={local.count !== undefined && hasBody()}>
-              <ActionBarSeparator class={local.classNames?.separator} />
+              <Separator class={local.classNames?.separator} />
             </Show>
 
             <Show when={hasBody()}>
-              <ActionBarBody class={local.classNames?.body}>
+              <Body class={local.classNames?.body}>
                 <For each={local.actions}>
                   {(action) => (
                     <Button
@@ -413,33 +397,33 @@ export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
                 </For>
 
                 {local.children}
-              </ActionBarBody>
+              </Body>
             </Show>
 
             <Show when={showClose() && hasBody()}>
-              <ActionBarSeparator class={local.classNames?.separator} />
+              <Separator class={local.classNames?.separator} />
             </Show>
 
             <Show when={showClose()}>
-              <ActionBarClose class={local.classNames?.close}>
+              <Close class={local.classNames?.close}>
                 <XIcon aria-hidden />
-              </ActionBarClose>
+              </Close>
             </Show>
-          </ActionBarContent>
-        </ActionBarPositioner>
+          </Content>
+        </Positioner>
       </Portal>
-    </ActionBarRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const ActionBar = Object.assign(ActionBarShorthand, {
-  Body: ActionBarBody,
-  Close: ActionBarClose,
-  Content: ActionBarContent,
-  Positioner: ActionBarPositioner,
-  Root: ActionBarRoot,
-  Separator: ActionBarSeparator,
-  Trigger: ActionBarTrigger,
-  Value: ActionBarValue,
+  Body,
+  Close,
+  Content,
+  Positioner,
+  Root,
+  Separator,
+  Trigger,
+  Value,
 });

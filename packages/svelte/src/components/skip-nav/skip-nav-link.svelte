@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Ark } from "@ark-ui/svelte";
-  import type { SkipNavRootContract } from "@pisagor/contracts";
   import { skipNavRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAnchorAttributes } from "svelte/elements";
@@ -10,7 +9,7 @@
   type Props = Omit<HTMLAnchorAttributes, "href" | "id"> & {
     children?: import("svelte").Snippet;
     id?: string;
-  } & SkipNavRootContract;
+  };
 
   let {
     id = SKIP_NAV_ID,
@@ -27,8 +26,7 @@
   as="a"
   {...rest}
   class={slots.link({ class: cn(className) })}
-  data-part="link"
-  data-scope="skip-nav"
+  data-skip-nav-link=""
   href={`#${id}`}
 >
   {#if children}

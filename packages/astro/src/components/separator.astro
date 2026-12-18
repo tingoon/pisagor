@@ -1,9 +1,8 @@
 ---
-import type { SeparatorRootContract } from "@pisagor/contracts";
 import { separatorRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<"div">, SeparatorRootContract {
+interface Props extends HTMLAttributes<"div"> {
   /**
    * The orientation of the separator.
    *
@@ -32,9 +31,8 @@ const {
     {...rest}
     class={recipe({ className })}
     data-orientation={orientation}
-    data-part="root"
-    data-scope="separator"
     role="none"
+    data-separator-root=""
   />
 ) : (
   // biome-ignore lint/a11y/useSemanticElements: mirrors the React/Ark Separator DOM (div role="separator")
@@ -43,8 +41,7 @@ const {
     aria-orientation={orientation}
     class={recipe({ className })}
     data-orientation={orientation}
-    data-part="root"
-    data-scope="separator"
     role="separator"
+    data-separator-root=""
   />
 )}

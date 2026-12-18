@@ -1,16 +1,13 @@
 import type {
   DataListContract,
-  DataListItemContract,
-  DataListItemRootContract,
   DataListPresetItem as BaseDataListPresetItem,
-  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "DataList",
   recipe: dataListItemRecipe,
 });
@@ -25,7 +22,7 @@ interface DataListPresetItem extends Omit<
   value: VNodeChild;
 }
 
-interface DataListRootProps extends DataListRootContract {
+interface DataListRootProps {
   /**
    * The orientation of the data list.
    *
@@ -35,23 +32,11 @@ interface DataListRootProps extends DataListRootContract {
   class?: unknown;
 }
 
-export interface DataListProps
-  extends
-    Omit<DataListRootProps, "children">,
-    DataListRootContract,
-    DataListContract {
-  items?: DataListPresetItem[];
-}
-
-export interface DataListItemProps
-  extends DataListItemRootContract, DataListItemContract {
+export interface DataListItemProps {
   class?: unknown;
   value?: VNodeChild;
 }
-// #endregion
-
-// #region Parts
-export const DataListRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "DataList.Root",
   props: {
@@ -84,22 +69,22 @@ export const DataListRoot = defineComponent({
   },
 });
 
-const DataListItemRoot = withProvider<DataListItemRootContract>("div", {
+const ItemRoot = withProvider("div", {
   name: "Item",
-  slot: "root",
+  slot: "item",
 });
 
-const DataListItemLabel = withContext("dt", {
+const ItemLabel = withContext("dt", {
   name: "ItemLabel",
-  slot: "label",
+  slot: "itemLabel",
 });
 
-const DataListItemValue = withContext("dd", {
+const ItemValue = withContext("dd", {
   name: "ItemValue",
-  slot: "value",
+  slot: "itemValue",
 });
 
-export const DataListItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "DataList.Item",
   props: {
@@ -120,25 +105,22 @@ export const DataListItem = defineComponent({
     return () => {
       const label = slots.default?.();
 
-      return h(DataListItemRoot, { ...attrs, class: props.class }, () => [
+      return h(ItemRoot, { ...attrs, class: props.class }, () => [
         label !== undefined
-          ? h(
-              DataListItemLabel,
-              { class: props.classNames?.label },
-              () => label,
-            )
+          ? h(ItemLabel, { class: props.classNames?.label }, () => label)
           : null,
         props.value !== undefined
-          ? h(
-              DataListItemValue,
-              { class: props.classNames?.value },
-              () => props.value,
-            )
+          ? h(ItemValue, { class: props.classNames?.value }, () => props.value)
           : null,
       ]);
     };
   },
 });
+
+export interface DataListProps
+  extends Omit<DataListRootProps, "children">, DataListContract {
+  items?: DataListPresetItem[];
+}
 
 export const DataListShorthand = defineComponent({
   inheritAttrs: false,
@@ -160,7 +142,7 @@ export const DataListShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        DataListRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -168,11 +150,7 @@ export const DataListShorthand = defineComponent({
         },
         () =>
           props.items?.map((item, index) =>
-            h(
-              DataListItem,
-              { key: index, value: item.value },
-              () => item.label,
-            ),
+            h(Item, { key: index, value: item.value }, () => item.label),
           ),
       );
   },
@@ -180,6 +158,6 @@ export const DataListShorthand = defineComponent({
 // #endregion
 
 export const DataList = Object.assign(DataListShorthand, {
-  Item: DataListItem,
-  Root: DataListRoot,
+  Item,
+  Root,
 });

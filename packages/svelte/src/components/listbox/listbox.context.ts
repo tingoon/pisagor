@@ -1,12 +1,12 @@
 import { listboxItemRecipe, listboxRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
   Context: ListboxStylesContext,
   useStyles,
   withContext: withListboxContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Listbox",
   recipe: listboxRecipe,
 });
@@ -14,7 +14,7 @@ export const {
 export const {
   withContext: withListboxItemContext,
   withProvider: withListboxItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Listbox",
   recipe: listboxItemRecipe,
 });

@@ -1,12 +1,11 @@
-import FileActions from "./file-actions.svelte";
-import FileContent from "./file-content.svelte";
-import FileMedia from "./file-media.svelte";
-import FileMeta from "./file-meta.svelte";
-import FileName from "./file-name.svelte";
-import FileRoot from "./file-root.svelte";
-import FileShorthand from "./file-shorthand.svelte";
-import FileSize from "./file-size.svelte";
-
+import Actions from "./file-actions.svelte";
+import Content from "./file-content.svelte";
+import Media from "./file-media.svelte";
+import Meta from "./file-meta.svelte";
+import Name from "./file-name.svelte";
+import Root from "./file-root.svelte";
+import Shorthand from "./file-shorthand.svelte";
+import Size from "./file-size.svelte";
 const fileParts = {
   Actions: FileActions,
   Content: FileContent,

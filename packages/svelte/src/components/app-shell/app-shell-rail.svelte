@@ -92,11 +92,10 @@
     regionPositionClasses(ctx.slots, position, "column"),
     className,
   )}
-  data-part="rail"
   data-placement={placement}
   data-position={position}
-  data-scope="app-shell"
   style={`grid-area: ${gridAreaFor(placement, "rail")}; ${style ?? ""}`}
+  data-app-shell-rail=""
 >
   {@render children?.()}
 </aside>

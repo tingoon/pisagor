@@ -144,8 +144,7 @@
   aria-valuenow={Math.round(width)}
   class={edgeHandle.base({ class: cn(className) })}
   data-handle-position={handlePosition}
-  data-part="edge-handle"
-  data-scope="resizable"
+  data-resizable-edge-handle=""
   ondblclick={handleDoubleClick}
   onkeydown={handleKeyDown}
   onlostpointercapture={handleLostPointerCapture}

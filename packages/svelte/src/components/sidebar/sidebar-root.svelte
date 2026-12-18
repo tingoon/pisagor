@@ -37,8 +37,7 @@
   <div
     {...rest}
     class={ctx.slots.root({ class: cn(className) })}
-    data-part="root"
-    data-scope="sidebar"
+    data-sidebar-root=""
     {style}
   >
     {@render children?.()}
@@ -87,27 +86,20 @@
     {...rest}
     class={ctx.slots.peer({ class: cn(className) })}
     data-collapsible={ctx.state === "collapsed" ? collapsible : ""}
-    data-part="root"
     data-placement={placement}
-    data-scope="sidebar"
     data-state={ctx.state}
     data-variant={variant}
     {style}
+    data-sidebar-root=""
   >
-    <div
-      class={ctx.slots.gap({ padded, placement })}
-      data-part="gap"
-      data-scope="sidebar"
-    />
+    <div class={ctx.slots.gap({ padded, placement })} data-sidebar-gap="" />
     <div
       class={ctx.slots.container({ class: cn(className), padded, placement })}
-      data-part="container"
-      data-scope="sidebar"
+      data-sidebar-container=""
     >
       <div
         class={ctx.slots.inner()}
-        data-part="inner"
-        data-scope="sidebar"
+        data-sidebar-inner=""
         data-sidebar="sidebar"
       >
         {@render children?.()}

@@ -70,11 +70,10 @@
     regionPositionClasses(ctx.slots, position, "row", "navigation"),
     className,
   )}
-  data-part="navigation"
   data-position={position}
-  data-scope="app-shell"
   style={`grid-area: navigation; ${style ?? ""}`}
   bind:this={el}
+  data-app-shell-navigation=""
 >
   {@render children?.()}
 </nav>

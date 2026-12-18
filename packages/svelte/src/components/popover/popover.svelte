@@ -4,10 +4,6 @@
     type PopoverTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type {
-    PopoverContract,
-    PopoverRootContract,
-  } from "@pisagor/contracts";
   import { cn } from "@pisagor/utils";
   import { XIcon } from "phosphor-svelte";
   import type { Snippet } from "svelte";
@@ -27,32 +23,30 @@
   import PopoverTitle from "./popover-title.svelte";
   import PopoverTrigger from "./popover-trigger.svelte";
 
-  type Props = Omit<PopoverRootProps, "children"> &
-    PopoverRootContract &
-    PopoverContract & {
-      /** Footer action area. */
-      actions?: Snippet;
-      /** Body content. */
-      children?: Snippet;
-      /** Supporting copy in the header. */
-      description?: string | Snippet;
-      /**
-       * Whether to render an arrow pointing at the trigger.
-       *
-       * @defaultValue false
-       */
-      showArrow?: boolean;
-      /**
-       * Whether to show a close button at the top end corner.
-       *
-       * @defaultValue false
-       */
-      showCloseButton?: boolean;
-      /** Popover title. */
-      title?: string | Snippet;
-      /** Trigger that opens the popover; spread `props()` onto your element. */
-      trigger?: PopoverTriggerProps["asChild"];
-    };
+  type Props = Omit<PopoverRootProps, "children"> & {
+    /** Footer action area. */
+    actions?: Snippet;
+    /** Body content. */
+    children?: Snippet;
+    /** Supporting copy in the header. */
+    description?: string | Snippet;
+    /**
+     * Whether to render an arrow pointing at the trigger.
+     *
+     * @defaultValue false
+     */
+    showArrow?: boolean;
+    /**
+     * Whether to show a close button at the top end corner.
+     *
+     * @defaultValue false
+     */
+    showCloseButton?: boolean;
+    /** Popover title. */
+    title?: string | Snippet;
+    /** Trigger that opens the popover; spread `props()` onto your element. */
+    trigger?: PopoverTriggerProps["asChild"];
+  };
 
   let {
     actions,
@@ -125,7 +119,7 @@
         {/if}
 
         {#if showCloseButton}
-          <PopoverInlineCloseTrigger class={classNames?.close}>
+          <PopoverInlineCloseTrigger class={classNames?.inlineCloseTrigger}>
             {#snippet asChild(props)}
               <Button
                 {...props()}

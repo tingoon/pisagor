@@ -2,48 +2,23 @@ import {
   Pagination as ArkPagination,
   usePaginationContext,
 } from "@ark-ui/react/pagination";
-import type { PaginationRootProps as PaginationRootPrimitiveProps } from "@ark-ui/react/pagination";
 import {
   CaretLeftIcon,
   CaretRightIcon,
   DotsThreeIcon,
 } from "@phosphor-icons/react";
-import type {
-  PaginationContract,
-  PaginationRootContract,
-} from "@pisagor/contracts";
 import { paginationRecipe } from "@pisagor/recipes";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Pagination",
   recipe: paginationRecipe,
 });
-// #endregion
 
-// #region Types
-export type PaginationRootProps = PaginationRootPrimitiveProps &
-  PaginationRootContract;
-
-export interface PaginationProps
-  extends Omit<PaginationRootProps, "children">, PaginationContract {}
-
-export interface PaginationItemLinkProps extends ButtonProps {
-  /** The page number to link to. */
-  page?: "previous" | "next" | number;
-  /**
-   * Builds the link URL for a page.
-   *
-   * @defaultValue (page) => `?page=${page}`
-   */
-  getHref?: (page: number) => string;
-}
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkPagination.Root, "root");
 
 const PrevTrigger = withContext(ArkPagination.PrevTrigger, "prevTrigger");
@@ -100,17 +75,31 @@ function ItemLink({
     />
   );
 }
-
 // #endregion
 
+export interface PaginationItemLinkProps extends ButtonProps {
+  /** The page number to link to. */
+  page?: "previous" | "next" | number;
+  /**
+   * Builds the link URL for a page.
+   *
+   * @defaultValue (page) => `?page=${page}`
+   */
+  getHref?: (page: number) => string;
+}
+
 // #region Shorthand
-export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
+export interface PaginationProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {}
+
+function PaginationShorthand({ ...rest }: PaginationProps) {
   const { m } = useLocale();
 
   return (
     <Root {...rest}>
       <PrevTrigger
-        className={classNames?.prevTrigger}
         render={
           <Button variant="ghost">
             <CaretLeftIcon />
@@ -125,7 +114,6 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
             if (page.type === "page") {
               return (
                 <Item
-                  className={classNames?.item}
                   key={page.value}
                   type="page"
                   value={page.value}
@@ -147,11 +135,7 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
             const ellipsisKey = `ellipsis-${previousPage?.value ?? "start"}-${nextPage?.value ?? "end"}`;
 
             return (
-              <Ellipsis
-                className={classNames?.ellipsis}
-                index={index}
-                key={ellipsisKey}
-              >
+              <Ellipsis index={index} key={ellipsisKey}>
                 <DotsThreeIcon />
               </Ellipsis>
             );
@@ -160,7 +144,6 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
       </ArkPagination.Context>
 
       <NextTrigger
-        className={classNames?.nextTrigger}
         render={
           <Button variant="ghost">
             {m("pagination.next")}
@@ -172,14 +155,6 @@ export function PaginationShorthand({ classNames, ...rest }: PaginationProps) {
   );
 }
 // #endregion
-
-export type {
-  PaginationContextProps,
-  PaginationEllipsisProps,
-  PaginationItemProps,
-  PaginationNextTriggerProps,
-  PaginationPrevTriggerProps,
-} from "@ark-ui/react/pagination";
 
 export const Pagination = Object.assign(PaginationShorthand, {
   Context: ArkPagination.Context,

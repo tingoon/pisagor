@@ -6,7 +6,7 @@
   const part = withBottomNavigationItemContext(() => rest, {
     defaultProps: { "aria-hidden": true },
     name: "ItemIcon",
-    slot: "icon",
+    slot: "itemIcon",
   });
 </script>
 

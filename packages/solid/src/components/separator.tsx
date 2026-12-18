@@ -1,10 +1,8 @@
-import type { SeparatorRootContract } from "@pisagor/contracts";
 import { separatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 
-export interface SeparatorProps
-  extends ComponentProps<"div">, SeparatorRootContract {
+export interface SeparatorProps extends ComponentProps<"div"> {
   orientation?: "horizontal" | "vertical";
   /**
    * Purely visual separator: hidden from assistive tech (`role="none"`).
@@ -31,8 +29,7 @@ export function Separator(props: SeparatorProps): JSX.Element {
       }
       class={recipeFn()({ class: local.class })}
       data-orientation={local.orientation ?? "horizontal"}
-      data-part="root"
-      data-scope="separator"
+      data-separator-root=""
       role={local.decorative ? "none" : "separator"}
     />
   );

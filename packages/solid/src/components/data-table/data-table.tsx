@@ -1,7 +1,4 @@
-import type {
-  DataTableBodyContract,
-  DataTableRootContract,
-} from "@pisagor/contracts";
+import type { DataTableBodyContract } from "@pisagor/contracts";
 import { dataTableRecipe } from "@pisagor/recipes";
 import type { RowData, TableOptions } from "@tanstack/solid-table";
 import { createTable, flexRender } from "@tanstack/solid-table";
@@ -32,8 +29,7 @@ export type DataTableProps<TData extends RowData> = {
   children: JSX.Element;
   class?: string;
   features?: DataTableFeatures;
-} & DataTableRootContract &
-  Omit<TableOptions<DataTableFeatures, TData>, "features">;
+} & Omit<TableOptions<DataTableFeatures, TData>, "features">;
 
 interface DataTableHeaderProps {
   children: JSX.Element;
@@ -76,7 +72,7 @@ export function useDataTableRowApi<TData extends RowData>() {
   return useDataTableRowContext<TData>().row;
 }
 
-function DataTableHeader<TData extends RowData>(
+function Header<TData extends RowData>(
   props: DataTableHeaderProps,
 ): JSX.Element {
   const table = useDataTableContext<TData>().table;
@@ -94,15 +90,11 @@ function DataTableHeader<TData extends RowData>(
   );
 }
 
-function DataTableHeaderRow(props: DataTableHeaderRowProps): JSX.Element {
-  return (
-    <Table.Row {...props} data-part="header-row" data-scope="data-table" />
-  );
+function HeaderRow(props: DataTableHeaderRowProps): JSX.Element {
+  return <Table.Row {...props} data-data-table-header-row="" />;
 }
 
-function DataTableHead<TData extends RowData>(
-  props: DataTableHeadProps,
-): JSX.Element {
+function Head<TData extends RowData>(props: DataTableHeadProps): JSX.Element {
   const [local, rest] = splitProps(props, ["columnId", "children", "class"]);
   const { headerGroup } = useDataTableHeaderGroupContext<TData>();
 
@@ -111,12 +103,7 @@ function DataTableHead<TData extends RowData>(
       fallback={
         <For each={headerGroup.headers}>
           {(header) => (
-            <Table.Head
-              {...rest}
-              class={local.class}
-              data-part="head"
-              data-scope="data-table"
-            >
+            <Table.Head {...rest} class={local.class} data-data-table-head="">
               {flexRender(header.column.columnDef.header, header.getContext())}
             </Table.Head>
           )}
@@ -132,12 +119,7 @@ function DataTableHead<TData extends RowData>(
         return (
           <Show when={header}>
             {(h) => (
-              <Table.Head
-                {...rest}
-                class={local.class}
-                data-part="head"
-                data-scope="data-table"
-              >
+              <Table.Head {...rest} class={local.class} data-data-table-head="">
                 {local.children ??
                   flexRender(h().column.columnDef.header, h().getContext())}
               </Table.Head>
@@ -157,9 +139,7 @@ export function renderDataTableCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-function DataTableBody<TData extends RowData>(
-  props: DataTableBodyProps,
-): JSX.Element {
+function Body<TData extends RowData>(props: DataTableBodyProps): JSX.Element {
   const table = useDataTableContext<TData>().table;
   const rows = () => table.getRowModel().rows;
 
@@ -178,9 +158,7 @@ function DataTableBody<TData extends RowData>(
   );
 }
 
-function DataTableRow<TData extends RowData>(
-  props: DataTableRowProps,
-): JSX.Element {
+function Row<TData extends RowData>(props: DataTableRowProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const row = useDataTableRowContext<TData>().row;
 
@@ -189,16 +167,13 @@ function DataTableRow<TData extends RowData>(
       {...rest}
       aria-selected={row.getIsSelected()}
       class={local.class}
-      data-part="row"
-      data-scope="data-table"
+      data-data-table-row=""
       data-state={row.getIsSelected() ? "selected" : undefined}
     />
   );
 }
 
-function DataTableCell<TData extends RowData>(
-  props: DataTableCellProps,
-): JSX.Element {
+function Cell<TData extends RowData>(props: DataTableCellProps): JSX.Element {
   const [local, rest] = splitProps(props, ["columnId", "children"]);
   const row = useDataTableRowContext<TData>().row;
 
@@ -207,7 +182,7 @@ function DataTableCell<TData extends RowData>(
       fallback={
         <For each={row.getVisibleCells()}>
           {(cell) => (
-            <Table.Cell {...rest} data-part="cell" data-scope="data-table">
+            <Table.Cell {...rest} data-data-table-cell="">
               {renderDataTableCell(cell)}
             </Table.Cell>
           )}
@@ -223,7 +198,7 @@ function DataTableCell<TData extends RowData>(
         return (
           <Show when={cell}>
             {(c) => (
-              <Table.Cell {...rest} data-part="cell" data-scope="data-table">
+              <Table.Cell {...rest} data-data-table-cell="">
                 {local.children ?? renderDataTableCell(c())}
               </Table.Cell>
             )}
@@ -234,18 +209,13 @@ function DataTableCell<TData extends RowData>(
   );
 }
 
-function DataTableEmpty(props: DataTableEmptyProps): JSX.Element {
+function Empty(props: DataTableEmptyProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "colSpan", "class"]);
   const { slots, table } = useDataTableContext();
   const span = () => local.colSpan ?? table.getAllColumns().length;
 
   return (
-    <Table.Row
-      {...rest}
-      class={local.class}
-      data-part="empty"
-      data-scope="data-table"
-    >
+    <Table.Row {...rest} class={local.class} data-data-table-empty="">
       <Table.Cell class={slots.empty()} colSpan={span()}>
         {local.children ??
           "No results. Try a different search or clear filters."}
@@ -254,7 +224,7 @@ function DataTableEmpty(props: DataTableEmptyProps): JSX.Element {
   );
 }
 
-function DataTableToolbar(props: DataTableToolbarProps): JSX.Element {
+function Toolbar(props: DataTableToolbarProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const { slots } = useDataTableContext();
 
@@ -262,13 +232,12 @@ function DataTableToolbar(props: DataTableToolbarProps): JSX.Element {
     <div
       {...rest}
       class={slots.toolbar({ class: local.class })}
-      data-part="toolbar"
-      data-scope="data-table"
+      data-data-table-toolbar=""
     />
   );
 }
 
-function DataTableFooter(props: DataTableFooterProps): JSX.Element {
+function Footer(props: DataTableFooterProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const { slots } = useDataTableContext();
 
@@ -276,13 +245,12 @@ function DataTableFooter(props: DataTableFooterProps): JSX.Element {
     <div
       {...rest}
       class={slots.footer({ class: local.class })}
-      data-part="footer"
-      data-scope="data-table"
+      data-data-table-footer=""
     />
   );
 }
 
-function DataTableRoot<TData extends RowData>(
+function Root<TData extends RowData>(
   props: DataTableProps<TData>,
 ): JSX.Element {
   const [local, rest] = splitProps(
@@ -306,8 +274,7 @@ function DataTableRoot<TData extends RowData>(
     >
       <div
         class={slots().base({ class: local.class as string | undefined })}
-        data-part="root"
-        data-scope="data-table"
+        data-data-table-root=""
       >
         {local.children as JSX.Element}
       </div>
@@ -318,15 +285,15 @@ function DataTableRoot<TData extends RowData>(
 export function DataTable<TData extends RowData>(
   props: DataTableProps<TData>,
 ): JSX.Element {
-  return DataTableRoot(props);
+  return Root(props);
 }
 
-DataTable.Body = DataTableBody;
-DataTable.Cell = DataTableCell;
-DataTable.Empty = DataTableEmpty;
-DataTable.Footer = DataTableFooter;
-DataTable.Head = DataTableHead;
-DataTable.Header = DataTableHeader;
-DataTable.HeaderRow = DataTableHeaderRow;
-DataTable.Row = DataTableRow;
-DataTable.Toolbar = DataTableToolbar;
+DataTable.Body = Body;
+DataTable.Cell = Cell;
+DataTable.Empty = Empty;
+DataTable.Footer = Footer;
+DataTable.Head = Head;
+DataTable.Header = Header;
+DataTable.HeaderRow = HeaderRow;
+DataTable.Row = Row;
+DataTable.Toolbar = Toolbar;

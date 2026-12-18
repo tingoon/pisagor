@@ -1,72 +1,54 @@
-import { ark } from "@ark-ui/react/factory";
-import type { HTMLArkProps } from "@ark-ui/react/factory";
-import type { CardContract, CardRootContract } from "@pisagor/contracts";
 import { type CardVariantProps, cardRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Card",
   recipe: cardRecipe,
 });
-// #endregion
 
-// #region Types
-export type CardRootProps = HTMLArkProps<"div"> & CardRootContract;
-export type CardTitleProps = HTMLArkProps<"h3">;
-export type CardDescriptionProps = ComponentProps<"p">;
-export type CardActionProps = ComponentProps<"div">;
-export type CardContentProps = ComponentProps<"div">;
-export type CardFooterProps = ComponentProps<"div">;
-export type CardMediaProps = ComponentPropsWithRef<"div"> & CardVariantProps;
-export type CardHeaderProps = ComponentPropsWithRef<"div">;
-export type CardProps = CardRootProps & CardContract;
-// #endregion
+const Root = withProvider("div", "root");
 
-// #region Anatomy
-export const CardRoot = withProvider(ark.div, "root");
-
-export function CardMedia({
+function Media({
   variant = "default",
   className,
   ...rest
-}: CardMediaProps) {
+}: ComponentPropsWithRef<"div"> & CardVariantProps) {
   const slots = useSlots();
 
   return (
     <div
       {...rest}
       className={slots.media({ className, variant })}
-      data-part="media"
-      data-scope="card"
+      data-card-media=""
       data-variant={variant}
     />
   );
 }
 
-export const CardHeader = withContext("div", "header");
+const Header = withContext("div", "header");
 
-export const CardTitle = withContext(ark.h3, "title");
+const Title = withContext("h3", "title");
 
-export const CardDescription = withContext("p", "description");
+const Description = withContext("p", "description");
 
-export const CardAction = withContext("div", "action");
+const Action = withContext("div", "action");
 
-export const CardContent = withContext("div", "content");
+const Content = withContext("div", "content");
 
-export const CardFooter = withContext("div", "footer");
+const Footer = withContext("div", "footer");
 // #endregion
 
-CardMedia.displayName = "Card.Media";
-CardHeader.displayName = "Card.Header";
+Media.displayName = "Card.Media";
+Header.displayName = "Card.Header";
 
-export const Card = Object.assign(CardRoot, {
-  Action: CardAction,
-  Content: CardContent,
-  Description: CardDescription,
-  Footer: CardFooter,
-  Header: CardHeader,
-  Media: CardMedia,
-  Title: CardTitle,
+export const Card = Object.assign(Root, {
+  Action,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Media,
+  Title,
 });

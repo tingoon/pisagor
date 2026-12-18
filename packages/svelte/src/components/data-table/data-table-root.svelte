@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { DataTableRootContract } from "@pisagor/contracts";
   import { dataTableRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { RowData, TableOptions } from "@tanstack/svelte-table";
@@ -16,8 +15,7 @@
     class?: ClassValue;
     children?: import("svelte").Snippet;
     features?: DataTableFeatures;
-  } & Omit<TableOptions<DataTableFeatures, RowData>, "features"> &
-    DataTableRootContract;
+  } & Omit<TableOptions<DataTableFeatures, RowData>, "features">;
 
   let {
     children,
@@ -58,10 +56,6 @@
   });
 </script>
 
-<div
-  class={slots.root({ class: cn(className) })}
-  data-part="root"
-  data-scope="data-table"
->
+<div class={slots.root({ class: cn(className) })} data-data-table-root="">
   {@render children?.()}
 </div>

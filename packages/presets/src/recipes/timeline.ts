@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from "tailwind-variants";
 
 export const timelineRecipe = tv({
-  root: ["group/timeline", "relative flex"],
+  base: ["group/timeline", "relative flex"],
   defaultVariants: {
     /** Layout orientation. */
     orientation: "vertical",
@@ -16,7 +16,7 @@ export const timelineRecipe = tv({
 
 export const timelineItemRecipe = tv({
   slots: {
-    root: [
+    item: [
       "group/timeline-item",
       "relative flex gap-3",
       "group-data-[orientation=vertical]/timeline:pb-6 group-data-[orientation=vertical]/timeline:last:pb-0",

@@ -33,9 +33,8 @@
     regionPositionClasses(ctx.slots, position, "row", "header"),
     className,
   )}
-  data-part="header"
   data-position={position}
-  data-scope="app-shell"
+  data-app-shell-header=""
 >
   {@render children?.()}
 </header>

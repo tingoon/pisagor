@@ -10,59 +10,41 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   MinusIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { type MessageKey, useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Stat",
   recipe: statRecipe,
 });
 // #endregion
 
 // #region Types
-export type StatRootProps = ComponentProps<"div"> & StatRootContract;
-export type StatLabelProps = ComponentProps<"div">;
 export type StatValueProps = ComponentProps<"div">;
-export type StatDescriptionProps = ComponentProps<"p">;
 export type StatTrendProps = ComponentProps<"div"> &
   StatTrendRootContract & {
     icon?: JSX.Element;
   };
-
-export interface StatProps
-  extends Omit<StatRootProps, "children">, StatContract {
-  description?: JSX.Element;
-  label?: JSX.Element;
-  trend?: JSX.Element;
-  value?: JSX.Element;
-  descriptionProps?: Omit<StatDescriptionProps, "children" | "class">;
-  labelProps?: Omit<StatLabelProps, "children" | "class">;
-  trendProps?: Omit<StatTrendProps, "children" | "class">;
-  valueProps?: Omit<StatValueProps, "children" | "class">;
-}
-// #endregion
-
-// #region Parts
-export const StatRoot: Component<StatRootProps> = withProvider<
+export const Root: Component<StatRootProps> = withProvider<
   ComponentProps<"div"> & StatRootContract
 >("div", { name: "Root" });
 
-export const StatLabel = withContext<ComponentProps<"div">>("div", {
+const Label = withContext<ComponentProps<"div">>("div", {
   name: "Label",
 });
 
-export const StatValue = withContext<ComponentProps<"div">>("div", {
+const Value = withContext<ComponentProps<"div">>("div", {
   name: "Value",
 });
 
-export const StatDescription = withContext<ComponentProps<"p">>("p", {
+const Description = withContext<ComponentProps<"p">>("p", {
   name: "Description",
 });
 
 /** Leaf with its own recipe (`trend` variant stays on the part). */
-export function StatTrend(props: StatTrendProps): JSX.Element {
+export function Trend(props: StatTrendProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "trend",
@@ -80,8 +62,7 @@ export function StatTrend(props: StatTrendProps): JSX.Element {
         class: local.class,
         trend: trend(),
       })}
-      data-part="trend"
-      data-scope="stat"
+      data-stat-trend=""
       data-trend={trend()}
     >
       {"icon" in local ? (
@@ -101,6 +82,18 @@ export function StatTrend(props: StatTrendProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
+export interface StatProps
+  extends Omit<StatRootProps, "children">, StatContract {
+  description?: JSX.Element;
+  label?: JSX.Element;
+  trend?: JSX.Element;
+  value?: JSX.Element;
+  descriptionProps?: Omit<StatDescriptionProps, "children" | "class">;
+  labelProps?: Omit<StatLabelProps, "children" | "class">;
+  trendProps?: Omit<StatTrendProps, "children" | "class">;
+  valueProps?: Omit<StatValueProps, "children" | "class">;
+}
+
 export function StatShorthand(props: StatProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "value",
@@ -115,37 +108,37 @@ export function StatShorthand(props: StatProps): JSX.Element {
   ]);
 
   return (
-    <StatRoot {...rest}>
+    <Root {...rest}>
       <Show when={local.label !== undefined}>
-        <StatLabel {...local.labelProps} class={local.classNames?.label}>
+        <Label {...local.labelProps} class={local.classNames?.label}>
           {local.label}
-        </StatLabel>
+        </Label>
       </Show>
       <Show when={local.value !== undefined}>
-        <StatValue {...local.valueProps} class={local.classNames?.value}>
+        <Value {...local.valueProps} class={local.classNames?.value}>
           {local.value}
-        </StatValue>
+        </Value>
       </Show>
       <Show when={local.description !== undefined}>
-        <StatDescription
+        <Description
           {...local.descriptionProps}
           class={local.classNames?.description}
         >
           {local.description}
-        </StatDescription>
+        </Description>
       </Show>
       <Show when={local.trend !== undefined}>
-        <StatTrend {...local.trendProps}>{local.trend}</StatTrend>
+        <Trend {...local.trendProps}>{local.trend}</Trend>
       </Show>
-    </StatRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Stat = Object.assign(StatShorthand, {
-  Description: StatDescription,
-  Label: StatLabel,
-  Root: StatRoot,
-  Trend: StatTrend,
-  Value: StatValue,
+  Description,
+  Label,
+  Root,
+  Trend,
+  Value,
 });

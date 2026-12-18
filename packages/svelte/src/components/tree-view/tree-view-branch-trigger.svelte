@@ -8,7 +8,7 @@
   let { children, ...rest }: TreeViewBranchTriggerProps = $props();
   const part = withTreeViewBranchContext(() => rest, {
     name: "BranchTrigger",
-    slot: "trigger",
+    slot: "branchTrigger",
   });
 </script>
 

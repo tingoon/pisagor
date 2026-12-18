@@ -1,75 +1,30 @@
 import { FloatingPanel as ArkFloatingPanel } from "@ark-ui/react/floating-panel";
 import { Portal } from "@ark-ui/react/portal";
-import type { FloatingPanelRootProps as FloatingPanelRootPrimitiveProps } from "@ark-ui/react/floating-panel";
 import {
   ArrowsOutIcon,
   CornersInIcon,
   MinusIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
-import type { ComponentPropsWithRef, ReactNode, ReactElement } from "react";
-import { createSlotContext } from "../internal";
+import type {
+  ComponentProps,
+  ComponentPropsWithRef,
+  ReactNode,
+  ReactElement,
+} from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
+// #region Anatomy
 const { useSlots, withContext, withProvider } = createSlotContext({
   name: "FloatingPanel",
   recipe: floatingPanelRecipe,
 });
-// #endregion
 
-// #region Types
-export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps &
-  FloatingPanelRootContract;
-
-export type FloatingPanelFooterProps = ComponentPropsWithRef<"div">;
-
-export interface FloatingPanelProps extends FloatingPanelRootProps {
-  /** Footer action area. */
-  actions?: ReactNode;
-  /** Panel body content. */
-  children?: ReactNode;
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
-  /** Leading header content, such as an icon. */
-  icon?: ReactNode;
-  /**
-   * Whether to render resize handles on every edge and corner.
-   *
-   * @defaultValue true
-   */
-  resizable?: boolean;
-  /**
-   * Whether to add a fade effect to the scrollable body.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show the close button in the header.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /**
-   * Whether to show minimize, maximize and restore buttons in the header.
-   *
-   * @defaultValue true
-   */
-  showStageControls?: boolean;
-  /** Panel title. */
-  title?: ReactNode;
-  /** Trigger element that opens the panel. */
-  trigger?: ReactNode;
-}
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkFloatingPanel.Root, "root");
 
 const Trigger = withContext(ArkFloatingPanel.Trigger, "trigger");
@@ -152,10 +107,48 @@ function StageControls() {
   );
 }
 
-export function FloatingPanelShorthand({
+export interface FloatingPanelProps extends ComponentProps<typeof Root> {
+  /** Footer action area. */
+  actions?: ReactNode;
+  /** Panel body content. */
+  children?: ReactNode;
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
+  /** Leading header content, such as an icon. */
+  icon?: ReactNode;
+  /**
+   * Whether to render resize handles on every edge and corner.
+   *
+   * @defaultValue true
+   */
+  resizable?: boolean;
+  /**
+   * Whether to add a fade effect to the scrollable body.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show the close button in the header.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /**
+   * Whether to show minimize, maximize and restore buttons in the header.
+   *
+   * @defaultValue true
+   */
+  showStageControls?: boolean;
+  /** Panel title. */
+  title?: ReactNode;
+  /** Trigger element that opens the panel. */
+  trigger?: ReactElement;
+}
+
+function FloatingPanelShorthand({
   actions,
   children,
-  classNames,
   icon,
   resizable = true,
   scrollFade = false,
@@ -170,31 +163,23 @@ export function FloatingPanelShorthand({
 
   return (
     <Root {...rest}>
-      {trigger !== undefined && (
-        <Trigger
-          className={classNames?.trigger}
-          render={trigger as ReactElement}
-        />
-      )}
+      {trigger !== undefined && <Trigger render={trigger} />}
 
       <Portal>
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
-            <DragTrigger className={classNames?.dragTrigger}>
-              <Header className={classNames?.header}>
+        <Positioner>
+          <Content>
+            <DragTrigger>
+              <Header>
                 {icon}
 
-                {title !== undefined && (
-                  <Title className={classNames?.title}>{title}</Title>
-                )}
+                {title !== undefined && <Title>{title}</Title>}
 
                 {hasControls && (
-                  <Control className={classNames?.control}>
+                  <Control>
                     {showStageControls && <StageControls />}
 
                     {showCloseButton && (
                       <CloseTrigger
-                        className={classNames?.closeTrigger}
                         render={
                           <Button
                             aria-label={m("floatingPanel.close")}
@@ -212,21 +197,15 @@ export function FloatingPanelShorthand({
 
             {children !== undefined && (
               <ScrollArea scrollFade={scrollFade}>
-                <Body className={classNames?.body}>{children}</Body>
+                <Body>{children}</Body>
               </ScrollArea>
             )}
 
-            {actions !== undefined && (
-              <Footer className={classNames?.footer}>{actions}</Footer>
-            )}
+            {actions !== undefined && <Footer>{actions}</Footer>}
 
             {resizable &&
               resizeAxes.map((placement) => (
-                <ResizeTrigger
-                  placement={placement}
-                  className={classNames?.resizeTrigger}
-                  key={placement}
-                />
+                <ResizeTrigger placement={placement} key={placement} />
               ))}
           </Content>
         </Positioner>
@@ -235,20 +214,6 @@ export function FloatingPanelShorthand({
   );
 }
 // #endregion
-
-export type {
-  FloatingPanelBodyProps,
-  FloatingPanelCloseTriggerProps,
-  FloatingPanelContentProps,
-  FloatingPanelControlProps,
-  FloatingPanelDragTriggerProps,
-  FloatingPanelHeaderProps,
-  FloatingPanelPositionerProps,
-  FloatingPanelResizeTriggerProps,
-  FloatingPanelStageTriggerProps,
-  FloatingPanelTitleProps,
-  FloatingPanelTriggerProps,
-} from "@ark-ui/react/floating-panel";
 
 export const FloatingPanel = Object.assign(FloatingPanelShorthand, {
   Body,

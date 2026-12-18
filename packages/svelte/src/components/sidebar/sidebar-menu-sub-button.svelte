@@ -38,8 +38,7 @@
     className,
   )}
   data-active={isActive}
-  data-part="menu-sub-button"
-  data-scope="sidebar"
+  data-sidebar-menu-sub-button=""
   data-sidebar="menu-sub-button"
   data-size={size}
 >

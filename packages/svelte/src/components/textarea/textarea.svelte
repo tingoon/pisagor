@@ -1,9 +1,6 @@
 <script lang="ts">
   import type { FieldTextareaProps } from "@ark-ui/svelte";
-  import type {
-    TextareaContract,
-    TextareaRootContract,
-  } from "@pisagor/contracts";
+  import type { TextareaRootContract } from "@pisagor/contracts";
 
   import TextareaClearAddon from "./textarea-clear-addon.svelte";
   import TextareaClearableRoot from "./textarea-clearable-root.svelte";
@@ -12,8 +9,7 @@
   import TextareaRoot from "./textarea-root.svelte";
 
   type Props = FieldTextareaProps &
-    TextareaRootContract &
-    TextareaContract & {
+    TextareaRootContract & {
       /**
        * Whether to show a clear button when the textarea has a value.
        *

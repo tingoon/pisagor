@@ -15,8 +15,7 @@
   role="toolbar"
   {...rest}
   class={ctx.slots.content({ class: cn(className) })}
-  data-part="content"
-  data-scope="action-bar"
+  data-action-bar-content=""
 >
   {@render children?.()}
 </div>

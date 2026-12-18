@@ -3,11 +3,10 @@
     Highlight as HighlightPrimitive,
     type HighlightProps as ArkHighlightProps,
   } from "@ark-ui/svelte";
-  import type { HighlightRootContract } from "@pisagor/contracts";
   import { highlightRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
-  type Props = ArkHighlightProps & HighlightRootContract;
+  type Props = ArkHighlightProps;
 
   let { recipe = highlightRecipe, class: className, ...rest }: Props = $props();
 </script>

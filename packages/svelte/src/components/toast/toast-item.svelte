@@ -7,10 +7,6 @@
     ToastRootProps,
     ToastTitleProps,
   } from "@ark-ui/svelte";
-  import type {
-    ToastItemContract,
-    ToastItemRootContract,
-  } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import ToastItemContent from "./toast-item-content.svelte";
   import ToastItemRoot from "./toast-item-root.svelte";
@@ -36,8 +32,7 @@
     titleProps?: Omit<ToastTitleProps, "children" | "class">;
     /** The toast item data (accessor from `Toaster`) */
     toast: () => ToastOptions;
-  } & ToastItemRootContract &
-    ToastItemContract;
+  };
 
   let {
     actionsProps,

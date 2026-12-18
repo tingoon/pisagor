@@ -179,8 +179,7 @@
   {...rest}
   class={recipe({ class: cn(className), orientation })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="sortable"
+  data-sortable-root=""
 >
   {@render children?.()}
 </ul>

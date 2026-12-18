@@ -1,5 +1,5 @@
 import { Field as FieldPrimitive } from "@ark-ui/vue";
-import type { InputContract, InputRootContract } from "@pisagor/contracts";
+import type { InputRootContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType } from "vue";
@@ -19,7 +19,7 @@ type ArkPart = Parameters<typeof h>[0];
 type ClearableInputChangeHandler = (event: ClearableChangeEvent) => void;
 
 // #region Types
-export interface InputProps extends InputRootContract, InputContract {
+export interface InputProps extends InputRootContract {
   class?: unknown;
   clearable?: boolean;
   defaultValue?: string | number | readonly string[];

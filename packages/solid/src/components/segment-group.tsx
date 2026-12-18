@@ -14,10 +14,10 @@ import { segmentGroupRecipe } from "@pisagor/recipes";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { For, splitProps } from "solid-js";
 import { cn } from "@pisagor/utils";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "SegmentGroup",
   recipe: segmentGroupRecipe,
 });
@@ -41,25 +41,14 @@ export interface SegmentGroupRootProps
   onValueChange?: (value: string | null) => void;
 }
 
-export interface SegmentGroupProps
-  extends
-    Omit<SegmentGroupRootProps, "children" | "recipe">,
-    SegmentGroupRootContract,
-    SegmentGroupContract {
-  items?: SegmentGroupPresetItem[];
-}
-
 export type SegmentGroupItemProps = SegmentGroupItemPrimitiveProps;
-// #endregion
-
-// #region Parts
-const SegmentGroupRootBase: Component<
+const RootBase: Component<
   SegmentGroupRootPrimitiveProps & Omit<SegmentGroupRootContract, "items">
 > = withProvider<
   ComponentProps<typeof SegmentGroupPrimitive.Root> & SegmentGroupRootContract
 >(SegmentGroupPrimitive.Root, { name: "Root" });
 
-export function SegmentGroupRoot(props: SegmentGroupRootProps): JSX.Element {
+export function Root(props: SegmentGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "orientation",
     "variant",
@@ -68,7 +57,7 @@ export function SegmentGroupRoot(props: SegmentGroupRootProps): JSX.Element {
   ]);
 
   return (
-    <SegmentGroupRootBase
+    <RootBase
       {...rest}
       data-variant={local.variant ?? "default"}
       onValueChange={
@@ -79,56 +68,58 @@ export function SegmentGroupRoot(props: SegmentGroupRootProps): JSX.Element {
       orientation={local.orientation ?? "horizontal"}
     >
       {local.children}
-    </SegmentGroupRootBase>
+    </RootBase>
   );
 }
 
-const SegmentGroupItem = withContext<SegmentGroupItemProps>(
-  SegmentGroupPrimitive.Item,
-  { name: "Item" },
-);
+const Item = withContext<SegmentGroupItemProps>(SegmentGroupPrimitive.Item, {
+  name: "Item",
+});
 
-const SegmentGroupItemControl = withContext<
+const ItemControl = withContext<
   ComponentProps<typeof SegmentGroupPrimitive.ItemControl>
 >(SegmentGroupPrimitive.ItemControl, { name: "ItemControl" });
 
-const SegmentGroupItemHiddenInput = SegmentGroupPrimitive.ItemHiddenInput;
+const ItemHiddenInput = SegmentGroupPrimitive.ItemHiddenInput;
 
-const SegmentGroupItemText: Component<SegmentGroupItemTextProps> = withContext<
+const ItemText: Component<SegmentGroupItemTextProps> = withContext<
   ComponentProps<typeof SegmentGroupPrimitive.ItemText>
 >(SegmentGroupPrimitive.ItemText, { name: "ItemText" });
 
-const SegmentGroupIndicator: Component<SegmentGroupIndicatorProps> =
-  withContext<ComponentProps<typeof SegmentGroupPrimitive.Indicator>>(
-    SegmentGroupPrimitive.Indicator,
-    { name: "Indicator" },
-  );
-
+const Indicator: Component<SegmentGroupIndicatorProps> = withContext<
+  ComponentProps<typeof SegmentGroupPrimitive.Indicator>
+>(SegmentGroupPrimitive.Indicator, { name: "Indicator" });
 // #endregion
 
 // #region Shorthand
+export interface SegmentGroupProps
+  extends
+    Omit<SegmentGroupRootProps, "children" | "recipe">,
+    SegmentGroupRootContract,
+    SegmentGroupContract {
+  items?: SegmentGroupPresetItem[];
+}
+
 export function SegmentGroupShorthand(props: SegmentGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (
-    <SegmentGroupRoot {...rest} class={cn(local.classNames?.root, local.class)}>
-      <SegmentGroupIndicator class={local.classNames?.indicator} />
+    <Root {...rest} class={cn(local.classNames?.root, local.class)}>
+      <Indicator class={local.classNames?.indicator} />
       <For each={local.items ?? []}>
         {(item) => (
-          <SegmentGroupItem
+          <Item
             class={local.classNames?.item}
             disabled={item.disabled}
             value={item.value}
           >
-            <SegmentGroupItemText class={local.classNames?.itemText}>
-              {item.label}
-            </SegmentGroupItemText>
-            <SegmentGroupItemControl class={local.classNames?.itemControl} />
-            <SegmentGroupItemHiddenInput />
-          </SegmentGroupItem>
+            <ItemText class={local.classNames?.itemText}>{item.label}</ItemText>
+            <ItemControl class={local.classNames?.itemControl} />
+            <ItemHiddenInput />
+          </Item>
         )}
       </For>
-    </SegmentGroupRoot>
+    </Root>
   );
 }
 // #endregion
@@ -141,10 +132,10 @@ export type {
 } from "@ark-ui/solid";
 
 export const SegmentGroup = Object.assign(SegmentGroupShorthand, {
-  Indicator: SegmentGroupIndicator,
-  Item: SegmentGroupItem,
-  ItemControl: SegmentGroupItemControl,
-  ItemHiddenInput: SegmentGroupItemHiddenInput,
-  ItemText: SegmentGroupItemText,
-  Root: SegmentGroupRoot,
+  Indicator,
+  Item,
+  ItemControl,
+  ItemHiddenInput,
+  ItemText,
+  Root,
 });

@@ -4,14 +4,13 @@
     Listbox as ListboxPrimitive,
     type ListboxRootProps as ArkListboxRootProps,
   } from "@ark-ui/svelte";
-  import type { ListboxRootContract } from "@pisagor/contracts";
   import { listboxRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { Context } from "./listbox.context";
 
   type Props = Omit<ArkListboxRootProps<CollectionItem>, "onValueChange"> & {
     onValueChange?: (value: string[]) => void;
-  } & Omit<ListboxRootContract, "emptyText" | "items">;
+  } & Omit<"emptyText" | "items">;
 
   let {
     recipe = listboxRecipe,

@@ -1,11 +1,8 @@
 import { Highlight as ArkHighlight } from "@ark-ui/react/highlight";
-import type { HighlightProps as HighlightPrimitiveProps } from "@ark-ui/react/highlight";
-import type { HighlightRootContract } from "@pisagor/contracts";
 import { highlightRecipe } from "@pisagor/recipes";
+import type { ComponentProps } from "react";
 
-// #region Types
-export type HighlightProps = HighlightPrimitiveProps & HighlightRootContract;
-// #endregion
+export type HighlightProps = ComponentProps<typeof ArkHighlight>;
 
 // #region Component
 export function Highlight({

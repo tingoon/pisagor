@@ -4,10 +4,6 @@
     type MenuTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type {
-    DropdownMenuContract,
-    DropdownMenuRootContract,
-  } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import DropdownMenuArrow from "./dropdown-menu-arrow.svelte";
   import DropdownMenuArrowTip from "./dropdown-menu-arrow-tip.svelte";
@@ -16,20 +12,18 @@
   import DropdownMenuRoot from "./dropdown-menu-root.svelte";
   import DropdownMenuTrigger from "./dropdown-menu-trigger.svelte";
 
-  type Props = Omit<MenuRootProps, "children"> &
-    DropdownMenuRootContract &
-    DropdownMenuContract & {
-      /** Menu items. */
-      children?: Snippet;
-      /**
-       * Whether to render an arrow pointing at the trigger.
-       *
-       * @defaultValue false
-       */
-      showArrow?: boolean;
-      /** Trigger that opens the menu; spread `props()` onto your element. */
-      trigger?: MenuTriggerProps["asChild"];
-    };
+  type Props = Omit<MenuRootProps, "children"> & {
+    /** Menu items. */
+    children?: Snippet;
+    /**
+     * Whether to render an arrow pointing at the trigger.
+     *
+     * @defaultValue false
+     */
+    showArrow?: boolean;
+    /** Trigger that opens the menu; spread `props()` onto your element. */
+    trigger?: MenuTriggerProps["asChild"];
+  };
 
   let {
     children,

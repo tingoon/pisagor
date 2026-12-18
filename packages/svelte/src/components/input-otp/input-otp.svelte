@@ -1,22 +1,20 @@
 <script lang="ts">
-  import type { InputOtpContract } from "@pisagor/contracts";
   import type { ComponentProps } from "svelte";
   import InputOTPControl from "./input-otp-control.svelte";
   import InputOTPInput from "./input-otp-input.svelte";
   import InputOTPRoot from "./input-otp-root.svelte";
   import InputOTPSeparator from "./input-otp-separator.svelte";
 
-  type Props = Omit<ComponentProps<typeof InputOTPRoot>, "children"> &
-    InputOtpContract & {
-      /** Insert a separator after every `groupSize` slots. */
-      groupSize?: number;
-      /**
-       * Number of input slots.
-       *
-       * @defaultValue 6
-       */
-      length?: number;
-    };
+  type Props = Omit<ComponentProps<typeof InputOTPRoot>, "children"> & {
+    /** Insert a separator after every `groupSize` slots. */
+    groupSize?: number;
+    /**
+     * Number of input slots.
+     *
+     * @defaultValue 6
+     */
+    length?: number;
+  };
 
   let { classNames, groupSize, length = 6, ...rest }: Props = $props();
   const indexes = $derived(Array.from({ length }, (_, index) => index));

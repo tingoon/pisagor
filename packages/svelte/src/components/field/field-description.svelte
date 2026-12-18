@@ -15,8 +15,7 @@
 <p
   {...rest}
   class={slots.description({ class: cn(className) })}
-  data-part="description"
-  data-scope="field"
+  data-field-description=""
 >
   {@render children?.()}
 </p>

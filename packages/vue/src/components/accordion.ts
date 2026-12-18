@@ -6,17 +6,15 @@ import {
 import { PhCaretDown } from "@phosphor-icons/vue";
 import type {
   AccordionItemRootContract,
-  AccordionItemContract,
   AccordionPresetItem as BaseAccordionPresetItem,
-  AccordionRootContract,
   AccordionContract,
 } from "@pisagor/contracts";
 import { accordionItemRecipe, accordionRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withProvider: withAccordionProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withProvider: withAccordionProvider } = createSlotContext({
   name: "Accordion",
   recipe: accordionRecipe,
 });
@@ -25,19 +23,17 @@ const {
   useStyles,
   withContext,
   withProvider: withItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Accordion",
   recipe: accordionItemRecipe,
 });
 // #endregion
 
 // #region Types
-export type AccordionRootProps = AccordionRootPrimitiveProps &
-  AccordionRootContract;
+export type AccordionRootProps = AccordionRootPrimitiveProps;
 
 export type LocalAccordionItemProps = AccordionItemPrimitiveProps &
-  AccordionItemRootContract &
-  AccordionItemContract;
+  AccordionItemRootContract;
 
 export interface AccordionPresetItem extends Omit<
   BaseAccordionPresetItem,
@@ -48,34 +44,23 @@ export interface AccordionPresetItem extends Omit<
   content: VNodeChild;
   disabled?: boolean;
 }
-
-export interface AccordionProps
-  extends AccordionRootContract, AccordionContract {
-  items?: AccordionPresetItem[];
-  collapsible?: boolean;
-  lazyMount?: boolean;
-  unmountOnExit?: boolean;
-}
 // #endregion
 
 // Ark Vue parts are polymorphic; `h()` overloads reject attr spreads without a cast.
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-const Root = withAccordionProvider<AccordionRootContract>(
-  AccordionPrimitive.Root,
-  {
-    defaultProps: { collapsible: true },
-    name: "Root",
-    slot: "root",
-  },
-);
+const Root = withAccordionProvider(AccordionPrimitive.Root, {
+  defaultProps: { collapsible: true },
+  name: "Root",
+  slot: "root",
+});
 
 const Item = withItemProvider<LocalAccordionItemProps>(
   AccordionPrimitive.Item,
   {
     name: "Item",
-    slot: "root",
+    slot: "item",
   },
 );
 
@@ -117,6 +102,13 @@ const ItemBody = withContext("div", {
 // #endregion
 
 // #region Shorthand
+export interface AccordionProps extends AccordionContract {
+  items?: AccordionPresetItem[];
+  collapsible?: boolean;
+  lazyMount?: boolean;
+  unmountOnExit?: boolean;
+}
+
 export const AccordionShorthand = defineComponent({
   inheritAttrs: false,
   name: "Accordion",

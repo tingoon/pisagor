@@ -5,7 +5,7 @@
   let { children, ...rest }: HTMLAttributes<HTMLDivElement> = $props();
   const part = withTimerItemGroupContext(() => rest, {
     name: "ItemLabel",
-    slot: "label",
+    slot: "itemLabel",
   });
 </script>
 

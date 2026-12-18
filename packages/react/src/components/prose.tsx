@@ -1,12 +1,10 @@
-import type { ProseRootContract } from "@pisagor/contracts";
 import { proseRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-// #region Types
-export interface ProseProps
-  extends
-    Omit<ComponentProps<"div">, "dangerouslySetInnerHTML">,
-    ProseRootContract {
+export interface ProseProps extends Omit<
+  ComponentProps<"div">,
+  "dangerouslySetInnerHTML"
+> {
   /**
    * Trusted HTML content rendered via `dangerouslySetInnerHTML`.
    *
@@ -21,7 +19,6 @@ export interface ProseProps
    */
   sanitize?: (html: string) => string;
 }
-// #endregion
 
 // #region Component
 export function Prose({
@@ -43,8 +40,7 @@ export function Prose({
           }
         : { children })}
       className={recipe({ className })}
-      data-part="root"
-      data-scope="prose"
+      data-prose-root=""
     />
   );
 }

@@ -43,8 +43,7 @@
       "peer-data-[active=true]/menu-button:text-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0",
     className,
   )}
-  data-part="menu-action"
-  data-scope="sidebar"
+  data-sidebar-menu-action=""
   data-sidebar="menu-action"
   {type}
 >

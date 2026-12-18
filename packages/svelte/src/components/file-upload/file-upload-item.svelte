@@ -3,15 +3,14 @@
     FileUpload as FileUploadPrimitive,
     type FileUploadItemProps,
   } from "@ark-ui/svelte";
-  import type { FileUploadItemRootContract } from "@pisagor/contracts";
   import { withFileUploadItemProvider } from "./file-upload.context";
 
-  type Props = FileUploadItemProps & FileUploadItemRootContract;
+  type Props = FileUploadItemProps;
 
   let { children, ...rest }: Props = $props();
   const part = withFileUploadItemProvider(() => rest, {
     name: "Item",
-    slot: "root",
+    slot: "item",
   });
 </script>
 

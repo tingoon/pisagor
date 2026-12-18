@@ -3,12 +3,11 @@
     Collapsible as CollapsiblePrimitive,
     type CollapsibleRootProps,
   } from "@ark-ui/svelte";
-  import type { CollapsibleRootContract } from "@pisagor/contracts";
   import { collapsibleRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { Context } from "./collapsible.context";
 
-  type Props = CollapsibleRootProps & CollapsibleRootContract;
+  type Props = CollapsibleRootProps;
 
   let {
     lazyMount,

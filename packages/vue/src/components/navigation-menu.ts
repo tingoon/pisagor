@@ -1,8 +1,4 @@
 import { ark } from "@ark-ui/vue";
-import type {
-  NavigationMenuRootContract,
-  NavigationMenuContract,
-} from "@pisagor/contracts";
 import {
   type NavigationMenuRecipeSlot,
   navigationMenuRecipe,
@@ -18,20 +14,19 @@ import type { InjectionKey, PropType, Ref } from "vue";
 import {
   type ClassValue,
   type VariantClassNames,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Slot recipe context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "NavigationMenu",
   recipe: navigationMenuRecipe,
 });
 // #endregion
 
 // #region Types
-export interface NavigationMenuRootProps
-  extends NavigationMenuRootContract, NavigationMenuContract {
+export interface NavigationMenuRootProps {
   class?: unknown;
 }
 
@@ -47,13 +42,11 @@ interface NavigationMenuItemState {
   trigger: Ref<HTMLElement | null>;
 }
 
-const NavigationMenuOpenKey: InjectionKey<Ref<string | null>> =
-  Symbol("NavigationMenuOpen");
-const NavigationMenuItemKey: InjectionKey<NavigationMenuItemState> =
-  Symbol("NavigationMenuItem");
+const OpenKey: InjectionKey<Ref<string | null>> = Symbol("NavigationMenuOpen");
+const ItemKey: InjectionKey<NavigationMenuItemState> = Symbol("Item");
 
 function useNavigationMenuItem(part: string) {
-  const item = inject(NavigationMenuItemKey, null);
+  const item = inject(ItemKey, null);
   if (!item) {
     throw new Error(
       `NavigationMenu.${part} must be used in NavigationMenu.Item`,
@@ -75,38 +68,38 @@ function callHandler(handler: unknown, event: Event) {
 }
 
 // #region Parts
-const NavigationMenuNav = withProvider<NavigationMenuRootContract>("nav", {
+const Nav = withProvider("nav", {
   name: "Root",
 });
 
-export const NavigationMenuRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "NavigationMenu",
   setup(_, { attrs, slots }) {
     const { m } = useLocale();
     const openId = ref<string | null>(null);
-    provide(NavigationMenuOpenKey, openId);
+    provide(OpenKey, openId);
 
     return () =>
       h(
-        NavigationMenuNav as ArkPart,
+        Nav as ArkPart,
         { "aria-label": m("navigationMenu.label"), ...attrs },
         slots,
       );
   },
 });
 
-const NavigationMenuListBase = withContext("ul", {
+const ListBase = withContext("ul", {
   name: "List",
 });
 
-export const NavigationMenuList = defineComponent({
+const List = defineComponent({
   inheritAttrs: false,
   name: "NavigationMenu.List",
   setup(_, { attrs, slots }) {
     return () =>
       h(
-        NavigationMenuListBase as ArkPart,
+        ListBase as ArkPart,
         {
           ...attrs,
           onKeydown: (event: KeyboardEvent) => {
@@ -121,22 +114,22 @@ export const NavigationMenuList = defineComponent({
   },
 });
 
-const NavigationMenuItemBase = withContext("li", {
+const ItemBase = withContext("li", {
   name: "Item",
 });
 
-export const NavigationMenuItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "NavigationMenu.Item",
   setup(_, { attrs, slots }) {
-    const openId = inject(NavigationMenuOpenKey, ref<string | null>(null));
+    const openId = inject(OpenKey, ref<string | null>(null));
     const id = useId();
     const open = computed(() => openId.value === id);
     const trigger = ref<HTMLElement | null>(null);
     const setOpen = (value: boolean) => {
       openId.value = value ? id : null;
     };
-    provide(NavigationMenuItemKey, {
+    provide(ItemKey, {
       contentId: `${id}-content`,
       open,
       setOpen,
@@ -145,7 +138,7 @@ export const NavigationMenuItem = defineComponent({
 
     return () =>
       h(
-        NavigationMenuItemBase as ArkPart,
+        ItemBase as ArkPart,
         {
           ...attrs,
           onFocusout: (event: FocusEvent) => {
@@ -172,7 +165,7 @@ export const NavigationMenuItem = defineComponent({
   },
 });
 
-export const NavigationMenuTrigger = defineComponent({
+const Trigger = defineComponent({
   inheritAttrs: false,
   name: "NavigationMenu.Trigger",
   props: { class: classProp },
@@ -215,7 +208,7 @@ export const NavigationMenuTrigger = defineComponent({
   },
 });
 
-export const NavigationMenuContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
   name: "NavigationMenu.Content",
   props: { class: classProp },
@@ -246,9 +239,9 @@ export const NavigationMenuContent = defineComponent({
   },
 });
 
-export const NavigationMenuLink = defineComponent({
+export const Link = defineComponent({
   inheritAttrs: false,
-  name: "NavigationMenuLink",
+  name: "Link",
   props: {
     active: { default: false, type: Boolean },
     class: {
@@ -285,17 +278,17 @@ export const NavigationMenuLink = defineComponent({
 });
 
 /** Open-state indicator for a trigger; pass your own icon (e.g. a caret). */
-export const NavigationMenuIndicator = withContext("span", {
+const Indicator = withContext("span", {
   defaultProps: { "aria-hidden": true },
   name: "Indicator",
 });
 // #endregion
 
-export const NavigationMenu = Object.assign(NavigationMenuRoot, {
-  Content: NavigationMenuContent,
-  Indicator: NavigationMenuIndicator,
-  Item: NavigationMenuItem,
-  Link: NavigationMenuLink,
-  List: NavigationMenuList,
-  Trigger: NavigationMenuTrigger,
+export const NavigationMenu = Object.assign(Root, {
+  Content,
+  Indicator,
+  Item,
+  Link,
+  List,
+  Trigger,
 });

@@ -37,8 +37,9 @@ export interface WithSlotRecipeOptions<Slot extends string = string> {
    */
   slot?: Slot;
   /**
-   * `data-part` value. When omitted: `Root` → `root`, otherwise kebab-case of
-   * `name` (`ClearTrigger` → `clear-trigger`).
+   * Anatomy part segment for Ark v6 `data-{scope}-{part}`. When omitted: `Root`
+   * → `root`, otherwise kebab-case of `name` (`ClearTrigger` →
+   * `clear-trigger`).
    */
   part?: string;
   /** Attributes applied before consumer props (consumer wins); `class` merges. */
@@ -48,8 +49,7 @@ export interface WithSlotRecipeOptions<Slot extends string = string> {
 /** Attributes a styled part spreads onto its host element. */
 export type SlotHostProps<P> = Omit<P, "class" | "recipe"> & {
   class: string;
-  "data-part": string;
-  "data-scope": string;
+  [dataAttr: `data-${string}`]: string | undefined;
 };
 
 /** Host attributes returned by `withProvider` / `withContext`. */
@@ -61,7 +61,7 @@ export interface CreateSlotRecipeContextOptions<
   Name extends string,
   R extends SlotRecipeFn,
 > {
-  /** PascalCase component name (kebab-cased for `data-scope`). */
+  /** PascalCase component name (kebab-cased for Ark v6 `data-{scope}-{part}`). */
   name: Name;
   recipe: R;
 }
@@ -85,8 +85,8 @@ function toCamelCase(value: string) {
 /**
  * Slot-recipe helper for compound Astro components — same `{ name, recipe }` /
  * `withProvider` / `withContext` / `useStyles` surface as React / Solid / Vue /
- * Svelte `createSlotRecipeContext`, so every part emits the same `data-scope` /
- * `data-part` / variant `data-*` and recipe classes.
+ * Svelte `createSlotContext`, so every part emits the same Ark v6
+ * `data-{scope}-{part}` / variant `data-*` and recipe classes.
  *
  * Astro has no component context (parents cannot pass values to slotted
  * children), so there is no runtime provider: `withProvider` resolves the
@@ -157,11 +157,10 @@ export function createSlotRecipeContext<
     const { class: defaultClass, ...defaultProps } = options.defaultProps ?? {};
 
     return {
-      "data-scope": dataScope,
+      [`data-${dataScope}-${partOf(options)}`]: "",
       ...dataAttrs,
       ...defaultProps,
       ...rest,
-      "data-part": partOf(options),
       class: (slots[slot] as SlotFn)({
         class: [defaultClass as ClassValue, className],
       }),

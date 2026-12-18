@@ -4,7 +4,6 @@
     type ColorPickerRootProps as ArkRootProps,
     parseColor,
   } from "@ark-ui/svelte";
-  import type { ColorPickerRootContract } from "@pisagor/contracts";
 
   import { withProvider } from "./color-picker.context";
 
@@ -15,7 +14,7 @@
     defaultValue?: string;
     onValueChange?: (value: string) => void;
     value?: string;
-  } & ColorPickerRootContract;
+  };
 
   let {
     positioning = { placement: "top-start" },

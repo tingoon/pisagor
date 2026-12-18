@@ -1,8 +1,5 @@
 import { createListCollection } from "@ark-ui/solid";
-import type {
-  PhoneInputContract,
-  PhoneInputRootContract,
-} from "@pisagor/contracts";
+import type { PhoneInputRootContract } from "@pisagor/contracts";
 import {
   type PhoneInputVariantProps,
   phoneInputRecipe,
@@ -29,7 +26,7 @@ import {
   CaretUpDownIcon,
   CheckIcon,
   GlobeIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../../internal";
 import { Combobox, type ComboboxContentProps } from "../combobox";
 import type { InputProps } from "../input";
@@ -38,8 +35,8 @@ import { useLocale } from "../provider/context";
 import { PhoneInputContext, usePhoneInput } from "./phone-input.context";
 import { phoneInputFlags } from "./phone-input-flags";
 
-// #region Context
-const { Context } = createSlotRecipeContext({
+// #region Anatomy
+const { Context } = createSlotContext({
   name: "PhoneInput",
   recipe: phoneInputRecipe,
 });
@@ -51,28 +48,6 @@ export type Country = CountryCode;
 interface CountrySelectOption {
   label: string;
   value: Country;
-}
-
-export interface PhoneInputProps
-  extends PhoneInputRootContract, PhoneInputContract {
-  variant?: FormControlVariant;
-  defaultCountry?: Country;
-  invalid?: boolean;
-  value?: string;
-  onChange?: (value: string) => void;
-  onBlur?: () => void;
-  onFocus?: () => void;
-  disabled?: boolean;
-  readOnly?: boolean;
-  placeholder?: string;
-  name?: string;
-  id?: string;
-  class?: string;
-  inputProps?: Omit<
-    InputProps,
-    "class" | "onChange" | "onBlur" | "size" | "type" | "value"
-  >;
-  popupProps?: Omit<ComboboxContentProps, "class" | "children">;
 }
 
 type PhoneInputContainerProps = ComponentProps<"div">;
@@ -93,8 +68,7 @@ function Container(props: PhoneInputContainerProps): JSX.Element {
     <InputGroup
       {...rest}
       class={local.class}
-      data-part="root"
-      data-scope="phone-input"
+      data-phone-input-root=""
       data-size={ctx.size}
       size={ctx.size}
       variant={ctx.variant}
@@ -121,8 +95,7 @@ function Flag(props: { country?: Country; countryName?: string }): JSX.Element {
         <span
           aria-label={props.countryName}
           class={cn(ctx.slots.flagEmoji(), flagClass())}
-          data-part="flag"
-          data-scope="phone-input"
+          data-phone-input-flag=""
           role="img"
         >
           {flag()}
@@ -170,8 +143,7 @@ function CountrySelect(props: {
         class={ctx.slots.countryTrigger({
           class: ctx.classNames?.countryTrigger,
         })}
-        data-part="country-trigger"
-        data-scope="phone-input"
+        data-phone-input-country-trigger=""
       >
         <Combobox.Control class={ctx.slots.countryControl()}>
           <Combobox.Trigger
@@ -315,6 +287,27 @@ function formatNational(value: string | undefined, country: Country): string {
   }
 
   return new AsYouType(country).input(value);
+}
+
+export interface PhoneInputProps extends PhoneInputRootContract {
+  variant?: FormControlVariant;
+  defaultCountry?: Country;
+  invalid?: boolean;
+  value?: string;
+  onChange?: (value: string) => void;
+  onBlur?: () => void;
+  onFocus?: () => void;
+  disabled?: boolean;
+  readOnly?: boolean;
+  placeholder?: string;
+  name?: string;
+  id?: string;
+  class?: string;
+  inputProps?: Omit<
+    InputProps,
+    "class" | "onChange" | "onBlur" | "size" | "type" | "value"
+  >;
+  popupProps?: Omit<ComboboxContentProps, "class" | "children">;
 }
 
 function PhoneInputShorthand(props: PhoneInputProps): JSX.Element {

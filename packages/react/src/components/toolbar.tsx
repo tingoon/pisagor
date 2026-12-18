@@ -1,27 +1,24 @@
-import { ark } from "@ark-ui/react/factory";
 import type { ToolbarContract } from "@pisagor/contracts";
 import { toolbarRecipe } from "@pisagor/recipes";
 import { handleRovingFocusKeyDown } from "@pisagor/utils";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Toolbar",
   recipe: toolbarRecipe,
 });
-// #endregion
 
-// #region Anatomy
-export const ToolbarRoot = withProvider("div", "root");
+const Root = withProvider("div", "root");
 
-export const ToolbarHeading = withContext("div", "heading");
+const Heading = withContext("div", "heading");
 
-export const ToolbarTitle = withContext(ark.h2, "title");
+const Title = withContext("h2", "title");
 
-export const ToolbarDescription = withContext("p", "description");
+const Description = withContext("p", "description");
 
-export const ToolbarActions = withContext("div", {
+const Actions = withContext("div", {
   slot: "actions",
   defaultProps: {
     "aria-orientation": "horizontal",
@@ -32,28 +29,26 @@ export const ToolbarActions = withContext("div", {
 });
 // #endregion
 
-// #region Types
-export type ToolbarRootProps = ComponentProps<typeof ToolbarRoot>;
-export type ToolbarTitleProps = ComponentProps<typeof ToolbarTitle>;
-export type ToolbarDescriptionProps = ComponentProps<typeof ToolbarDescription>;
-export type ToolbarActionsProps = ComponentProps<typeof ToolbarActions>;
-
+// #region Shorthand
 export interface ToolbarProps
-  extends Omit<ToolbarRootProps, "children" | "title">, ToolbarContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    ToolbarContract {
   actions?: ReactNode;
   description?: ReactNode;
   title?: ReactNode;
   /** Extra props forwarded to the actions element */
-  actionsProps?: Omit<ToolbarActionsProps, "children" | "className">;
+  actionsProps?: Omit<ComponentProps<typeof Actions>, "children" | "className">;
   /** Extra props forwarded to the description element */
-  descriptionProps?: Omit<ToolbarDescriptionProps, "children" | "className">;
+  descriptionProps?: Omit<
+    ComponentProps<typeof Description>,
+    "children" | "className"
+  >;
   /** Extra props forwarded to the title element */
-  titleProps?: Omit<ToolbarTitleProps, "children" | "className">;
+  titleProps?: Omit<ComponentProps<typeof Title>, "children" | "className">;
 }
-// #endregion
 
-// #region Shorthand
-export function ToolbarShorthand({
+function ToolbarShorthand({
   actions,
   actionsProps,
   description,
@@ -61,46 +56,32 @@ export function ToolbarShorthand({
   title,
   titleProps,
   className,
-  classNames,
   ...rest
 }: ToolbarProps) {
   const hasHeading = title !== undefined || description !== undefined;
 
   return (
-    <ToolbarRoot {...rest} className={className}>
+    <Root {...rest} className={className}>
       {hasHeading && (
-        <ToolbarHeading className={classNames?.heading}>
-          {title !== undefined && (
-            <ToolbarTitle {...titleProps} className={classNames?.title}>
-              {title}
-            </ToolbarTitle>
-          )}
+        <Heading>
+          {title !== undefined && <Title {...titleProps}>{title}</Title>}
 
           {description !== undefined && (
-            <ToolbarDescription
-              {...descriptionProps}
-              className={classNames?.description}
-            >
-              {description}
-            </ToolbarDescription>
+            <Description {...descriptionProps}>{description}</Description>
           )}
-        </ToolbarHeading>
+        </Heading>
       )}
 
-      {actions !== undefined && (
-        <ToolbarActions {...actionsProps} className={classNames?.actions}>
-          {actions}
-        </ToolbarActions>
-      )}
-    </ToolbarRoot>
+      {actions !== undefined && <Actions {...actionsProps}>{actions}</Actions>}
+    </Root>
   );
 }
 // #endregion
 
 export const Toolbar = Object.assign(ToolbarShorthand, {
-  Actions: ToolbarActions,
-  Description: ToolbarDescription,
-  Heading: ToolbarHeading,
-  Root: ToolbarRoot,
-  Title: ToolbarTitle,
+  Actions,
+  Description,
+  Heading,
+  Root,
+  Title,
 });

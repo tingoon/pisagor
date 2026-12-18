@@ -1,24 +1,52 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { ToolbarContract, ToolbarRootContract } from "@pisagor/contracts";
+import type { ToolbarContract } from "@pisagor/contracts";
 import { toolbarRecipe } from "@pisagor/recipes";
 import { handleRovingFocusKeyDown } from "@pisagor/utils";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Toolbar",
   recipe: toolbarRecipe,
 });
 // #endregion
 
 export type ToolbarTitleProps = HTMLArkProps<"h2">;
-export type ToolbarDescriptionProps = ComponentProps<"p">;
 export type ToolbarActionsProps = ComponentProps<"div">;
 type ToolbarHeadingProps = ComponentProps<"div">;
 
-export type ToolbarRootProps = ComponentProps<"div"> & ToolbarRootContract;
+export type ToolbarRootProps = ComponentProps<"div">;
+
+export const Root: Component<ToolbarRootProps> = withProvider<
+  ComponentProps<"div">
+>("div", { name: "Root" });
+
+export const Heading: Component<ToolbarHeadingProps> = withContext<
+  ComponentProps<"div">
+>("div", { name: "Heading" });
+
+export const Title: Component<ToolbarTitleProps> = withContext<
+  ComponentProps<typeof ark.h2>
+>(ark.h2, {
+  name: "Title",
+});
+
+export const Description: Component<ToolbarDescriptionProps> = withContext<
+  ComponentProps<"p">
+>("p", { name: "Description" });
+
+export const Actions: Component<ToolbarActionsProps> = withContext<
+  ComponentProps<"div">
+>("div", {
+  defaultProps: {
+    "aria-orientation": "horizontal",
+    onKeyDown: handleRovingFocusKeyDown,
+    role: "toolbar",
+  },
+  name: "Actions",
+});
 
 export interface ToolbarProps
   extends Omit<ToolbarRootProps, "children" | "title">, ToolbarContract {
@@ -29,34 +57,6 @@ export interface ToolbarProps
   descriptionProps?: Omit<ToolbarDescriptionProps, "children" | "class">;
   titleProps?: Omit<ToolbarTitleProps, "children" | "class">;
 }
-
-export const ToolbarRoot: Component<ToolbarRootProps> = withProvider<
-  ComponentProps<"div"> & ToolbarRootContract
->("div", { name: "Root" });
-
-export const ToolbarHeading: Component<ToolbarHeadingProps> = withContext<
-  ComponentProps<"div">
->("div", { name: "Heading" });
-
-export const ToolbarTitle: Component<ToolbarTitleProps> = withContext<
-  ComponentProps<typeof ark.h2>
->(ark.h2, {
-  name: "Title",
-});
-
-export const ToolbarDescription: Component<ToolbarDescriptionProps> =
-  withContext<ComponentProps<"p">>("p", { name: "Description" });
-
-export const ToolbarActions: Component<ToolbarActionsProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  defaultProps: {
-    "aria-orientation": "horizontal",
-    onKeyDown: handleRovingFocusKeyDown,
-    role: "toolbar",
-  },
-  name: "Actions",
-});
 
 export function ToolbarShorthand(props: ToolbarProps): JSX.Element {
   const [local, rest] = splitProps(props, [
@@ -71,40 +71,37 @@ export function ToolbarShorthand(props: ToolbarProps): JSX.Element {
   ]);
 
   return (
-    <ToolbarRoot {...rest} class={local.class}>
+    <Root {...rest} class={local.class}>
       <Show when={local.title !== undefined || local.description !== undefined}>
-        <ToolbarHeading class={local.classNames?.heading}>
+        <Heading class={local.classNames?.heading}>
           <Show when={local.title !== undefined}>
-            <ToolbarTitle {...local.titleProps} class={local.classNames?.title}>
+            <Title {...local.titleProps} class={local.classNames?.title}>
               {local.title}
-            </ToolbarTitle>
+            </Title>
           </Show>
           <Show when={local.description !== undefined}>
-            <ToolbarDescription
+            <Description
               {...local.descriptionProps}
               class={local.classNames?.description}
             >
               {local.description}
-            </ToolbarDescription>
+            </Description>
           </Show>
-        </ToolbarHeading>
+        </Heading>
       </Show>
       <Show when={local.actions !== undefined}>
-        <ToolbarActions
-          {...local.actionsProps}
-          class={local.classNames?.actions}
-        >
+        <Actions {...local.actionsProps} class={local.classNames?.actions}>
           {local.actions}
-        </ToolbarActions>
+        </Actions>
       </Show>
-    </ToolbarRoot>
+    </Root>
   );
 }
 
 export const Toolbar = Object.assign(ToolbarShorthand, {
-  Actions: ToolbarActions,
-  Description: ToolbarDescription,
-  Heading: ToolbarHeading,
-  Root: ToolbarRoot,
-  Title: ToolbarTitle,
+  Actions,
+  Description,
+  Heading,
+  Root,
+  Title,
 });

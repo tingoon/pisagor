@@ -32,14 +32,14 @@ import {
   CaretUpDownIcon,
   CheckIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Combobox",
   recipe: comboboxRecipe,
 });
@@ -54,37 +54,6 @@ interface ComboboxPresetItem extends Omit<BaseComboboxPresetItem, "label"> {
 
 export type ComboboxRootProps<T extends CollectionItem = CollectionItem> =
   ComboboxRootPrimitiveProps<T> & ComboboxRootContract;
-
-export interface ComboboxProps
-  extends
-    Omit<ComboboxRootProps, "children" | "collection" | "onValueChange">,
-    Omit<ComboboxContract, "items" | "placeholder"> {
-  /**
-   * Whether to show a clear button when the input has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Input id forwarded to the shorthand field. */
-  id?: string;
-  items?: Array<ComboboxPresetItem | string>;
-  /** Placeholder for the shorthand field. */
-  placeholder?: string;
-  /**
-   * Whether to show the toggle trigger.
-   *
-   * @defaultValue true
-   */
-  showTrigger?: boolean;
-  /** Input size. Defaults to `md`. */
-  size?: "sm" | "md" | "lg";
-  /** Visual shell variant. Defaults to `primary`. */
-  variant?: FormControlVariant;
-  onValueChange?: (value: string[]) => void;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<ComboboxRootProps>(ComboboxPrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -155,7 +124,7 @@ const List = withContext<ComboboxListProps>(ComboboxPrimitive.List, {
 // #endregion
 
 // #region Shorthand
-function ComboboxClearButton(): JSX.Element {
+function ClearButton(): JSX.Element {
   const { m } = useLocale();
   const combobox = useComboboxContext();
 
@@ -175,6 +144,34 @@ function ComboboxClearButton(): JSX.Element {
       />
     </Show>
   );
+}
+
+export interface ComboboxProps
+  extends
+    Omit<ComboboxRootProps, "children" | "collection" | "onValueChange">,
+    Omit<ComboboxContract, "items" | "placeholder"> {
+  /**
+   * Whether to show a clear button when the input has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Input id forwarded to the shorthand field. */
+  id?: string;
+  items?: Array<ComboboxPresetItem | string>;
+  /** Placeholder for the shorthand field. */
+  placeholder?: string;
+  /**
+   * Whether to show the toggle trigger.
+   *
+   * @defaultValue true
+   */
+  showTrigger?: boolean;
+  /** Input size. Defaults to `md`. */
+  size?: "sm" | "md" | "lg";
+  /** Visual shell variant. Defaults to `primary`. */
+  variant?: FormControlVariant;
+  onValueChange?: (value: string[]) => void;
 }
 
 function ComboboxShorthand(props: ComboboxProps): JSX.Element {
@@ -248,7 +245,7 @@ function ComboboxShorthand(props: ComboboxProps): JSX.Element {
               />
             </Show>
             <Show when={local.clearable ?? false}>
-              <ComboboxClearButton />
+              <ClearButton />
             </Show>
           </InputGroup.Addon>
         </InputGroup>

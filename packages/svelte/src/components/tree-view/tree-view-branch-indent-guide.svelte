@@ -8,7 +8,7 @@
   let { ...rest }: TreeViewBranchIndentGuideProps = $props();
   const part = withTreeViewBranchContext(() => rest, {
     name: "BranchIndentGuide",
-    slot: "indentGuide",
+    slot: "branchIndentGuide",
   });
 </script>
 

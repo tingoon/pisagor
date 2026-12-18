@@ -2,15 +2,8 @@ import { Listbox as ArkListbox } from "@ark-ui/react/listbox";
 import { createListCollection } from "@ark-ui/react/collection";
 import type { CollectionItem } from "@ark-ui/react/collection";
 import type {
-  ListboxEmptyProps,
-  ListboxItemProps as ListboxItemPrimitiveProps,
-  ListboxRootProps as ListboxRootPrimitiveProps,
-} from "@ark-ui/react/listbox";
-import type {
   ListboxItemRootContract,
-  ListboxItemContract,
   ListboxPresetItem as BaseListboxPresetItem,
-  ListboxRootContract,
   ListboxContract,
 } from "@pisagor/contracts";
 import {
@@ -19,12 +12,25 @@ import {
   listboxRecipe,
 } from "@pisagor/recipes";
 
-import type { ReactNode } from "react";
-import { createSlotContext } from "../internal";
-import type { DropdownMenuShortcutProps } from "./dropdown-menu";
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
+interface PresetItem
+  extends CollectionItem, Omit<BaseListboxPresetItem, "label"> {
+  label: string;
+}
+
+export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
+  ArkListbox.RootProps<T>,
+  "onValueChange"
+> & {
+  onValueChange?: (value: string | string[]) => void;
+} & Omit<"emptyText" | "items">;
+
+export type ListboxItemProps = ArkListbox.ItemProps & ListboxItemRootContract;
+
+// #region Anatomy
 const { Context: ListboxStylesContext, withContext: withListboxContext } =
   createSlotContext({
     name: "Listbox",
@@ -38,36 +44,8 @@ const {
   name: "Listbox",
   recipe: listboxItemRecipe,
 });
-// #endregion
 
-// #region Types
-interface ListboxPresetItem
-  extends CollectionItem, Omit<BaseListboxPresetItem, "label"> {
-  label: string;
-}
-
-export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
-  ListboxRootPrimitiveProps<T>,
-  "onValueChange"
-> & {
-  onValueChange?: (value: string | string[]) => void;
-} & Omit<ListboxRootContract, "emptyText" | "items">;
-
-export interface ListboxProps
-  extends Omit<ListboxRootProps, "children" | "collection">, ListboxContract {
-  collection?: ListboxRootProps["collection"];
-  emptyText?: ReactNode;
-  items?: ListboxPresetItem[];
-}
-
-export type ListboxItemProps = ListboxItemPrimitiveProps &
-  ListboxItemRootContract &
-  ListboxItemContract;
-
-// #endregion
-
-// #region Anatomy
-export function ListboxRoot<T extends CollectionItem = CollectionItem>({
+function Root<T extends CollectionItem = CollectionItem>({
   recipe = listboxRecipe,
   className,
   children,
@@ -91,69 +69,62 @@ export function ListboxRoot<T extends CollectionItem = CollectionItem>({
   );
 }
 
-export const ListboxContent = withListboxContext(ArkListbox.Content, "content");
+const Content = withListboxContext(ArkListbox.Content, "content");
 
-export const ListboxItem = withListboxItemProvider(ArkListbox.Item, {
-  slot: "root",
+const Item = withListboxItemProvider(ArkListbox.Item, {
+  slot: "item",
   name: "Item",
 });
 
-export const ListboxItemText = withListboxItemContext(ArkListbox.ItemText, {
-  slot: "text",
+const ItemText = withListboxItemContext(ArkListbox.ItemText, {
+  slot: "itemText",
   name: "ItemText",
 });
 
-export const ListboxItemGroup = withListboxContext(
-  ArkListbox.ItemGroup,
-  "itemGroup",
-);
+const ItemGroup = withListboxContext(ArkListbox.ItemGroup, "itemGroup");
 
-export const ListboxItemGroupLabel = withListboxContext(
+const ItemGroupLabel = withListboxContext(
   ArkListbox.ItemGroupLabel,
   "itemGroupLabel",
 );
 
-export const ListboxValueText = withListboxContext(
-  ArkListbox.ValueText,
-  "valueText",
-);
+const ValueText = withListboxContext(ArkListbox.ValueText, "valueText");
 
 /** Selected-item indicator; render your own icon inside. */
-export const ListboxItemIndicator = withListboxItemContext(
-  ArkListbox.ItemIndicator,
-  { slot: "indicator", name: "ItemIndicator" },
-);
+const ItemIndicator = withListboxItemContext(ArkListbox.ItemIndicator, {
+  slot: "itemIndicator",
+  name: "ItemIndicator",
+});
 
-const ListboxEmptyBase = withListboxContext(ArkListbox.Empty, "empty");
+const EmptyBase = withListboxContext(ArkListbox.Empty, "empty");
 
 /** Empty state with localized default text. */
-export function ListboxEmpty({ children, ...rest }: ListboxEmptyProps) {
+function Empty({ children, ...rest }: ArkListbox.EmptyProps) {
   const { m } = useLocale();
 
-  return (
-    <ListboxEmptyBase {...rest}>
-      {children || m("listbox.empty")}
-    </ListboxEmptyBase>
-  );
+  return <EmptyBase {...rest}>{children || m("listbox.empty")}</EmptyBase>;
 }
 
-export function ListboxShortcut({
-  className,
-  ...rest
-}: DropdownMenuShortcutProps) {
+function Shortcut({ className, ...rest }: ComponentPropsWithRef<"span">) {
   return (
     <span
       {...rest}
       className={dropdownMenuRecipe().shortcut({ className })}
-      data-part="shortcut"
-      data-scope="listbox"
+      data-listbox-shortcut=""
     />
   );
 }
 // #endregion
 
 // #region Shorthand
-export function ListboxShorthand({
+export interface ListboxProps
+  extends Omit<ListboxRootProps, "children" | "collection">, ListboxContract {
+  collection?: ListboxRootProps["collection"];
+  emptyText?: ReactNode;
+  items?: PresetItem[];
+}
+
+function ListboxShorthand({
   collection: collectionProp,
   emptyText,
   items = [],
@@ -168,47 +139,37 @@ export function ListboxShorthand({
     });
 
   return (
-    <ListboxRoot {...rest} collection={collection}>
-      <ListboxContent>
-        <ListboxEmpty>{emptyText}</ListboxEmpty>
+    <Root {...rest} collection={collection}>
+      <Content>
+        <Empty>{emptyText}</Empty>
         {items.map((item) => (
-          <ListboxItem item={item} key={item.value}>
-            <ListboxItemText>{item.label}</ListboxItemText>
-          </ListboxItem>
+          <Item item={item} key={item.value}>
+            <ItemText>{item.label}</ItemText>
+          </Item>
         ))}
-      </ListboxContent>
-    </ListboxRoot>
+      </Content>
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-ListboxRoot.displayName = "Listbox.Root";
-ListboxEmpty.displayName = "Listbox.Empty";
-ListboxShortcut.displayName = "Listbox.Shortcut";
-
+Root.displayName = "Listbox.Root";
+Empty.displayName = "Listbox.Empty";
+Shortcut.displayName = "Listbox.Shortcut";
 // #endregion
 
-export type {
-  ListboxContentProps,
-  ListboxEmptyProps,
-  ListboxItemGroupProps,
-  ListboxItemGroupLabelProps,
-  ListboxItemIndicatorProps,
-  ListboxItemTextProps,
-  ListboxValueTextProps,
-} from "@ark-ui/react/listbox";
 export { createListCollection };
 
 export const Listbox = Object.assign(ListboxShorthand, {
-  Content: ListboxContent,
-  Empty: ListboxEmpty,
-  Item: ListboxItem,
-  ItemGroup: ListboxItemGroup,
-  ItemGroupLabel: ListboxItemGroupLabel,
-  ItemIndicator: ListboxItemIndicator,
-  ItemText: ListboxItemText,
-  Root: ListboxRoot,
-  Shortcut: ListboxShortcut,
-  ValueText: ListboxValueText,
+  Content,
+  Empty,
+  Item,
+  ItemGroup,
+  ItemGroupLabel,
+  ItemIndicator,
+  ItemText,
+  Root,
+  Shortcut,
+  ValueText,
 });

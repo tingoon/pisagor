@@ -1,16 +1,12 @@
 import { Collapsible as CollapsiblePrimitive } from "@ark-ui/vue";
 import { PhCaretDown } from "@phosphor-icons/vue";
-import type {
-  CollapsibleContract,
-  CollapsibleRootContract,
-} from "@pisagor/contracts";
 import { collapsibleRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { contentProp, slotOrProp } from "../internal/shorthand";
 
 // #region Slot recipe context
-const { withContext, withProvider } = createSlotRecipeContext({
+const { withContext, withProvider } = createSlotContext({
   name: "Collapsible",
   recipe: collapsibleRecipe,
 });
@@ -19,23 +15,11 @@ const { withContext, withProvider } = createSlotRecipeContext({
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Types
-export interface CollapsibleRootProps extends CollapsibleRootContract {
+export interface CollapsibleRootProps {
   /** Height kept visible while collapsed; keeps content mounted. */
   collapsedHeight?: number | string;
   lazyMount?: boolean;
   unmountOnExit?: boolean;
-}
-
-export interface CollapsibleProps
-  extends CollapsibleRootProps, CollapsibleContract {
-  /**
-   * Whether to render the caret indicator inside the trigger.
-   *
-   * @defaultValue true
-   */
-  showIndicator?: boolean;
-  /** Trigger content; also available as the `trigger` slot. */
-  trigger?: unknown;
 }
 // #endregion
 
@@ -46,7 +30,7 @@ const RootBase = withProvider(CollapsiblePrimitive.Root, {
 });
 
 /** Root; `collapsedHeight` keeps content mounted for partial collapse. */
-export const CollapsibleRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Collapsible.Root",
   props: {
@@ -76,23 +60,33 @@ export const CollapsibleRoot = defineComponent({
   },
 });
 
-export const CollapsibleTrigger = withContext(CollapsiblePrimitive.Trigger, {
+const Trigger = withContext(CollapsiblePrimitive.Trigger, {
   name: "Trigger",
 });
 
-export const CollapsibleIndicator = withContext(
-  CollapsiblePrimitive.Indicator,
-  { name: "Indicator" },
-);
+const Indicator = withContext(CollapsiblePrimitive.Indicator, {
+  name: "Indicator",
+});
 
-export const CollapsibleContent = withContext(CollapsiblePrimitive.Content, {
+const Content = withContext(CollapsiblePrimitive.Content, {
   name: "Content",
 });
 
-export const CollapsibleBody = withContext("div", { name: "Body" });
+const Body = withContext("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
+export interface CollapsibleProps extends CollapsibleRootProps {
+  /**
+   * Whether to render the caret indicator inside the trigger.
+   *
+   * @defaultValue true
+   */
+  showIndicator?: boolean;
+  /** Trigger content; also available as the `trigger` slot. */
+  trigger?: unknown;
+}
+
 export const CollapsibleShorthand = defineComponent({
   inheritAttrs: false,
   name: "Collapsible",
@@ -109,23 +103,19 @@ export const CollapsibleShorthand = defineComponent({
       const classNames = props.classNames;
       const trigger = slotOrProp(slots.trigger, props.trigger);
 
-      return h(CollapsibleRoot as ArkPart, { ...attrs }, () => [
+      return h(Root as ArkPart, { ...attrs }, () => [
         trigger
-          ? h(CollapsibleTrigger, { class: classNames?.trigger }, () => [
+          ? h(Trigger, { class: classNames?.trigger }, () => [
               trigger(),
               props.showIndicator
-                ? h(
-                    CollapsibleIndicator,
-                    { class: classNames?.indicator },
-                    () => h(PhCaretDown),
+                ? h(Indicator, { class: classNames?.indicator }, () =>
+                    h(PhCaretDown),
                   )
                 : null,
             ])
           : null,
-        h(CollapsibleContent, { class: classNames?.content }, () =>
-          h(CollapsibleBody, { class: classNames?.body }, () =>
-            slots.default?.(),
-          ),
+        h(Content, { class: classNames?.content }, () =>
+          h(Body, { class: classNames?.body }, () => slots.default?.()),
         ),
       ]);
     };
@@ -134,9 +124,9 @@ export const CollapsibleShorthand = defineComponent({
 // #endregion
 
 export const Collapsible = Object.assign(CollapsibleShorthand, {
-  Body: CollapsibleBody,
-  Content: CollapsibleContent,
-  Indicator: CollapsibleIndicator,
-  Root: CollapsibleRoot,
-  Trigger: CollapsibleTrigger,
+  Body,
+  Content,
+  Indicator,
+  Root,
+  Trigger,
 });

@@ -8,7 +8,7 @@ import { splitProps } from "solid-js";
 import { Input, type InputProps } from "../input/input";
 import { Textarea, type TextareaProps } from "../textarea";
 
-export function InputGroupInput(props: InputProps): JSX.Element {
+export function Input(props: InputProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames"]);
 
   return (
@@ -26,7 +26,7 @@ export function InputGroupInput(props: InputProps): JSX.Element {
   );
 }
 
-export function InputGroupTextarea(props: TextareaProps): JSX.Element {
+export function Textarea(props: TextareaProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames"]);
 
   return (

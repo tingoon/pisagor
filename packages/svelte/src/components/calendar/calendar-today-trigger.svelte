@@ -16,8 +16,7 @@
   {#snippet render(calendar)}
     <Button
       {...rest}
-      data-part="today-trigger"
-      data-scope="calendar"
+      data-calendar-today-trigger=""
       onclick={() => calendar().selectToday()}
       {size}
       {variant}

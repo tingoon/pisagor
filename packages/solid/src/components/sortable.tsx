@@ -1,7 +1,4 @@
-import type {
-  SortableItemRootContract,
-  SortableRootContract,
-} from "@pisagor/contracts";
+import type { SortableRootContract } from "@pisagor/contracts";
 import { sortableItemRecipe, sortableRecipe } from "@pisagor/recipes";
 import { formatMessage } from "@pisagor/utils";
 import type { Accessor, ComponentProps, JSX } from "solid-js";
@@ -12,15 +9,17 @@ import {
   onMount,
   splitProps,
 } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { createContext } from "../utils";
 import { useLocale } from "./provider/context";
 
 type SortableOrientation = "vertical" | "horizontal";
 
-// #region Context
-const { Context: SortableItemStylesContext, useStyles } =
-  createSlotRecipeContext({ name: "Sortable", recipe: sortableItemRecipe });
+// #region Anatomy
+const { Context: SortableItemStylesContext, useStyles } = createSlotContext({
+  name: "Sortable",
+  recipe: sortableItemRecipe,
+});
 
 /** Drag/reorder state shared by items and handles (not styles). */
 interface SortableState {
@@ -69,8 +68,7 @@ export interface SortableRootProps
   onValueChange?: (items: string[]) => void;
 }
 
-export interface SortableItemProps
-  extends ComponentProps<"div">, SortableItemRootContract {
+export interface SortableItemProps extends ComponentProps<"div"> {
   value: string;
 }
 
@@ -87,7 +85,7 @@ function reorder(list: string[], from: number, to: number) {
   return next;
 }
 
-export function SortableRoot(props: SortableRootProps): JSX.Element {
+export function Root(props: SortableRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "orientation",
@@ -264,8 +262,7 @@ export function SortableRoot(props: SortableRootProps): JSX.Element {
           orientation: orientation(),
         })}
         data-orientation={orientation()}
-        data-part="root"
-        data-scope="sortable"
+        data-sortable-root=""
         role="list"
       >
         {local.children}
@@ -277,7 +274,7 @@ export function SortableRoot(props: SortableRootProps): JSX.Element {
   );
 }
 
-export function SortableItem(props: SortableItemProps): JSX.Element {
+export function Item(props: SortableItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "value",
     "recipe",
@@ -313,8 +310,7 @@ export function SortableItem(props: SortableItemProps): JSX.Element {
             class: local.class,
             disabled: sortable.disabled,
           })}
-          data-part="item"
-          data-scope="sortable"
+          data-sortable-item=""
           role="listitem"
         >
           {/* Pass children explicitly: reading them through the merged
@@ -327,7 +323,7 @@ export function SortableItem(props: SortableItemProps): JSX.Element {
   );
 }
 
-export function SortableHandle(props: SortableHandleProps): JSX.Element {
+export function Handle(props: SortableHandleProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["children", "class", "aria-label"]);
   const styles = useStyles();
@@ -352,8 +348,7 @@ export function SortableHandle(props: SortableHandleProps): JSX.Element {
       }
       aria-label={m("sortable.dragHandle", local["aria-label"])}
       class={styles.slots.handle({ class: local.class, disabled: disabled() })}
-      data-part="handle"
-      data-scope="sortable"
+      data-sortable-handle=""
       draggable={!disabled()}
       onDragEnd={() => sortable.endDrag()}
       onDragStart={(event) => {
@@ -387,9 +382,7 @@ export function SortableHandle(props: SortableHandleProps): JSX.Element {
   );
 }
 
-export function SortableItemContent(
-  props: SortableItemContentProps,
-): JSX.Element {
+export function ItemContent(props: SortableItemContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
@@ -397,15 +390,14 @@ export function SortableItemContent(
     <div
       {...rest}
       class={styles.slots.content({ class: local.class })}
-      data-part="item-content"
-      data-scope="sortable"
+      data-sortable-item-content=""
     />
   );
 }
 
-export const Sortable = Object.assign(SortableRoot, {
-  Handle: SortableHandle,
-  Item: SortableItem,
-  ItemContent: SortableItemContent,
-  Root: SortableRoot,
+export const Sortable = Object.assign(Root, {
+  Handle,
+  Item,
+  ItemContent,
+  Root,
 });

@@ -22,8 +22,7 @@
 <div
   {...rest}
   class={slots.text({ class: cn(className) })}
-  data-part="text"
-  data-scope="skeleton"
+  data-skeleton-text=""
 >
   {#each Array.from({ length: lines }) as _, index (index)}
     <div class={slots.line()}></div>

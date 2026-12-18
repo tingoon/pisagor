@@ -1,127 +1,101 @@
 import type {
   DataListContract,
-  DataListItemContract,
-  DataListItemRootContract,
   DataListPresetItem as BaseDataListPresetItem,
-  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "DataList",
   recipe: dataListItemRecipe,
 });
-// #endregion
 
-// #region Anatomy
-export function DataListRoot({
+function Root({
   orientation = "horizontal",
   children,
   recipe = dataListRecipe,
   className,
   ...rest
-}: ComponentProps<"dl"> &
-  DataListRootContract & {
-    orientation?: "horizontal" | "vertical";
-  }) {
+}: ComponentProps<"dl"> & {
+  orientation?: "horizontal" | "vertical";
+}) {
   return (
     <dl
       {...rest}
       className={recipe({ className })}
       data-orientation={orientation}
-      data-part="root"
-      data-scope="data-list"
+      data-data-list-root=""
     >
       {children}
     </dl>
   );
 }
 
-const DataListItemRoot = withProvider("div", {
-  slot: "root",
+const ItemRoot = withProvider("div", {
+  slot: "item",
   name: "Item",
 });
 
-const DataListItemLabel = withContext("dt", {
-  slot: "label",
+const ItemLabel = withContext("dt", {
+  slot: "itemLabel",
   name: "ItemLabel",
 });
 
-const DataListItemValue = withContext("dd", {
-  slot: "value",
+const ItemValue = withContext("dd", {
+  slot: "itemValue",
   name: "ItemValue",
 });
 
-export function DataListItem({
+function Item({
   value,
   children,
   className,
-  classNames,
   ...rest
-}: ComponentProps<typeof DataListItemRoot> &
-  DataListItemRootContract &
-  DataListItemContract & {
-    value?: ReactNode;
-  }) {
+}: ComponentProps<typeof ItemRoot> & {
+  value?: ReactNode;
+}) {
   return (
-    <DataListItemRoot {...rest} className={className}>
-      {children != null && (
-        <DataListItemLabel className={classNames?.label}>
-          {children}
-        </DataListItemLabel>
-      )}
-      {value != null && (
-        <DataListItemValue className={classNames?.value}>
-          {value}
-        </DataListItemValue>
-      )}
-    </DataListItemRoot>
+    <ItemRoot {...rest} className={className}>
+      {children != null && <ItemLabel>{children}</ItemLabel>}
+      {value != null && <ItemValue>{value}</ItemValue>}
+    </ItemRoot>
   );
 }
 // #endregion
 
-// #region Types
-export type DataListRootProps = ComponentProps<typeof DataListRoot>;
-export type DataListItemProps = ComponentProps<typeof DataListItem>;
-
-interface DataListPresetItem extends Omit<
-  BaseDataListPresetItem,
-  "label" | "value"
-> {
+interface PresetItem extends Omit<BaseDataListPresetItem, "label" | "value"> {
   label: ReactNode;
   value: ReactNode;
 }
 
-export interface DataListProps
-  extends Omit<DataListRootProps, "children">, DataListContract {
-  items?: DataListPresetItem[];
-}
-// #endregion
-
 // #region Shorthand
-export function DataListShorthand({ items, ...rest }: DataListProps) {
+export interface DataListProps
+  extends Omit<ComponentProps<typeof Root>, "children">, DataListContract {
+  items?: PresetItem[];
+}
+
+function DataListShorthand({ items, ...rest }: DataListProps) {
   return (
-    <DataListRoot {...rest}>
+    <Root {...rest}>
       {items?.map((item, index) => (
-        <DataListItem
+        <Item
           key={typeof item.label === "string" ? item.label : `item-${index}`}
           value={item.value}
         >
           {item.label}
-        </DataListItem>
+        </Item>
       ))}
-    </DataListRoot>
+    </Root>
   );
 }
 
-DataListRoot.displayName = "DataList.Root";
-DataListItem.displayName = "DataList.Item";
+Root.displayName = "DataList.Root";
+Item.displayName = "DataList.Item";
 // #endregion
 
 export const DataList = Object.assign(DataListShorthand, {
-  Item: DataListItem,
-  Root: DataListRoot,
+  Item,
+  Root,
 });

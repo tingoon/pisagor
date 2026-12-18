@@ -1,18 +1,17 @@
-import CardAction from "./card-action.svelte";
-import CardContent from "./card-content.svelte";
-import CardDescription from "./card-description.svelte";
-import CardFooter from "./card-footer.svelte";
-import CardHeader from "./card-header.svelte";
-import CardMedia from "./card-media.svelte";
-import CardRoot from "./card-root.svelte";
-import CardTitle from "./card-title.svelte";
-
-export const Card = Object.assign(CardRoot, {
-  Action: CardAction,
-  Content: CardContent,
-  Description: CardDescription,
-  Footer: CardFooter,
-  Header: CardHeader,
-  Media: CardMedia,
-  Title: CardTitle,
+import Action from "./card-action.svelte";
+import Content from "./card-content.svelte";
+import Description from "./card-description.svelte";
+import Footer from "./card-footer.svelte";
+import Header from "./card-header.svelte";
+import Media from "./card-media.svelte";
+import Root from "./card-root.svelte";
+import Title from "./card-title.svelte";
+export const Card = Object.assign(Root, {
+  Action,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Media,
+  Title,
 });

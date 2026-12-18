@@ -2,31 +2,32 @@ import {
   DatePicker as ArkDatePicker,
   parseDate as arkParseDate,
 } from "@ark-ui/react/date-picker";
-import type {
-  DatePickerClearTriggerProps,
-  DatePickerContextProps,
-  DatePickerMonthSelectProps,
-  DatePickerNextTriggerProps,
-  DatePickerPresetTriggerProps,
-  DatePickerPrevTriggerProps,
-  DatePickerRootProps,
-  DatePickerTableBodyProps,
-  DatePickerTableCellProps,
-  DatePickerTableHeadProps,
-  DatePickerTriggerProps,
-  DatePickerYearSelectProps,
-} from "@ark-ui/react/date-picker";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import type {
-  CalendarRootContract,
-  CalendarTableCellRootContract,
-} from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+interface CalendarWeekDaysProps extends ArkDatePicker.TableHeadProps {
+  /**
+   * The format of the week days
+   *
+   * @defaultValue "narrow"
+   */
+  format?: "narrow" | "short" | "long";
+}
+
+interface CalendarTableNextMonthProps extends ArkDatePicker.TableBodyProps {
+  /**
+   * The number of months to offset
+   *
+   * @defaultValue 1
+   */
+  months?: number;
+}
+
+// #region Anatomy
 const {
   Context: CalendarSlotsContext,
   withContext,
@@ -38,57 +39,7 @@ const {
 });
 
 export { CalendarSlotsContext };
-// #endregion
 
-// #region Types
-
-type CalendarTriggerProps = DatePickerTriggerProps;
-
-type CalendarPresetTriggerProps = DatePickerPresetTriggerProps;
-
-type CalendarClearTriggerProps = DatePickerClearTriggerProps;
-
-type CalendarYearSelectProps = DatePickerYearSelectProps;
-
-type CalendarMonthSelectProps = DatePickerMonthSelectProps;
-
-type CalendarContextProps = DatePickerContextProps;
-
-type CalendarPrevTriggerProps = DatePickerPrevTriggerProps;
-
-type CalendarNextTriggerProps = DatePickerNextTriggerProps;
-
-type CalendarTableHeadProps = DatePickerTableHeadProps;
-
-type CalendarTableCellProps = DatePickerTableCellProps &
-  CalendarTableCellRootContract;
-
-interface CalendarWeekDaysProps extends CalendarTableHeadProps {
-  /**
-   * The format of the week days
-   *
-   * @defaultValue "narrow"
-   */
-  format?: "narrow" | "short" | "long";
-}
-
-type CalendarTableBodyProps = DatePickerTableBodyProps;
-
-interface CalendarTableNextMonthProps extends CalendarTableBodyProps {
-  /**
-   * The number of months to offset
-   *
-   * @defaultValue 1
-   */
-  months?: number;
-}
-
-type CalendarRootProps = DatePickerRootProps & CalendarRootContract;
-
-type CalendarProps = CalendarRootProps;
-// #endregion
-
-// #region Anatomy
 export const parseDate = arkParseDate;
 
 const getWeekRowKey = (
@@ -103,7 +54,7 @@ const getWeekRowKey = (
 
 const RootBase = withProvider(ArkDatePicker.Root, "root");
 
-function Root({ children, ...rest }: CalendarProps) {
+function Root({ children, ...rest }: ComponentProps<typeof RootBase>) {
   return (
     <RootBase {...rest} inline>
       {children}
@@ -115,16 +66,16 @@ const Control = withContext(ArkDatePicker.Control, "control");
 
 const Label = withContext(ArkDatePicker.Label, "label");
 
-function Trigger(props: CalendarTriggerProps) {
+function Trigger(props: ArkDatePicker.TriggerProps) {
   return <ArkDatePicker.Trigger {...props} />;
 }
 
-function PresetTrigger(props: CalendarPresetTriggerProps) {
+function PresetTrigger(props: ArkDatePicker.PresetTriggerProps) {
   return <ArkDatePicker.PresetTrigger {...props} />;
 }
 
 const ViewDate = withContext(ArkDatePicker.RangeText, {
-  slot: "rangeText",
+  slot: "viewDate",
   name: "ViewDate",
   part: "range-text",
 });
@@ -141,8 +92,7 @@ function TodayTrigger({
       {(calendar) => (
         <Button
           {...rest}
-          data-part="today-trigger"
-          data-scope="calendar"
+          data-calendar-today-trigger=""
           onClick={() => calendar.selectToday()}
           size={size}
           variant={variant}
@@ -154,55 +104,48 @@ function TodayTrigger({
   );
 }
 
-function ClearTrigger(props: CalendarClearTriggerProps) {
+function ClearTrigger(props: ArkDatePicker.ClearTriggerProps) {
   return <ArkDatePicker.ClearTrigger {...props} />;
 }
 
 const MonthSelectBase = withContext(ArkDatePicker.MonthSelect, {
-  slot: "select",
+  slot: "monthSelect",
   name: "MonthSelect",
   part: "select",
 });
 
 const YearSelectBase = withContext(ArkDatePicker.YearSelect, {
-  slot: "select",
+  slot: "yearSelect",
   name: "YearSelect",
   part: "select",
 });
 
-function YearSelect({ className, ...rest }: CalendarYearSelectProps) {
+function YearSelect({ className, ...rest }: ArkDatePicker.YearSelectProps) {
   const slots = useSlots();
 
   return (
-    <div
-      className={slots.selectWrapper()}
-      data-part="year-select-wrapper"
-      data-scope="calendar"
-    >
+    <div className={slots.selectWrapper()} data-calendar-year-select-wrapper="">
       <YearSelectBase {...rest} className={className} />
       <CaretDownIcon
         className={slots.selectIcon()}
-        data-part="year-select-icon"
-        data-scope="calendar"
+        data-calendar-year-select-icon=""
       />
     </div>
   );
 }
 
-function MonthSelect({ className, ...rest }: CalendarMonthSelectProps) {
+function MonthSelect({ className, ...rest }: ArkDatePicker.MonthSelectProps) {
   const slots = useSlots();
 
   return (
     <div
       className={slots.selectWrapper()}
-      data-part="month-select-wrapper"
-      data-scope="calendar"
+      data-calendar-month-select-wrapper=""
     >
       <MonthSelectBase {...rest} className={className} />
       <CaretDownIcon
         className={slots.selectIcon()}
-        data-part="month-select-icon"
-        data-scope="calendar"
+        data-calendar-month-select-icon=""
       />
     </div>
   );
@@ -210,7 +153,7 @@ function MonthSelect({ className, ...rest }: CalendarMonthSelectProps) {
 
 const View = withContext(ArkDatePicker.View, "view");
 
-function CalendarContext(props: CalendarContextProps) {
+function CalendarContext(props: ArkDatePicker.ContextProps) {
   return <ArkDatePicker.Context {...props} />;
 }
 
@@ -222,7 +165,7 @@ const PrevTriggerBase = withContext(ArkDatePicker.PrevTrigger, "prevTrigger");
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-function PrevTrigger(props: CalendarPrevTriggerProps) {
+function PrevTrigger(props: ArkDatePicker.PrevTriggerProps) {
   const { m } = useLocale();
 
   return (
@@ -233,7 +176,7 @@ function PrevTrigger(props: CalendarPrevTriggerProps) {
 const NextTriggerBase = withContext(ArkDatePicker.NextTrigger, "nextTrigger");
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-function NextTrigger(props: CalendarNextTriggerProps) {
+function NextTrigger(props: ArkDatePicker.NextTriggerProps) {
   const { m } = useLocale();
 
   return <NextTriggerBase aria-label={m("calendar.nextMonth")} {...props} />;
@@ -257,7 +200,7 @@ function WeekDays({ format = "narrow", ...rest }: CalendarWeekDaysProps) {
   );
 }
 
-function TableDays({ tabIndex, ...rest }: CalendarTableBodyProps) {
+function TableDays({ tabIndex, ...rest }: ArkDatePicker.TableBodyProps) {
   return (
     <CalendarContext>
       {(calendar) => (
@@ -314,7 +257,7 @@ function TableNextMonth({
   );
 }
 
-function TableHead(props: CalendarTableHeadProps) {
+function TableHead(props: ArkDatePicker.TableHeadProps) {
   return <ArkDatePicker.TableHead {...props} />;
 }
 
@@ -322,7 +265,7 @@ const TableRow = withContext(ArkDatePicker.TableRow, "tableRow");
 
 const TableHeader = withContext(ArkDatePicker.TableHeader, "tableHeader");
 
-function TableBody(props: CalendarTableBodyProps) {
+function TableBody(props: ArkDatePicker.TableBodyProps) {
   return <ArkDatePicker.TableBody {...props} />;
 }
 
@@ -332,7 +275,7 @@ function TableCell({
   recipe = calendarTableCellRecipe,
   className,
   ...rest
-}: CalendarTableCellProps) {
+}: ArkDatePicker.TableCellProps) {
   const slots = recipe();
 
   return (

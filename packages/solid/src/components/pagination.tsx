@@ -9,10 +9,6 @@ import type {
   PaginationPrevTriggerProps,
   PaginationRootProps as PaginationRootPrimitiveProps,
 } from "@ark-ui/solid";
-import type {
-  PaginationContract,
-  PaginationRootContract,
-} from "@pisagor/contracts";
 import { paginationRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
@@ -20,24 +16,20 @@ import {
   CaretLeftIcon,
   CaretRightIcon,
   DotsThreeIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Pagination",
   recipe: paginationRecipe,
 });
 // #endregion
 
 // #region Types
-export type PaginationRootProps = PaginationRootPrimitiveProps &
-  PaginationRootContract;
-
-export interface PaginationProps
-  extends Omit<PaginationRootProps, "children">, PaginationContract {}
+export type PaginationRootProps = PaginationRootPrimitiveProps;
 
 export interface PaginationItemLinkProps extends ButtonProps {
   /** The page number to link to. */
@@ -49,9 +41,6 @@ export interface PaginationItemLinkProps extends ButtonProps {
    */
   getHref?: (page: number) => string;
 }
-// #endregion
-
-// #region Parts
 const Root = withProvider<PaginationRootProps>(PaginationPrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -118,6 +107,11 @@ function ItemLink(props: PaginationItemLinkProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
+export interface PaginationProps extends Omit<
+  PaginationRootProps,
+  "children"
+> {}
+
 export function PaginationShorthand(props: PaginationProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["classNames"]);

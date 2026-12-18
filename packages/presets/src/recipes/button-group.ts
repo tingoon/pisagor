@@ -14,8 +14,8 @@ export const buttonGroupRecipe = tv({
       "*:not([class*='w-']):w-fit",
       "*:not([class*='flex-']):flex-1",
       "*:focus-visible:relative *:focus-visible:z-10",
-      "has-[>[data-scope=button-group][data-part=root]]:gap-2",
-      "has-[select[aria-hidden=true]:last-child]:[&>[data-scope=select][data-part=trigger]:last-of-type]:rounded-e-md",
+      "has-[>[data-button-group-root]]:gap-2",
+      "has-[select[aria-hidden=true]:last-child]:[&>[data-select-trigger]:last-of-type]:rounded-e-md",
     ],
     separator: [
       "relative",

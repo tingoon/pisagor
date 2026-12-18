@@ -1,12 +1,11 @@
 <script lang="ts">
   import { Toast as ToastPrimitive, type ToastRootProps } from "@ark-ui/svelte";
-  import type { ToastItemRootContract } from "@pisagor/contracts";
   import { withProvider } from "./toast.context";
 
-  type Props = ToastRootProps & ToastItemRootContract;
+  type Props = ToastRootProps;
 
   let { children, ...rest }: Props = $props();
-  const root = withProvider(() => rest, { name: "Item", slot: "root" });
+  const root = withProvider(() => rest, { name: "Item", slot: "item" });
 </script>
 
 <ToastPrimitive.Root {...root.props}>

@@ -34,22 +34,18 @@ import type {
   ColorPickerViewProps,
   HTMLArkProps,
 } from "@ark-ui/solid";
-import type {
-  ColorPickerContract,
-  ColorPickerRootContract,
-} from "@pisagor/contracts";
 import { colorPickerRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { createMemo, createSignal, For, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { EyedropperIcon, XIcon, createSlotRecipeContext } from "../internal";
+import { EyedropperIcon, XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "ColorPicker",
   recipe: colorPickerRecipe,
 });
@@ -58,13 +54,10 @@ const { withContext, withProvider, useStyles } = createSlotRecipeContext({
 // #region Types
 type FormControlVariant = "primary" | "secondary";
 
-export interface ColorPickerRootProps
-  extends
-    Omit<
-      ColorPickerRootPrimitiveProps,
-      "defaultValue" | "value" | "onValueChange"
-    >,
-    ColorPickerRootContract {
+export interface ColorPickerRootProps extends Omit<
+  ColorPickerRootPrimitiveProps,
+  "defaultValue" | "value" | "onValueChange"
+> {
   /**
    * The default value of the color picker when uncontrolled.
    *
@@ -84,23 +77,6 @@ export interface ColorPickerRootProps
   onValueChange?: (value: string) => void;
 }
 
-export interface ColorPickerProps
-  extends ColorPickerRootProps, ColorPickerContract {
-  /** Popover content; defaults to the area, eye dropper, hue and alpha sliders. */
-  children?: JSX.Element;
-  /**
-   * Whether to show a clear button when a color is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /**
-   * Visual shell variant for the field input. When omitted, resolves from
-   * `Surface`.
-   */
-  variant?: FormControlVariant;
-}
-
 export type ColorPickerClearTriggerProps = HTMLArkProps<"button">;
 
 export interface ColorPickerAreaProps extends ColorPickerAreaPrimitiveProps {
@@ -111,9 +87,6 @@ export interface ColorPickerAreaProps extends ColorPickerAreaPrimitiveProps {
 export type ColorPickerInputProps = Partial<ColorPickerChannelInputProps>;
 
 export type ColorPickerSwatchPreviewProps = HTMLArkProps<"div">;
-// #endregion
-
-// #region Parts
 /**
  * Parses a color string into an Ark UI color object.
  *
@@ -121,9 +94,10 @@ export type ColorPickerSwatchPreviewProps = HTMLArkProps<"div">;
  */
 export const parseColor = parseColorArk;
 
-const RootBase = withProvider<
-  ColorPickerRootPrimitiveProps & ColorPickerRootContract
->(ColorPickerPrimitive.Root, { name: "Root" });
+const RootBase = withProvider<ColorPickerRootPrimitiveProps>(
+  ColorPickerPrimitive.Root,
+  { name: "Root" },
+);
 
 /** Root with string `value` / `defaultValue` / `onValueChange`. */
 function Root(props: ColorPickerRootProps): JSX.Element {
@@ -234,7 +208,7 @@ const ChannelSlider = withContext<ColorPickerChannelSliderProps>(
 
 const ChannelSliderLabel = withContext<ColorPickerChannelSliderLabelProps>(
   ColorPickerPrimitive.ChannelSliderLabel,
-  { name: "ChannelSliderLabel", slot: "label" },
+  { name: "ChannelSliderLabel", slot: "channelSliderLabel" },
 );
 
 const ChannelSliderTrack = withContext<ColorPickerChannelSliderTrackProps>(
@@ -250,7 +224,7 @@ const ChannelSliderThumb = withContext<ColorPickerChannelSliderThumbProps>(
 const ChannelSliderValueText =
   withContext<ColorPickerChannelSliderValueTextProps>(
     ColorPickerPrimitive.ChannelSliderValueText,
-    { name: "ChannelSliderValueText", slot: "valueText" },
+    { name: "ChannelSliderValueText", slot: "channelSliderValueText" },
   );
 
 const Input = withContext<ColorPickerInputProps>(
@@ -342,8 +316,7 @@ function ClearTrigger(props: ColorPickerClearTriggerProps): JSX.Element {
       type="button"
       {...rest}
       class={styles.slots.clearTrigger({ class: local.class })}
-      data-part="clear-trigger"
-      data-scope="color-picker"
+      data-color-picker-clear-trigger=""
       onClick={(event) => {
         api().setValue(parseColor("rgba(0, 0, 0, 0)"));
         if (typeof local.onClick === "function") {
@@ -363,8 +336,7 @@ function SwatchPreview(props: ColorPickerSwatchPreviewProps): JSX.Element {
     <ark.div
       {...rest}
       class={styles.slots.inputSwatch({ class: local.class })}
-      data-part="input-swatch"
-      data-scope="color-picker"
+      data-color-picker-input-swatch=""
     >
       <ColorPickerPrimitive.TransparencyGrid
         class={styles.slots.inputSwatchGrid()}
@@ -474,6 +446,22 @@ function DefaultContent(
       </View>
     </>
   );
+}
+
+export interface ColorPickerProps extends ColorPickerRootProps {
+  /** Popover content; defaults to the area, eye dropper, hue and alpha sliders. */
+  children?: JSX.Element;
+  /**
+   * Whether to show a clear button when a color is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /**
+   * Visual shell variant for the field input. When omitted, resolves from
+   * `Surface`.
+   */
+  variant?: FormControlVariant;
 }
 
 export function ColorPickerShorthand(props: ColorPickerProps): JSX.Element {

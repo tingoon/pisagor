@@ -2,7 +2,6 @@
   import type {
     DataListContract,
     DataListPresetItem as BaseDataListPresetItem,
-    DataListRootContract,
   } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import DataListItem from "./data-list-item.svelte";
@@ -15,8 +14,7 @@
   type Props = Omit<HTMLAttributes<HTMLDListElement>, "children"> & {
     items?: DataListPresetItem[];
     orientation?: "horizontal" | "vertical";
-  } & DataListRootContract &
-    DataListContract;
+  } & DataListContract;
 
   let {
     items,

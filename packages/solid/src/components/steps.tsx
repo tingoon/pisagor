@@ -11,12 +11,7 @@ import type {
   StepsSeparatorProps,
   StepsTriggerProps,
 } from "@ark-ui/solid";
-import type {
-  StepsContract,
-  StepsItemRootContract,
-  StepsPresetItem as BaseStepsPresetItem,
-  StepsRootContract,
-} from "@pisagor/contracts";
+import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
@@ -24,17 +19,17 @@ import {
   CaretLeftIcon,
   CaretRightIcon,
   CheckIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   useStyles: useStepsStyles,
   withContext: withStepsContext,
   withProvider: withStepsProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsRecipe,
 });
@@ -43,16 +38,16 @@ const {
   useStyles,
   withContext: withStepsItemContext,
   withProvider: withStepsItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsItemRecipe,
 });
 // #endregion
 
 // #region Types
-export type StepsRootProps = StepsRootPrimitiveProps & StepsRootContract;
+export type StepsRootProps = StepsRootPrimitiveProps;
 
-export type StepsItemProps = StepsItemPrimitiveProps & StepsItemRootContract;
+export type StepsItemProps = StepsItemPrimitiveProps;
 
 export type StepsTitleProps = HTMLArkProps<"span">;
 
@@ -67,23 +62,6 @@ interface StepsPresetItem extends Omit<
   content?: JSX.Element;
   icon?: JSX.Element;
 }
-
-export interface StepsProps
-  extends Omit<StepsRootProps, "children" | "count">, StepsContract {
-  /** Steps to render; `count` is derived from the list length. */
-  items: StepsPresetItem[];
-  /** Content shown once every step is complete. */
-  completedContent?: JSX.Element;
-  /**
-   * Whether to render the back / next buttons.
-   *
-   * @defaultValue true
-   */
-  showControls?: boolean;
-}
-// #endregion
-
-// #region Parts
 const Root = withStepsProvider<StepsRootProps>(StepsPrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -95,7 +73,7 @@ const List = withStepsContext<StepsListProps>(StepsPrimitive.List, {
 
 const Item = withStepsItemProvider<StepsItemProps>(StepsPrimitive.Item, {
   name: "Item",
-  slot: "root",
+  slot: "item",
 });
 
 const Trigger = withStepsItemContext<StepsTriggerProps>(
@@ -187,6 +165,19 @@ function ShorthandControl(props: Pick<StepsProps, "classNames">): JSX.Element {
       />
     </div>
   );
+}
+
+export interface StepsProps extends Omit<StepsRootProps, "children" | "count"> {
+  /** Steps to render; `count` is derived from the list length. */
+  items: StepsPresetItem[];
+  /** Content shown once every step is complete. */
+  completedContent?: JSX.Element;
+  /**
+   * Whether to render the back / next buttons.
+   *
+   * @defaultValue true
+   */
+  showControls?: boolean;
 }
 
 export function StepsShorthand(props: StepsProps): JSX.Element {

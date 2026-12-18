@@ -62,7 +62,7 @@ export const fileUploadRecipe = tv({
 
 export const fileUploadItemRecipe = tv({
   slots: {
-    root: ["relative inline-flex"],
+    item: ["relative inline-flex"],
     content: ["min-w-0 flex-1 overflow-hidden"],
     deleteButton: [
       "rounded-lg",
@@ -71,7 +71,7 @@ export const fileUploadItemRecipe = tv({
       "active:scale-97",
       "motion-reduce:transition-none! motion-reduce:active:scale-100",
     ],
-    deleteTrigger: ["me-auto"],
+    itemDeleteTrigger: ["me-auto"],
     error: ["text-destructive text-xs"],
     extension: "uppercase",
     listItem: [
@@ -83,16 +83,16 @@ export const fileUploadItemRecipe = tv({
       "motion-reduce:animate-none!",
     ],
     listPreview: "size-8",
-    name: ["truncate text-xs font-medium", "min-w-0", "overflow-hidden"],
-    preview: [
+    itemName: ["truncate text-xs font-medium", "min-w-0", "overflow-hidden"],
+    itemPreview: [
       "flex shrink-0 items-center justify-center",
       "text-primary text-xs font-semibold",
       "bg-primary/10",
       "select-none",
       "rounded-full",
     ],
-    previewImage: ["aspect-square size-full", "object-cover", "rounded-lg"],
-    sizeText: ["text-muted-foreground text-xs"],
+    itemPreviewImage: ["aspect-square size-full", "object-cover", "rounded-lg"],
+    itemSizeText: ["text-muted-foreground text-xs"],
   },
 });
 

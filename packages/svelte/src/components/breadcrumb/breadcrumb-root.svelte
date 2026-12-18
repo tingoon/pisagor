@@ -1,10 +1,9 @@
 <script lang="ts">
-  import type { BreadcrumbRootContract } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { useLocale } from "../provider/context";
   import { withBreadcrumbProvider } from "./breadcrumb.context";
 
-  type Props = HTMLAttributes<HTMLElement> & BreadcrumbRootContract;
+  type Props = HTMLAttributes<HTMLElement>;
 
   let { "aria-label": ariaLabel, children, ...rest }: Props = $props();
   const { m } = useLocale();

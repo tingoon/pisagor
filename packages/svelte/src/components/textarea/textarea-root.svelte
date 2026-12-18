@@ -12,7 +12,7 @@
     ...rest
   }: Props = $props();
 
-  const root = withProvider(() => rest, { name: "Root", slot: "rootLayout" });
+  const root = withProvider(() => rest, { name: "Root", slot: "root" });
 </script>
 
 <Field.Textarea {...root.props} bind:value>

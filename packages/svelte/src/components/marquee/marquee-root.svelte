@@ -3,13 +3,12 @@
     Marquee as MarqueePrimitive,
     type MarqueeRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
-  import type { MarqueeRootContract } from "@pisagor/contracts";
   import { withProvider } from "./marquee.context";
 
   type Props = Omit<ArkRootProps, "side"> & {
     /** @defaultValue "horizontal" */
     orientation?: "horizontal" | "vertical";
-  } & Omit<MarqueeRootContract, "items">;
+  } & Omit<"items">;
 
   /**
    * Root; maps `orientation` to the Ark `side` and sets spacing / speed

@@ -2,10 +2,11 @@ import { tv } from "tailwind-variants";
 
 export const popoverRecipe = tv({
   slots: {
+    root: [],
     anchor: [],
     arrow: [],
     arrowTip: ["border-s border-t"],
-    root: [
+    content: [
       "relative",
       "z-[calc(var(--z-index-popover)+var(--layer-index,0))]",
       "[--space:--spacing(4)]",
@@ -29,11 +30,13 @@ export const popoverRecipe = tv({
       "flex-1",
       "p-(--space)",
       "overflow-auto",
-      "in-[[data-scope=popover][data-part=content]:has([data-scope=popover][data-part=header])]:pt-1",
-      "in-[[data-scope=popover][data-part=content]:has([data-scope=popover][data-part=footer]:not(.border-t))]:pb-1",
+      "in-[[data-popover-content]:has([data-popover-header])]:pt-1",
+      "in-[[data-popover-content]:has([data-popover-footer]:not(.border-t))]:pb-1",
     ],
     closeTrigger: [],
-    close: ["absolute inset-e-2 top-2 opacity-64 hover:opacity-100"],
+    inlineCloseTrigger: [
+      "absolute inset-e-2 top-2 opacity-64 hover:opacity-100",
+    ],
     description: ["text-muted-foreground text-sm leading-relaxed"],
     footer: [
       "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
@@ -43,7 +46,7 @@ export const popoverRecipe = tv({
     ],
     header: [
       "flex flex-col gap-2 p-(--space)",
-      "in-[[data-scope=popover][data-part=content]:has([data-scope=popover][data-part=body])]:pb-3",
+      "in-[[data-popover-content]:has([data-popover-body])]:pb-3",
     ],
     positioner: [],
     title: ["text-base leading-tight font-semibold tracking-tight"],

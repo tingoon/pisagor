@@ -21,8 +21,22 @@ export const calendarRecipe = tv({
     label: ["text-sm font-medium"],
     nextTrigger: "ms-auto",
     prevTrigger: "me-auto",
-    rangeText: ["text-sm font-medium"],
-    select: [
+    viewDate: ["text-sm font-medium"],
+    monthSelect: [
+      ...formControlShellBase,
+      "appearance-none",
+      "w-full min-w-0",
+      "ps-2.5 pe-8",
+      "text-sm select-none",
+      "duration-fast transition-colors ease-out",
+      "outline-hidden",
+      "[&:has(option[value='']:checked)]:text-muted-foreground/64",
+      "disabled:pointer-events-none disabled:cursor-not-allowed",
+      "focus-visible:border-primary focus-visible:ring-0.75 focus-visible:ring-ring/32",
+      "aria-invalid:border-destructive aria-invalid:text-destructive aria-invalid:ring-0.75 aria-invalid:ring-destructive/24",
+      "motion-reduce:transition-none!",
+    ],
+    yearSelect: [
       ...formControlShellBase,
       "appearance-none",
       "w-full min-w-0",
@@ -56,9 +70,9 @@ export const calendarRecipe = tv({
   },
   variants: {
     size: {
-      lg: { select: "h-9" },
-      md: { select: "h-8" },
-      sm: { select: "h-7" },
+      lg: { monthSelect: "h-9", yearSelect: "h-9" },
+      md: { monthSelect: "h-8", yearSelect: "h-8" },
+      sm: { monthSelect: "h-7", yearSelect: "h-7" },
     },
     surfaceVariant: formControlSurfaceVariantOptions,
     variant: {

@@ -20,14 +20,14 @@ import { alertDialogRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { XIcon, createSlotRecipeContext } from "../internal";
+import { XIcon, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "AlertDialog",
   recipe: alertDialogRecipe,
 });
@@ -53,35 +53,6 @@ export interface AlertDialogActionProps extends Omit<ButtonProps, "variant"> {
 }
 
 export type AlertDialogCancelProps = Omit<ButtonProps, "variant">;
-
-export interface AlertDialogProps
-  extends
-    Omit<AlertDialogRootProps, "title">,
-    Omit<AlertDialogContract, "actions" | "description" | "title" | "trigger"> {
-  /** Footer action area. */
-  actions?: JSX.Element;
-  /** Supporting copy in the header. */
-  description?: JSX.Element;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue false
-   */
-  showCloseButton?: boolean;
-  /** Alert dialog title. */
-  title?: JSX.Element;
-  /** Trigger that opens the alert dialog (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<AlertDialogRootProps>(AlertDialogPrimitive.Root, {
   defaultProps: { role: "alertdialog" },
   name: "Root",
@@ -131,7 +102,7 @@ const CloseTrigger = withContext<DialogCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
   AlertDialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 
 /** Confirming action: a close trigger rendered as a `Button`. */
@@ -160,6 +131,32 @@ function Cancel(props: AlertDialogCancelProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
+export interface AlertDialogProps
+  extends
+    Omit<AlertDialogRootProps, "title">,
+    Omit<AlertDialogContract, "actions" | "description" | "title" | "trigger"> {
+  /** Footer action area. */
+  actions?: JSX.Element;
+  /** Supporting copy in the header. */
+  description?: JSX.Element;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue false
+   */
+  showCloseButton?: boolean;
+  /** Alert dialog title. */
+  title?: JSX.Element;
+  /** Trigger that opens the alert dialog (render fn preferred). */
+  trigger?: DialogTriggerRender;
+}
+
 export function AlertDialogShorthand(props: AlertDialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [

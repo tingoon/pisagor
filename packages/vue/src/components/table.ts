@@ -1,14 +1,13 @@
 import type { TableRootContract } from "@pisagor/contracts";
 import { tableRecipe } from "@pisagor/recipes";
 import { computed, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
 // #region Slot recipe context
-const { provideStyles: provideTableStyles, withContext } =
-  createSlotRecipeContext({
-    name: "Table",
-    recipe: tableRecipe,
-  });
+const { provideStyles: provideTableStyles, withContext } = createSlotContext({
+  name: "Table",
+  recipe: tableRecipe,
+});
 // #endregion
 
 // #region Types
@@ -32,9 +31,9 @@ type ArkPart = Parameters<typeof h>[0];
 // #endregion
 
 // #region Parts
-export const TableRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
-  name: "TableRoot",
+  name: "Root",
   props: {
     class: {
       default: undefined,
@@ -92,27 +91,27 @@ export const TableRoot = defineComponent({
   },
 });
 
-export const TableHeader = withContext("thead", { name: "Header" });
+const Header = withContext("thead", { name: "Header" });
 
-export const TableBody = withContext("tbody", { name: "Body" });
+const Body = withContext("tbody", { name: "Body" });
 
-export const TableFooter = withContext("tfoot", { name: "Footer" });
+const Footer = withContext("tfoot", { name: "Footer" });
 
-export const TableRow = withContext("tr", { name: "Row" });
+const Row = withContext("tr", { name: "Row" });
 
-export const TableHead = withContext("th", { name: "Head" });
+const Head = withContext("th", { name: "Head" });
 
-export const TableCell = withContext("td", { name: "Cell" });
+const Cell = withContext("td", { name: "Cell" });
 
-export const TableCaption = withContext("caption", { name: "Caption" });
+const Caption = withContext("caption", { name: "Caption" });
 // #endregion
 
-export const Table = Object.assign(TableRoot, {
-  Body: TableBody,
-  Caption: TableCaption,
-  Cell: TableCell,
-  Footer: TableFooter,
-  Head: TableHead,
-  Header: TableHeader,
-  Row: TableRow,
+export const Table = Object.assign(Root, {
+  Body,
+  Caption,
+  Cell,
+  Footer,
+  Head,
+  Header,
+  Row,
 });

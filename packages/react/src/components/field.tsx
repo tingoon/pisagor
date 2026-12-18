@@ -1,24 +1,14 @@
 import { Field as ArkField } from "@ark-ui/react/field";
 import { Fieldset as ArkFieldset } from "@ark-ui/react/fieldset";
-import type {
-  FieldErrorTextProps,
-  FieldHelperTextProps,
-  FieldLabelProps,
-  FieldRootProps as FieldRootPrimitiveProps,
-} from "@ark-ui/react/field";
-import type {
-  FieldsetLegendProps,
-  FieldsetRootProps,
-} from "@ark-ui/react/fieldset";
 import type { FieldRootContract } from "@pisagor/contracts";
 import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { use } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Separator } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
+// #region Anatomy
 const { Context: FieldStylesContext, withProvider } = createSlotContext({
   name: "Field",
   recipe: fieldRecipe,
@@ -30,41 +20,10 @@ export function useFieldSlots(recipe: typeof fieldRecipe = fieldRecipe) {
 
   return styles?.slots ?? recipe();
 }
-// #endregion
 
-// #region Types
-export type FieldRootProps = FieldRootPrimitiveProps & FieldRootContract;
+const Root = withProvider(ArkField.Root, "root");
 
-export type FieldProps = FieldRootProps;
-
-export interface FieldLegendProps extends FieldsetLegendProps {
-  /** The variant of the legend. */
-  variant?: "legend" | "label";
-}
-
-export type FieldSetProps = FieldsetRootProps & FieldRootContract;
-
-export type FieldHelperProps = FieldHelperTextProps;
-
-export type FieldErrorProps = FieldErrorTextProps;
-
-export type FieldGroupProps = ComponentPropsWithRef<"div"> & FieldRootContract;
-
-export type FieldContentProps = ComponentPropsWithRef<"div">;
-
-export type FieldRequiredIndicatorProps = ComponentPropsWithRef<"span">;
-
-export type FieldTitleProps = ComponentPropsWithRef<"div">;
-
-export type FieldDescriptionProps = ComponentProps<typeof ArkField.HelperText>;
-
-export type FieldSeparatorProps = ComponentPropsWithRef<"div">;
-// #endregion
-
-// #region Anatomy
-export const FieldRoot = withProvider(ArkField.Root, "root");
-
-export function FieldSet({
+function Set({
   children,
   recipe = fieldRecipe,
   className,
@@ -81,11 +40,7 @@ export function FieldSet({
   );
 }
 
-export function FieldLegend({
-  variant = "legend",
-  className,
-  ...rest
-}: FieldLegendProps) {
+function Legend({ variant = "legend", className, ...rest }: FieldLegendProps) {
   const slots = useFieldSlots();
 
   return (
@@ -97,7 +52,7 @@ export function FieldLegend({
   );
 }
 
-export function FieldGroup({
+function Group({
   children,
   recipe = fieldRecipe,
   className,
@@ -107,42 +62,36 @@ export function FieldGroup({
 
   return (
     <FieldStylesContext value={{ slots, variants: {} as never }}>
-      <div
-        {...rest}
-        className={slots.group({ className })}
-        data-part="group"
-        data-scope="field"
-      >
+      <div {...rest} className={slots.group({ className })} data-field-group="">
         {children}
       </div>
     </FieldStylesContext>
   );
 }
 
-export function FieldContent({ className, ...rest }: FieldContentProps) {
+function Content({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const slots = useFieldSlots();
 
   return (
     <div
       {...rest}
       className={slots.content({ className })}
-      data-part="content"
-      data-scope="field"
+      data-field-content=""
     />
   );
 }
 
-export function FieldLabel({ className, ...rest }: FieldLabelProps) {
+function Label({ className, ...rest }: ArkField.LabelProps) {
   const slots = useFieldSlots();
 
   return <ArkField.Label {...rest} className={slots.label({ className })} />;
 }
 
-export function FieldRequiredIndicator({
+function RequiredIndicator({
   children,
   className,
   ...rest
-}: FieldRequiredIndicatorProps) {
+}: ComponentPropsWithRef<"div">) {
   const slots = useFieldSlots();
 
   return (
@@ -156,40 +105,34 @@ export function FieldRequiredIndicator({
   );
 }
 
-export function FieldTitle({ className, ...rest }: FieldTitleProps) {
+function Title({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const slots = useFieldSlots();
 
   return (
-    <div
-      {...rest}
-      className={slots.title({ className })}
-      data-part="title"
-      data-scope="field"
-    />
+    <div {...rest} className={slots.title({ className })} data-field-title="" />
   );
 }
 
-export function FieldDescription({
+function Description({
   className,
   ...rest
-}: FieldDescriptionProps) {
+}: ComponentProps<typeof ArkField.HelperText>) {
   const slots = useFieldSlots();
 
   return (
     <ArkField.HelperText
       {...rest}
       className={slots.description({ className })}
-      data-part="description"
-      data-scope="field"
+      data-field-description=""
     />
   );
 }
 
-export function FieldSeparator({
+function Separator({
   children,
   className,
   ...rest
-}: FieldSeparatorProps) {
+}: ComponentPropsWithRef<"div">) {
   const slots = useFieldSlots();
   const surfaceVariant = useFormControlSurface();
 
@@ -198,8 +141,7 @@ export function FieldSeparator({
       {...rest}
       className={slots.separator({ className })}
       data-content={!!children}
-      data-part="separator"
-      data-scope="field"
+      data-field-separator=""
     >
       <Separator className={slots.inline()} />
 
@@ -217,7 +159,7 @@ export function FieldSeparator({
   );
 }
 
-export function FieldHelper({ className, ...rest }: FieldHelperProps) {
+function Helper({ className, ...rest }: FieldHelperProps) {
   const slots = useFieldSlots();
 
   return (
@@ -225,7 +167,7 @@ export function FieldHelper({ className, ...rest }: FieldHelperProps) {
   );
 }
 
-export function FieldError({ className, ...rest }: FieldErrorProps) {
+function Error({ className, ...rest }: FieldErrorProps) {
   const slots = useFieldSlots();
 
   return (
@@ -234,33 +176,44 @@ export function FieldError({ className, ...rest }: FieldErrorProps) {
 }
 // #endregion
 
+export interface FieldLegendProps extends ArkFieldset.LegendProps {
+  /** The variant of the legend. */
+  variant?: "legend" | "label";
+}
+
+export type FieldSetProps = ArkFieldset.RootProps & FieldRootContract;
+
+export type FieldHelperProps = ArkField.HelperTextProps;
+
+export type FieldErrorProps = ArkField.ErrorTextProps;
+
+export type FieldGroupProps = ComponentPropsWithRef<"div"> & FieldRootContract;
+
 // #region Display Names
-FieldSet.displayName = "Field.Set";
-FieldLegend.displayName = "Field.Legend";
-FieldGroup.displayName = "Field.Group";
-FieldContent.displayName = "Field.Content";
-FieldLabel.displayName = "Field.Label";
-FieldRequiredIndicator.displayName = "Field.RequiredIndicator";
-FieldTitle.displayName = "Field.Title";
-FieldDescription.displayName = "Field.Description";
-FieldSeparator.displayName = "Field.Separator";
-FieldHelper.displayName = "Field.Helper";
-FieldError.displayName = "Field.Error";
+Set.displayName = "Field.Set";
+Legend.displayName = "Field.Legend";
+Group.displayName = "Field.Group";
+Content.displayName = "Field.Content";
+Label.displayName = "Field.Label";
+RequiredIndicator.displayName = "Field.RequiredIndicator";
+Title.displayName = "Field.Title";
+Description.displayName = "Field.Description";
+Separator.displayName = "Field.Separator";
+Helper.displayName = "Field.Helper";
+Error.displayName = "Field.Error";
 
 // #endregion
 
-export type { FieldLabelProps } from "@ark-ui/react/field";
-
-export const Field = Object.assign(FieldRoot, {
-  Content: FieldContent,
-  Description: FieldDescription,
-  Error: FieldError,
-  Group: FieldGroup,
-  Helper: FieldHelper,
-  Label: FieldLabel,
-  Legend: FieldLegend,
-  RequiredIndicator: FieldRequiredIndicator,
-  Separator: FieldSeparator,
-  Set: FieldSet,
-  Title: FieldTitle,
+export const Field = Object.assign(Root, {
+  Content,
+  Description,
+  Error,
+  Group,
+  Helper,
+  Label,
+  Legend,
+  RequiredIndicator,
+  Separator,
+  Set,
+  Title,
 });

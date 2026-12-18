@@ -1,9 +1,8 @@
 <script lang="ts">
   import { Tour as TourPrimitive, type TourRootProps } from "@ark-ui/svelte";
-  import type { TourRootContract } from "@pisagor/contracts";
   import { withProvider } from "./tour.context";
 
-  type Props = TourRootProps & TourRootContract;
+  type Props = TourRootProps;
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.

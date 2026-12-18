@@ -4,15 +4,7 @@ import {
   Toaster as ArkToaster,
   createToaster,
 } from "@ark-ui/react/toast";
-import type {
-  CreateToasterReturn,
-  ToastActionTriggerProps,
-  ToastCloseTriggerProps,
-  ToastDescriptionProps,
-  ToastRootProps,
-  ToastTitleProps,
-  ToasterProps as ToasterPrimitiveProps,
-} from "@ark-ui/react/toast";
+import type { CreateToasterReturn } from "@ark-ui/react/toast";
 import {
   CheckCircleIcon,
   InfoIcon,
@@ -20,71 +12,56 @@ import {
   WarningIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import type {
-  ToastItemContract,
-  ToastItemRootContract,
-  ToastRootContract,
-} from "@pisagor/contracts";
 import { toastItemRecipe, toastRecipe } from "@pisagor/recipes";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
 
-// #region Context
-const { useSlots, withProvider } = createSlotContext({
-  name: "Toast",
-  recipe: toastItemRecipe,
-});
-// #endregion
-
-// #region Types
-export type ToasterRootProps = Omit<
-  ToasterPrimitiveProps,
-  "toaster" | "children"
-> &
-  ToastRootContract;
+export type ToasterRootProps = Omit<ArkToast.erProps, "toaster" | "children">;
 
 export interface ToasterProps extends ToasterRootProps {
   /** Toaster instance */
   toaster?: CreateToasterReturn<ReactNode>;
 }
 
-export type ToastItemRootProps = ToastRootProps & ToastItemRootContract;
-
-export interface ToastItemProps extends ToastItemRootProps, ToastItemContract {
+export interface ToastItemProps extends ComponentProps<typeof ItemRoot> {
   /** Extra props forwarded to the toast actions container element */
   actionsProps?: Omit<ComponentProps<"div">, "className">;
   /** Extra props forwarded to the toast action trigger element */
   actionTriggerProps?: Omit<
-    ToastActionTriggerProps,
+    ArkToast.ActionTriggerProps,
     "asChild" | "children" | "className" | "onClick" | "render"
   >;
   /** Extra props forwarded to the toast close trigger element */
   closeTriggerProps?: Omit<
-    ToastCloseTriggerProps,
+    ArkToast.CloseTriggerProps,
     "asChild" | "children" | "className" | "render"
   >;
   /** Extra props forwarded to the toast description element */
-  descriptionProps?: Omit<ToastDescriptionProps, "children" | "className">;
+  descriptionProps?: Omit<ArkToast.DescriptionProps, "children" | "className">;
   /** Extra props forwarded to the toast icon wrapper element */
   iconProps?: Omit<ComponentProps<"div">, "className">;
   /** Extra props forwarded to the toast title element */
-  titleProps?: Omit<ToastTitleProps, "children" | "className">;
+  titleProps?: Omit<ArkToast.TitleProps, "children" | "className">;
   /** The toast item data */
   toast: ArkToast.Options;
 }
-// #endregion
 
 // #region Anatomy
+const { useClassNames, useSlots, withProvider } = createSlotContext({
+  name: "Toast",
+  recipe: toastItemRecipe,
+});
+
 export const toast = createToaster({
   max: 3,
   overlap: true,
   placement: "bottom-end",
 });
 
-export function ToasterRoot({
+function ToasterRoot({
   toaster: toasterInstance = toast,
   recipe = toastRecipe,
   className,
@@ -101,7 +78,7 @@ export function ToasterRoot({
         }
         toaster={toasterInstance}
       >
-        {(toastItem) => <ToastItem toast={toastItem} />}
+        {(toastItem) => <Item toast={toastItem} />}
       </ArkToaster>
     </Portal>
   );
@@ -115,12 +92,12 @@ const TOAST_ICONS = {
   warning: <WarningIcon />,
 } as const;
 
-const ToastItemRoot = withProvider(ArkToast.Root, {
-  slot: "root",
+const ItemRoot = withProvider(ArkToast.Root, {
+  slot: "item",
   name: "Item",
 });
 
-function ToastItemContent({
+function ItemContent({
   actionsProps,
   actionTriggerProps,
   closeTriggerProps,
@@ -128,10 +105,10 @@ function ToastItemContent({
   iconProps,
   titleProps,
   toast: toastData,
-  classNames,
-}: Omit<ToastItemProps, keyof ToastItemRootProps> &
-  Pick<ToastItemProps, "toast" | "classNames">) {
+}: Omit<ToastItemProps, keyof ComponentProps<typeof ItemRoot> | "classNames"> &
+  Pick<ToastItemProps, "toast">) {
   const { m } = useLocale();
+  const classNames = useClassNames();
   const slots = useSlots();
   const ToastIcon = toastData.type
     ? TOAST_ICONS[toastData.type as keyof typeof TOAST_ICONS]
@@ -144,8 +121,7 @@ function ToastItemContent({
         <div
           {...iconProps}
           className={slots.icon({ className: classNames?.icon })}
-          data-part="icon"
-          data-scope="toast"
+          data-toast-icon=""
         >
           {ToastIcon}
         </div>
@@ -207,7 +183,7 @@ function ToastItemContent({
   );
 }
 
-export function ToastItem({
+function Item({
   actionsProps,
   actionTriggerProps,
   closeTriggerProps,
@@ -216,39 +192,30 @@ export function ToastItem({
   titleProps,
   toast: toastData,
   className,
-  classNames,
   ...rest
 }: ToastItemProps) {
   return (
-    <ToastItemRoot {...rest} className={className}>
-      <ToastItemContent
+    <ItemRoot {...rest} className={className}>
+      <ItemContent
         actionsProps={actionsProps}
         actionTriggerProps={actionTriggerProps}
-        classNames={classNames}
         closeTriggerProps={closeTriggerProps}
         descriptionProps={descriptionProps}
         iconProps={iconProps}
         titleProps={titleProps}
         toast={toastData}
       />
-    </ToastItemRoot>
+    </ItemRoot>
   );
 }
 // #endregion
 
 // #region Display Names
 ToasterRoot.displayName = "Toaster";
-ToastItem.displayName = "Toaster.Item";
+Item.displayName = "Toaster.Item";
 
 // #endregion
 
-export type {
-  ToastActionTriggerProps,
-  ToastCloseTriggerProps,
-  ToastDescriptionProps,
-  ToastTitleProps,
-} from "@ark-ui/react/toast";
-
 export const Toaster = Object.assign(ToasterRoot, {
-  Item: ToastItem,
+  Item,
 });

@@ -12,10 +12,10 @@ import type {
 import type { SliderContract, SliderRootContract } from "@pisagor/contracts";
 import { fieldRecipe, sliderRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Slider",
   recipe: sliderRecipe,
 });
@@ -23,56 +23,6 @@ const { withContext, withProvider } = createSlotRecipeContext({
 
 // #region Types
 type SliderRootProps = SliderRootPrimitiveProps & SliderRootContract;
-
-export interface SliderProps
-  extends
-    Omit<SliderRootProps, "children" | "modelValue" | "onValueChange">,
-    SliderContract {
-  /**
-   * The interval between markers.
-   *
-   * @defaultValue 1
-   */
-  markerInterval?: number;
-  /**
-   * The labels to show on the markers.
-   *
-   * @defaultValue [ ]
-   */
-  markerLabels?: string[];
-  /**
-   * Whether to show markers.
-   *
-   * @defaultValue false
-   */
-  showMarkers?: boolean;
-  /**
-   * Whether to show the current value text next to the label.
-   *
-   * @defaultValue false
-   */
-  showValue?: boolean;
-  label?: VNodeChild;
-  /** Controlled slider value. */
-  value?: number[];
-  /**
-   * Called when the slider value changes.
-   *
-   * @remarks
-   *   Receives the numeric value array directly, not Ark UI event details.
-   */
-  onValueChange?: (value: number[]) => void;
-  /** Extra props forwarded to the slider control element */
-  controlProps?: Omit<SliderControlProps, "children" | "class">;
-  /** Extra props forwarded to the slider range element */
-  rangeProps?: Omit<SliderRangeProps, "children" | "class">;
-  /** Extra props forwarded to each slider thumb element */
-  thumbProps?: Omit<SliderThumbProps, "children" | "index" | "class">;
-  /** Extra props forwarded to the slider track element */
-  trackProps?: Omit<SliderTrackProps, "children" | "class">;
-  /** Extra props forwarded to the slider value text element */
-  valueTextProps?: Omit<SliderValueTextProps, "children" | "class">;
-}
 
 type SliderHeaderProps = {
   class?: unknown;
@@ -100,7 +50,7 @@ const Header = withContext<SliderHeaderProps>("div", {
 
 const ValueText = withContext<SliderValueTextProps>(SliderPrimitive.ValueText, {
   name: "ValueText",
-  slot: "value",
+  slot: "valueText",
 });
 
 const Control = withContext<SliderControlProps>(SliderPrimitive.Control, {
@@ -160,6 +110,56 @@ const Label = defineComponent({
 // #endregion
 
 // #region Closed
+export interface SliderProps
+  extends
+    Omit<SliderRootProps, "children" | "modelValue" | "onValueChange">,
+    SliderContract {
+  /**
+   * The interval between markers.
+   *
+   * @defaultValue 1
+   */
+  markerInterval?: number;
+  /**
+   * The labels to show on the markers.
+   *
+   * @defaultValue [ ]
+   */
+  markerLabels?: string[];
+  /**
+   * Whether to show markers.
+   *
+   * @defaultValue false
+   */
+  showMarkers?: boolean;
+  /**
+   * Whether to show the current value text next to the label.
+   *
+   * @defaultValue false
+   */
+  showValue?: boolean;
+  label?: VNodeChild;
+  /** Controlled slider value. */
+  value?: number[];
+  /**
+   * Called when the slider value changes.
+   *
+   * @remarks
+   *   Receives the numeric value array directly, not Ark UI event details.
+   */
+  onValueChange?: (value: number[]) => void;
+  /** Extra props forwarded to the slider control element */
+  controlProps?: Omit<SliderControlProps, "children" | "class">;
+  /** Extra props forwarded to the slider range element */
+  rangeProps?: Omit<SliderRangeProps, "children" | "class">;
+  /** Extra props forwarded to each slider thumb element */
+  thumbProps?: Omit<SliderThumbProps, "children" | "index" | "class">;
+  /** Extra props forwarded to the slider track element */
+  trackProps?: Omit<SliderTrackProps, "children" | "class">;
+  /** Extra props forwarded to the slider value text element */
+  valueTextProps?: Omit<SliderValueTextProps, "children" | "class">;
+}
+
 const SliderShorthand = defineComponent({
   inheritAttrs: false,
   name: "Slider",

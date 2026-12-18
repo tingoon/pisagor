@@ -1,10 +1,10 @@
 import { accordionItemRecipe, accordionRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context: AccordionStylesContext,
   withProvider: withAccordionProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Accordion",
   recipe: accordionRecipe,
 });
@@ -14,7 +14,7 @@ export const {
   useStyles,
   withContext,
   withProvider: withItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Accordion",
   recipe: accordionItemRecipe,
 });

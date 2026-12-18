@@ -2,10 +2,7 @@ import {
   PhArrowsInLineHorizontal,
   PhArrowsOutLineHorizontal,
 } from "@phosphor-icons/vue";
-import type {
-  AppShellRootContract,
-  AppShellTriggerContract,
-} from "@pisagor/contracts";
+import type { AppShellTriggerContract } from "@pisagor/contracts";
 import { appShellRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { Component, VNode, VNodeChild } from "vue";
@@ -23,7 +20,7 @@ import {
 import {
   type ClassValue,
   createContext,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../../internal";
 import { Button } from "../button";
 import { Resizable } from "../resizable";
@@ -232,7 +229,7 @@ function useHotkey(toggle: () => void, disabled: () => boolean) {
 const {
   provideStyles: provideAppShellStyles,
   useOptionalStyles: useOptionalAppShellStyles,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "AppShell",
   recipe: appShellRecipe,
 });
@@ -260,7 +257,7 @@ const [provideAppShellContext, useAppShell] = createContext(
 });
 
 const [provideAppShellRailContext, useAppShellRail] = createContext(
-  "AppShellRail",
+  "Rail",
 )<AppShellRailState>({ strict: false });
 
 export { useAppShell, useAppShellRail };
@@ -495,7 +492,7 @@ function useRegisteredRailState({
 // #endregion
 
 // #region Types (Root)
-export interface AppShellRootProps extends AppShellRootContract {
+export interface AppShellRootProps {
   class?: unknown;
 }
 
@@ -517,7 +514,7 @@ export interface AppShellInspectorTriggerProps extends AppShellTriggerContract {
 // #endregion
 
 // #region Parts
-export const AppShellRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "AppShell",
   props: {
@@ -584,7 +581,7 @@ export const AppShellRoot = defineComponent({
       setFixedStackVar,
       setRegionResizing,
       setRegionVar,
-      shellRef: shellRef,
+      shellRef,
     });
 
     const shellSlots = computed(() => props.recipe());
@@ -661,7 +658,7 @@ export const AppShellRoot = defineComponent({
   },
 });
 
-export const AppShellBanner = defineComponent({
+export const Banner = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Banner",
   props: {
@@ -703,7 +700,7 @@ export const AppShellBanner = defineComponent({
   },
 });
 
-export const AppShellNavigation = defineComponent({
+export const Navigation = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Navigation",
   props: {
@@ -750,7 +747,7 @@ export const AppShellNavigation = defineComponent({
   },
 });
 
-export const AppShellMain = defineComponent({
+export const Main = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Main",
   setup(_, { attrs, slots }) {
@@ -771,7 +768,7 @@ export const AppShellMain = defineComponent({
   },
 });
 
-export const AppShellHeader = defineComponent({
+const Header = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Header",
   props: {
@@ -802,7 +799,7 @@ export const AppShellHeader = defineComponent({
   },
 });
 
-export const AppShellContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Content",
   setup(_, { attrs, slots }) {
@@ -822,7 +819,7 @@ export const AppShellContent = defineComponent({
   },
 });
 
-export const AppShellPanel = defineComponent({
+const Panel = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Panel",
   props: {
@@ -926,7 +923,7 @@ export const AppShellPanel = defineComponent({
   },
 });
 
-export const AppShellPanelHeader = defineComponent({
+export const PanelHeader = defineComponent({
   inheritAttrs: false,
   name: "AppShell.PanelHeader",
   setup(_, { attrs, slots }) {
@@ -949,7 +946,7 @@ export const AppShellPanelHeader = defineComponent({
   },
 });
 
-export const AppShellPanelContent = defineComponent({
+export const PanelContent = defineComponent({
   inheritAttrs: false,
   name: "AppShell.PanelContent",
   setup(_, { attrs, slots }) {
@@ -977,7 +974,7 @@ export const AppShellPanelContent = defineComponent({
   },
 });
 
-export const AppShellPanelFooter = defineComponent({
+export const PanelFooter = defineComponent({
   inheritAttrs: false,
   name: "AppShell.PanelFooter",
   setup(_, { attrs, slots }) {
@@ -1000,7 +997,7 @@ export const AppShellPanelFooter = defineComponent({
   },
 });
 
-export const AppShellPanelTrigger = defineComponent({
+export const PanelTrigger = defineComponent({
   inheritAttrs: false,
   name: "AppShell.PanelTrigger",
   props: {
@@ -1033,7 +1030,7 @@ export const AppShellPanelTrigger = defineComponent({
       const open = side?.open ?? false;
 
       return h(
-        AppShellSideTrigger,
+        SideTrigger,
         {
           ...(attrs as AttrsWithClassStyle),
           class: props.class,
@@ -1055,7 +1052,7 @@ export const AppShellPanelTrigger = defineComponent({
   },
 });
 
-export const AppShellInspector = defineComponent({
+export const Inspector = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Inspector",
   props: {
@@ -1159,7 +1156,7 @@ export const AppShellInspector = defineComponent({
   },
 });
 
-export const AppShellInspectorHeader = defineComponent({
+export const InspectorHeader = defineComponent({
   inheritAttrs: false,
   name: "AppShell.InspectorHeader",
   setup(_, { attrs, slots }) {
@@ -1182,7 +1179,7 @@ export const AppShellInspectorHeader = defineComponent({
   },
 });
 
-export const AppShellInspectorContent = defineComponent({
+export const InspectorContent = defineComponent({
   inheritAttrs: false,
   name: "AppShell.InspectorContent",
   setup(_, { attrs, slots }) {
@@ -1210,7 +1207,7 @@ export const AppShellInspectorContent = defineComponent({
   },
 });
 
-export const AppShellInspectorFooter = defineComponent({
+export const InspectorFooter = defineComponent({
   inheritAttrs: false,
   name: "AppShell.InspectorFooter",
   setup(_, { attrs, slots }) {
@@ -1233,7 +1230,7 @@ export const AppShellInspectorFooter = defineComponent({
   },
 });
 
-export const AppShellInspectorTrigger = defineComponent({
+export const InspectorTrigger = defineComponent({
   inheritAttrs: false,
   name: "AppShell.InspectorTrigger",
   props: {
@@ -1263,7 +1260,7 @@ export const AppShellInspectorTrigger = defineComponent({
       const open = side?.open ?? false;
 
       return h(
-        AppShellSideTrigger,
+        SideTrigger,
         {
           ...(attrs as AttrsWithClassStyle),
           class: props.class,
@@ -1285,7 +1282,7 @@ export const AppShellInspectorTrigger = defineComponent({
   },
 });
 
-export const AppShellRail = defineComponent({
+export const Rail = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Rail",
   props: {
@@ -1357,7 +1354,7 @@ export const AppShellRail = defineComponent({
 // #endregion
 // #endregion
 
-export const AppShellRailItem = defineComponent({
+export const RailItem = defineComponent({
   inheritAttrs: false,
   name: "AppShell.RailItem",
   props: {
@@ -1427,9 +1424,9 @@ export const AppShellRailItem = defineComponent({
   },
 });
 
-export const AppShellSideTrigger = defineComponent({
+export const SideTrigger = defineComponent({
   inheritAttrs: false,
-  name: "AppShellSideTrigger",
+  name: "SideTrigger",
   props: {
     dataPart: { required: true, type: String },
     defaultOff: {

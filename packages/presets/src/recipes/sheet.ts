@@ -9,7 +9,7 @@ export const sheetRecipe = tv({
   },
   slots: {
     root: [],
-    body: "in-[[data-scope=dialog][data-part=content]:has([data-scope=sheet][data-part=header])]:pt-0",
+    body: "in-[[data-dialog-content]:has([data-sheet-header])]:pt-0",
     content: [
       "[--space:--spacing(6)]",
       "relative",
@@ -26,7 +26,9 @@ export const sheetRecipe = tv({
       "motion-reduce:animate-none! motion-reduce:transition-none!",
     ],
     footer: "sm:rounded-none",
-    inline: ["absolute inset-e-2 top-2 opacity-64 hover:opacity-100"],
+    inlineCloseTrigger: [
+      "absolute inset-e-2 top-2 opacity-64 hover:opacity-100",
+    ],
     positioner: ["z-modal fixed inset-0 grid h-svh w-screen"],
   },
   variants: {
@@ -73,7 +75,7 @@ export const sheetRecipe = tv({
       inset: {
         content: [
           "sm:border-border/50 sm:rounded-3xl sm:border",
-          "sm:**:data-[scope=sheet]:data-[part=footer]:rounded-b-3xl",
+          "sm:**:data-[sheet-footer]:rounded-b-3xl",
         ],
         positioner: "sm:p-4",
       },

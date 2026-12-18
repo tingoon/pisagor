@@ -1,61 +1,47 @@
-import { ark } from "@ark-ui/react/factory";
 import type { AnnouncementContract } from "@pisagor/contracts";
 import { announcementRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Announcement",
   recipe: announcementRecipe,
 });
-// #endregion
 
-// #region Anatomy
-export const AnnouncementRoot = withProvider(ark.div, "root");
+const Root = withProvider("div", "root");
 
-export const AnnouncementTitle = withContext("span", "title");
-// #endregion
-
-// #region Types
-export type AnnouncementRootProps = Omit<
-  ComponentProps<typeof AnnouncementRoot>,
-  "role"
-> & {
-  role?: "status" | "alert";
-};
-export type AnnouncementTitleProps = ComponentProps<typeof AnnouncementTitle>;
-
-export interface AnnouncementProps
-  extends
-    Omit<AnnouncementRootProps, "children" | "title">,
-    AnnouncementContract {
-  badge?: ReactNode;
-  title?: ReactNode;
-  /** Extra props forwarded to the announcement title element */
-  titleProps?: Omit<AnnouncementTitleProps, "children" | "className">;
-}
+const Title = withContext("span", "title");
 // #endregion
 
 // #region Shorthand
-export function AnnouncementShorthand({
+export interface AnnouncementProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "role" | "title">,
+    AnnouncementContract {
+  role?: "status" | "alert";
+  badge?: ReactNode;
+  title?: ReactNode;
+  /** Extra props forwarded to the announcement title element */
+  titleProps?: Omit<ComponentProps<typeof Title>, "children" | "className">;
+}
+
+function AnnouncementShorthand({
   badge,
   title,
   titleProps,
   ...rest
 }: AnnouncementProps) {
   return (
-    <AnnouncementRoot {...rest}>
+    <Root {...rest}>
       {badge}
-      {title !== undefined && (
-        <AnnouncementTitle {...titleProps}>{title}</AnnouncementTitle>
-      )}
-    </AnnouncementRoot>
+      {title !== undefined && <Title {...titleProps}>{title}</Title>}
+    </Root>
   );
 }
 // #endregion
 
 export const Announcement = Object.assign(AnnouncementShorthand, {
-  Root: AnnouncementRoot,
-  Title: AnnouncementTitle,
+  Root,
+  Title,
 });

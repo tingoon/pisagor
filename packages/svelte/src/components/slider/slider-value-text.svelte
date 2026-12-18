@@ -6,7 +6,10 @@
   import { withContext } from "./slider.context";
 
   let { children, ...rest }: SliderValueTextProps = $props();
-  const part = withContext(() => rest, { name: "ValueText", slot: "value" });
+  const part = withContext(() => rest, {
+    name: "ValueText",
+    slot: "valueText",
+  });
 </script>
 
 <SliderPrimitive.ValueText {...part.props}>

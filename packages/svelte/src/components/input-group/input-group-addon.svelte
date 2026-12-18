@@ -30,8 +30,7 @@
   {...rest}
   class={recipe({ align, class: cn(className) })}
   data-align={align}
-  data-part="addon"
-  data-scope="input-group"
+  data-input-group-addon=""
   onclick={handleClick}
 >
   {@render children?.()}

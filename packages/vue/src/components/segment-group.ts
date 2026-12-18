@@ -7,10 +7,10 @@ import type {
 import { segmentGroupRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "SegmentGroup",
   recipe: segmentGroupRecipe,
 });
@@ -41,14 +41,6 @@ export interface SegmentGroupRootProps extends Omit<
   variant?: SegmentGroupVariant;
 }
 
-export interface SegmentGroupProps
-  extends
-    Omit<SegmentGroupRootProps, "children">,
-    SegmentGroupRootContract,
-    SegmentGroupContract {
-  items?: SegmentGroupPresetItem[];
-}
-
 export type {
   SegmentGroupIndicatorProps,
   SegmentGroupItemControlProps,
@@ -61,22 +53,20 @@ export type {
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-const SegmentGroupRootBase = withProvider<SegmentGroupRootContract>(
+const RootBase = withProvider<SegmentGroupRootContract>(
   SegmentGroupPrimitive.Root,
   { name: "Root" },
 );
 
-export const SegmentGroupItemText = withContext(
-  SegmentGroupPrimitive.ItemText,
-  { name: "ItemText" },
-);
+export const ItemText = withContext(SegmentGroupPrimitive.ItemText, {
+  name: "ItemText",
+});
 
-export const SegmentGroupIndicator = withContext(
-  SegmentGroupPrimitive.Indicator,
-  { name: "Indicator" },
-);
+const Indicator = withContext(SegmentGroupPrimitive.Indicator, {
+  name: "Indicator",
+});
 
-export const SegmentGroupRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "SegmentGroup.Root",
   props: {
@@ -109,7 +99,7 @@ export const SegmentGroupRoot = defineComponent({
   setup(props, { attrs, slots }) {
     return () => {
       return h(
-        SegmentGroupRootBase,
+        RootBase,
         {
           ...attrs,
           class: props.class,
@@ -130,20 +120,26 @@ export const SegmentGroupRoot = defineComponent({
   },
 });
 
-export const SegmentGroupItem = withContext(SegmentGroupPrimitive.Item, {
+const Item = withContext(SegmentGroupPrimitive.Item, {
   name: "Item",
 });
 
-export const SegmentGroupItemControl = withContext(
-  SegmentGroupPrimitive.ItemControl,
-  { name: "ItemControl" },
-);
+export const ItemControl = withContext(SegmentGroupPrimitive.ItemControl, {
+  name: "ItemControl",
+});
 
-export const SegmentGroupItemHiddenInput =
-  SegmentGroupPrimitive.ItemHiddenInput;
+export const ItemHiddenInput = SegmentGroupPrimitive.ItemHiddenInput;
 // #endregion
 
 // #region Shorthand
+export interface SegmentGroupProps
+  extends
+    Omit<SegmentGroupRootProps, "children">,
+    SegmentGroupRootContract,
+    SegmentGroupContract {
+  items?: SegmentGroupPresetItem[];
+}
+
 export const SegmentGroupShorthand = defineComponent({
   inheritAttrs: false,
   name: "SegmentGroup",
@@ -187,7 +183,7 @@ export const SegmentGroupShorthand = defineComponent({
   setup(props, { slots, attrs }) {
     return () =>
       h(
-        SegmentGroupRoot as ArkPart,
+        Root as ArkPart,
         {
           ...(attrs as object),
           class: cn(props.classNames?.root, props.class),
@@ -199,10 +195,10 @@ export const SegmentGroupShorthand = defineComponent({
           variant: props.variant,
         },
         () => [
-          h(SegmentGroupIndicator, { class: props.classNames?.indicator }),
+          h(Indicator, { class: props.classNames?.indicator }),
           props.items?.map((item) =>
             h(
-              SegmentGroupItem as ArkPart,
+              Item as ArkPart,
               {
                 class: props.classNames?.item,
                 disabled: item.disabled,
@@ -211,14 +207,14 @@ export const SegmentGroupShorthand = defineComponent({
               },
               () => [
                 h(
-                  SegmentGroupItemText,
+                  ItemText,
                   { class: props.classNames?.itemText },
                   () => item.label,
                 ),
-                h(SegmentGroupItemControl, {
+                h(ItemControl, {
                   class: props.classNames?.itemControl,
                 }),
-                h(SegmentGroupItemHiddenInput as ArkPart),
+                h(ItemHiddenInput as ArkPart),
               ],
             ),
           ),
@@ -230,10 +226,10 @@ export const SegmentGroupShorthand = defineComponent({
 // #endregion
 
 export const SegmentGroup = Object.assign(SegmentGroupShorthand, {
-  Indicator: SegmentGroupIndicator,
-  Item: SegmentGroupItem,
-  ItemControl: SegmentGroupItemControl,
-  ItemHiddenInput: SegmentGroupItemHiddenInput,
-  ItemText: SegmentGroupItemText,
-  Root: SegmentGroupRoot,
+  Indicator,
+  Item,
+  ItemControl,
+  ItemHiddenInput,
+  ItemText,
+  Root,
 });

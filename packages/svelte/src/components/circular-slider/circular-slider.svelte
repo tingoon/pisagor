@@ -3,7 +3,6 @@
     AngleSlider as AngleSliderPrimitive,
     type AngleSliderHiddenInputProps,
   } from "@ark-ui/svelte";
-  import type { CircularSliderContract } from "@pisagor/contracts";
   import type { ComponentProps, Snippet } from "svelte";
   import CircularSliderControl from "./circular-slider-control.svelte";
   import CircularSliderLabel from "./circular-slider-label.svelte";
@@ -14,32 +13,31 @@
   import CircularSliderThumb from "./circular-slider-thumb.svelte";
   import CircularSliderValueText from "./circular-slider-value-text.svelte";
 
-  type Props = Omit<ComponentProps<typeof CircularSliderRoot>, "children"> &
-    CircularSliderContract & {
-      /** Props forwarded to the hidden input element. */
-      hiddenInputProps?: Omit<AngleSliderHiddenInputProps, "class">;
-      /** Visible label rendered inside the slider. */
-      label?: Snippet | string;
-      /** Render markers: `true` for defaults, or explicit angles. */
-      markers?: boolean | number[];
-      /**
-       * With `markers`, place one marker per `step` instead of the clock
-       * defaults.
-       *
-       * @defaultValue false
-       */
-      markersAtSteps?: boolean;
-      /**
-       * Whether to render the current value in the center.
-       *
-       * @defaultValue false
-       */
-      showValue?: boolean;
-      /** Content rendered before the value (e.g. an icon). */
-      valuePrefix?: Snippet | string;
-      /** Content rendered after the value (e.g. `°`). */
-      valueSuffix?: Snippet | string;
-    };
+  type Props = Omit<ComponentProps<typeof CircularSliderRoot>, "children"> & {
+    /** Props forwarded to the hidden input element. */
+    hiddenInputProps?: Omit<AngleSliderHiddenInputProps, "class">;
+    /** Visible label rendered inside the slider. */
+    label?: Snippet | string;
+    /** Render markers: `true` for defaults, or explicit angles. */
+    markers?: boolean | number[];
+    /**
+     * With `markers`, place one marker per `step` instead of the clock
+     * defaults.
+     *
+     * @defaultValue false
+     */
+    markersAtSteps?: boolean;
+    /**
+     * Whether to render the current value in the center.
+     *
+     * @defaultValue false
+     */
+    showValue?: boolean;
+    /** Content rendered before the value (e.g. an icon). */
+    valuePrefix?: Snippet | string;
+    /** Content rendered after the value (e.g. `°`). */
+    valueSuffix?: Snippet | string;
+  };
 
   let {
     classNames,

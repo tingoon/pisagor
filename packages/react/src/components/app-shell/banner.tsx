@@ -36,9 +36,8 @@ export function AppShellBanner({
         regionPositionClasses(slots, position, "row", "banner"),
         className,
       )}
-      data-part="banner"
+      data-app-shell-banner=""
       data-position={position}
-      data-scope="app-shell"
       ref={bannerRef}
       style={{ gridArea: "banner", ...style }}
     />

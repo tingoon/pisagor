@@ -1,23 +1,13 @@
 import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input";
-import type {
-  TagsInputClearTriggerProps,
-  TagsInputItemDeleteTriggerProps,
-  TagsInputItemProps as TagsInputItemPrimitiveProps,
-  TagsInputRootProps as TagsInputRootPrimitiveProps,
-  TagsInputRootProviderProps as TagsInputRootProviderPrimitiveProps,
-} from "@ark-ui/react/tags-input";
 import { XIcon } from "@phosphor-icons/react";
-import type {
-  TagsInputContract,
-  TagsInputItemRootContract,
-  TagsInputRootContract,
-} from "@pisagor/contracts";
+import type { TagsInputItemRootContract } from "@pisagor/contracts";
 import { tagsInputItemRecipe, tagsInputRecipe } from "@pisagor/recipes";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "TagsInput",
   recipe: tagsInputRecipe,
@@ -28,43 +18,7 @@ const { withContext: withItemContext, withProvider: withItemProvider } =
     name: "TagsInput",
     recipe: tagsInputItemRecipe,
   });
-// #endregion
 
-// #region Types
-type TagsInputRootBaseContract = Omit<TagsInputRootContract, "variant">;
-
-export type TagsInputRootProps = Omit<
-  TagsInputRootPrimitiveProps,
-  "onValueChange"
-> &
-  TagsInputRootBaseContract & {
-    /** Called with the tag list when it changes. */
-    onValueChange?: (value: string[]) => void;
-  };
-
-export type TagsInputRootProviderProps = TagsInputRootProviderPrimitiveProps &
-  TagsInputRootBaseContract;
-
-export type TagsInputItemProps = Omit<TagsInputItemPrimitiveProps, "size"> &
-  Omit<TagsInputItemRootContract, "size" | "variant">;
-
-export interface TagsInputProps
-  extends
-    Omit<TagsInputRootProps, "children">,
-    Pick<TagsInputRootContract, "variant">,
-    TagsInputContract {
-  /**
-   * Whether to show the clear-all button when there are tags.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Input placeholder. */
-  placeholder?: string;
-}
-// #endregion
-
-// #region Anatomy
 export const TagsInputContext = ArkTagsInput.Context;
 
 const RootBase = withProvider(ArkTagsInput.Root, "root");
@@ -77,7 +31,10 @@ function Root({
   size = "md",
   tabIndex,
   ...rest
-}: TagsInputRootProps) {
+}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
+  /** Called with the tag list when it changes. */
+  onValueChange?: (value: string[]) => void;
+}) {
   return (
     <RootBase
       {...rest}
@@ -95,7 +52,7 @@ function Root({
 }
 
 const RootProviderBase = withProvider(ArkTagsInput.RootProvider, {
-  slot: "root",
+  slot: "rootProvider",
   name: "RootProvider",
 });
 
@@ -104,7 +61,7 @@ function RootProvider({
   children,
   size = "md",
   ...rest
-}: TagsInputRootProviderProps) {
+}: ComponentProps<typeof RootProviderBase>) {
   return (
     <RootProviderBase {...rest} data-size={size}>
       {children}
@@ -123,7 +80,7 @@ const Input = withContext(ArkTagsInput.Input, "input");
 const ClearTriggerBase = withContext(ArkTagsInput.ClearTrigger, "clearTrigger");
 
 /** Clear-all trigger with a localized default `aria-label`. */
-function ClearTrigger(props: TagsInputClearTriggerProps) {
+function ClearTrigger(props: ArkTagsInput.ClearTriggerProps) {
   const { m } = useLocale();
 
   return (
@@ -132,27 +89,27 @@ function ClearTrigger(props: TagsInputClearTriggerProps) {
 }
 
 const Item = withItemProvider(ArkTagsInput.Item, {
-  slot: "root",
+  slot: "item",
   name: "Item",
 });
 
 const ItemPreview = withItemContext(ArkTagsInput.ItemPreview, {
-  slot: "preview",
+  slot: "itemPreview",
   name: "ItemPreview",
 });
 
 const ItemText = withItemContext(ArkTagsInput.ItemText, {
-  slot: "text",
+  slot: "itemText",
   name: "ItemText",
 });
 
 const ItemDeleteTriggerBase = withItemContext(ArkTagsInput.ItemDeleteTrigger, {
-  slot: "delete",
+  slot: "itemDeleteTrigger",
   name: "ItemDeleteTrigger",
 });
 
 /** Delete trigger with a localized default `aria-label`. */
-function ItemDeleteTrigger(props: TagsInputItemDeleteTriggerProps) {
+function ItemDeleteTrigger(props: ArkTagsInput.ItemDeleteTriggerProps) {
   const { m } = useLocale();
 
   return (
@@ -161,14 +118,30 @@ function ItemDeleteTrigger(props: TagsInputItemDeleteTriggerProps) {
 }
 
 const ItemInput = withItemContext(ArkTagsInput.ItemInput, {
-  slot: "input",
+  slot: "itemInput",
   name: "ItemInput",
 });
 // #endregion
 
+export type TagsInputItemProps = Omit<ArkTagsInput.ItemProps, "size"> &
+  Omit<TagsInputItemRootContract, "size" | "variant">;
+
 // #region Shorthand
-export function TagsInputShorthand({
-  classNames,
+export interface TagsInputProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /**
+   * Whether to show the clear-all button when there are tags.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Input placeholder. */
+  placeholder?: string;
+}
+
+function TagsInputShorthand({
   clearable = false,
   placeholder,
   size = "md",
@@ -178,7 +151,6 @@ export function TagsInputShorthand({
   return (
     <Root {...rest} size={size}>
       <Control
-        className={classNames?.control}
         render={
           <InputGroup size={size} variant={variant}>
             <ArkTagsInput.Context>
@@ -201,13 +173,11 @@ export function TagsInputShorthand({
                   ))}
 
                   <Input
-                    className={classNames?.input}
                     render={<InputGroup.Input placeholder={placeholder} />}
                   />
 
                   {clearable && api.value.length > 0 && (
                     <ClearTrigger
-                      className={classNames?.clearTrigger}
                       render={
                         <InputGroup.Button size="icon-xs" variant="ghost">
                           <XIcon aria-hidden />
@@ -225,17 +195,6 @@ export function TagsInputShorthand({
   );
 }
 // #endregion
-
-export type {
-  TagsInputClearTriggerProps,
-  TagsInputControlProps,
-  TagsInputInputProps,
-  TagsInputItemDeleteTriggerProps,
-  TagsInputItemInputProps,
-  TagsInputItemPreviewProps,
-  TagsInputItemTextProps,
-  TagsInputLabelProps,
-} from "@ark-ui/react/tags-input";
 
 export const TagsInput = Object.assign(TagsInputShorthand, {
   ClearTrigger,

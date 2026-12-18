@@ -5,10 +5,7 @@
     PasswordInputRootProps as PasswordInputRootPrimitiveProps,
     PasswordInputVisibilityTriggerProps,
   } from "@ark-ui/svelte";
-  import type {
-    PasswordInputContract,
-    PasswordInputRootContract,
-  } from "@pisagor/contracts";
+  import type { PasswordInputRootContract } from "@pisagor/contracts";
   import {
     inputGroupControlRecipe,
     passwordInputRecipe,
@@ -34,8 +31,7 @@
 
   type Props = PasswordInputRootProps &
     Omit<PasswordInputInputProps, "size" | "children"> &
-    PasswordInputRootContract &
-    PasswordInputContract & {
+    PasswordInputRootContract & {
       clearable?: boolean;
       disabled?: boolean | null;
       indicatorProps?: Omit<PasswordInputIndicatorProps, "class">;
@@ -125,8 +121,7 @@
           >
             <InputGroupButton
               aria-label={m("passwordInput.clear")}
-              data-part="clear-trigger"
-              data-scope="password-input"
+              data-password-input-clear-trigger=""
               onclick={handleClear}
               size="icon-xs"
               type="button"

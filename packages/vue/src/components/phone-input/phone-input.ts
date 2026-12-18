@@ -1,9 +1,6 @@
 import { createListCollection } from "@ark-ui/vue";
 import { PhCaretUpDown, PhCheck, PhGlobe } from "@phosphor-icons/vue";
-import type {
-  PhoneInputContract,
-  PhoneInputRootContract,
-} from "@pisagor/contracts";
+import type { PhoneInputRootContract } from "@pisagor/contracts";
 import { phoneInputRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import {
@@ -40,8 +37,7 @@ interface CountrySelectOption {
   value: Country;
 }
 
-export interface PhoneInputProps
-  extends PhoneInputRootContract, PhoneInputContract {
+export interface PhoneInputProps extends PhoneInputRootContract {
   /** Visual shell variant. Defaults to `primary`. */
   variant?: FormControlVariant;
   /**
@@ -112,7 +108,7 @@ function formatNational(value: string | undefined, country: Country): string {
 
 function renderFlag(
   slots: ReturnType<typeof phoneInputRecipe>,
-  classNames: PhoneInputContract["classNames"],
+  classNames: {}["classNames"],
   country: Country | undefined,
   countryName?: string,
 ) {
@@ -148,7 +144,7 @@ export const PhoneInput = defineComponent({
     },
     classNames: {
       default: undefined,
-      type: Object as PropType<PhoneInputContract["classNames"]>,
+      type: Object as PropType<{}["classNames"]>,
     },
     defaultCountry: {
       default: "US" as Country,

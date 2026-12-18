@@ -6,10 +6,7 @@
     TreeView as TreeViewPrimitive,
     type TreeViewRootProps,
   } from "@ark-ui/svelte";
-  import type {
-    TreeViewContract,
-    TreeViewRootContract,
-  } from "@pisagor/contracts";
+  import type { TreeViewContract } from "@pisagor/contracts";
   import {
     CaretRightIcon,
     CheckIcon,
@@ -37,7 +34,6 @@
   import { withTreeViewProvider } from "./tree-view.context";
 
   type Props = Omit<TreeViewRootProps<T>, "children"> &
-    TreeViewRootContract &
     TreeViewContract & {
       /**
        * Default open-folder icon (`null` hides it). A node's own `expandedIcon`

@@ -41,8 +41,7 @@
     <Table.Cell
       {...rest}
       class={className}
-      data-part="cell"
-      data-scope="data-grid"
+      data-data-grid-cell=""
       style={[sizeStyle(cell.column), style].filter(Boolean).join("; ")}
     >
       {#if children}
@@ -57,8 +56,7 @@
     <Table.Cell
       {...rest}
       class={className}
-      data-part="cell"
-      data-scope="data-grid"
+      data-data-grid-cell=""
       style={[sizeStyle(cell.column), style].filter(Boolean).join("; ")}
     >
       <FlexRender {cell} />

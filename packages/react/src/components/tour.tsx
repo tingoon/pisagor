@@ -1,69 +1,28 @@
 import { Portal } from "@ark-ui/react/portal";
 import { Tour as ArkTour, useTour } from "@ark-ui/react/tour";
 import { ark } from "@ark-ui/react/factory";
-import type {
-  TourRootProps as TourRootPrimitiveProps,
-  TourStepDetails,
-  UseTourProps,
-} from "@ark-ui/react/tour";
+import type { UseTourProps } from "@ark-ui/react/tour";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
-import type { TourRootContract } from "@pisagor/contracts";
 import type { TourRecipeSlot } from "@pisagor/recipes";
 import { tourRecipe } from "@pisagor/recipes";
 import type {
+  ComponentProps,
   ComponentPropsWithRef,
   CSSProperties,
   ReactElement,
   ReactNode,
 } from "react";
 import { useEffect } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { useSlots, withContext, withProvider } = createSlotContext({
   name: "Tour",
   recipe: tourRecipe,
 });
-// #endregion
 
-// #region Types
-export type TourStepType = TourStepDetails;
-
-export type TourRootProps = TourRootPrimitiveProps & TourRootContract;
-
-export type TourHeaderProps = ComponentPropsWithRef<"div">;
-
-export type TourBodyProps = ComponentPropsWithRef<"div">;
-
-export interface TourProps
-  extends
-    UseTourProps,
-    Omit<TourRootPrimitiveProps, "children" | "tour">,
-    TourRootContract {
-  /** Page content rendered next to the trigger (usually the step targets). */
-  children?: ReactNode;
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<TourRecipeSlot, string>>;
-  /**
-   * Whether to render an arrow on tooltip steps.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Element that starts the tour when clicked. */
-  trigger?: ReactNode;
-}
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkTour.Root, "root");
 
 const Backdrop = withContext(ArkTour.Backdrop, "backdrop");
@@ -96,10 +55,12 @@ const CloseTrigger = withContext(ArkTour.CloseTrigger, "closeTrigger");
 
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext(ArkTour.CloseTrigger, {
-  slot: "close",
-  name: "CloseTrigger",
+  slot: "inlineCloseTrigger",
+  name: "InlineCloseTrigger",
 });
 // #endregion
+
+export type StepType = ArkTour.StepDetails;
 
 // #region Shorthand
 function CloseLabel() {
@@ -109,8 +70,31 @@ function CloseLabel() {
   return <span className={slots.closeLabel()}>{m("tour.close")}</span>;
 }
 
-export function TourShorthand({
+export interface TourProps
+  extends UseTourProps, Omit<ComponentProps<typeof Root>, "children" | "tour"> {
+  /** Page content rendered next to the trigger (usually the step targets). */
+  children?: ReactNode;
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<TourRecipeSlot, string>>;
+  /**
+   * Whether to render an arrow on tooltip steps.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Element that starts the tour when clicked. */
+  trigger?: ReactElement;
+}
+
+function TourShorthand({
   children,
+  className,
   classNames,
   immediate,
   lazyMount,
@@ -142,6 +126,8 @@ export function TourShorthand({
 
   return (
     <Root
+      className={className}
+      classNames={classNames}
       immediate={immediate}
       lazyMount={lazyMount}
       onExitComplete={onExitComplete}
@@ -152,23 +138,19 @@ export function TourShorthand({
       unmountOnExit={unmountOnExit}
     >
       {trigger !== undefined && (
-        <ark.button
-          onClick={() => tour.start()}
-          render={trigger as ReactElement}
-        />
+        <ark.button onClick={() => tour.start()} render={trigger} />
       )}
 
       {children}
 
       <Portal>
-        <Backdrop className={classNames?.backdrop} />
-        <Spotlight className={classNames?.spotlight} />
+        <Backdrop />
+        <Spotlight />
 
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
+        <Positioner>
+          <Content>
             {showArrow && (
               <Arrow
-                className={classNames?.arrow}
                 style={
                   {
                     "--arrow-background": "var(--background)",
@@ -176,24 +158,23 @@ export function TourShorthand({
                   } as CSSProperties
                 }
               >
-                <ArrowTip className={classNames?.arrowTip} />
+                <ArrowTip />
               </Arrow>
             )}
 
-            <Header className={classNames?.header}>
-              <ProgressText className={classNames?.progressText} />
-              <Title className={classNames?.title} />
-              <Description className={classNames?.description} />
+            <Header>
+              <ProgressText />
+              <Title />
+              <Description />
             </Header>
 
             <ArkTour.Actions>
               {(actions) =>
                 actions.length > 0 && (
-                  <Control className={classNames?.control}>
+                  <Control>
                     {actions.map((action) => (
                       <ActionTrigger
                         action={action}
-                        className={classNames?.actionTrigger}
                         key={action.label}
                         render={
                           <Button
@@ -219,13 +200,8 @@ export function TourShorthand({
 
             {showCloseButton && (
               <InlineCloseTrigger
-                className={classNames?.close}
                 render={
-                  <Button
-                    className={classNames?.closeButton}
-                    size="icon-md"
-                    variant="ghost"
-                  >
+                  <Button size="icon-md" variant="ghost">
                     <XIcon />
                     <CloseLabel />
                   </Button>
@@ -241,23 +217,6 @@ export function TourShorthand({
 // #endregion
 
 export { useTour, useTourContext } from "@ark-ui/react/tour";
-
-export type {
-  TourActionTriggerProps,
-  TourArrowProps,
-  TourArrowTipProps,
-  TourBackdropProps,
-  TourCloseTriggerProps,
-  TourContentProps,
-  TourControlProps,
-  TourDescriptionProps,
-  TourPositionerProps,
-  TourProgressTextProps,
-  TourSpotlightProps,
-  TourTitleProps,
-  UseTourProps,
-  UseTourReturn,
-} from "@ark-ui/react/tour";
 
 export const Tour = Object.assign(TourShorthand, {
   ActionTrigger,

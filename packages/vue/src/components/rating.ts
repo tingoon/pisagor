@@ -8,10 +8,10 @@ import { PhStar } from "@phosphor-icons/vue";
 import type { RatingContract, RatingRootContract } from "@pisagor/contracts";
 import { ratingRecipe } from "@pisagor/recipes";
 import { type Component, defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Rating",
   recipe: ratingRecipe,
 });
@@ -29,20 +29,6 @@ type RatingIndicatorProps = {
 };
 
 type RatingRootProps = RatingGroupRootProps & RatingRootContract;
-
-export interface RatingProps
-  extends Omit<RatingRootProps, "children" | "onValueChange">, RatingContract {
-  defaultValue?: number;
-  value?: number;
-  icon?: Component;
-  onValueChange?: (value: number) => void;
-  /** Extra props forwarded to the rating control element */
-  controlProps?: Omit<RatingControlProps, "children" | "class">;
-  /** Extra props forwarded to each rating item indicator element */
-  indicatorProps?: Omit<RatingIndicatorProps, "children" | "class">;
-  /** Extra props forwarded to each rating item element */
-  itemProps?: Omit<RatingItemProps, "children" | "index" | "class">;
-}
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
@@ -67,6 +53,20 @@ const Indicator = withContext<RatingIndicatorProps>("span", {
 // #endregion
 
 // #region Closed
+export interface RatingProps
+  extends Omit<RatingRootProps, "children" | "onValueChange">, RatingContract {
+  defaultValue?: number;
+  value?: number;
+  icon?: Component;
+  onValueChange?: (value: number) => void;
+  /** Extra props forwarded to the rating control element */
+  controlProps?: Omit<RatingControlProps, "children" | "class">;
+  /** Extra props forwarded to each rating item indicator element */
+  indicatorProps?: Omit<RatingIndicatorProps, "children" | "class">;
+  /** Extra props forwarded to each rating item element */
+  itemProps?: Omit<RatingItemProps, "children" | "index" | "class">;
+}
+
 const RatingShorthand = defineComponent({
   inheritAttrs: false,
   name: "Rating",

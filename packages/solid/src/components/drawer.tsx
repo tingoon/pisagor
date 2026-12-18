@@ -11,16 +11,16 @@ import type {
   DrawerTitleProps,
   DrawerTriggerProps,
 } from "@ark-ui/solid";
-import type { DrawerContract, DrawerRootContract } from "@pisagor/contracts";
+import type { DrawerRootContract } from "@pisagor/contracts";
 import { drawerRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Drawer",
   recipe: drawerRecipe,
 });
@@ -41,32 +41,6 @@ export type DrawerHeaderProps = HTMLArkProps<"div">;
 export type DrawerBodyProps = HTMLArkProps<"div">;
 
 export type DrawerFooterProps = HTMLArkProps<"div">;
-
-export interface DrawerProps
-  extends Omit<DrawerRootProps, "title">, DrawerContract {
-  /** Footer action area. */
-  actions?: JSX.Element;
-  /** Supporting copy in the header. */
-  description?: JSX.Element;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /** Drawer title. */
-  title?: JSX.Element;
-  /**
-   * Trigger that opens the drawer. Prefer a render fn for Solid `asChild`; JSX
-   * elements are wrapped with `display: contents`.
-   */
-  trigger?:
-    | JSX.Element
-    | ((props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) => JSX.Element);
-}
-// #endregion
-
-// #region Parts
 const SWIPE_DIRECTION_TO_PLACEMENT = {
   down: "bottom",
   end: "right",
@@ -112,12 +86,12 @@ const Content = withContext<DrawerContentProps>(DrawerPrimitive.Content, {
 // `GrabberIndicator` is the visible bar (`grabber` slot).
 const Grabber = withContext<DrawerGrabberProps>(DrawerPrimitive.Grabber, {
   name: "Grabber",
-  slot: "grabberWrapper",
+  slot: "grabber",
 });
 
 const GrabberIndicator = withContext<DrawerGrabberIndicatorProps>(
   DrawerPrimitive.GrabberIndicator,
-  { name: "GrabberIndicator", slot: "grabber" },
+  { name: "GrabberIndicator", slot: "grabberIndicator" },
 );
 
 const ContentInner = withContext<DrawerContentInnerProps>("div", {
@@ -146,6 +120,28 @@ const CloseTrigger = withContext<DrawerCloseTriggerProps>(
 // #endregion
 
 // #region Shorthand
+export interface DrawerProps extends Omit<DrawerRootProps, "title"> {
+  /** Footer action area. */
+  actions?: JSX.Element;
+  /** Supporting copy in the header. */
+  description?: JSX.Element;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /** Drawer title. */
+  title?: JSX.Element;
+  /**
+   * Trigger that opens the drawer. Prefer a render fn for Solid `asChild`; JSX
+   * elements are wrapped with `display: contents`.
+   */
+  trigger?:
+    | JSX.Element
+    | ((props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) => JSX.Element);
+}
+
 export function DrawerShorthand(props: DrawerProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",

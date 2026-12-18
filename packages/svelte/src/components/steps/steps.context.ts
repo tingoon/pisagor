@@ -1,5 +1,5 @@
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const {
   Context,
@@ -7,7 +7,7 @@ export const {
   useStyles: useSteps,
   withContext: withStepsContext,
   withProvider: withStepsProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsRecipe,
 });
@@ -17,7 +17,7 @@ export const {
   useStyles: useStepsItem,
   withContext: withStepsItemContext,
   withProvider: withStepsItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsItemRecipe,
 });

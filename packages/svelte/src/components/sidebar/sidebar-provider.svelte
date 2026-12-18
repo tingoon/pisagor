@@ -137,8 +137,7 @@
 <div
   {...rest}
   class={slots.wrapper({ class: cn(className) })}
-  data-part="wrapper"
-  data-scope="sidebar"
+  data-sidebar-wrapper=""
   style={wrapperStyle}
 >
   {@render children?.()}

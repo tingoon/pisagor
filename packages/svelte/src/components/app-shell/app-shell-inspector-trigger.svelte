@@ -45,7 +45,7 @@
 <AppShellSideTrigger
   {...rest}
   class={className}
-  data-part="inspector-trigger"
+  data-app-shell-inspector-trigger=""
   {off}
   {on}
   {open}

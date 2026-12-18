@@ -42,7 +42,7 @@ export function AppShellSideTrigger({
       aria-pressed={open}
       className={slots.inline({ className })}
       data-placement={placement}
-      data-scope="app-shell"
+      data-app-shell-side-trigger=""
       data-state={open ? "open" : "closed"}
       onClick={(event) => {
         onClick?.(event);

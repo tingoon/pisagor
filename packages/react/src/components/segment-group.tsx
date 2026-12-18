@@ -1,76 +1,38 @@
 import { SegmentGroup as ArkSegmentGroup } from "@ark-ui/react/segment-group";
 import type {
-  SegmentGroupItemProps as SegmentGroupItemPrimitiveProps,
-  SegmentGroupRootProps as SegmentGroupRootPrimitiveProps,
-} from "@ark-ui/react/segment-group";
-import type {
   SegmentGroupPresetItem as BaseSegmentGroupPresetItem,
-  SegmentGroupRootContract,
   SegmentGroupContract,
 } from "@pisagor/contracts";
 import { segmentGroupRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@pisagor/utils";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "SegmentGroup",
   recipe: segmentGroupRecipe,
 });
-// #endregion
 
-// #region Types
-type SegmentGroupVariant = "default" | "underline";
+const RootBase = withProvider(ArkSegmentGroup.Root, "root");
 
-interface SegmentGroupPresetItem extends Omit<
-  BaseSegmentGroupPresetItem,
-  "label"
-> {
-  label: ReactNode;
-}
-
-export interface SegmentGroupRootProps
-  extends
-    Omit<SegmentGroupRootPrimitiveProps, "onValueChange">,
-    Omit<SegmentGroupRootContract, "items"> {
-  /**
-   * The visual variant of the segment group.
-   *
-   * @defaultValue "default"
-   */
-  variant?: SegmentGroupVariant;
-  onValueChange?: (value: string | null) => void;
-}
-
-export interface SegmentGroupProps
-  extends
-    Omit<SegmentGroupRootProps, "children" | "recipe">,
-    SegmentGroupRootContract,
-    SegmentGroupContract {
-  items?: SegmentGroupPresetItem[];
-}
-
-export type SegmentGroupItemProps = SegmentGroupItemPrimitiveProps;
-// #endregion
-
-// #region Anatomy
-const SegmentGroupRootBase = withProvider(
-  ArkSegmentGroup.Root,
-  "root",
-) as FunctionComponent<
-  SegmentGroupRootPrimitiveProps & Omit<SegmentGroupRootContract, "items">
->;
-
-export function SegmentGroupRoot({
+function Root({
   orientation = "horizontal",
   variant = "default",
   children,
   onValueChange,
   ...rest
-}: SegmentGroupRootProps) {
+}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
+  /**
+   * The visual variant of the segment group.
+   *
+   * @defaultValue "default"
+   */
+  variant?: "default" | "underline";
+  onValueChange?: (value: string | null) => void;
+}) {
   return (
-    <SegmentGroupRootBase
+    <RootBase
       {...rest}
       data-variant={variant}
       onValueChange={
@@ -79,52 +41,49 @@ export function SegmentGroupRoot({
       orientation={orientation}
     >
       {children}
-    </SegmentGroupRootBase>
+    </RootBase>
   );
 }
 
-const SegmentGroupItem = withContext(ArkSegmentGroup.Item, "item");
+const Item = withContext(ArkSegmentGroup.Item, "item");
 
-const SegmentGroupItemControl = withContext(
-  ArkSegmentGroup.ItemControl,
-  "itemControl",
-);
+const ItemControl = withContext(ArkSegmentGroup.ItemControl, "itemControl");
 
-const SegmentGroupItemHiddenInput = ArkSegmentGroup.ItemHiddenInput;
+const ItemHiddenInput = ArkSegmentGroup.ItemHiddenInput;
 
-const SegmentGroupItemText = withContext(ArkSegmentGroup.ItemText, "itemText");
+const ItemText = withContext(ArkSegmentGroup.ItemText, "itemText");
 
-const SegmentGroupIndicator = withContext(
-  ArkSegmentGroup.Indicator,
-  "indicator",
-);
+const Indicator = withContext(ArkSegmentGroup.Indicator, "indicator");
 // #endregion
 
+interface PresetItem extends Omit<BaseSegmentGroupPresetItem, "label"> {
+  label: ReactNode;
+}
+
+export type SegmentGroupItemProps = ArkSegmentGroup.ItemProps;
+
 // #region Shorthand
-export function SegmentGroupShorthand({
-  classNames,
+export interface SegmentGroupProps
+  extends Omit<ComponentProps<typeof Root>, "children">, SegmentGroupContract {
+  items?: PresetItem[];
+}
+
+function SegmentGroupShorthand({
   className,
   items,
   ...rest
 }: SegmentGroupProps) {
   return (
-    <SegmentGroupRoot {...rest} className={cn(classNames?.root, className)}>
-      <SegmentGroupIndicator className={classNames?.indicator} />
+    <Root {...rest} className={className}>
+      <Indicator />
       {items?.map((item) => (
-        <SegmentGroupItem
-          className={classNames?.item}
-          disabled={item.disabled}
-          key={item.value}
-          value={item.value}
-        >
-          <SegmentGroupItemText className={classNames?.itemText}>
-            {item.label}
-          </SegmentGroupItemText>
-          <SegmentGroupItemControl className={classNames?.itemControl} />
-          <SegmentGroupItemHiddenInput />
-        </SegmentGroupItem>
+        <Item disabled={item.disabled} key={item.value} value={item.value}>
+          <ItemText>{item.label}</ItemText>
+          <ItemControl />
+          <ItemHiddenInput />
+        </Item>
       ))}
-    </SegmentGroupRoot>
+    </Root>
   );
 }
 
@@ -132,22 +91,14 @@ SegmentGroupShorthand.displayName = "SegmentGroup";
 // #endregion
 
 // #region Display Names
-SegmentGroupRoot.displayName = "SegmentGroup.Root";
-
+Root.displayName = "SegmentGroup.Root";
 // #endregion
 
-export type {
-  SegmentGroupIndicatorProps,
-  SegmentGroupItemControlProps,
-  SegmentGroupItemHiddenInputProps,
-  SegmentGroupItemTextProps,
-} from "@ark-ui/react/segment-group";
-
 export const SegmentGroup = Object.assign(SegmentGroupShorthand, {
-  Indicator: SegmentGroupIndicator,
-  Item: SegmentGroupItem,
-  ItemControl: SegmentGroupItemControl,
-  ItemHiddenInput: SegmentGroupItemHiddenInput,
-  ItemText: SegmentGroupItemText,
-  Root: SegmentGroupRoot,
+  Indicator,
+  Item,
+  ItemControl,
+  ItemHiddenInput,
+  ItemText,
+  Root,
 });

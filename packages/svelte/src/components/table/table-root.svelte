@@ -29,13 +29,12 @@
   });
 </script>
 
-<div class={slots.wrapper()} data-part="wrapper" data-scope="table">
+<div class={slots.wrapper()} data-table-wrapper="">
   <table
     {...rest}
     class={slots.root({ class: cn(className) })}
     data-hoverable={isHoverable}
-    data-part="root"
-    data-scope="table"
+    data-table-root=""
     data-variant={variant}
   >
     {@render children?.()}

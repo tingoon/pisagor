@@ -3,14 +3,13 @@
     RadioGroup as RadioGroupPrimitive,
     type RadioGroupRootProps as ArkRadioGroupRootProps,
   } from "@ark-ui/svelte";
-  import type { RadioGroupRootContract } from "@pisagor/contracts";
   import { radioGroupRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
   type Props = Omit<ArkRadioGroupRootProps, "onValueChange"> & {
     children?: import("svelte").Snippet;
     onValueChange?: (value: string | null) => void;
-  } & RadioGroupRootContract;
+  };
 
   let {
     children,

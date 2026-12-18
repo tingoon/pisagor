@@ -1,17 +1,14 @@
-import type { ScrollspyRootContract } from "@pisagor/contracts";
 import { scrollspyRecipe } from "@pisagor/recipes";
 import { useCallback, useEffect, useRef } from "react";
 import type { ComponentProps, RefObject } from "react";
 
-// #region Types
 type ScrollTarget = HTMLElement | Document | null | undefined;
 
 const SCROLLSPY_ANCHOR = "data-scrollspy-anchor";
 const SCROLLSPY_OFFSET = "data-scrollspy-offset";
 const SCROLLSPY_ANCHOR_SELECTOR = `[${SCROLLSPY_ANCHOR}]`;
 
-export interface ScrollspyProps
-  extends ComponentProps<"div">, ScrollspyRootContract {
+export interface ScrollspyProps extends ComponentProps<"div"> {
   /**
    * Whether to update the URL hash when the active section changes.
    *
@@ -37,7 +34,6 @@ export interface ScrollspyProps
   /** Called when the active section changes. */
   onUpdate?: (id: string) => void;
 }
-// #endregion
 
 // #region Hooks
 function resolveScrollElement(target: ScrollTarget): HTMLElement | null {
@@ -49,9 +45,7 @@ function resolveScrollElement(target: ScrollTarget): HTMLElement | null {
     return document.documentElement;
   }
 
-  const viewport = target.querySelector(
-    '[data-scope="scroll-area"][data-part="viewport"]',
-  );
+  const viewport = target.querySelector("[data-scroll-area-viewport]");
   if (viewport instanceof HTMLElement) {
     return viewport;
   }
@@ -65,9 +59,7 @@ function resolveScrollTarget(target: ScrollTarget): HTMLElement | Window {
   }
 
   if (target instanceof HTMLElement) {
-    const viewport = target.querySelector(
-      '[data-scope="scroll-area"][data-part="viewport"]',
-    );
+    const viewport = target.querySelector("[data-scroll-area-viewport]");
     if (viewport instanceof HTMLElement) {
       return viewport;
     }
@@ -303,8 +295,7 @@ export function Scrollspy({
     <div
       {...rest}
       className={recipe({ className })}
-      data-part="root"
-      data-scope="scrollspy"
+      data-scrollspy-root=""
       ref={selfRef}
     >
       {children}

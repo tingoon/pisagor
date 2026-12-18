@@ -1,7 +1,6 @@
 import type {
   InputGroupAddonRootContract,
   InputGroupButtonRootContract,
-  InputGroupTextRootContract,
 } from "@pisagor/contracts";
 import {
   type FormControlGroupShellVariantProps,
@@ -30,8 +29,7 @@ export type InputGroupButtonProps = Omit<ButtonProps, "size" | "recipe"> &
   InputGroupButtonVariantProps &
   InputGroupButtonRootContract;
 
-export type InputGroupTextProps = ComponentProps<"span"> &
-  InputGroupTextRootContract;
+export type InputGroupTextProps = ComponentProps<"span">;
 
 export function InputGroupRoot(props: InputGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["size", "variant", "class"]);
@@ -48,8 +46,7 @@ export function InputGroupRoot(props: InputGroupProps): JSX.Element {
         surfaceVariant,
         variant: variant(),
       })}
-      data-part="root"
-      data-scope="input-group"
+      data-input-group-root=""
       data-size={size()}
       data-variant={variant()}
       role="group"
@@ -85,8 +82,7 @@ export function InputGroupAddon(props: InputGroupAddonProps): JSX.Element {
         class: local.class,
       })}
       data-align={align()}
-      data-part="addon"
-      data-scope="input-group"
+      data-input-group-addon=""
       onClick={handleClick}
       role="group"
     />
@@ -108,8 +104,7 @@ export function InputGroupButton(props: InputGroupButtonProps): JSX.Element {
         class: local.class,
         size: local.size ?? "xs",
       })}
-      data-part="button"
-      data-scope="input-group"
+      data-input-group-button=""
       data-size={local.size ?? "xs"}
       variant={local.variant ?? "ghost"}
     />
@@ -123,8 +118,7 @@ export function InputGroupText(props: InputGroupTextProps): JSX.Element {
     <span
       {...rest}
       class={(local.recipe ?? inputGroupTextRecipe)({ class: local.class })}
-      data-part="text"
-      data-scope="input-group"
+      data-input-group-text=""
     />
   );
 }

@@ -8,17 +8,17 @@ import type { CalendarRootContract } from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type UnwrapRef } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   provideStyles: provideCalendarStyles,
   useStyles,
   withContext,
   withProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Calendar",
   recipe: calendarRecipe,
 });
@@ -57,9 +57,6 @@ interface CalendarTableNextMonthProps {
 export interface CalendarProps extends CalendarRootContract {
   class?: unknown;
 }
-// #endregion
-
-// #region Parts
 export const parseDate = arkParseDate;
 
 const getWeekRowKey = (week: CalendarDay[]) =>
@@ -69,7 +66,7 @@ const RootBase = withProvider<CalendarProps>(DatePickerPrimitive.Root, {
   name: "Root",
 });
 
-export const CalendarRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Root",
   props: {
@@ -96,7 +93,7 @@ export const CalendarRoot = defineComponent({
   },
 });
 
-export const CalendarControl = defineComponent({
+const Control = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Control",
   setup(_props, { attrs, slots }) {
@@ -111,7 +108,7 @@ export const CalendarControl = defineComponent({
   },
 });
 
-export const CalendarLabel = defineComponent({
+const Label = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Label",
   setup(_props, { attrs, slots }) {
@@ -126,7 +123,7 @@ export const CalendarLabel = defineComponent({
   },
 });
 
-export const CalendarTrigger = defineComponent({
+const Trigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Trigger",
   setup(_, { attrs, slots }) {
@@ -134,7 +131,7 @@ export const CalendarTrigger = defineComponent({
   },
 });
 
-export const CalendarPresetTrigger = defineComponent({
+export const PresetTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.PresetTrigger",
   setup(_, { attrs, slots }) {
@@ -143,7 +140,7 @@ export const CalendarPresetTrigger = defineComponent({
   },
 });
 
-export const CalendarViewDate = defineComponent({
+export const ViewDate = defineComponent({
   inheritAttrs: false,
   name: "Calendar.ViewDate",
   props: {
@@ -163,7 +160,7 @@ export const CalendarViewDate = defineComponent({
   },
 });
 
-export const CalendarTodayTrigger = defineComponent({
+export const TodayTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TodayTrigger",
   props: {
@@ -193,7 +190,7 @@ export const CalendarTodayTrigger = defineComponent({
   },
 });
 
-export const CalendarClearTrigger = defineComponent({
+export const ClearTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.ClearTrigger",
   setup(_, { attrs, slots }) {
@@ -205,16 +202,16 @@ export const CalendarClearTrigger = defineComponent({
 const YearSelectBase = withContext(DatePickerPrimitive.YearSelect, {
   name: "YearSelect",
   part: "select",
-  slot: "select",
+  slot: "yearSelect",
 });
 
 const MonthSelectBase = withContext(DatePickerPrimitive.MonthSelect, {
   name: "MonthSelect",
   part: "select",
-  slot: "select",
+  slot: "monthSelect",
 });
 
-export const CalendarYearSelect = defineComponent({
+export const YearSelect = defineComponent({
   inheritAttrs: false,
   name: "Calendar.YearSelect",
   props: {
@@ -250,7 +247,7 @@ export const CalendarYearSelect = defineComponent({
   },
 });
 
-export const CalendarMonthSelect = defineComponent({
+export const MonthSelect = defineComponent({
   inheritAttrs: false,
   name: "Calendar.MonthSelect",
   props: {
@@ -286,7 +283,7 @@ export const CalendarMonthSelect = defineComponent({
   },
 });
 
-export const CalendarView = defineComponent({
+export const View = defineComponent({
   inheritAttrs: false,
   name: "Calendar.View",
   props: {
@@ -320,7 +317,7 @@ export const CalendarContext = defineComponent({
   },
 });
 
-export const CalendarViewControl = defineComponent({
+export const ViewControl = defineComponent({
   inheritAttrs: false,
   name: "Calendar.ViewControl",
   props: {
@@ -352,7 +349,7 @@ const PrevTriggerBase = withContext(DatePickerPrimitive.PrevTrigger, {
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export const CalendarPrevTrigger = defineComponent({
+export const PrevTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.PrevTrigger",
   setup(_props, { attrs, slots }) {
@@ -372,7 +369,7 @@ const NextTriggerBase = withContext(DatePickerPrimitive.NextTrigger, {
 });
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export const CalendarNextTrigger = defineComponent({
+export const NextTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.NextTrigger",
   setup(_props, { attrs, slots }) {
@@ -387,7 +384,7 @@ export const CalendarNextTrigger = defineComponent({
   },
 });
 
-export const CalendarTable = defineComponent({
+export const Table = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Table",
   props: {
@@ -411,7 +408,7 @@ export const CalendarTable = defineComponent({
   },
 });
 
-export const CalendarWeekDays = defineComponent({
+export const WeekDays = defineComponent({
   inheritAttrs: false,
   name: "Calendar.WeekDays",
   props: {
@@ -424,11 +421,11 @@ export const CalendarWeekDays = defineComponent({
     return () =>
       h(CalendarContext, null, {
         default: (calendar: CalendarApi) =>
-          h(CalendarTableHead, { ...attrs }, () =>
-            h(CalendarTableRow, null, () =>
+          h(TableHead, { ...attrs }, () =>
+            h(TableRow, null, () =>
               calendar.weekDays.map((weekDay) =>
                 h(
-                  CalendarTableHeader,
+                  TableHeader,
                   { key: weekDay.short },
                   () => weekDay[props.format ?? "narrow"],
                 ),
@@ -439,7 +436,7 @@ export const CalendarWeekDays = defineComponent({
   },
 });
 
-export const CalendarTableDays = defineComponent({
+export const TableDays = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableDays",
   props: {
@@ -452,12 +449,12 @@ export const CalendarTableDays = defineComponent({
     return () =>
       h(CalendarContext, null, {
         default: (calendar: CalendarApi) =>
-          h(CalendarTableBody, { ...attrs }, () =>
+          h(TableBody, { ...attrs }, () =>
             calendar.weeks.map((week) =>
-              h(CalendarTableRow, { key: getWeekRowKey(week) }, () =>
+              h(TableRow, { key: getWeekRowKey(week) }, () =>
                 week.map((day) =>
                   h(
-                    CalendarTableCell,
+                    TableCell,
                     {
                       key: day.day,
                       tabIndex: props.tabIndex ?? undefined,
@@ -473,7 +470,7 @@ export const CalendarTableDays = defineComponent({
   },
 });
 
-export const CalendarTableNextMonth = defineComponent({
+export const TableNextMonth = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableNextMonth",
   props: {
@@ -492,12 +489,12 @@ export const CalendarTableNextMonth = defineComponent({
         default: (calendar: CalendarApi) => {
           const offset = calendar.getOffset({ months: props.months ?? 1 });
 
-          return h(CalendarTableBody, { ...attrs }, () =>
+          return h(TableBody, { ...attrs }, () =>
             offset.weeks.map((week) =>
-              h(CalendarTableRow, { key: getWeekRowKey(week) }, () =>
+              h(TableRow, { key: getWeekRowKey(week) }, () =>
                 week.map((day) =>
                   h(
-                    CalendarTableCell,
+                    TableCell,
                     {
                       key: day.day,
                       tabIndex: props.tabIndex ?? undefined,
@@ -515,7 +512,7 @@ export const CalendarTableNextMonth = defineComponent({
   },
 });
 
-export const CalendarTableHead = defineComponent({
+export const TableHead = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableHead",
   setup(_, { attrs, slots }) {
@@ -524,7 +521,7 @@ export const CalendarTableHead = defineComponent({
   },
 });
 
-export const CalendarTableRow = defineComponent({
+export const TableRow = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableRow",
   props: {
@@ -548,7 +545,7 @@ export const CalendarTableRow = defineComponent({
   },
 });
 
-export const CalendarTableHeader = defineComponent({
+export const TableHeader = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableHeader",
   props: {
@@ -572,7 +569,7 @@ export const CalendarTableHeader = defineComponent({
   },
 });
 
-export const CalendarTableBody = defineComponent({
+export const TableBody = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableBody",
   setup(_, { attrs, slots }) {
@@ -581,7 +578,7 @@ export const CalendarTableBody = defineComponent({
   },
 });
 
-export const CalendarTableCell = defineComponent({
+export const TableCell = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableCell",
   props: {
@@ -625,28 +622,28 @@ export const CalendarTableCell = defineComponent({
 });
 // #endregion
 
-export const Calendar = Object.assign(CalendarRoot, {
-  ClearTrigger: CalendarClearTrigger,
+export const Calendar = Object.assign(Root, {
+  ClearTrigger,
   Context: CalendarContext,
-  Control: CalendarControl,
-  Label: CalendarLabel,
-  MonthSelect: CalendarMonthSelect,
-  NextTrigger: CalendarNextTrigger,
-  PresetTrigger: CalendarPresetTrigger,
-  PrevTrigger: CalendarPrevTrigger,
-  Table: CalendarTable,
-  TableBody: CalendarTableBody,
-  TableCell: CalendarTableCell,
-  TableDays: CalendarTableDays,
-  TableHead: CalendarTableHead,
-  TableHeader: CalendarTableHeader,
-  TableNextMonth: CalendarTableNextMonth,
-  TableRow: CalendarTableRow,
-  TodayTrigger: CalendarTodayTrigger,
-  Trigger: CalendarTrigger,
-  View: CalendarView,
-  ViewControl: CalendarViewControl,
-  ViewDate: CalendarViewDate,
-  WeekDays: CalendarWeekDays,
-  YearSelect: CalendarYearSelect,
+  Control,
+  Label,
+  MonthSelect,
+  NextTrigger,
+  PresetTrigger,
+  PrevTrigger,
+  Table,
+  TableBody,
+  TableCell,
+  TableDays,
+  TableHead,
+  TableHeader,
+  TableNextMonth,
+  TableRow,
+  TodayTrigger,
+  Trigger,
+  View,
+  ViewControl,
+  ViewDate,
+  WeekDays,
+  YearSelect,
 });

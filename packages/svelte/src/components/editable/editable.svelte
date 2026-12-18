@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { EditableContract } from "@pisagor/contracts";
   import { CheckIcon, XIcon } from "phosphor-svelte";
   import type { ComponentProps } from "svelte";
   import Button from "../button.svelte";
@@ -16,23 +15,22 @@
 
   type Size = "sm" | "md" | "lg";
 
-  type Props = Omit<ComponentProps<typeof EditableRoot>, "children"> &
-    EditableContract & {
-      /** Render a `Textarea` instead of a single-line `Input`. */
-      multiline?: boolean;
-      /**
-       * Whether to render cancel and submit buttons.
-       *
-       * @defaultValue true
-       */
-      showControls?: boolean;
-      /**
-       * Input and preview size.
-       *
-       * @defaultValue "md"
-       */
-      size?: Size;
-    };
+  type Props = Omit<ComponentProps<typeof EditableRoot>, "children"> & {
+    /** Render a `Textarea` instead of a single-line `Input`. */
+    multiline?: boolean;
+    /**
+     * Whether to render cancel and submit buttons.
+     *
+     * @defaultValue true
+     */
+    showControls?: boolean;
+    /**
+     * Input and preview size.
+     *
+     * @defaultValue "md"
+     */
+    size?: Size;
+  };
 
   let {
     classNames,

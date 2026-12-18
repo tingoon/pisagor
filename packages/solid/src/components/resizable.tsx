@@ -11,22 +11,19 @@ import type {
   SplitterRootProps,
   SplitterRootProviderProps,
 } from "@ark-ui/solid";
-import type {
-  ResizableEdgeHandleRootContract,
-  ResizableRootContract,
-} from "@pisagor/contracts";
+import type { ResizableEdgeHandleRootContract } from "@pisagor/contracts";
 import { resizableEdgeHandleRecipe, resizableRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
-import { DotsSixVerticalIcon, createSlotRecipeContext } from "../internal";
+import { DotsSixVerticalIcon, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: ResizableStylesContext,
   withContext,
   withProvider,
-} = createSlotRecipeContext({ name: "Resizable", recipe: resizableRecipe });
+} = createSlotContext({ name: "Resizable", recipe: resizableRecipe });
 
 // #endregion
 
@@ -66,19 +63,16 @@ export type ResizableResizeTriggerProps = SplitterResizeTriggerProps;
 
 export type ResizableResizeTriggerHandleProps = HTMLArkProps<"div">;
 
-export type ResizableRootProps = SplitterRootProps & ResizableRootContract;
+export type ResizableRootProps = SplitterRootProps;
 
 export type ResizablePanelProps = SplitterPanelProps;
 export type ResizableResizeTriggerIndicatorProps =
   SplitterResizeTriggerIndicatorProps;
 export type ResizableContextProps = SplitterContextProps;
 
-export type ResizableRootProviderProps = SplitterRootProviderProps &
-  ResizableRootContract;
+export type ResizableRootProviderProps = SplitterRootProviderProps;
 
-export function ResizableEdgeHandle(
-  props: ResizableEdgeHandleProps,
-): JSX.Element {
+export function EdgeHandle(props: ResizableEdgeHandleProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "placement",
     "handlePosition",
@@ -134,8 +128,7 @@ export function ResizableEdgeHandle(
       aria-valuenow={Math.round(local.width)}
       class={edgeHandle().base({ class: local.class })}
       data-handle-position={handlePosition()}
-      data-part="edge-handle"
-      data-scope="resizable"
+      data-resizable-edge-handle=""
       onDblClick={(event) => {
         event.preventDefault();
         local.onResizeEnd?.();
@@ -203,14 +196,16 @@ export function ResizableEdgeHandle(
   );
 }
 
-export const ResizableRoot: Component<ResizableRootProps> =
-  withProvider<ResizableRootContract>(SplitterPrimitive.Root, { name: "Root" });
+export const Root: Component<ResizableRootProps> = withProvider(
+  SplitterPrimitive.Root,
+  { name: "Root" },
+);
 
-export function ResizablePanel(props: ResizablePanelProps): JSX.Element {
+export function Panel(props: ResizablePanelProps): JSX.Element {
   return <SplitterPrimitive.Panel {...props} />;
 }
 
-export const ResizableResizeTriggerIndicator: Component<ResizableResizeTriggerIndicatorProps> =
+export const ResizeTriggerIndicator: Component<ResizableResizeTriggerIndicatorProps> =
   withContext(SplitterPrimitive.ResizeTriggerIndicator, {
     name: "ResizeTriggerIndicator",
   });
@@ -224,16 +219,14 @@ const ResizeTriggerBase = withContext<ResizableResizeTriggerProps>(
  * Resize trigger with a localized default `aria-label`; compose the indicator /
  * handle yourself.
  */
-export function ResizableResizeTrigger(
-  props: ResizableResizeTriggerProps,
-): JSX.Element {
+export function ResizeTrigger(props: ResizableResizeTriggerProps): JSX.Element {
   const { m } = useLocale();
 
   return <ResizeTriggerBase aria-label={m("resizable.resize")} {...props} />;
 }
 
 /** Visible grip inside a resize trigger; pass your own icon. */
-export const ResizableResizeTriggerHandle =
+export const ResizeTriggerHandle =
   withContext<ResizableResizeTriggerHandleProps>(ark.div, {
     name: "ResizeTriggerHandle",
   });
@@ -267,12 +260,12 @@ export function ResizableRootProvider(
   );
 }
 
-export const Resizable = Object.assign(ResizableRoot, {
+export const Resizable = Object.assign(Root, {
   Context: ResizableContext,
-  EdgeHandle: ResizableEdgeHandle,
-  Panel: ResizablePanel,
-  ResizeTrigger: ResizableResizeTrigger,
-  ResizeTriggerHandle: ResizableResizeTriggerHandle,
-  ResizeTriggerIndicator: ResizableResizeTriggerIndicator,
+  EdgeHandle,
+  Panel,
+  ResizeTrigger,
+  ResizeTriggerHandle,
+  ResizeTriggerIndicator,
   RootProvider: ResizableRootProvider,
 });

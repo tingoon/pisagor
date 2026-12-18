@@ -3,14 +3,12 @@ import {
   type UseHighlightProps,
   useHighlight,
 } from "@ark-ui/vue";
-import type { HighlightRootContract } from "@pisagor/contracts";
 import { highlightRecipe } from "@pisagor/recipes";
 import type { ClassValue } from "tailwind-variants";
 import { computed, defineComponent, Fragment, h, type PropType } from "vue";
 
 // #region Types
-export interface HighlightProps
-  extends UseHighlightProps, HighlightRootContract {
+export interface HighlightProps extends UseHighlightProps {
   class?: unknown;
 }
 // #endregion

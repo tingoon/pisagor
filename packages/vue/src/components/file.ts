@@ -2,11 +2,11 @@ import { PhFile } from "@phosphor-icons/vue";
 import type { FileContract, FileRootContract } from "@pisagor/contracts";
 import { type FileVariantProps, fileRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Format } from "./format";
 
 // #region Slot recipe context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "File",
   recipe: fileRecipe,
 });
@@ -14,23 +14,12 @@ const { useStyles, withContext, withProvider } = createSlotRecipeContext({
 
 export type FileMediaVariant = NonNullable<FileVariantProps["variant"]>;
 
-// #region Types
-export interface FileProps extends FileRootContract, FileContract {
-  class?: unknown;
-  actions?: VNodeChild;
-  media?: VNodeChild;
-  meta?: VNodeChild;
-  name: VNodeChild;
-  size?: number;
-}
-// #endregion
-
 // #region Parts
-export const FileRoot = withProvider<FileRootContract>("div", { name: "Root" });
+const Root = withProvider<FileRootContract>("div", { name: "Root" });
 
-export const FileMedia = defineComponent({
+const Media = defineComponent({
   inheritAttrs: false,
-  name: "FileMedia",
+  name: "Media",
   props: {
     class: {
       default: undefined,
@@ -65,15 +54,15 @@ export const FileMedia = defineComponent({
   },
 });
 
-export const FileContent = withContext("div", { name: "Content" });
+const Content = withContext("div", { name: "Content" });
 
-export const FileName = withContext("div", { name: "Name" });
+const Name = withContext("div", { name: "Name" });
 
-export const FileMeta = withContext("div", { name: "Meta" });
+const Meta = withContext("div", { name: "Meta" });
 
-export const FileSize = defineComponent({
+const Size = defineComponent({
   inheritAttrs: false,
-  name: "FileSize",
+  name: "Size",
   props: {
     class: {
       default: undefined,
@@ -101,7 +90,16 @@ export const FileSize = defineComponent({
   },
 });
 
-export const FileActions = withContext("div", { name: "Actions" });
+const Actions = withContext("div", { name: "Actions" });
+
+export interface FileProps extends FileRootContract, FileContract {
+  class?: unknown;
+  actions?: VNodeChild;
+  media?: VNodeChild;
+  meta?: VNodeChild;
+  name: VNodeChild;
+  size?: number;
+}
 
 export const FileShorthand = defineComponent({
   inheritAttrs: false,
@@ -131,19 +129,19 @@ export const FileShorthand = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(FileRoot, { ...attrs, class: props.class }, () => [
-        h(FileMedia, null, () => props.media),
+      h(Root, { ...attrs, class: props.class }, () => [
+        h(Media, null, () => props.media),
 
-        h(FileContent, null, () => [
-          h(FileName, null, () => props.name),
+        h(Content, null, () => [
+          h(Name, null, () => props.name),
 
-          props.meta !== undefined ? h(FileMeta, null, () => props.meta) : null,
+          props.meta !== undefined ? h(Meta, null, () => props.meta) : null,
 
-          props.size !== undefined ? h(FileSize, { value: props.size }) : null,
+          props.size !== undefined ? h(Size, { value: props.size }) : null,
         ]),
 
         props.actions !== undefined
-          ? h(FileActions, null, () => props.actions)
+          ? h(Actions, null, () => props.actions)
           : null,
       ]);
   },
@@ -151,16 +149,16 @@ export const FileShorthand = defineComponent({
 // #endregion
 
 const fileParts = {
-  Actions: FileActions,
-  Content: FileContent,
-  Media: FileMedia,
-  Meta: FileMeta,
-  Name: FileName,
-  Root: FileRoot,
-  Size: FileSize,
+  Actions,
+  Content,
+  Media,
+  Meta,
+  Name,
+  Root,
+  Size,
 };
 
-export const FileItem = Object.assign(FileShorthand, fileParts);
+export const Item = Object.assign(FileShorthand, fileParts);
 
-/** @deprecated Use `FileItem`. `File` shadows the global `File` constructor. */
+/** @deprecated Use `Item`. `File` shadows the global `File` constructor. */
 export const File = Object.assign(FileShorthand, fileParts);

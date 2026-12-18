@@ -1,5 +1,4 @@
 import { Clipboard as ClipboardPrimitive } from "@ark-ui/vue";
-import type { ClipboardRootProps as ClipboardRootPrimitiveProps } from "@ark-ui/vue";
 import { PhCheck, PhClipboard } from "@phosphor-icons/vue";
 import type {
   ClipboardContract,
@@ -7,32 +6,20 @@ import type {
 } from "@pisagor/contracts";
 import { clipboardRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const { Context, withContext } = createSlotRecipeContext({
+// #region Anatomy
+const { Context, withContext } = createSlotContext({
   name: "Clipboard",
   recipe: clipboardRecipe,
 });
 // #endregion
 
 // #region Types
-type ClipboardRootProps = ClipboardRootPrimitiveProps & ClipboardRootContract;
-
-export interface ClipboardProps
-  extends
-    Omit<ClipboardRootProps, "children" | "variant">,
-    Omit<ClipboardRootContract, "variant">,
-    ClipboardContract {
-  copiedIcon?: VNodeChild;
-  copyIcon?: VNodeChild;
-  label?: VNodeChild;
-  /** Extra props forwarded to the label element */
-  labelProps?: Record<string, unknown>;
-}
+type ClipboardRootProps = ClipboardPrimitive.RootProps & ClipboardRootContract;
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
@@ -122,6 +109,18 @@ const Label = withContext(ClipboardPrimitive.Label, {
 // #endregion
 
 // #region Closed
+export interface ClipboardProps
+  extends
+    Omit<ClipboardRootProps, "children" | "variant">,
+    Omit<ClipboardRootContract, "variant">,
+    ClipboardContract {
+  copiedIcon?: VNodeChild;
+  copyIcon?: VNodeChild;
+  label?: VNodeChild;
+  /** Extra props forwarded to the label element */
+  labelProps?: Record<string, unknown>;
+}
+
 const ClipboardShorthand = defineComponent({
   inheritAttrs: false,
   name: "Clipboard",

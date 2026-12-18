@@ -1,30 +1,53 @@
 import { Slider as ArkSlider } from "@ark-ui/react/slider";
-import type {
-  SliderControlProps,
-  SliderRangeProps,
-  SliderRootProps as SliderRootPrimitiveProps,
-  SliderThumbProps,
-  SliderTrackProps,
-  SliderValueTextProps,
-} from "@ark-ui/react/slider";
-import type { SliderContract, SliderRootContract } from "@pisagor/contracts";
+import type { SliderContract } from "@pisagor/contracts";
 import { fieldRecipe, sliderRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
 import { useMemo } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Slider",
   recipe: sliderRecipe,
 });
+
+const Root = withProvider(ArkSlider.Root, "root");
+
+const Header = withContext("div", "header");
+
+const ValueText = withContext(ArkSlider.ValueText, {
+  slot: "valueText",
+  name: "ValueText",
+});
+
+const Control = withContext(ArkSlider.Control, "control");
+
+const Track = withContext(ArkSlider.Track, "track");
+
+const Range = withContext(ArkSlider.Range, "range");
+
+const Thumb = withContext(ArkSlider.Thumb, "thumb");
+
+const MarkerGroup = withContext(ArkSlider.MarkerGroup, "markerGroup");
+
+const Marker = withContext(ArkSlider.Marker, "marker");
+
+const MarkerTick = withContext("span", "markerTick");
+
+const MarkerLabel = withContext("span", "markerLabel");
+
+function Label({ className, ...rest }: ComponentProps<typeof ArkSlider.Label>) {
+  return (
+    <ArkSlider.Label {...rest} className={fieldRecipe().label({ className })} />
+  );
+}
 // #endregion
 
-// #region Types
-type SliderRootProps = SliderRootPrimitiveProps & SliderRootContract;
-
+// #region Closed
 export interface SliderProps
-  extends Omit<SliderRootProps, "children" | "onValueChange">, SliderContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "onValueChange">,
+    SliderContract {
   /**
    * The interval between markers.
    *
@@ -59,53 +82,17 @@ export interface SliderProps
    */
   onValueChange?: (value: number[]) => void;
   /** Extra props forwarded to the slider control element */
-  controlProps?: Omit<SliderControlProps, "children" | "className">;
+  controlProps?: Omit<ArkSlider.ControlProps, "children" | "className">;
   /** Extra props forwarded to the slider range element */
-  rangeProps?: Omit<SliderRangeProps, "children" | "className">;
+  rangeProps?: Omit<ArkSlider.RangeProps, "children" | "className">;
   /** Extra props forwarded to each slider thumb element */
-  thumbProps?: Omit<SliderThumbProps, "children" | "index" | "className">;
+  thumbProps?: Omit<ArkSlider.ThumbProps, "children" | "index" | "className">;
   /** Extra props forwarded to the slider track element */
-  trackProps?: Omit<SliderTrackProps, "children" | "className">;
+  trackProps?: Omit<ArkSlider.TrackProps, "children" | "className">;
   /** Extra props forwarded to the slider value text element */
-  valueTextProps?: Omit<SliderValueTextProps, "children" | "className">;
+  valueTextProps?: Omit<ArkSlider.ValueTextProps, "children" | "className">;
 }
 
-// #endregion
-
-// #region Anatomy
-const Root = withProvider(ArkSlider.Root, "root");
-
-const Header = withContext("div", "header");
-
-const ValueText = withContext(ArkSlider.ValueText, {
-  slot: "value",
-  name: "ValueText",
-});
-
-const Control = withContext(ArkSlider.Control, "control");
-
-const Track = withContext(ArkSlider.Track, "track");
-
-const Range = withContext(ArkSlider.Range, "range");
-
-const Thumb = withContext(ArkSlider.Thumb, "thumb");
-
-const MarkerGroup = withContext(ArkSlider.MarkerGroup, "markerGroup");
-
-const Marker = withContext(ArkSlider.Marker, "marker");
-
-const MarkerTick = withContext("span", "markerTick");
-
-const MarkerLabel = withContext("span", "markerLabel");
-
-function Label({ className, ...rest }: ComponentProps<typeof ArkSlider.Label>) {
-  return (
-    <ArkSlider.Label {...rest} className={fieldRecipe().label({ className })} />
-  );
-}
-// #endregion
-
-// #region Closed
 function SliderShorthand({
   variant,
   defaultValue,
@@ -126,7 +113,6 @@ function SliderShorthand({
   valueTextProps,
   onValueChange,
   className,
-  classNames,
   ...rest
 }: SliderProps) {
   const _values = useMemo(() => {
@@ -142,8 +128,11 @@ function SliderShorthand({
   }, [value, defaultValue, min]);
 
   const handleValueChange = onValueChange
-    ? (details: Parameters<NonNullable<SliderRootProps["onValueChange"]>>[0]) =>
-        onValueChange(details.value)
+    ? (
+        details: Parameters<
+          NonNullable<ComponentProps<typeof Root>["onValueChange"]>
+        >[0],
+      ) => onValueChange(details.value)
     : undefined;
 
   return (
@@ -158,24 +147,22 @@ function SliderShorthand({
       variant={variant}
     >
       {(label !== undefined || showValue) && (
-        <Header className={classNames?.header}>
+        <Header>
           {label !== undefined && (
             <ArkSlider.Label className={fieldRecipe().label()}>
               {label}
             </ArkSlider.Label>
           )}
 
-          {showValue && (
-            <ValueText {...valueTextProps} className={classNames?.value} />
-          )}
+          {showValue && <ValueText {...valueTextProps} />}
         </Header>
       )}
 
       {children}
 
-      <Control {...controlProps} className={classNames?.control}>
-        <Track {...trackProps} className={classNames?.track}>
-          <Range {...rangeProps} className={classNames?.range} />
+      <Control {...controlProps}>
+        <Track {...trackProps}>
+          <Range {...rangeProps} />
         </Track>
 
         {Array.from({ length: _values.length }, (_, index) => {
@@ -184,7 +171,6 @@ function SliderShorthand({
           return (
             <Thumb
               {...thumbProps}
-              className={classNames?.thumb}
               index={index}
               key={key}
               tabIndex={tabIndex ?? undefined}
@@ -196,19 +182,16 @@ function SliderShorthand({
       </Control>
 
       {showMarkers && (
-        <MarkerGroup className={classNames?.markerGroup}>
+        <MarkerGroup>
           {Array.from({ length: max - min + 1 }, (_, index) => (
             <Marker
-              className={classNames?.marker}
               data-interval={index % markerInterval === 0 ? undefined : ""}
               key={String(min + index)}
               value={min + index}
             >
-              <MarkerTick className={classNames?.markerTick} />
+              <MarkerTick />
 
-              <MarkerLabel className={classNames?.markerLabel}>
-                {markerLabels?.[index] ?? min + index}
-              </MarkerLabel>
+              <MarkerLabel>{markerLabels?.[index] ?? min + index}</MarkerLabel>
             </Marker>
           ))}
         </MarkerGroup>
@@ -217,14 +200,6 @@ function SliderShorthand({
   );
 }
 // #endregion
-
-export type {
-  SliderControlProps,
-  SliderRangeProps,
-  SliderThumbProps,
-  SliderTrackProps,
-  SliderValueTextProps,
-} from "@ark-ui/react/slider";
 
 export const Slider = Object.assign(SliderShorthand, {
   Control,

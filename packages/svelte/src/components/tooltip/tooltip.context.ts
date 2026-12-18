@@ -1,7 +1,7 @@
 import { tooltipRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { Context, withContext, withProvider } = createSlotRecipeContext({
+export const { Context, withContext, withProvider } = createSlotContext({
   name: "Tooltip",
   recipe: tooltipRecipe,
 });

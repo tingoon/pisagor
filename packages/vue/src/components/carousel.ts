@@ -2,17 +2,16 @@ import { Carousel as CarouselPrimitive, useCarouselContext } from "@ark-ui/vue";
 import { PhCaretLeft, PhCaretRight } from "@phosphor-icons/vue";
 import type {
   CarouselPresetItem as BaseCarouselPresetItem,
-  CarouselRootContract,
   CarouselContract,
 } from "@pisagor/contracts";
 import { carouselRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Carousel",
   recipe: carouselRecipe,
 });
@@ -27,22 +26,10 @@ export interface CarouselPresetItem extends Omit<
   key?: string;
 }
 
-export interface CarouselProps extends CarouselRootContract, CarouselContract {
-  class?: unknown;
-  slides?: CarouselPresetItem[];
-  spacing?: string;
-}
-
 type ArkPart = Parameters<typeof h>[0];
-// #endregion
+const RootBase = withProvider(CarouselPrimitive.Root, { name: "Root" });
 
-// #region Parts
-const CarouselRootBase = withProvider<CarouselRootContract>(
-  CarouselPrimitive.Root,
-  { name: "Root" },
-);
-
-export const CarouselRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Carousel.Root",
   props: {
@@ -56,7 +43,7 @@ export const CarouselRoot = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        CarouselRootBase,
+        RootBase,
         {
           ...attrs,
           class: props.class,
@@ -68,11 +55,11 @@ export const CarouselRoot = defineComponent({
   },
 });
 
-export const CarouselControl = withContext(CarouselPrimitive.Control, {
+const Control = withContext(CarouselPrimitive.Control, {
   name: "Control",
 });
 
-const CarouselPrevTriggerBase = withContext(CarouselPrimitive.PrevTrigger, {
+const PrevTriggerBase = withContext(CarouselPrimitive.PrevTrigger, {
   name: "PrevTrigger",
 });
 
@@ -80,7 +67,7 @@ const CarouselPrevTriggerBase = withContext(CarouselPrimitive.PrevTrigger, {
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export const CarouselPrevTrigger = defineComponent({
+export const PrevTrigger = defineComponent({
   inheritAttrs: false,
   name: "Carousel.PrevTrigger",
   setup(_, { attrs, slots }) {
@@ -88,40 +75,35 @@ export const CarouselPrevTrigger = defineComponent({
 
     return () =>
       h(
-        CarouselPrevTriggerBase,
+        PrevTriggerBase,
         { "aria-label": m("carousel.previous"), ...attrs },
         slots,
       );
   },
 });
 
-const CarouselNextTriggerBase = withContext(CarouselPrimitive.NextTrigger, {
+const NextTriggerBase = withContext(CarouselPrimitive.NextTrigger, {
   name: "NextTrigger",
 });
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export const CarouselNextTrigger = defineComponent({
+export const NextTrigger = defineComponent({
   inheritAttrs: false,
   name: "Carousel.NextTrigger",
   setup(_, { attrs, slots }) {
     const { m } = useLocale();
 
     return () =>
-      h(
-        CarouselNextTriggerBase,
-        { "aria-label": m("carousel.next"), ...attrs },
-        slots,
-      );
+      h(NextTriggerBase, { "aria-label": m("carousel.next"), ...attrs }, slots);
   },
 });
 
-const CarouselAutoplayTriggerBase = withContext(
-  CarouselPrimitive.AutoplayTrigger,
-  { name: "AutoplayTrigger" },
-);
+const AutoplayTriggerBase = withContext(CarouselPrimitive.AutoplayTrigger, {
+  name: "AutoplayTrigger",
+});
 
 /** Autoplay trigger with a localized play / pause `aria-label`. */
-export const CarouselAutoplayTrigger = defineComponent({
+export const AutoplayTrigger = defineComponent({
   inheritAttrs: false,
   name: "Carousel.AutoplayTrigger",
   setup(_, { attrs, slots }) {
@@ -130,7 +112,7 @@ export const CarouselAutoplayTrigger = defineComponent({
 
     return () =>
       h(
-        CarouselAutoplayTriggerBase,
+        AutoplayTriggerBase,
         {
           "aria-label": m(
             carousel.value.isPlaying ? "carousel.pause" : "carousel.play",
@@ -143,30 +125,28 @@ export const CarouselAutoplayTrigger = defineComponent({
 });
 
 /** Shows the default slot while playing and `#fallback` while paused. */
-export const CarouselAutoplayIndicator = withContext(
+export const AutoplayIndicator = withContext(
   CarouselPrimitive.AutoplayIndicator,
   { name: "AutoplayIndicator" },
 );
 
-export const CarouselProgressText = withContext(
-  CarouselPrimitive.ProgressText,
-  { name: "ProgressText" },
-);
+export const ProgressText = withContext(CarouselPrimitive.ProgressText, {
+  name: "ProgressText",
+});
 
-export const CarouselIndicatorGroup = withContext(
-  CarouselPrimitive.IndicatorGroup,
-  { name: "IndicatorGroup" },
-);
+export const IndicatorGroup = withContext(CarouselPrimitive.IndicatorGroup, {
+  name: "IndicatorGroup",
+});
 
-export const CarouselIndicator = withContext(CarouselPrimitive.Indicator, {
+const Indicator = withContext(CarouselPrimitive.Indicator, {
   name: "Indicator",
 });
 
-export const CarouselItemGroup = withContext(CarouselPrimitive.ItemGroup, {
+export const ItemGroup = withContext(CarouselPrimitive.ItemGroup, {
   name: "ItemGroup",
 });
 
-export const CarouselItem = withContext(CarouselPrimitive.Item, {
+const Item = withContext(CarouselPrimitive.Item, {
   name: "Item",
 });
 // #endregion
@@ -178,6 +158,12 @@ const navButtonProps = {
   size: "icon-md",
   variant: "outline",
 } as const;
+
+export interface CarouselProps extends CarouselContract {
+  class?: unknown;
+  slides?: CarouselPresetItem[];
+  spacing?: string;
+}
 
 export const CarouselShorthand = defineComponent({
   inheritAttrs: false,
@@ -196,7 +182,7 @@ export const CarouselShorthand = defineComponent({
   setup(props, { attrs }) {
     return () =>
       h(
-        CarouselRoot,
+        Root,
         {
           ...attrs,
           class: props.class,
@@ -204,30 +190,30 @@ export const CarouselShorthand = defineComponent({
           spacing: props.spacing,
         },
         () => [
-          h(CarouselControl, null, () => [
-            h(CarouselPrevTrigger, { asChild: true }, () =>
+          h(Control, null, () => [
+            h(PrevTrigger, { asChild: true }, () =>
               h(Button as ArkPart, navButtonProps, () =>
                 h(PhCaretLeft, { "aria-hidden": true }),
               ),
             ),
-            h(CarouselNextTrigger, { asChild: true }, () =>
+            h(NextTrigger, { asChild: true }, () =>
               h(Button as ArkPart, navButtonProps, () =>
                 h(PhCaretRight, { "aria-hidden": true }),
               ),
             ),
           ]),
-          h(CarouselItemGroup, null, () =>
+          h(ItemGroup, null, () =>
             props.slides?.map((slide, index) =>
               h(
-                CarouselItem,
+                Item,
                 { index, key: slide.key ?? String(index) },
                 () => slide.content,
               ),
             ),
           ),
-          h(CarouselIndicatorGroup, null, () =>
+          h(IndicatorGroup, null, () =>
             props.slides?.map((slide, index) =>
-              h(CarouselIndicator, { index, key: slide.key ?? String(index) }),
+              h(Indicator, { index, key: slide.key ?? String(index) }),
             ),
           ),
         ],
@@ -250,15 +236,15 @@ export type {
 } from "@ark-ui/vue";
 
 export const Carousel = Object.assign(CarouselShorthand, {
-  AutoplayIndicator: CarouselAutoplayIndicator,
-  AutoplayTrigger: CarouselAutoplayTrigger,
-  Control: CarouselControl,
-  Indicator: CarouselIndicator,
-  IndicatorGroup: CarouselIndicatorGroup,
-  Item: CarouselItem,
-  ItemGroup: CarouselItemGroup,
-  NextTrigger: CarouselNextTrigger,
-  PrevTrigger: CarouselPrevTrigger,
-  ProgressText: CarouselProgressText,
-  Root: CarouselRoot,
+  AutoplayIndicator,
+  AutoplayTrigger,
+  Control,
+  Indicator,
+  IndicatorGroup,
+  Item,
+  ItemGroup,
+  NextTrigger,
+  PrevTrigger,
+  ProgressText,
+  Root,
 });

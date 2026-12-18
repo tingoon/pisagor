@@ -15,7 +15,7 @@
   const span = $derived(colSpan ?? table.getAllColumns().length);
 </script>
 
-<Table.Row {...rest} class={className} data-part="empty" data-scope="data-grid">
+<Table.Row {...rest} class={className} data-data-grid-empty="">
   <Table.Cell class={slots.empty()} colspan={span}>
     {#if children}
       {@render children()}

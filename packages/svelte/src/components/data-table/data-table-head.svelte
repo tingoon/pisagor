@@ -18,12 +18,7 @@
     (item) => item.column.id === columnId,
   )}
   {#if header}
-    <Table.Head
-      {...rest}
-      class={className}
-      data-part="head"
-      data-scope="data-table"
-    >
+    <Table.Head {...rest} class={className} data-data-table-head="">
       {#if children}
         {@render children()}
       {:else}
@@ -33,12 +28,7 @@
   {/if}
 {:else}
   {#each headerGroup.headers as header (header.id)}
-    <Table.Head
-      {...rest}
-      class={className}
-      data-part="head"
-      data-scope="data-table"
-    >
+    <Table.Head {...rest} class={className} data-data-table-head="">
       <FlexRender {header} />
     </Table.Head>
   {/each}

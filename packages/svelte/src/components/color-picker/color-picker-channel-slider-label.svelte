@@ -8,7 +8,7 @@
   let { children, ...rest }: ColorPickerChannelSliderLabelProps = $props();
   const part = withContext(() => rest, {
     name: "ChannelSliderLabel",
-    slot: "label",
+    slot: "channelSliderLabel",
   });
 </script>
 

@@ -14,7 +14,7 @@
     defaultProps: { "data-scope": "menu" },
     name: "RadioItem",
     part: "item",
-    slot: "root",
+    slot: "radioItem",
   });
 </script>
 

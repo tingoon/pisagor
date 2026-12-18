@@ -1,12 +1,11 @@
 <script lang="ts">
-  import type { InputGroupTextRootContract } from "@pisagor/contracts";
   import { inputGroupTextRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLSpanElement> & {
     children?: import("svelte").Snippet;
-  } & InputGroupTextRootContract;
+  };
 
   let {
     recipe = inputGroupTextRecipe,
@@ -19,8 +18,7 @@
 <span
   {...rest}
   class={recipe({ class: cn(className) })}
-  data-part="text"
-  data-scope="input-group"
+  data-input-group-text=""
 >
   {@render children?.()}
 </span>

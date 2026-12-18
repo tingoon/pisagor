@@ -1,10 +1,10 @@
 import type { CircularSliderRecipe } from "@pisagor/recipes";
 import { circularSliderRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "CircularSlider",
     recipe: circularSliderRecipe,
   });

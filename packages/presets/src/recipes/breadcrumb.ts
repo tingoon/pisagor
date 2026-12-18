@@ -14,7 +14,7 @@ export const breadcrumbRecipe = tv({
 
 export const breadcrumbItemRecipe = tv({
   slots: {
-    root: ["inline-flex items-center gap-1.5"],
+    item: ["inline-flex items-center gap-1.5"],
     link: [
       "text-nowrap",
       "rounded-md border border-transparent",

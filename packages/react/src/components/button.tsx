@@ -4,9 +4,7 @@ import { buttonRecipe } from "@pisagor/recipes";
 import type { ArkComponentProps } from "../internal";
 import { Spinner } from "./spinner";
 
-// #region Types
 export type ButtonProps = ArkComponentProps<"button"> & ButtonRootContract;
-// #endregion
 
 // #region Component
 export function Button({
@@ -29,8 +27,7 @@ export function Button({
       {...rest}
       aria-busy={loading || undefined}
       className={slots.root({ className })}
-      data-part="root"
-      data-scope="button"
+      data-button-root=""
       data-size={size}
       data-state={loading ? "loading" : "idle"}
       data-variant={variant}

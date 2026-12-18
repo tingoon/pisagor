@@ -23,8 +23,7 @@
 <Button
   {...rest}
   class={recipe({ class: cn(className), size })}
-  data-part="button"
-  data-scope="input-group"
+  data-input-group-button=""
   data-size={size}
   {variant}
 >

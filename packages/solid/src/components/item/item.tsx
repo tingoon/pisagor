@@ -3,29 +3,23 @@ import type { ItemRootContract } from "@pisagor/contracts";
 import { type ItemVariantProps, itemRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { useItemGroup } from "./item-group.context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: ItemStylesContext,
   useStyles,
   withContext,
-} = createSlotRecipeContext({ name: "Item", recipe: itemRecipe });
+} = createSlotContext({ name: "Item", recipe: itemRecipe });
 // #endregion
 
 export type ItemProps = HTMLArkProps<"div"> & ItemRootContract;
 
 export type ItemMediaProps = ComponentProps<"div"> & ItemVariantProps;
-export type ItemHeaderProps = ComponentProps<"div">;
-export type ItemContentProps = ComponentProps<"div">;
-export type ItemTitleProps = ComponentProps<"div">;
-export type ItemDescriptionProps = ComponentProps<"p">;
 export type ItemActionsProps = ComponentProps<"div">;
-export type ItemFooterProps = ComponentProps<"div">;
-
 /** Inherits `variant` from the nearest ItemGroup when not set. */
-export function ItemRoot(props: ItemProps): JSX.Element {
+export function Root(props: ItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "recipe",
@@ -56,15 +50,14 @@ export function ItemRoot(props: ItemProps): JSX.Element {
       <ark.div
         {...rest}
         class={slots().base({ class: local.class })}
-        data-part="root"
-        data-scope="item"
+        data-item-root=""
         data-variant={variant()}
       />
     </ItemStylesContext>
   );
 }
 
-export function ItemMedia(props: ItemMediaProps): JSX.Element {
+export function Media(props: ItemMediaProps): JSX.Element {
   const [local, rest] = splitProps(props, ["variant", "children", "class"]);
   const styles = useStyles();
   const variant = () => local.variant ?? "default";
@@ -73,8 +66,7 @@ export function ItemMedia(props: ItemMediaProps): JSX.Element {
     <div
       {...rest}
       class={styles.slots.media({ class: local.class, variant: variant() })}
-      data-part="media"
-      data-scope="item"
+      data-item-media=""
       data-variant={variant()}
     >
       {local.children}
@@ -82,35 +74,35 @@ export function ItemMedia(props: ItemMediaProps): JSX.Element {
   );
 }
 
-export const ItemContent: Component<ItemContentProps> = withContext<
+export const Content: Component<ItemContentProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Content",
 });
 
-export const ItemTitle: Component<ItemTitleProps> = withContext<
+export const Title: Component<ItemTitleProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Title",
 });
 
-export const ItemDescription: Component<ItemDescriptionProps> = withContext<
+export const Description: Component<ItemDescriptionProps> = withContext<
   ComponentProps<"p">
 >("p", { name: "Description" });
 
-export const ItemActions: Component<ItemActionsProps> = withContext<
+export const Actions: Component<ItemActionsProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Actions",
 });
 
-export const ItemHeader: Component<ItemHeaderProps> = withContext<
+export const Header: Component<ItemHeaderProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Header",
 });
 
-export const ItemFooter: Component<ItemFooterProps> = withContext<
+export const Footer: Component<ItemFooterProps> = withContext<
   ComponentProps<"div">
 >("div", {
   name: "Footer",

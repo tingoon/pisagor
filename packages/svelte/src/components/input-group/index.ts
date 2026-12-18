@@ -1,14 +1,13 @@
-import InputGroupAddon from "./input-group-addon.svelte";
-import InputGroupButton from "./input-group-button.svelte";
-import InputGroupInput from "./input-group-input.svelte";
-import InputGroupRoot from "./input-group-root.svelte";
-import InputGroupText from "./input-group-text.svelte";
-import InputGroupTextarea from "./input-group-textarea.svelte";
-
+import GroupAddon from "./input-group-addon.svelte";
+import GroupButton from "./input-group-button.svelte";
+import GroupInput from "./input-group-input.svelte";
+import GroupRoot from "./input-group-root.svelte";
+import GroupText from "./input-group-text.svelte";
+import GroupTextarea from "./input-group-textarea.svelte";
 export const InputGroup = Object.assign(InputGroupRoot, {
-  Addon: InputGroupAddon,
-  Button: InputGroupButton,
-  Input: InputGroupInput,
-  Text: InputGroupText,
-  Textarea: InputGroupTextarea,
+  Addon: GroupAddon,
+  Button: GroupButton,
+  Input: GroupInput,
+  Text: GroupText,
+  Textarea: GroupTextarea,
 });

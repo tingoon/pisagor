@@ -8,13 +8,12 @@ import type {
   CommandContract,
   CommandDialogContract,
   CommandPresetItem,
-  CommandRootContract,
 } from "@pisagor/contracts";
 import { commandRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
-import { MagnifyingGlassIcon, createSlotRecipeContext } from "../internal";
+import { MagnifyingGlassIcon, createSlotContext } from "../internal";
 import type {
   ComboboxContentProps,
   ComboboxControlProps,
@@ -30,21 +29,20 @@ import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Command",
   recipe: commandRecipe,
 });
 // #endregion
 
 // #region Types
-export interface CommandRootProps<T extends CollectionItem = CollectionItem>
-  extends
-    Omit<
-      ComboboxRootProps<T>,
-      "emptyText" | "items" | "placeholder" | "recipe"
-    >,
-    CommandRootContract {}
+export interface CommandRootProps<
+  T extends CollectionItem = CollectionItem,
+> extends Omit<
+  ComboboxRootProps<T>,
+  "emptyText" | "items" | "placeholder" | "recipe"
+> {}
 
 export type CommandControlProps = ComboboxControlProps;
 
@@ -67,20 +65,6 @@ export interface CommandItem extends Omit<CommandPresetItem, "label" | "icon"> {
   label: string;
 }
 
-export interface CommandProps
-  extends
-    Omit<CommandRootProps<CommandItem>, "children" | "collection">,
-    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
-  /** Text shown when no item matches. */
-  emptyText?: JSX.Element;
-  /** Footer content, such as keyboard hints. */
-  footer?: JSX.Element;
-  /** Items; grouped by `group` and filtered as the user types. */
-  items: CommandItem[];
-  /** Search input placeholder. */
-  placeholder?: string;
-}
-
 export interface CommandDialogProps
   extends
     Omit<DialogRootProps, "recipe">,
@@ -96,9 +80,6 @@ export interface CommandDialogProps
   /** Element that opens the dialog (render fn preferred). */
   trigger?: DialogTriggerRender;
 }
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<CommandRootProps>(Combobox.Root, {
   defaultProps: {
     closeOnSelect: false,
@@ -146,6 +127,20 @@ const Footer = withContext<CommandFooterProps>("div", { name: "Footer" });
 // #endregion
 
 // #region Shorthand
+export interface CommandProps
+  extends
+    Omit<CommandRootProps<CommandItem>, "children" | "collection">,
+    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
+  /** Text shown when no item matches. */
+  emptyText?: JSX.Element;
+  /** Footer content, such as keyboard hints. */
+  footer?: JSX.Element;
+  /** Items; grouped by `group` and filtered as the user types. */
+  items: CommandItem[];
+  /** Search input placeholder. */
+  placeholder?: string;
+}
+
 export function CommandShorthand(props: CommandProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
@@ -268,7 +263,7 @@ const ListArea = withContext<HTMLArkProps<"div">>("div", {
 });
 
 /** Command palette in a dialog. */
-export function CommandDialog(props: CommandDialogProps): JSX.Element {
+export function Dialog(props: CommandDialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "children",
@@ -309,7 +304,7 @@ export function CommandDialog(props: CommandDialogProps): JSX.Element {
 export const Command = Object.assign(CommandShorthand, {
   Content,
   Control,
-  Dialog: CommandDialog,
+  Dialog,
   Empty,
   Footer,
   Input,

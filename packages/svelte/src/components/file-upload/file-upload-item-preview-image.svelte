@@ -8,7 +8,7 @@
   let props: FileUploadItemPreviewImageProps = $props();
   const part = withFileUploadItemContext(() => props, {
     name: "ItemPreviewImage",
-    slot: "previewImage",
+    slot: "itemPreviewImage",
   });
 </script>
 

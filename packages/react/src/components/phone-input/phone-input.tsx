@@ -1,13 +1,10 @@
 import { createListCollection } from "@ark-ui/react/collection";
 import { Portal } from "@ark-ui/react/portal";
 import { CaretUpDownIcon, CheckIcon, GlobeIcon } from "@phosphor-icons/react";
-import type {
-  PhoneInputContract,
-  PhoneInputRootContract,
-} from "@pisagor/contracts";
+import type { PhoneInputRootContract } from "@pisagor/contracts";
 import { phoneInputRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { useMemo } from "react";
 import type {
   DefaultInputComponentProps,
@@ -17,7 +14,7 @@ import RPNPhoneInput, {
   type Country,
   getCountryCallingCode,
 } from "react-phone-number-input";
-import { createSlotContext } from "../../internal";
+import { createSlotContext } from "../../utils";
 import type { FormControlVariant } from "../../internal";
 import { Combobox, type ComboboxContentProps } from "../combobox";
 import type { InputProps } from "../input";
@@ -26,14 +23,6 @@ import { useLocale } from "../provider/context";
 import { PhoneInputContext, usePhoneInput } from "./phone-input.context";
 import { phoneInputFlags } from "./phone-input-flags";
 
-// #region Context
-const { Context } = createSlotContext({
-  name: "PhoneInput",
-  recipe: phoneInputRecipe,
-});
-// #endregion
-
-// #region Types
 interface CountrySelectOption {
   label: string;
   value?: Country;
@@ -52,53 +41,24 @@ interface PhoneInputCountrySelectProps {
   value?: Country;
 }
 
-export interface PhoneInputProps
-  extends
-    Omit<
-      ComponentProps<typeof RPNPhoneInput>,
-      | "onChange"
-      | "value"
-      | "flagComponent"
-      | "countrySelectComponent"
-      | "inputComponent"
-    >,
-    PhoneInputRootContract,
-    PhoneInputContract {
-  /** Visual shell variant. Defaults to `primary`. */
-  variant?: FormControlVariant;
-  /** Default country when no value is provided */
-  defaultCountry?: Country;
-  /** Whether the input is in an invalid state */
-  invalid?: boolean;
-  /** Current phone number in E.164 format */
-  value?: string;
-  /** Called with the E.164 phone number when the value changes */
-  onChange?: (value: string) => void;
-  /** Tel input props (except `className`). */
-  inputProps?: Omit<
-    InputProps,
-    "className" | "onChange" | "onBlur" | "size" | "type" | "value"
-  >;
-  /**
-   * Country dropdown props (Combobox.Content, except `className` and
-   * `children`).
-   */
-  popupProps?: Omit<ComboboxContentProps, "className" | "children">;
-}
-
-type PhoneInputContainerProps = ComponentProps<"div">;
-// #endregion
-
 // #region Anatomy
-function Container({ children, className, ...rest }: PhoneInputContainerProps) {
+const { Context } = createSlotContext({
+  name: "PhoneInput",
+  recipe: phoneInputRecipe,
+});
+
+function Container({
+  children,
+  className,
+  ...rest
+}: ComponentPropsWithRef<"div">) {
   const { size, variant } = usePhoneInput();
 
   return (
     <InputGroup
       {...rest}
       className={className}
-      data-part="root"
-      data-scope="phone-input"
+      data-phone-input-root=""
       data-size={size}
       size={size}
       variant={variant}
@@ -123,8 +83,7 @@ function Flag({ country, countryName }: FlagProps) {
     <span
       aria-label={countryName}
       className={cn(slots.flagEmoji(), flagClassName)}
-      data-part="flag"
-      data-scope="phone-input"
+      data-phone-input-flag=""
       role="img"
     >
       {emoji}
@@ -205,8 +164,7 @@ function CountrySelect({
         className={slots.countryTrigger({
           className: classNames?.countryTrigger,
         })}
-        data-part="country-trigger"
-        data-scope="phone-input"
+        data-phone-input-country-trigger=""
       >
         <Combobox.Control className={slots.countryControl()}>
           <Combobox.Trigger
@@ -282,6 +240,39 @@ function CountrySelect({
 // #endregion
 
 // #region Closed
+export interface PhoneInputProps
+  extends
+    Omit<
+      ComponentProps<typeof RPNPhoneInput>,
+      | "onChange"
+      | "value"
+      | "flagComponent"
+      | "countrySelectComponent"
+      | "inputComponent"
+    >,
+    PhoneInputRootContract {
+  /** Visual shell variant. Defaults to `primary`. */
+  variant?: FormControlVariant;
+  /** Default country when no value is provided */
+  defaultCountry?: Country;
+  /** Whether the input is in an invalid state */
+  invalid?: boolean;
+  /** Current phone number in E.164 format */
+  value?: string;
+  /** Called with the E.164 phone number when the value changes */
+  onChange?: (value: string) => void;
+  /** Tel input props (except `className`). */
+  inputProps?: Omit<
+    InputProps,
+    "className" | "onChange" | "onBlur" | "size" | "type" | "value"
+  >;
+  /**
+   * Country dropdown props (Combobox.Content, except `className` and
+   * `children`).
+   */
+  popupProps?: Omit<ComboboxContentProps, "className" | "children">;
+}
+
 function PhoneInputShorthand({
   size = "md",
   variant,

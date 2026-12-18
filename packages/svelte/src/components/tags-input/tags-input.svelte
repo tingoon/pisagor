@@ -1,9 +1,6 @@
 <script lang="ts">
   import { TagsInput as TagsInputPrimitive } from "@ark-ui/svelte";
-  import type {
-    TagsInputContract,
-    TagsInputRootContract,
-  } from "@pisagor/contracts";
+  import type { TagsInputRootContract } from "@pisagor/contracts";
   import { XIcon } from "phosphor-svelte";
   import type { ComponentProps } from "svelte";
   import { InputGroup } from "../input-group";
@@ -18,8 +15,7 @@
   import TagsInputRoot from "./tags-input-root.svelte";
 
   type Props = Omit<ComponentProps<typeof TagsInputRoot>, "children"> &
-    Pick<TagsInputRootContract, "variant"> &
-    TagsInputContract & {
+    Pick<TagsInputRootContract, "variant"> & {
       /**
        * Whether to show the clear-all button when there are tags.
        *

@@ -1,6 +1,8 @@
-import { FieldInput as ArkFieldInput } from "@ark-ui/react/field";
-import type { FieldInputProps } from "@ark-ui/react/field";
-import type { InputContract, InputRootContract } from "@pisagor/contracts";
+import {
+  Field as ArkField,
+  FieldInput as ArkFieldInput,
+} from "@ark-ui/react/field";
+import type { InputRootContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { ChangeEventHandler, RefAttributes } from "react";
@@ -10,13 +12,11 @@ import { InputGroupRoot } from "../input-group/input-group-core";
 import { useFormControlSurface } from "../surface/use-form-control-surface";
 import { InputClearAddon } from "./input-clear-button";
 
-// #region Types
 export interface InputProps
   extends
-    Omit<FieldInputProps, "size">,
+    Omit<ArkField.InputProps, "size">,
     RefAttributes<HTMLInputElement>,
-    InputRootContract,
-    InputContract {
+    InputRootContract {
   /**
    * Whether to show a clear button when the input has a value.
    *
@@ -35,7 +35,6 @@ export interface InputProps
    */
   slotRecipe?: typeof inputRecipe;
 }
-// #endregion
 
 // #region Component
 export function Input({

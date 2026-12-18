@@ -70,11 +70,10 @@
     regionPositionClasses(ctx.slots, position, "row", "banner"),
     className,
   )}
-  data-part="banner"
   data-position={position}
-  data-scope="app-shell"
   style={`grid-area: banner; ${style ?? ""}`}
   bind:this={el}
+  data-app-shell-banner=""
 >
   {@render children?.()}
 </div>

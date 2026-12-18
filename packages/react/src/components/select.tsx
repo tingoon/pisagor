@@ -1,73 +1,34 @@
 import { Portal } from "@ark-ui/react/portal";
 import { Select as ArkSelect } from "@ark-ui/react/select";
 import { createListCollection } from "@ark-ui/react/collection";
-import type { CollectionItem } from "@ark-ui/react/collection";
-import type {
-  SelectIndicatorProps,
-  SelectItemGroupProps,
-  SelectPositionerProps,
-  SelectRootProps as SelectRootPrimitiveProps,
-} from "@ark-ui/react/select";
 import { CaretUpDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import type {
   SelectContract,
   SelectPresetItem as BaseSelectPresetItem,
-  SelectRootContract,
 } from "@pisagor/contracts";
 import { selectRecipe } from "@pisagor/recipes";
-import type { FunctionComponent } from "react";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider, useSlots } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });
-// #endregion
 
-// #region Types
-interface SelectPresetItem extends Omit<BaseSelectPresetItem, "label"> {
-  label: string;
-}
-
-export type SelectRootProps<T extends CollectionItem = CollectionItem> = Omit<
-  SelectRootPrimitiveProps<T>,
-  "onValueChange"
-> &
-  SelectRootContract & {
-    onValueChange?: (value: string | string[]) => void;
-  };
-
-export interface SelectProps
-  extends
-    Omit<SelectRootProps, "children" | "collection">,
-    Omit<SelectContract, "items" | "placeholder"> {
-  /**
-   * Whether to show a clear button when a value is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  items?: Array<SelectPresetItem | string>;
-  placeholder?: string;
-}
-
-// #endregion
-
-// #region Anatomy
 const SelectContext = ArkSelect.Context;
 
-const RootBase = withProvider(ArkSelect.Root, "root") as FunctionComponent<
-  SelectRootPrimitiveProps<CollectionItem> & SelectRootContract
->;
+const RootBase = withProvider(ArkSelect.Root, "root");
 
-function Root<T extends CollectionItem = CollectionItem>({
+function Root({
   children,
   onValueChange,
   ...rest
-}: SelectRootProps<T>) {
+}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
+  onValueChange?: (value: string | string[]) => void;
+}) {
   return (
     <RootBase
       {...rest}
@@ -86,7 +47,7 @@ const Control = withContext(ArkSelect.Control, "control");
 
 const Trigger = withContext(ArkSelect.Trigger, "trigger");
 
-function Indicator({ children, className, ...rest }: SelectIndicatorProps) {
+function Indicator({ children, className, ...rest }: ArkSelect.IndicatorProps) {
   const slots = useSlots();
 
   return (
@@ -105,13 +66,13 @@ const SeparatorPart = withContext(Separator, {
 
 const ValueText = withContext(ArkSelect.ValueText, "valueText");
 
-function Positioner(props: SelectPositionerProps) {
+function Positioner(props: ArkSelect.PositionerProps) {
   return <ArkSelect.Positioner {...props} />;
 }
 
 const Content = withContext(ArkSelect.Content, "content");
 
-function ItemGroup(props: SelectItemGroupProps) {
+function ItemGroup(props: ArkSelect.ItemGroupProps) {
   return <ArkSelect.ItemGroup {...props} />;
 }
 
@@ -131,7 +92,25 @@ const Empty = withContext("div", {
 });
 // #endregion
 
+interface PresetItem extends Omit<BaseSelectPresetItem, "label"> {
+  label: string;
+}
+
 // #region Shorthand
+export interface SelectProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "collection">,
+    Omit<SelectContract, "items" | "placeholder"> {
+  /**
+   * Whether to show a clear button when a value is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  items?: Array<PresetItem | string>;
+  placeholder?: string;
+}
+
 function SelectShorthand({
   clearable = false,
   items = [],
@@ -185,21 +164,6 @@ Indicator.displayName = "Select.Indicator";
 Positioner.displayName = "Select.Positioner";
 ItemGroup.displayName = "Select.ItemGroup";
 // #endregion
-
-export type {
-  SelectClearTriggerProps,
-  SelectContentProps,
-  SelectControlProps,
-  SelectIndicatorProps,
-  SelectItemGroupLabelProps,
-  SelectItemGroupProps,
-  SelectItemIndicatorProps,
-  SelectItemProps,
-  SelectItemTextProps,
-  SelectPositionerProps,
-  SelectTriggerProps,
-  SelectValueTextProps,
-} from "@ark-ui/react/select";
 
 export const Select = Object.assign(SelectShorthand, {
   ClearTrigger,

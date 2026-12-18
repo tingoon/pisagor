@@ -3,10 +3,11 @@ import type { HTMLArkProps } from "@ark-ui/react/factory";
 import type { ItemRootContract } from "@pisagor/contracts";
 import { type ItemVariantProps, itemRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
-import { createSlotContext } from "../../internal";
+import { createSlotContext } from "../../utils";
+import { ItemGroup, ItemSeparator } from "./item-group";
 import { useItemGroup } from "./item-group.context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: ItemStylesContext,
   useSlots,
@@ -15,10 +16,8 @@ const {
   name: "Item",
   recipe: itemRecipe,
 });
-// #endregion
 
-// #region Anatomy
-export function ItemRoot({
+function Root({
   size: sizeProp,
   variant: variantProp,
   children,
@@ -41,8 +40,7 @@ export function ItemRoot({
       <ark.div
         {...rest}
         className={slots.root({ className })}
-        data-part="root"
-        data-scope="item"
+        data-item-root=""
         data-variant={variant}
       >
         {children}
@@ -51,7 +49,7 @@ export function ItemRoot({
   );
 }
 
-export function ItemMedia({
+function Media({
   variant = "default",
   children,
   className,
@@ -63,8 +61,7 @@ export function ItemMedia({
     <div
       {...rest}
       className={slots.media({ className, variant })}
-      data-part="media"
-      data-scope="item"
+      data-item-media=""
       data-variant={variant}
     >
       {children}
@@ -72,29 +69,30 @@ export function ItemMedia({
   );
 }
 
-export const ItemContent = withContext("div", "content");
+const Content = withContext("div", "content");
 
-export const ItemTitle = withContext("div", "title");
+const Title = withContext("div", "title");
 
-export const ItemDescription = withContext("p", "description");
+const Description = withContext("p", "description");
 
-export const ItemActions = withContext("div", "actions");
+const Actions = withContext("div", "actions");
 
-export const ItemHeader = withContext("div", "header");
+const Header = withContext("div", "header");
 
-export const ItemFooter = withContext("div", "footer");
+const Footer = withContext("div", "footer");
 // #endregion
 
-// #region Types
-export type ItemProps = ComponentProps<typeof ItemRoot>;
-export type ItemMediaProps = ComponentProps<typeof ItemMedia>;
-export type ItemHeaderProps = ComponentProps<typeof ItemHeader>;
-export type ItemContentProps = ComponentProps<typeof ItemContent>;
-export type ItemTitleProps = ComponentProps<typeof ItemTitle>;
-export type ItemDescriptionProps = ComponentProps<typeof ItemDescription>;
-export type ItemActionsProps = ComponentProps<typeof ItemActions>;
-export type ItemFooterProps = ComponentProps<typeof ItemFooter>;
-// #endregion
+Root.displayName = "Item";
+Media.displayName = "Item.Media";
 
-ItemRoot.displayName = "Item";
-ItemMedia.displayName = "Item.Media";
+export const Item = Object.assign(Root, {
+  Actions,
+  Content,
+  Description,
+  Footer,
+  Group: ItemGroup,
+  Header,
+  Media,
+  Separator: ItemSeparator,
+  Title,
+});

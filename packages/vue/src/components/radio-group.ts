@@ -8,7 +8,6 @@ import type {
   RadioGroupContract,
   RadioGroupItemRootContract,
   RadioGroupPresetItem as BaseRadioGroupPresetItem,
-  RadioGroupRootContract,
 } from "@pisagor/contracts";
 import {
   fieldRecipe,
@@ -16,10 +15,10 @@ import {
   radioGroupRecipe,
 } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "RadioGroup",
   recipe: radioGroupItemRecipe,
 });
@@ -33,15 +32,9 @@ interface RadioGroupPresetItem extends Omit<BaseRadioGroupPresetItem, "label"> {
 export type RadioGroupRootProps = Omit<
   RadioGroupRootPrimitiveProps,
   "onValueChange"
-> &
-  RadioGroupRootContract & {
-    onValueChange?: (value: string | null) => void;
-  };
-
-export interface RadioGroupProps
-  extends Omit<RadioGroupRootProps, "children">, RadioGroupContract {
-  items?: RadioGroupPresetItem[];
-}
+> & {
+  onValueChange?: (value: string | null) => void;
+};
 
 type RadioGroupItemProps = RadioGroupItemPrimitiveProps &
   RadioGroupItemRootContract;
@@ -86,14 +79,14 @@ const Root = defineComponent({
 
 const Item = withProvider<RadioGroupItemProps>(RadioGroupPrimitive.Item, {
   name: "Item",
-  slot: "root",
+  slot: "item",
 });
 
 const ItemControl = withContext<RadioGroupItemControlProps>(
   RadioGroupPrimitive.ItemControl,
   {
     name: "ItemControl",
-    slot: "control",
+    slot: "itemControl",
   },
 );
 
@@ -145,6 +138,11 @@ const Label = defineComponent({
 // #endregion
 
 // #region Shorthand
+export interface RadioGroupProps
+  extends Omit<RadioGroupRootProps, "children">, RadioGroupContract {
+  items?: RadioGroupPresetItem[];
+}
+
 const RadioGroupShorthand = defineComponent({
   inheritAttrs: false,
   name: "RadioGroup",

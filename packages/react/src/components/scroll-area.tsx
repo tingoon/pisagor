@@ -1,61 +1,44 @@
 import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area";
-import type {
-  ScrollAreaRootProps as ScrollAreaRootPrimitiveProps,
-  ScrollAreaScrollbarProps,
-  ScrollAreaThumbProps,
-  ScrollAreaViewportProps,
-} from "@ark-ui/react/scroll-area";
-import type {
-  ScrollAreaContract,
-  ScrollAreaRootContract,
-} from "@pisagor/contracts";
 import { scrollAreaRecipe } from "@pisagor/recipes";
-import type { ComponentProps, FunctionComponent } from "react";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "ScrollArea",
   recipe: scrollAreaRecipe,
 });
-// #endregion
 
-// #region Anatomy
-const ScrollAreaRoot = withProvider(
-  ArkScrollArea.Root,
-  "root",
-) as FunctionComponent<ScrollAreaRootPrimitiveProps & ScrollAreaRootContract>;
+const Root = withProvider(ArkScrollArea.Root, "root");
 
-const ScrollAreaViewport = withContext(ArkScrollArea.Viewport, "viewport");
+const Viewport = withContext(ArkScrollArea.Viewport, "viewport");
 
-const ScrollAreaContent = withContext(ArkScrollArea.Content, "content");
+const Content = withContext(ArkScrollArea.Content, "content");
 
-const ScrollAreaCorner = withContext(ArkScrollArea.Corner, "corner");
+const Corner = withContext(ArkScrollArea.Corner, "corner");
 
-const ScrollAreaScrollbar = withContext(ArkScrollArea.Scrollbar, "scrollbar");
+const Scrollbar = withContext(ArkScrollArea.Scrollbar, "scrollbar");
 
-const ScrollAreaThumb = withContext(ArkScrollArea.Thumb, "thumb");
-// #endregion
-
-// #region Types
-export interface ScrollAreaProps
-  extends
-    Omit<ComponentProps<typeof ScrollAreaRoot>, "children">,
-    ScrollAreaContract {
-  children?: React.ReactNode;
-  /** Extra props forwarded to each scroll area scrollbar element */
-  scrollbarProps?: Omit<
-    ScrollAreaScrollbarProps,
-    "children" | "className" | "orientation"
-  >;
-  /** Extra props forwarded to each scroll area thumb element */
-  thumbProps?: Omit<ScrollAreaThumbProps, "children" | "className">;
-  /** Extra props forwarded to the scroll area viewport element */
-  viewportProps?: Omit<ScrollAreaViewportProps, "children" | "className">;
-}
+const Thumb = withContext(ArkScrollArea.Thumb, "thumb");
 // #endregion
 
 // #region Closed
+export interface ScrollAreaProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  children?: React.ReactNode;
+  /** Extra props forwarded to each scroll area scrollbar element */
+  scrollbarProps?: Omit<
+    ArkScrollArea.ScrollbarProps,
+    "children" | "className" | "orientation"
+  >;
+  /** Extra props forwarded to each scroll area thumb element */
+  thumbProps?: Omit<ArkScrollArea.ThumbProps, "children" | "className">;
+  /** Extra props forwarded to the scroll area viewport element */
+  viewportProps?: Omit<ArkScrollArea.ViewportProps, "children" | "className">;
+}
+
 function ScrollAreaShorthand({
   scrollFade,
   children,
@@ -63,57 +46,37 @@ function ScrollAreaShorthand({
   thumbProps,
   viewportProps,
   className,
-  classNames,
   ...rest
 }: ScrollAreaProps) {
   return (
-    <ScrollAreaRoot {...rest} className={className} scrollFade={scrollFade}>
-      <ScrollAreaViewport {...viewportProps} className={classNames?.viewport}>
-        <ScrollAreaContent className={classNames?.content}>
-          {children}
-        </ScrollAreaContent>
-      </ScrollAreaViewport>
+    <Root {...rest} className={className} scrollFade={scrollFade}>
+      <Viewport {...viewportProps}>
+        <Content>{children}</Content>
+      </Viewport>
 
-      <ScrollAreaScrollbar
-        {...scrollbarProps}
-        className={classNames?.scrollbar}
-        orientation="vertical"
-      >
-        <ScrollAreaThumb {...thumbProps} className={classNames?.thumb} />
-      </ScrollAreaScrollbar>
+      <Scrollbar {...scrollbarProps} orientation="vertical">
+        <Thumb {...thumbProps} />
+      </Scrollbar>
 
-      <ScrollAreaScrollbar
-        {...scrollbarProps}
-        className={classNames?.scrollbar}
-        orientation="horizontal"
-      >
-        <ScrollAreaThumb {...thumbProps} className={classNames?.thumb} />
-      </ScrollAreaScrollbar>
+      <Scrollbar {...scrollbarProps} orientation="horizontal">
+        <Thumb {...thumbProps} />
+      </Scrollbar>
 
-      <ScrollAreaCorner className={classNames?.corner} />
-    </ScrollAreaRoot>
+      <Corner />
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
 ScrollAreaShorthand.displayName = "ScrollArea";
-
 // #endregion
 
-export type {
-  ScrollAreaContentProps,
-  ScrollAreaCornerProps,
-  ScrollAreaScrollbarProps,
-  ScrollAreaThumbProps,
-  ScrollAreaViewportProps,
-} from "@ark-ui/react/scroll-area";
-
 export const ScrollArea = Object.assign(ScrollAreaShorthand, {
-  Content: ScrollAreaContent,
-  Corner: ScrollAreaCorner,
-  Root: ScrollAreaRoot,
-  Scrollbar: ScrollAreaScrollbar,
-  Thumb: ScrollAreaThumb,
-  Viewport: ScrollAreaViewport,
+  Content,
+  Corner,
+  Root,
+  Scrollbar,
+  Thumb,
+  Viewport,
 });

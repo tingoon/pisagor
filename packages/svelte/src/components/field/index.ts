@@ -1,28 +1,27 @@
-import FieldContent from "./field-content.svelte";
-import FieldDescription from "./field-description.svelte";
-import FieldError from "./field-error.svelte";
-import FieldGroup from "./field-group.svelte";
-import FieldHelper from "./field-helper.svelte";
-import FieldLabel from "./field-label.svelte";
-import FieldLegend from "./field-legend.svelte";
-import FieldRequiredIndicator from "./field-required-indicator.svelte";
-import FieldRoot from "./field-root.svelte";
-import FieldSeparator from "./field-separator.svelte";
-import FieldSet from "./field-set.svelte";
-import FieldTitle from "./field-title.svelte";
-
-export const Field = Object.assign(FieldRoot, {
-  Content: FieldContent,
-  Description: FieldDescription,
-  Error: FieldError,
-  Group: FieldGroup,
-  Helper: FieldHelper,
-  Label: FieldLabel,
-  Legend: FieldLegend,
-  RequiredIndicator: FieldRequiredIndicator,
-  Separator: FieldSeparator,
-  Set: FieldSet,
-  Title: FieldTitle,
+import Content from "./field-content.svelte";
+import Description from "./field-description.svelte";
+import Error from "./field-error.svelte";
+import Group from "./field-group.svelte";
+import Helper from "./field-helper.svelte";
+import Label from "./field-label.svelte";
+import Legend from "./field-legend.svelte";
+import RequiredIndicator from "./field-required-indicator.svelte";
+import Root from "./field-root.svelte";
+import Separator from "./field-separator.svelte";
+import Set from "./field-set.svelte";
+import Title from "./field-title.svelte";
+export const Field = Object.assign(Root, {
+  Content,
+  Description,
+  Error,
+  Group,
+  Helper,
+  Label,
+  Legend,
+  RequiredIndicator,
+  Separator,
+  Set,
+  Title,
 });
 
 export { useField, useFieldSlots } from "./field.context";

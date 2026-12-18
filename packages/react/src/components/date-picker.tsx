@@ -3,10 +3,6 @@ import {
   useDatePickerContext,
 } from "@ark-ui/react/date-picker";
 import { Portal } from "@ark-ui/react/portal";
-import type {
-  DatePickerInputProps as DatePickerInputPrimitiveProps,
-  DatePickerRootProps as DatePickerRootPrimitiveProps,
-} from "@ark-ui/react/date-picker";
 import {
   CalendarIcon,
   CaretLeftIcon,
@@ -14,13 +10,10 @@ import {
   ClockIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import type {
-  DatePickerContract,
-  DatePickerRootContract,
-} from "@pisagor/contracts";
 import { calendarRecipe, datePickerRecipe } from "@pisagor/recipes";
 import { createContext, type ReactNode, use } from "react";
-import { type FormControlVariant, createSlotContext } from "../internal";
+import { type FormControlVariant } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { Calendar, CalendarSlotsContext } from "./calendar";
 import type { InputProps } from "./input";
@@ -28,36 +21,14 @@ import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
-const {
-  Context: DatePickerSlotsContext,
-  withContext,
-  useSlots,
-} = createSlotContext({
-  name: "DatePicker",
-  recipe: datePickerRecipe,
-});
+export type DatePickerInputProps = ArkDatePicker.InputProps;
 
-const DatePickerVariantContext = createContext<
-  "primary" | "secondary" | undefined
->(undefined);
-DatePickerVariantContext.displayName = "DatePickerVariantContext";
-// #endregion
+export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
 
-// #region Types
-
-export type DatePickerInputProps = DatePickerInputPrimitiveProps;
-
-export type DatePickerTimeInputProps = Omit<
-  InputProps,
-  "clearable" | "recipe"
-> &
-  DatePickerRootContract;
-
-export interface DatePickerRootProps
-  extends
-    Omit<DatePickerRootPrimitiveProps, "onValueChange">,
-    DatePickerRootContract {
+export interface DatePickerRootProps extends Omit<
+  ArkDatePicker.RootProps,
+  "onValueChange"
+> {
   /** Visual shell variant. Defaults to `primary`. */
   variant?: FormControlVariant;
   onValueChange?: (value: DatePickerRootProps["value"]) => void;
@@ -70,33 +41,24 @@ export interface DatePickerRootProps
   calendarRecipe?: typeof calendarRecipe;
 }
 
-export interface DatePickerProps
-  extends DatePickerRootProps, DatePickerContract {
-  /** Calendar content; defaults to month/year navigation and the day grid. */
-  children?: ReactNode;
-  /**
-   * Whether to show a clear button when a date is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Props forwarded to the text input. */
-  inputProps?: Omit<
-    InputProps,
-    "clearable" | "placeholder" | "size" | "variant"
-  >;
-  /** Input placeholder. */
-  placeholder?: string;
-  /** Input size. */
-  size?: InputProps["size"];
-}
-
-// #endregion
-
 // #region Anatomy
+const {
+  Context: DatePickerSlotsContext,
+  withContext,
+  useClassNames,
+  useSlots,
+} = createSlotContext({
+  name: "DatePicker",
+  recipe: datePickerRecipe,
+});
+
+const VariantContext = createContext<"primary" | "secondary" | undefined>(
+  undefined,
+);
+VariantContext.displayName = "VariantContext";
+
 function Root({
   variant,
-  positioning = { placement: "top" },
   children,
   onValueChange,
   recipe = datePickerRecipe,
@@ -112,7 +74,7 @@ function Root({
 
   return (
     <DatePickerSlotsContext value={{ slots, variants: {} as never }}>
-      <DatePickerVariantContext value={variant}>
+      <VariantContext value={variant}>
         <CalendarSlotsContext
           value={{ slots: calendarSlots, variants: calendarResolved as never }}
         >
@@ -124,12 +86,11 @@ function Root({
                 ? (details) => onValueChange(details.value)
                 : undefined
             }
-            positioning={positioning}
           >
             {children}
           </ArkDatePicker.Root>
         </CalendarSlotsContext>
-      </DatePickerVariantContext>
+      </VariantContext>
     </DatePickerSlotsContext>
   );
 }
@@ -160,13 +121,12 @@ function TimeInput({
   ref,
   onChange,
   className,
-  classNames,
   recipe = datePickerRecipe,
   variant,
   ...rest
 }: DatePickerTimeInputProps) {
   const styles = use(DatePickerSlotsContext);
-  const contextVariant = use(DatePickerVariantContext);
+  const contextVariant = use(VariantContext);
   const slots = styles?.slots ?? recipe();
 
   return (
@@ -176,7 +136,6 @@ function TimeInput({
       </InputGroup.Addon>
       <InputGroup.Input
         className={slots.timer({ className })}
-        classNames={classNames}
         defaultValue={defaultValue}
         disabled={disabled}
         id={id}
@@ -248,9 +207,28 @@ function ShorthandClearTrigger() {
   );
 }
 
-export function DatePickerShorthand({
+export interface DatePickerProps extends DatePickerRootProps {
+  /** Calendar content; defaults to month/year navigation and the day grid. */
+  children?: ReactNode;
+  /**
+   * Whether to show a clear button when a date is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Props forwarded to the text input. */
+  inputProps?: Omit<
+    InputProps,
+    "clearable" | "placeholder" | "size" | "variant"
+  >;
+  /** Input placeholder. */
+  placeholder?: string;
+  /** Input size. */
+  size?: InputProps["size"];
+}
+
+function DatePickerShorthand({
   children,
-  classNames,
   clearable = false,
   inputProps,
   placeholder,
@@ -263,7 +241,6 @@ export function DatePickerShorthand({
   return (
     <Root {...rest} variant={variant}>
       <ShorthandField
-        classNames={classNames}
         clearable={clearable}
         inputProps={inputProps}
         openLabel={m("datePicker.openCalendar")}
@@ -273,10 +250,8 @@ export function DatePickerShorthand({
       />
 
       <Portal>
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
-            {children ?? <DefaultCalendar />}
-          </Content>
+        <Positioner>
+          <Content>{children ?? <DefaultCalendar />}</Content>
         </Positioner>
       </Portal>
     </Root>
@@ -284,7 +259,6 @@ export function DatePickerShorthand({
 }
 
 function ShorthandField({
-  classNames,
   clearable,
   inputProps,
   openLabel,
@@ -293,12 +267,13 @@ function ShorthandField({
   variant,
 }: Pick<
   DatePickerProps,
-  "classNames" | "clearable" | "inputProps" | "placeholder" | "size" | "variant"
+  "clearable" | "inputProps" | "placeholder" | "size" | "variant"
 > & { openLabel: string }) {
+  const classNames = useClassNames();
   const slots = useSlots();
 
   return (
-    <Control className={classNames?.control}>
+    <Control>
       <InputGroup size={size} variant={variant}>
         <Input
           render={
@@ -330,16 +305,6 @@ function ShorthandField({
   );
 }
 // #endregion
-
-export type {
-  DatePickerClearTriggerProps,
-  DatePickerContentProps,
-  DatePickerControlProps,
-  DatePickerPositionerProps,
-  DatePickerPresetTriggerProps,
-  DatePickerTriggerProps,
-  DatePickerValueTextProps,
-} from "@ark-ui/react/date-picker";
 
 export const DatePicker = Object.assign(DatePickerShorthand, {
   ClearTrigger,

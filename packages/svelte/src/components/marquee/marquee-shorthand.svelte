@@ -1,8 +1,5 @@
 <script lang="ts">
-  import type {
-    MarqueeContract,
-    MarqueeRootContract,
-  } from "@pisagor/contracts";
+  import type { MarqueeContract } from "@pisagor/contracts";
   import type { ComponentProps, Snippet } from "svelte";
   import MarqueeContent from "./marquee-content.svelte";
   import MarqueeEdge from "./marquee-edge.svelte";
@@ -18,8 +15,7 @@
      * @defaultValue true
      */
     showEdges?: boolean;
-  } & MarqueeRootContract &
-    MarqueeContract;
+  } & MarqueeContract;
 
   let {
     classNames,

@@ -14,81 +14,22 @@ import type {
 import { actionBarRecipe } from "@pisagor/recipes";
 import type {
   ComponentProps,
+  ComponentPropsWithRef,
   MouseEvent,
-  ReactNode,
   ReactElement,
+  ReactNode,
 } from "react";
 import { createContext, use, useCallback, useMemo } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Badge, type BadgeProps } from "./badge";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
-import { Separator, type SeparatorProps } from "./separator";
+import {
+  Separator as SeparatorPrimitive,
+  type SeparatorProps,
+} from "./separator";
 
-// #region Context
-const {
-  Context: ActionBarStylesContext,
-  useSlots,
-  useVariants,
-  withContext,
-} = createSlotContext({
-  name: "ActionBar",
-  recipe: actionBarRecipe,
-});
-
-interface ActionBarPositioning {
-  /**
-   * The gutter from the edge in pixels.
-   *
-   * @defaultValue "16px"
-   */
-  gutter?: string;
-  /**
-   * The placement of the action bar.
-   *
-   * @defaultValue "bottom"
-   */
-  placement?: "bottom" | "bottom-start" | "bottom-end";
-}
-
-interface ActionBarStateValue {
-  /** The open state of the action bar */
-  isOpen?: boolean;
-  /** Whether to lazy mount the action bar */
-  lazyMount?: boolean;
-  /** The function to call when the action bar is closed */
-  onClose?: () => void;
-  /** The function to call when the action bar is opened */
-  onOpen?: () => void;
-  /** The positioning of the action bar. */
-  positioning: ActionBarPositioning;
-  /** Whether to unmount on exit */
-  unmountOnExit?: boolean;
-}
-
-const ActionBarStateContext = createContext<ActionBarStateValue | undefined>(
-  undefined,
-);
-
-function useActionBarState() {
-  const state = use(ActionBarStateContext);
-  if (state === undefined) {
-    throw new Error("useActionBar must be used within ActionBarContext.");
-  }
-
-  return state;
-}
-
-function useActionBar() {
-  return { slots: useSlots(), variants: useVariants(), ...useActionBarState() };
-}
-// #endregion
-
-// #region Types
-interface ActionBarActionItem extends Omit<
-  BaseActionBarActionItem,
-  "icon" | "label"
-> {
+interface ActionItem extends Omit<BaseActionBarActionItem, "icon" | "label"> {
   icon?: ReactNode;
   label: string;
   onClick: () => void;
@@ -96,7 +37,7 @@ interface ActionBarActionItem extends Omit<
 
 export interface ActionBarRootProps
   extends
-    Pick<ActionBarStateValue, "lazyMount" | "unmountOnExit">,
+    Pick<StateValue, "lazyMount" | "unmountOnExit">,
     ActionBarRootContract {
   children?: ReactNode;
   /**
@@ -121,38 +62,16 @@ export interface ActionBarRootProps
    */
   open?: boolean;
   /** Placement and gutter of the action bar. */
-  positioning?: ActionBarStateValue["positioning"];
+  positioning?: StateValue["positioning"];
   /** The function to call when the open state of the action bar changes. */
   onOpenChange?: (open: boolean) => void;
 }
 
-export interface ActionBarProps
-  extends Omit<ActionBarRootProps, "children">, ActionBarContract {
-  /** Action buttons built from data, rendered in the body. */
-  actions?: ActionBarActionItem[];
-  /** Extra toolbar content, rendered in the body after `actions`. */
-  children?: ReactNode;
-  /** Selected item count shown at the start of the bar. */
-  count?: number;
-  /**
-   * Whether to show the close button.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Element that opens the bar. */
-  trigger?: ReactNode;
-}
-
-export type ActionBarTriggerProps = HTMLArkProps<"button">;
-
-export type ActionBarPositionerProps = ComponentProps<"div">;
-
-export type ActionBarContentProps = ComponentProps<"div">;
+type ActionBarTriggerProps = HTMLArkProps<"button">;
 
 export type ActionBarSeparatorProps = SeparatorProps;
 
-export type ActionBarCloseProps = HTMLArkProps<"button">;
+type ActionBarCloseProps = HTMLArkProps<"button">;
 
 export interface ActionBarValueProps
   extends BadgeProps, ActionBarValueContract {
@@ -160,15 +79,65 @@ export interface ActionBarValueProps
   label?: string;
 }
 
-export type ActionBarBodyProps = ComponentProps<"div">;
-// #endregion
-
 // #region Constants
 const defaultPositioning = { gutter: "16px", placement: "bottom" } as const;
-// #endregion
 
-// #region Anatomy
-export function ActionBarRoot({
+const {
+  Context: ActionBarStylesContext,
+  useSlots,
+  useVariants,
+  withContext,
+} = createSlotContext({
+  name: "ActionBar",
+  recipe: actionBarRecipe,
+});
+
+interface Positioning {
+  /**
+   * The gutter from the edge in pixels.
+   *
+   * @defaultValue "16px"
+   */
+  gutter?: string;
+  /**
+   * The placement of the action bar.
+   *
+   * @defaultValue "bottom"
+   */
+  placement?: "bottom" | "bottom-start" | "bottom-end";
+}
+
+interface StateValue {
+  /** The open state of the action bar */
+  isOpen?: boolean;
+  /** Whether to lazy mount the action bar */
+  lazyMount?: boolean;
+  /** The function to call when the action bar is closed */
+  onClose?: () => void;
+  /** The function to call when the action bar is opened */
+  onOpen?: () => void;
+  /** The positioning of the action bar. */
+  positioning: Positioning;
+  /** Whether to unmount on exit */
+  unmountOnExit?: boolean;
+}
+
+const StateContext = createContext<StateValue | undefined>(undefined);
+
+function useActionBarState() {
+  const state = use(StateContext);
+  if (state === undefined) {
+    throw new Error("useActionBar must be used within ActionBarContext.");
+  }
+
+  return state;
+}
+
+function useActionBar() {
+  return { slots: useSlots(), variants: useVariants(), ...useActionBarState() };
+}
+
+function Root({
   closeOnEscape = true,
   defaultOpen = false,
   lazyMount,
@@ -241,16 +210,12 @@ export function ActionBarRoot({
         variants: { placement: positioning.placement } as never,
       }}
     >
-      <ActionBarStateContext value={state}>{children}</ActionBarStateContext>
+      <StateContext value={state}>{children}</StateContext>
     </ActionBarStylesContext>
   );
 }
 
-export function ActionBarTrigger({
-  className,
-  onClick,
-  ...rest
-}: ActionBarTriggerProps) {
+function Trigger({ className, onClick, ...rest }: ActionBarTriggerProps) {
   const { onOpen, isOpen, slots } = useActionBar();
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -263,8 +228,7 @@ export function ActionBarTrigger({
       {...rest}
       aria-expanded={isOpen}
       className={slots.trigger({ className })}
-      data-part="trigger"
-      data-scope="action-bar"
+      data-action-bar-trigger=""
       data-state={isOpen ? "open" : "closed"}
       onClick={handleClick}
       type="button"
@@ -272,11 +236,11 @@ export function ActionBarTrigger({
   );
 }
 
-export function ActionBarPositioner({
+function Positioner({
   className,
   style,
   ...rest
-}: ActionBarPositionerProps) {
+}: ComponentPropsWithRef<"div">) {
   const { isOpen, lazyMount, unmountOnExit, positioning, slots } =
     useActionBar();
 
@@ -289,20 +253,16 @@ export function ActionBarPositioner({
         <div
           {...rest}
           className={slots.positioner({ className })}
-          data-part="positioner"
           data-placement={positioning.placement}
-          data-scope="action-bar"
           style={{ "--gutter": positioning.gutter, ...style }}
+          data-action-bar-positioner=""
         />
       }
     />
   );
 }
 
-export function ActionBarContent({
-  className,
-  ...rest
-}: ActionBarContentProps) {
+function Content({ className, ...rest }: ComponentPropsWithRef<"div">) {
   const slots = useSlots();
 
   return (
@@ -310,34 +270,25 @@ export function ActionBarContent({
       role="toolbar"
       {...rest}
       className={slots.content({ className })}
-      data-part="content"
-      data-scope="action-bar"
+      data-action-bar-content=""
     />
   );
 }
 
-export function ActionBarSeparator({
-  className,
-  ...rest
-}: ActionBarSeparatorProps) {
+function Separator({ className, ...rest }: ActionBarSeparatorProps) {
   const slots = useSlots();
 
   return (
-    <Separator
+    <SeparatorPrimitive
       {...rest}
       className={slots.separator({ className })}
-      data-part="separator"
-      data-scope="action-bar"
+      data-action-bar-separator=""
       orientation="vertical"
     />
   );
 }
 
-export function ActionBarClose({
-  onClick,
-  className,
-  ...rest
-}: ActionBarCloseProps) {
+function Close({ onClick, className, ...rest }: ActionBarCloseProps) {
   const { m } = useLocale();
   const { onClose, isOpen, slots } = useActionBar();
 
@@ -351,8 +302,7 @@ export function ActionBarClose({
       aria-label={m("actionBar.close")}
       {...rest}
       className={slots.close({ className })}
-      data-part="close"
-      data-scope="action-bar"
+      data-action-bar-close=""
       data-state={isOpen ? "open" : "closed"}
       onClick={handleClick}
       type="button"
@@ -360,7 +310,7 @@ export function ActionBarClose({
   );
 }
 
-export function ActionBarValue({
+function Value({
   count = 0,
   children,
   label,
@@ -373,8 +323,7 @@ export function ActionBarValue({
     <Badge
       {...rest}
       className={slots.value({ className })}
-      data-part="value"
-      data-scope="action-bar"
+      data-action-bar-value=""
       variant="secondary"
     >
       {children ?? label ?? count}
@@ -382,14 +331,31 @@ export function ActionBarValue({
   );
 }
 
-export const ActionBarBody = withContext("div", "body");
+const Body = withContext("div", "body");
 // #endregion
 
 // #region Shorthand
-export function ActionBarShorthand({
+export interface ActionBarProps
+  extends Omit<ActionBarRootProps, "children">, ActionBarContract {
+  /** Action buttons built from data, rendered in the body. */
+  actions?: ActionItem[];
+  /** Extra toolbar content, rendered in the body after `actions`. */
+  children?: ReactNode;
+  /** Selected item count shown at the start of the bar. */
+  count?: number;
+  /**
+   * Whether to show the close button.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Element that opens the bar. */
+  trigger?: ReactElement;
+}
+
+function ActionBarShorthand({
   actions,
   children,
-  classNames,
   count,
   showCloseButton = true,
   trigger,
@@ -399,27 +365,18 @@ export function ActionBarShorthand({
   const hasBody = hasActions || children !== undefined;
 
   return (
-    <ActionBarRoot {...rest}>
-      {trigger !== undefined && (
-        <ActionBarTrigger
-          className={classNames?.trigger}
-          render={trigger as ReactElement}
-        />
-      )}
+    <Root {...rest}>
+      {trigger !== undefined && <Trigger render={trigger} />}
 
       <Portal>
-        <ActionBarPositioner className={classNames?.positioner}>
-          <ActionBarContent className={classNames?.content}>
-            {count !== undefined && (
-              <ActionBarValue className={classNames?.value} count={count} />
-            )}
+        <Positioner>
+          <Content>
+            {count !== undefined && <Value count={count} />}
 
-            {count !== undefined && hasBody && (
-              <ActionBarSeparator className={classNames?.separator} />
-            )}
+            {count !== undefined && hasBody && <Separator />}
 
             {hasBody && (
-              <ActionBarBody className={classNames?.body}>
+              <Body>
                 {actions?.map((action) => (
                   <Button
                     disabled={action.disabled}
@@ -434,43 +391,41 @@ export function ActionBarShorthand({
                 ))}
 
                 {children}
-              </ActionBarBody>
+              </Body>
             )}
 
-            {showCloseButton && hasBody && (
-              <ActionBarSeparator className={classNames?.separator} />
-            )}
+            {showCloseButton && hasBody && <Separator />}
 
             {showCloseButton && (
-              <ActionBarClose className={classNames?.close}>
+              <Close>
                 <XIcon aria-hidden />
-              </ActionBarClose>
+              </Close>
             )}
-          </ActionBarContent>
-        </ActionBarPositioner>
+          </Content>
+        </Positioner>
       </Portal>
-    </ActionBarRoot>
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-ActionBarRoot.displayName = "ActionBar.Root";
-ActionBarTrigger.displayName = "ActionBar.Trigger";
-ActionBarPositioner.displayName = "ActionBar.Positioner";
-ActionBarContent.displayName = "ActionBar.Content";
-ActionBarSeparator.displayName = "ActionBar.Separator";
-ActionBarClose.displayName = "ActionBar.Close";
-ActionBarValue.displayName = "ActionBar.Value";
+Root.displayName = "ActionBar.Root";
+Trigger.displayName = "ActionBar.Trigger";
+Positioner.displayName = "ActionBar.Positioner";
+Content.displayName = "ActionBar.Content";
+Separator.displayName = "ActionBar.Separator";
+Close.displayName = "ActionBar.Close";
+Value.displayName = "ActionBar.Value";
 // #endregion
 
 export const ActionBar = Object.assign(ActionBarShorthand, {
-  Body: ActionBarBody,
-  Close: ActionBarClose,
-  Content: ActionBarContent,
-  Positioner: ActionBarPositioner,
-  Root: ActionBarRoot,
-  Separator: ActionBarSeparator,
-  Trigger: ActionBarTrigger,
-  Value: ActionBarValue,
+  Body,
+  Close,
+  Content,
+  Positioner,
+  Root,
+  Separator,
+  Trigger,
+  Value,
 });

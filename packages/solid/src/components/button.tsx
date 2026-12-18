@@ -37,8 +37,7 @@ export function Button(props: ButtonProps): JSX.Element {
       {...rest}
       aria-busy={loading() || undefined}
       class={slots().base({ class: local.class })}
-      data-part="root"
-      data-scope="button"
+      data-button-root=""
       data-size={local.size ?? "md"}
       data-state={loading() ? "loading" : "idle"}
       data-variant={local.variant ?? "default"}

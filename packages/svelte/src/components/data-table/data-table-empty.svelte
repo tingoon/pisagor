@@ -13,12 +13,7 @@
   const span = $derived(colSpan ?? table.getAllColumns().length);
 </script>
 
-<Table.Row
-  {...rest}
-  class={className}
-  data-part="empty"
-  data-scope="data-table"
->
+<Table.Row {...rest} class={className} data-data-table-empty="">
   <Table.Cell class={slots.empty()} colspan={span}>
     {#if children}
       {@render children()}

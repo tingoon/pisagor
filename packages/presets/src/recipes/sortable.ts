@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from "tailwind-variants";
 
 export const sortableRecipe = tv({
-  root: ["m-0 flex list-none gap-2 p-0"],
+  base: ["m-0 flex list-none gap-2 p-0"],
   defaultVariants: {
     /** Layout orientation. */
     orientation: "vertical",

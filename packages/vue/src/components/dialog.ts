@@ -19,13 +19,13 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Dialog",
   recipe: dialogRecipe,
 });
@@ -39,33 +39,6 @@ export type DialogHeaderProps = HTMLArkProps<"div">;
 export type DialogBodyProps = HTMLArkProps<"div">;
 
 export type DialogFooterProps = HTMLArkProps<"div">;
-
-export interface DialogProps
-  extends
-    Omit<DialogRootProps, "title">,
-    Omit<DialogContract, "actions" | "description" | "title" | "trigger"> {
-  /** Footer action area. Also available as the `actions` slot. */
-  actions?: VNodeChild;
-  /** Supporting copy in the header. Also available as the `description` slot. */
-  description?: VNodeChild;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Dialog title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<DialogRootProps>(DialogPrimitive.Root, {
   name: "Root",
   renderless: true,
@@ -112,7 +85,7 @@ const CloseTrigger = withContext<DialogCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
   DialogPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "inline" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
@@ -121,6 +94,31 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
  * Slots: `trigger` (single element, rendered `as-child`), `title`,
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
+
+export interface DialogProps
+  extends
+    Omit<DialogRootProps, "title">,
+    Omit<DialogContract, "actions" | "description" | "title" | "trigger"> {
+  /** Footer action area. Also available as the `actions` slot. */
+  actions?: VNodeChild;
+  /** Supporting copy in the header. Also available as the `description` slot. */
+  description?: VNodeChild;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Dialog title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
+
 export const DialogShorthand = defineComponent({
   inheritAttrs: false,
   name: "Dialog",

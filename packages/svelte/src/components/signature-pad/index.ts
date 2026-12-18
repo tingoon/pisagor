@@ -1,14 +1,13 @@
-import SignaturePadShorthand from "./signature-pad.svelte";
-import SignaturePadClearTrigger from "./signature-pad-clear-trigger.svelte";
-import SignaturePadControl from "./signature-pad-control.svelte";
-import SignaturePadGuide from "./signature-pad-guide.svelte";
-import SignaturePadRoot from "./signature-pad-root.svelte";
-import SignaturePadSegment from "./signature-pad-segment.svelte";
-
+import Pad from "./signature-pad.svelte";
+import PadClearTrigger from "./signature-pad-clear-trigger.svelte";
+import PadControl from "./signature-pad-control.svelte";
+import PadGuide from "./signature-pad-guide.svelte";
+import PadRoot from "./signature-pad-root.svelte";
+import PadSegment from "./signature-pad-segment.svelte";
 export const SignaturePad = Object.assign(SignaturePadShorthand, {
-  ClearTrigger: SignaturePadClearTrigger,
-  Control: SignaturePadControl,
-  Guide: SignaturePadGuide,
-  Root: SignaturePadRoot,
-  Segment: SignaturePadSegment,
+  ClearTrigger: PadClearTrigger,
+  Control: PadControl,
+  Guide: PadGuide,
+  Root: PadRoot,
+  Segment: PadSegment,
 });

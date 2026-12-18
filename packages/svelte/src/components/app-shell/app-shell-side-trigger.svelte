@@ -56,7 +56,7 @@
   aria-pressed={open}
   class={ctx.slots.inline({ class: cn(className) })}
   data-placement={placement}
-  data-scope="app-shell"
+  data-app-shell-side-trigger=""
   data-state={open ? "open" : "closed"}
   onclick={handleClick}
   {size}

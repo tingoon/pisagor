@@ -1,18 +1,17 @@
-import FloatingPanelShorthand from "./floating-panel.svelte";
-import FloatingPanelBody from "./floating-panel-body.svelte";
-import FloatingPanelCloseTrigger from "./floating-panel-close-trigger.svelte";
-import FloatingPanelContent from "./floating-panel-content.svelte";
-import FloatingPanelControl from "./floating-panel-control.svelte";
-import FloatingPanelDragTrigger from "./floating-panel-drag-trigger.svelte";
-import FloatingPanelFooter from "./floating-panel-footer.svelte";
-import FloatingPanelHeader from "./floating-panel-header.svelte";
-import FloatingPanelPositioner from "./floating-panel-positioner.svelte";
-import FloatingPanelResizeTrigger from "./floating-panel-resize-trigger.svelte";
-import FloatingPanelRoot from "./floating-panel-root.svelte";
-import FloatingPanelStageTrigger from "./floating-panel-stage-trigger.svelte";
-import FloatingPanelTitle from "./floating-panel-title.svelte";
-import FloatingPanelTrigger from "./floating-panel-trigger.svelte";
-
+import Panel from "./floating-panel.svelte";
+import PanelBody from "./floating-panel-body.svelte";
+import PanelCloseTrigger from "./floating-panel-close-trigger.svelte";
+import PanelContent from "./floating-panel-content.svelte";
+import PanelControl from "./floating-panel-control.svelte";
+import PanelDragTrigger from "./floating-panel-drag-trigger.svelte";
+import PanelFooter from "./floating-panel-footer.svelte";
+import PanelHeader from "./floating-panel-header.svelte";
+import PanelPositioner from "./floating-panel-positioner.svelte";
+import PanelResizeTrigger from "./floating-panel-resize-trigger.svelte";
+import PanelRoot from "./floating-panel-root.svelte";
+import PanelStageTrigger from "./floating-panel-stage-trigger.svelte";
+import PanelTitle from "./floating-panel-title.svelte";
+import PanelTrigger from "./floating-panel-trigger.svelte";
 export type {
   FloatingPanelBodyProps,
   FloatingPanelCloseTriggerProps,
@@ -28,17 +27,17 @@ export type {
 } from "@ark-ui/svelte";
 
 export const FloatingPanel = Object.assign(FloatingPanelShorthand, {
-  Body: FloatingPanelBody,
-  CloseTrigger: FloatingPanelCloseTrigger,
-  Content: FloatingPanelContent,
-  Control: FloatingPanelControl,
-  DragTrigger: FloatingPanelDragTrigger,
-  Footer: FloatingPanelFooter,
-  Header: FloatingPanelHeader,
-  Positioner: FloatingPanelPositioner,
-  ResizeTrigger: FloatingPanelResizeTrigger,
-  Root: FloatingPanelRoot,
-  StageTrigger: FloatingPanelStageTrigger,
-  Title: FloatingPanelTitle,
-  Trigger: FloatingPanelTrigger,
+  Body: PanelBody,
+  CloseTrigger: PanelCloseTrigger,
+  Content: PanelContent,
+  Control: PanelControl,
+  DragTrigger: PanelDragTrigger,
+  Footer: PanelFooter,
+  Header: PanelHeader,
+  Positioner: PanelPositioner,
+  ResizeTrigger: PanelResizeTrigger,
+  Root: PanelRoot,
+  StageTrigger: PanelStageTrigger,
+  Title: PanelTitle,
+  Trigger: PanelCloseTrigger,
 });

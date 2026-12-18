@@ -16,16 +16,15 @@ import {
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { createMemo, For, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 import { createContext } from "../utils";
 import type { ToggleProps } from "./toggle";
 
-// #region Context
-const { Context: ToggleGroupStylesContext, useStyles } =
-  createSlotRecipeContext({
-    name: "ToggleGroup",
-    recipe: toggleGroupRecipe,
-  });
+// #region Anatomy
+const { Context: ToggleGroupStylesContext, useStyles } = createSlotContext({
+  name: "ToggleGroup",
+  recipe: toggleGroupRecipe,
+});
 
 export interface ToggleGroupItemOptions extends Pick<
   ToggleProps,
@@ -78,18 +77,7 @@ export interface ToggleGroupRootProps
     Omit<ToggleGroupRootContract, "items"> {
   onValueChange?: (value: string[]) => void;
 }
-
-export interface ToggleGroupProps
-  extends
-    Omit<ToggleGroupRootProps, "children" | "recipe">,
-    ToggleGroupRootContract,
-    ToggleGroupContract {
-  items?: ToggleGroupPresetItem[];
-}
-// #endregion
-
-// #region Parts
-export function ToggleGroupRoot(props: ToggleGroupRootProps): JSX.Element {
+export function Root(props: ToggleGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "variant",
@@ -154,7 +142,7 @@ export function ToggleGroupRoot(props: ToggleGroupRootProps): JSX.Element {
 }
 
 /** Item; styled like `Toggle` from the group's `variant` / `size`. */
-export function ToggleGroupItem(props: ToggleGroupItemProps): JSX.Element {
+export function Item(props: ToggleGroupItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const ctx = useToggleGroup();
 
@@ -174,23 +162,31 @@ export function ToggleGroupItem(props: ToggleGroupItemProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
+export interface ToggleGroupProps
+  extends
+    Omit<ToggleGroupRootProps, "children" | "recipe">,
+    ToggleGroupRootContract,
+    ToggleGroupContract {
+  items?: ToggleGroupPresetItem[];
+}
+
 export function ToggleGroupShorthand(props: ToggleGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (
-    <ToggleGroupRoot {...rest} class={cn(local.classNames?.root, local.class)}>
+    <Root {...rest} class={cn(local.classNames?.root, local.class)}>
       <For each={local.items}>
         {(item) => (
-          <ToggleGroupItem
+          <Item
             class={local.classNames?.item}
             disabled={item.disabled}
             value={item.value}
           >
             {item.content}
-          </ToggleGroupItem>
+          </Item>
         )}
       </For>
-    </ToggleGroupRoot>
+    </Root>
   );
 }
 // #endregion
@@ -198,6 +194,6 @@ export function ToggleGroupShorthand(props: ToggleGroupProps): JSX.Element {
 export type { ToggleGroupItemProps } from "@ark-ui/solid";
 
 export const ToggleGroup = Object.assign(ToggleGroupShorthand, {
-  Item: ToggleGroupItem,
-  Root: ToggleGroupRoot,
+  Item,
+  Root,
 });

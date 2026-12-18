@@ -1,12 +1,11 @@
-import BottomNavigationItem from "./bottom-navigation-item.svelte";
-import BottomNavigationItemIcon from "./bottom-navigation-item-icon.svelte";
-import BottomNavigationItemLabel from "./bottom-navigation-item-label.svelte";
-import BottomNavigationList from "./bottom-navigation-list.svelte";
-import BottomNavigationRoot from "./bottom-navigation-root.svelte";
-
+import NavigationItem from "./bottom-navigation-item.svelte";
+import NavigationItemIcon from "./bottom-navigation-item-icon.svelte";
+import NavigationItemLabel from "./bottom-navigation-item-label.svelte";
+import NavigationList from "./bottom-navigation-list.svelte";
+import NavigationRoot from "./bottom-navigation-root.svelte";
 export const BottomNavigation = Object.assign(BottomNavigationRoot, {
-  Item: BottomNavigationItem,
-  ItemIcon: BottomNavigationItemIcon,
-  ItemLabel: BottomNavigationItemLabel,
-  List: BottomNavigationList,
+  Item: NavigationItem,
+  ItemIcon: NavigationItemIcon,
+  ItemLabel: NavigationItemLabel,
+  List: NavigationList,
 });

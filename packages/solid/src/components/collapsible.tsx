@@ -8,44 +8,22 @@ import type {
   CollapsibleRootProps as CollapsibleRootPrimitiveProps,
   CollapsibleTriggerProps,
 } from "@ark-ui/solid";
-import type {
-  CollapsibleContract,
-  CollapsibleRootContract,
-} from "@pisagor/contracts";
 import { collapsibleRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { CaretDownIcon, createSlotRecipeContext } from "../internal";
+import { CaretDownIcon, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Collapsible",
   recipe: collapsibleRecipe,
 });
 // #endregion
 
 // #region Types
-export type CollapsibleRootProps = CollapsibleRootPrimitiveProps &
-  CollapsibleRootContract;
+export type CollapsibleRootProps = CollapsibleRootPrimitiveProps;
 
 export type CollapsibleBodyProps = HTMLArkProps<"div">;
-
-export interface CollapsibleProps
-  extends Omit<CollapsibleRootProps, "children">, CollapsibleContract {
-  /** Content revealed when open. */
-  children?: JSX.Element;
-  /** Trigger label. */
-  trigger?: JSX.Element;
-  /**
-   * Whether to render the caret indicator inside the trigger.
-   *
-   * @defaultValue true
-   */
-  showIndicator?: boolean;
-}
-// #endregion
-
-// #region Parts
 const RootBase = withProvider<CollapsibleRootProps>(CollapsiblePrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -90,6 +68,22 @@ const Body = withContext<CollapsibleBodyProps>("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
+export interface CollapsibleProps extends Omit<
+  CollapsibleRootProps,
+  "children"
+> {
+  /** Content revealed when open. */
+  children?: JSX.Element;
+  /** Trigger label. */
+  trigger?: JSX.Element;
+  /**
+   * Whether to render the caret indicator inside the trigger.
+   *
+   * @defaultValue true
+   */
+  showIndicator?: boolean;
+}
+
 export function CollapsibleShorthand(props: CollapsibleProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",

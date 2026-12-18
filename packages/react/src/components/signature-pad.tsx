@@ -1,40 +1,17 @@
 import { SignaturePad as ArkSignaturePad } from "@ark-ui/react/signature-pad";
-import type { SignaturePadRootProps as SignaturePadRootPrimitiveProps } from "@ark-ui/react/signature-pad";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
-import type {
-  SignaturePadContract,
-  SignaturePadRootContract,
-} from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
-import { createSlotContext } from "../internal";
+import type { ComponentProps } from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "SignaturePad",
   recipe: signaturePadRecipe,
 });
-// #endregion
 
-// #region Types
-type SignaturePadRootProps = SignaturePadRootPrimitiveProps &
-  SignaturePadRootContract;
-
-export interface SignaturePadProps
-  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
-  /**
-   * Whether to show the clear button.
-   *
-   * @defaultValue true
-   */
-  clearable?: boolean;
-  /** Marks the control as invalid for styling and assistive tech. */
-  invalid?: boolean;
-}
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkSignaturePad.Root, "root");
 
 const Control = withContext(ArkSignaturePad.Control, "control");
@@ -47,11 +24,24 @@ const Guide = withContext(ArkSignaturePad.Guide, "guide");
 // #endregion
 
 // #region Closed
+export interface SignaturePadProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /**
+   * Whether to show the clear button.
+   *
+   * @defaultValue true
+   */
+  clearable?: boolean;
+  /** Marks the control as invalid for styling and assistive tech. */
+  invalid?: boolean;
+}
+
 function SignaturePadShorthand({
   clearable = true,
   invalid = false,
   className,
-  classNames,
   ...rest
 }: SignaturePadProps) {
   const { m } = useLocale();
@@ -63,14 +53,10 @@ function SignaturePadShorthand({
       className={className}
       data-invalid={invalid || undefined}
     >
-      <Control
-        className={classNames?.control}
-        data-invalid={invalid || undefined}
-      >
-        <Segment className={classNames?.segment} />
+      <Control data-invalid={invalid || undefined}>
+        <Segment />
         {clearable ? (
           <ClearTrigger
-            className={classNames?.clearTrigger}
             render={
               <Button
                 aria-label={m("signaturePad.clearSignature")}
@@ -82,7 +68,7 @@ function SignaturePadShorthand({
             }
           />
         ) : null}
-        <Guide className={classNames?.guide} />
+        <Guide />
       </Control>
     </Root>
   );

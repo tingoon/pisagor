@@ -10,15 +10,12 @@ import type {
   EditableSubmitTriggerProps,
   EditableValueChangeDetails,
 } from "@ark-ui/solid";
-import type {
-  EditableContract,
-  EditableRootContract,
-} from "@pisagor/contracts";
+import type { EditableRootContract } from "@pisagor/contracts";
 import { buttonRecipe, editableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { CheckIcon, XIcon, createSlotRecipeContext } from "../internal";
+import { CheckIcon, XIcon, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { Input as TextInput, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
@@ -27,8 +24,8 @@ import { Textarea } from "./textarea";
 
 type FormControlVariant = "primary" | "secondary";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Editable",
   recipe: editableRecipe,
 });
@@ -60,23 +57,6 @@ export interface EditablePreviewProps extends EditablePreviewPrimitiveProps {
   variant?: ButtonProps["variant"];
   buttonRecipe?: typeof buttonRecipe;
 }
-
-export interface EditableShorthandProps
-  extends Omit<EditableProps, "children">, EditableContract {
-  /** Render a `Textarea` instead of a single-line `Input`. */
-  multiline?: boolean;
-  /**
-   * Whether to render cancel and submit buttons.
-   *
-   * @defaultValue true
-   */
-  showControls?: boolean;
-  /** Input and preview size. */
-  size?: InputProps["size"];
-}
-// #endregion
-
-// #region Parts
 type EditableRootProviderProps = EditableRootPrimitiveProps &
   EditableRootContract;
 
@@ -170,6 +150,22 @@ const SubmitTrigger = withContext<EditableSubmitTriggerProps>(
 
 // #region Shorthand
 const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
+
+export interface EditableShorthandProps extends Omit<
+  EditableProps,
+  "children"
+> {
+  /** Render a `Textarea` instead of a single-line `Input`. */
+  multiline?: boolean;
+  /**
+   * Whether to render cancel and submit buttons.
+   *
+   * @defaultValue true
+   */
+  showControls?: boolean;
+  /** Input and preview size. */
+  size?: InputProps["size"];
+}
 
 export function EditableShorthand(props: EditableShorthandProps): JSX.Element {
   const { m } = useLocale();

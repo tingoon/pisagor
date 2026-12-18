@@ -1,20 +1,28 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { AvatarGroupRootContract } from "@pisagor/contracts";
 import { avatarGroupRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { Avatar } from "./avatar";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "AvatarGroup",
   recipe: avatarGroupRecipe,
 });
 // #endregion
 
-export type AvatarGroupRootProps = ComponentProps<"div"> &
-  AvatarGroupRootContract;
+export type AvatarGroupRootProps = ComponentProps<"div">;
+
+export type AvatarGroupCountProps = HTMLArkProps<"div">;
+
+export const Root: Component<AvatarGroupRootProps> = withProvider<
+  ComponentProps<"div">
+>("div", { name: "Root" });
+
+export const Count: Component<AvatarGroupCountProps> = withContext<
+  ComponentProps<typeof ark.div>
+>(ark.div, { name: "Count" });
 
 export interface AvatarGroupProps extends Omit<
   AvatarGroupRootProps,
@@ -30,16 +38,6 @@ export interface AvatarGroupProps extends Omit<
   }>;
 }
 
-export type AvatarGroupCountProps = HTMLArkProps<"div">;
-
-export const AvatarGroupRoot: Component<AvatarGroupRootProps> = withProvider<
-  ComponentProps<"div"> & AvatarGroupRootContract
->("div", { name: "Root" });
-
-export const AvatarGroupCount: Component<AvatarGroupCountProps> = withContext<
-  ComponentProps<typeof ark.div>
->(ark.div, { name: "Count" });
-
 export function AvatarGroupShorthand(props: AvatarGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["max", "users"]);
   const visibleUsers = () =>
@@ -50,7 +48,7 @@ export function AvatarGroupShorthand(props: AvatarGroupProps): JSX.Element {
       : 0;
 
   return (
-    <AvatarGroupRoot {...rest}>
+    <Root {...rest}>
       <For each={visibleUsers()}>
         {(user) => (
           <Avatar
@@ -61,8 +59,8 @@ export function AvatarGroupShorthand(props: AvatarGroupProps): JSX.Element {
         )}
       </For>
       <Show when={remainingCount() > 0}>
-        <AvatarGroupCount>+{remainingCount()}</AvatarGroupCount>
+        <Count>+{remainingCount()}</Count>
       </Show>
-    </AvatarGroupRoot>
+    </Root>
   );
 }

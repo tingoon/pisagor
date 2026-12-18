@@ -3,17 +3,17 @@ import type { ItemRootContract } from "@pisagor/contracts";
 import { type ItemVariantProps, itemRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType, unref } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../../internal";
+import { type ClassValue, createSlotContext } from "../../internal";
 import { useItemGroupContextRef } from "./item-group.context";
 
 type ArkPart = Parameters<typeof h>[0];
 
-// #region Context
+// #region Anatomy
 const {
   provideStyles: provideItemStyles,
   useStyles,
   withContext,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Item",
   recipe: itemRecipe,
 });
@@ -31,10 +31,7 @@ export interface ItemMediaProps extends ItemVariantProps {
 export interface ItemHeaderProps {
   class?: unknown;
 }
-// #endregion
-
-// #region Parts
-export const ItemRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Item",
   props: {
@@ -93,7 +90,7 @@ export const ItemRoot = defineComponent({
   },
 });
 
-export const ItemMedia = defineComponent({
+const Media = defineComponent({
   inheritAttrs: false,
   name: "Item.Media",
   props: {
@@ -127,15 +124,15 @@ export const ItemMedia = defineComponent({
   },
 });
 
-export const ItemContent = withContext("div", { name: "Content" });
+const Content = withContext("div", { name: "Content" });
 
-export const ItemTitle = withContext("div", { name: "Title" });
+const Title = withContext("div", { name: "Title" });
 
-export const ItemDescription = withContext("p", { name: "Description" });
+const Description = withContext("p", { name: "Description" });
 
-export const ItemActions = withContext("div", { name: "Actions" });
+const Actions = withContext("div", { name: "Actions" });
 
-export const ItemHeader = withContext("div", { name: "Header" });
+const Header = withContext("div", { name: "Header" });
 
-export const ItemFooter = withContext("div", { name: "Footer" });
+const Footer = withContext("div", { name: "Footer" });
 // #endregion

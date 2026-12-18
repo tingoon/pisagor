@@ -7,7 +7,6 @@
     ToastOptions,
     ToastTitleProps,
   } from "@ark-ui/svelte";
-  import type { ToastItemContract } from "@pisagor/contracts";
   import {
     CheckCircleIcon,
     InfoIcon,
@@ -38,7 +37,7 @@
     iconProps?: Omit<HTMLAttributes<HTMLDivElement>, "class">;
     titleProps?: Omit<ToastTitleProps, "children" | "class">;
     toast: ToastOptions;
-  } & Pick<ToastItemContract, "classNames">;
+  } & Pick<"classNames">;
 
   let {
     actionsProps,
@@ -64,8 +63,7 @@
   <div
     {...iconProps}
     class={slots.icon({ class: classNames?.icon })}
-    data-part="icon"
-    data-scope="toast"
+    data-toast-icon=""
   >
     {#if toastData.type === "error"}
       <WarningCircleIcon />

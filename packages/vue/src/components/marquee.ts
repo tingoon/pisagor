@@ -1,18 +1,18 @@
 import { Marquee as MarqueePrimitive } from "@ark-ui/vue";
-import type { MarqueeContract, MarqueeRootContract } from "@pisagor/contracts";
+import type { MarqueeContract } from "@pisagor/contracts";
 import { marqueeRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Marquee",
   recipe: marqueeRecipe,
 });
 // #endregion
 
 // #region Types
-export interface MarqueeRootProps extends MarqueeRootContract {
+export interface MarqueeRootProps {
   /** @defaultValue "horizontal" */
   orientation?: "horizontal" | "vertical";
   /** @defaultValue "calc(var(--spacing) * 4)" */
@@ -20,28 +20,10 @@ export interface MarqueeRootProps extends MarqueeRootContract {
   /** @defaultValue 50 */
   speed?: number;
 }
-
-export interface MarqueeProps
-  extends MarqueeRootProps, MarqueeRootContract, MarqueeContract {
-  class?: ClassValue;
-  items?: VNodeChild[];
-  /**
-   * Whether to show the fading edges.
-   *
-   * @defaultValue true
-   */
-  showEdges?: boolean;
-}
-// #endregion
-
-// #region Parts
-const MarqueeRootBase = withProvider<MarqueeRootContract>(
-  MarqueePrimitive.Root,
-  { name: "Root" },
-);
+const RootBase = withProvider(MarqueePrimitive.Root, { name: "Root" });
 
 /** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
-const MarqueeRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Marquee.Root",
   props: {
@@ -57,7 +39,7 @@ const MarqueeRoot = defineComponent({
       const horizontal = props.orientation !== "vertical";
 
       return h(
-        MarqueeRootBase,
+        RootBase,
         {
           ...attrs,
           "data-orientation": horizontal ? "horizontal" : "vertical",
@@ -71,24 +53,35 @@ const MarqueeRoot = defineComponent({
   },
 });
 
-const MarqueeViewport = withContext(MarqueePrimitive.Viewport, {
+const Viewport = withContext(MarqueePrimitive.Viewport, {
   name: "Viewport",
 });
 
-const MarqueeContent = withContext(MarqueePrimitive.Content, {
+const Content = withContext(MarqueePrimitive.Content, {
   name: "Content",
 });
 
-const MarqueeItem = withContext(MarqueePrimitive.Item, {
+const Item = withContext(MarqueePrimitive.Item, {
   name: "Item",
 });
 
-const MarqueeEdge = withContext(MarqueePrimitive.Edge, {
+const Edge = withContext(MarqueePrimitive.Edge, {
   name: "Edge",
 });
 // #endregion
 
 // #region Shorthand
+export interface MarqueeProps extends MarqueeRootProps, MarqueeContract {
+  class?: ClassValue;
+  items?: VNodeChild[];
+  /**
+   * Whether to show the fading edges.
+   *
+   * @defaultValue true
+   */
+  showEdges?: boolean;
+}
+
 const MarqueeShorthand = defineComponent({
   inheritAttrs: false,
   name: "Marquee",
@@ -113,14 +106,14 @@ const MarqueeShorthand = defineComponent({
       const horizontal = props.orientation !== "vertical";
 
       return h(
-        MarqueeRoot,
+        Root,
         { ...attrs, class: props.class, orientation: props.orientation },
         () => [
-          h(MarqueeViewport, { class: props.classNames?.viewport }, () =>
-            h(MarqueeContent, { class: props.classNames?.content }, () =>
+          h(Viewport, { class: props.classNames?.viewport }, () =>
+            h(Content, { class: props.classNames?.content }, () =>
               props.items?.map((item, index) =>
                 h(
-                  MarqueeItem,
+                  Item,
                   { class: props.classNames?.item, key: index },
                   () => item,
                 ),
@@ -129,12 +122,12 @@ const MarqueeShorthand = defineComponent({
           ),
           props.showEdges
             ? [
-                h(MarqueeEdge, {
+                h(Edge, {
                   class: props.classNames?.edge,
                   key: "start",
                   side: horizontal ? "start" : "top",
                 }),
-                h(MarqueeEdge, {
+                h(Edge, {
                   class: props.classNames?.edge,
                   key: "end",
                   side: horizontal ? "end" : "bottom",
@@ -156,9 +149,9 @@ export type {
 } from "@ark-ui/vue";
 
 export const Marquee = Object.assign(MarqueeShorthand, {
-  Content: MarqueeContent,
-  Edge: MarqueeEdge,
-  Item: MarqueeItem,
-  Root: MarqueeRoot,
-  Viewport: MarqueeViewport,
+  Content,
+  Edge,
+  Item,
+  Root,
+  Viewport,
 });

@@ -44,7 +44,7 @@ export const avatarGroupRecipe = tv({
   slots: {
     root: [
       "flex -space-x-2",
-      "**:data-[scope=avatar]:data-[part=root]:ring-background **:data-[scope=avatar]:data-[part=root]:ring-2",
+      "**:data-[avatar-root]:ring-background **:data-[avatar-root]:ring-2",
     ],
     count: [
       "relative",

@@ -1,9 +1,8 @@
 <script lang="ts">
   import { Menu as MenuPrimitive, type MenuRootProps } from "@ark-ui/svelte";
-  import type { DropdownMenuRootContract } from "@pisagor/contracts";
   import { withProvider } from "./dropdown-menu.context";
 
-  type Props = MenuRootProps & DropdownMenuRootContract;
+  type Props = MenuRootProps;
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.

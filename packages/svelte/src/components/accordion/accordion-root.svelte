@@ -3,10 +3,9 @@
     Accordion as AccordionPrimitive,
     type AccordionRootProps as ArkAccordionRootProps,
   } from "@ark-ui/svelte";
-  import type { AccordionRootContract } from "@pisagor/contracts";
   import { withAccordionProvider } from "./accordion.context";
 
-  type Props = ArkAccordionRootProps & AccordionRootContract;
+  type Props = ArkAccordionRootProps;
 
   let { collapsible = true, children, ...rest }: Props = $props();
 

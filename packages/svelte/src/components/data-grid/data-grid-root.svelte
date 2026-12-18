@@ -1,5 +1,4 @@
 <script generics="TData extends RowData = RowData" lang="ts">
-  import type { DataGridRootContract } from "@pisagor/contracts";
   import { dataGridRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type {
@@ -21,8 +20,7 @@
     children?: import("svelte").Snippet;
     features?: DataGridFeatures;
     columnResizeMode?: "onChange" | "onEnd";
-  } & Omit<TableOptions<DataGridFeatures, TData>, "features"> &
-    DataGridRootContract;
+  } & Omit<TableOptions<DataGridFeatures, TData>, "features">;
 
   let {
     children,
@@ -67,10 +65,6 @@
   });
 </script>
 
-<div
-  class={slots.root({ class: cn(className) })}
-  data-part="root"
-  data-scope="data-grid"
->
+<div class={slots.root({ class: cn(className) })} data-data-grid-root="">
   {@render children?.()}
 </div>

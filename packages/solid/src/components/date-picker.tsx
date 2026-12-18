@@ -12,10 +12,6 @@ import type {
   DatePickerTriggerProps,
   DatePickerValueTextProps,
 } from "@ark-ui/solid";
-import type {
-  DatePickerContract,
-  DatePickerRootContract,
-} from "@pisagor/contracts";
 import { calendarRecipe, datePickerRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { createMemo, Show, splitProps, useContext } from "solid-js";
@@ -26,7 +22,7 @@ import {
   CaretRightIcon,
   ClockIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { createContext } from "../utils";
 import { Button } from "./button";
@@ -36,12 +32,12 @@ import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
+// #region Anatomy
 const {
   Context: DatePickerSlotsContext,
   withContext,
   useStyles,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "DatePicker",
   recipe: datePickerRecipe,
 });
@@ -56,16 +52,12 @@ const { DatePickerVariantContext, useDatePickerVariant } = createContext(
 // #region Types
 export type DatePickerInputProps = DatePickerInputPrimitiveProps;
 
-export type DatePickerTimeInputProps = Omit<
-  InputProps,
-  "clearable" | "recipe"
-> &
-  DatePickerRootContract;
+export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
 
-export interface DatePickerRootProps
-  extends
-    Omit<DatePickerRootPrimitiveProps, "onValueChange">,
-    DatePickerRootContract {
+export interface DatePickerRootProps extends Omit<
+  DatePickerRootPrimitiveProps,
+  "onValueChange"
+> {
   /** Visual shell variant. Defaults to `primary`. */
   variant?: FormControlVariant;
   onValueChange?: (value: DatePickerRootProps["value"]) => void;
@@ -77,30 +69,6 @@ export interface DatePickerRootProps
    */
   calendarRecipe?: typeof calendarRecipe;
 }
-
-export interface DatePickerProps
-  extends DatePickerRootProps, DatePickerContract {
-  /** Calendar content; defaults to month/year navigation and the day grid. */
-  children?: JSX.Element;
-  /**
-   * Whether to show a clear button when a date is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Props forwarded to the text input. */
-  inputProps?: Omit<
-    InputProps,
-    "clearable" | "placeholder" | "size" | "variant"
-  >;
-  /** Input placeholder. */
-  placeholder?: string;
-  /** Input size. */
-  size?: InputProps["size"];
-}
-// #endregion
-
-// #region Parts
 function Root(props: DatePickerRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
@@ -302,6 +270,26 @@ function ShorthandClearTrigger(): JSX.Element {
       />
     </Show>
   );
+}
+
+export interface DatePickerProps extends DatePickerRootProps {
+  /** Calendar content; defaults to month/year navigation and the day grid. */
+  children?: JSX.Element;
+  /**
+   * Whether to show a clear button when a date is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Props forwarded to the text input. */
+  inputProps?: Omit<
+    InputProps,
+    "clearable" | "placeholder" | "size" | "variant"
+  >;
+  /** Input placeholder. */
+  placeholder?: string;
+  /** Input size. */
+  size?: InputProps["size"];
 }
 
 export function DatePickerShorthand(props: DatePickerProps): JSX.Element {

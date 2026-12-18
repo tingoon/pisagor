@@ -1,16 +1,15 @@
-import CarouselAutoplayIndicator from "./carousel-autoplay-indicator.svelte";
-import CarouselAutoplayTrigger from "./carousel-autoplay-trigger.svelte";
-import CarouselControl from "./carousel-control.svelte";
-import CarouselIndicator from "./carousel-indicator.svelte";
-import CarouselIndicatorGroup from "./carousel-indicator-group.svelte";
-import CarouselItem from "./carousel-item.svelte";
-import CarouselItemGroup from "./carousel-item-group.svelte";
-import CarouselNextTrigger from "./carousel-next-trigger.svelte";
-import CarouselPrevTrigger from "./carousel-prev-trigger.svelte";
-import CarouselProgressText from "./carousel-progress-text.svelte";
-import CarouselRoot from "./carousel-root.svelte";
-import CarouselShorthand from "./carousel-shorthand.svelte";
-
+import AutoplayIndicator from "./carousel-autoplay-indicator.svelte";
+import AutoplayTrigger from "./carousel-autoplay-trigger.svelte";
+import Control from "./carousel-control.svelte";
+import Indicator from "./carousel-indicator.svelte";
+import IndicatorGroup from "./carousel-indicator-group.svelte";
+import Item from "./carousel-item.svelte";
+import ItemGroup from "./carousel-item-group.svelte";
+import NextTrigger from "./carousel-next-trigger.svelte";
+import PrevTrigger from "./carousel-prev-trigger.svelte";
+import ProgressText from "./carousel-progress-text.svelte";
+import Root from "./carousel-root.svelte";
+import Shorthand from "./carousel-shorthand.svelte";
 export type {
   CarouselAutoplayIndicatorProps,
   CarouselAutoplayTriggerProps,
@@ -18,16 +17,16 @@ export type {
   CarouselPrevTriggerProps,
 } from "@ark-ui/svelte";
 
-export const Carousel = Object.assign(CarouselShorthand, {
-  AutoplayIndicator: CarouselAutoplayIndicator,
-  AutoplayTrigger: CarouselAutoplayTrigger,
-  Control: CarouselControl,
-  Indicator: CarouselIndicator,
-  IndicatorGroup: CarouselIndicatorGroup,
-  Item: CarouselItem,
-  ItemGroup: CarouselItemGroup,
-  NextTrigger: CarouselNextTrigger,
-  PrevTrigger: CarouselPrevTrigger,
-  ProgressText: CarouselProgressText,
-  Root: CarouselRoot,
+export const Carousel = Object.assign(Root, {
+  AutoplayIndicator,
+  AutoplayTrigger,
+  Control,
+  Indicator,
+  IndicatorGroup,
+  Item,
+  ItemGroup,
+  NextTrigger,
+  PrevTrigger,
+  ProgressText,
+  Root,
 });

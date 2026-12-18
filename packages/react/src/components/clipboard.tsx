@@ -1,5 +1,4 @@
 import { Clipboard as ArkClipboard } from "@ark-ui/react/clipboard";
-import type { ClipboardRootProps as ClipboardRootPrimitiveProps } from "@ark-ui/react/clipboard";
 import { CheckIcon, ClipboardIcon } from "@phosphor-icons/react";
 import type {
   ClipboardContract,
@@ -7,38 +6,19 @@ import type {
 } from "@pisagor/contracts";
 import { clipboardRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
+type ClipboardRootProps = ArkClipboard.RootProps & ClipboardRootContract;
+
+// #region Anatomy
 const { Context, withContext } = createSlotContext({
   name: "Clipboard",
   recipe: clipboardRecipe,
 });
-// #endregion
 
-// #region Types
-type ClipboardRootProps = ClipboardRootPrimitiveProps & ClipboardRootContract;
-
-export interface ClipboardProps
-  extends
-    Omit<ClipboardRootProps, "children" | "variant">,
-    Omit<ClipboardRootContract, "variant">,
-    ClipboardContract {
-  copiedIcon?: ReactNode;
-  copyIcon?: ReactNode;
-  label?: ReactNode;
-  /** Extra props forwarded to the label element */
-  labelProps?: Omit<
-    ComponentProps<typeof ArkClipboard.Label>,
-    "children" | "className"
-  >;
-}
-// #endregion
-
-// #region Anatomy
 function Root({
   size = "md",
   valueSize,
@@ -81,6 +61,21 @@ const Label = withContext(ArkClipboard.Label, "label");
 // #endregion
 
 // #region Closed
+export interface ClipboardProps
+  extends
+    Omit<ClipboardRootProps, "children" | "variant">,
+    Omit<ClipboardRootContract, "variant">,
+    ClipboardContract {
+  copiedIcon?: ReactNode;
+  copyIcon?: ReactNode;
+  label?: ReactNode;
+  /** Extra props forwarded to the label element */
+  labelProps?: Omit<
+    ComponentProps<typeof ArkClipboard.Label>,
+    "children" | "className"
+  >;
+}
+
 function ClipboardShorthand({
   size = "md",
   buttonSize = `icon-${size ?? "md"}` as ButtonProps["size"],
@@ -95,21 +90,16 @@ function ClipboardShorthand({
   labelProps,
   recipe,
   className,
-  classNames,
   ...rest
 }: ClipboardProps) {
   const { m } = useLocale();
   const buttonAriaLabel = m("clipboard.copy", buttonAriaLabelProp);
 
   const control = (
-    <Control className={classNames?.control}>
-      {displayVariant === "input" && (
-        <Input className={classNames?.input} readOnly />
-      )}
+    <Control>
+      {displayVariant === "input" && <Input readOnly />}
 
-      {displayVariant === "value" && (
-        <ValueText className={classNames?.valueText} />
-      )}
+      {displayVariant === "value" && <ValueText />}
 
       <ArkClipboard.Trigger
         render={
@@ -119,9 +109,7 @@ function ClipboardShorthand({
             type="button"
             variant={buttonVariant}
           >
-            <Indicator className={classNames?.indicator} copied={copiedIcon}>
-              {copyIcon}
-            </Indicator>
+            <Indicator copied={copiedIcon}>{copyIcon}</Indicator>
           </Button>
         }
       />
@@ -138,10 +126,8 @@ function ClipboardShorthand({
       variant={controlVariant}
     >
       {label ? (
-        <Field className={classNames?.field}>
-          <Label {...labelProps} className={classNames?.label}>
-            {label}
-          </Label>
+        <Field>
+          <Label {...labelProps}>{label}</Label>
           {control}
         </Field>
       ) : (

@@ -27,8 +27,7 @@
 <div
   {...rest}
   class={slots.group({ class: cn(className) })}
-  data-part="group"
-  data-scope="field"
+  data-field-group=""
 >
   {@render children?.()}
 </div>

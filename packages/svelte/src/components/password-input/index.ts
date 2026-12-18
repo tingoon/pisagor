@@ -1,11 +1,10 @@
-import PasswordInputShorthand from "./password-input.svelte";
-import PasswordInputControl from "./password-input-control.svelte";
-import PasswordInputIndicator from "./password-input-indicator.svelte";
-import PasswordInputInput from "./password-input-input.svelte";
-import PasswordInputLabel from "./password-input-label.svelte";
-import PasswordInputRoot from "./password-input-root.svelte";
-import PasswordInputVisibilityTrigger from "./password-input-visibility-trigger.svelte";
-
+import Input from "./password-input.svelte";
+import InputControl from "./password-input-control.svelte";
+import InputIndicator from "./password-input-indicator.svelte";
+import InputInput from "./password-input-input.svelte";
+import InputLabel from "./password-input-label.svelte";
+import InputRoot from "./password-input-root.svelte";
+import InputVisibilityTrigger from "./password-input-visibility-trigger.svelte";
 export type {
   PasswordInputControlProps,
   PasswordInputIndicatorProps,
@@ -15,10 +14,10 @@ export type {
 } from "@ark-ui/svelte";
 
 export const PasswordInput = Object.assign(PasswordInputShorthand, {
-  Control: PasswordInputControl,
-  Indicator: PasswordInputIndicator,
-  Input: PasswordInputInput,
-  Label: PasswordInputLabel,
-  Root: PasswordInputRoot,
-  VisibilityTrigger: PasswordInputVisibilityTrigger,
+  Control: InputControl,
+  Indicator: InputIndicator,
+  Input,
+  Label: InputLabel,
+  Root: InputRoot,
+  VisibilityTrigger: InputVisibilityTrigger,
 });

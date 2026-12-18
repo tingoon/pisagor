@@ -1,7 +1,6 @@
 import type {
   InputGroupAddonRootContract,
   InputGroupButtonRootContract,
-  InputGroupTextRootContract,
 } from "@pisagor/contracts";
 import {
   type FormControlGroupShellVariantProps,
@@ -18,8 +17,6 @@ import type { FormControlVariant } from "../../internal";
 import { Button, type ButtonProps } from "../button";
 import { useFormControlSurface } from "../surface/use-form-control-surface";
 
-// #region Types
-
 export type InputGroupProps = ComponentProps<"div"> &
   FormControlGroupShellVariantProps;
 
@@ -30,9 +27,7 @@ export type InputGroupButtonProps = Omit<ButtonProps, "size" | "recipe"> &
   InputGroupButtonVariantProps &
   InputGroupButtonRootContract;
 
-export type InputGroupTextProps = ComponentProps<"span"> &
-  InputGroupTextRootContract;
-// #endregion
+type InputGroupTextProps = ComponentProps<"span">;
 
 // #region Anatomy
 export function InputGroupRoot({
@@ -60,8 +55,7 @@ export function InputGroupRoot({
         size,
         ...shellArgs,
       })}
-      data-part="root"
-      data-scope="input-group"
+      data-input-group-root=""
       data-size={size}
       role="group"
     />
@@ -92,8 +86,7 @@ export function InputGroupAddon({
       {...rest}
       className={recipe({ align, className })}
       data-align={align}
-      data-part="addon"
-      data-scope="input-group"
+      data-input-group-addon=""
       onClick={handleClick}
     />
   );
@@ -110,8 +103,7 @@ export function InputGroupButton({
     <Button
       {...rest}
       className={recipe({ className, size })}
-      data-part="button"
-      data-scope="input-group"
+      data-input-group-button=""
       data-size={size}
       variant={variant}
     />
@@ -127,8 +119,7 @@ export function InputGroupText({
     <span
       {...rest}
       className={recipe({ className })}
-      data-part="text"
-      data-scope="input-group"
+      data-input-group-text=""
     />
   );
 }

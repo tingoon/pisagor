@@ -35,8 +35,7 @@
   as="button"
   type="button"
   {...part.props}
-  data-part="clear-trigger"
-  data-scope="color-picker"
+  data-color-picker-clear-trigger=""
   onclick={handleClick}
 >
   {@render children?.()}

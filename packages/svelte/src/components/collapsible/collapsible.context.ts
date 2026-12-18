@@ -1,8 +1,8 @@
 import { collapsibleRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "Collapsible",
     recipe: collapsibleRecipe,
   });

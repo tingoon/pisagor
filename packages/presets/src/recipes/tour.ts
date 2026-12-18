@@ -20,9 +20,9 @@ export const tourRecipe = tv({
       "flex-1",
       "p-(--space)",
       "overflow-auto",
-      "in-[[data-scope=tour][data-part=content]:has([data-scope=tour][data-part=header])]:pt-0",
+      "in-[[data-tour-content]:has([data-tour-header])]:pt-0",
     ],
-    close: ["absolute inset-e-4 top-4"],
+    inlineCloseTrigger: ["absolute inset-e-4 top-4"],
     closeButton: ["size-8 border-none opacity-70 hover:opacity-100"],
     closeLabel: "sr-only",
     closeTrigger: [],
@@ -49,7 +49,7 @@ export const tourRecipe = tv({
     header: [
       "p-(--space)",
       "flex flex-col gap-2",
-      "in-[[data-scope=tour][data-part=content]:has([data-scope=tour][data-part=body])]:pb-3",
+      "in-[[data-tour-content]:has([data-tour-body])]:pb-3",
     ],
     positioner: [
       "z-modal",

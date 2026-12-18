@@ -1,35 +1,32 @@
 import { ark } from "@ark-ui/vue";
-import type { ToolbarContract, ToolbarRootContract } from "@pisagor/contracts";
+import type { ToolbarContract } from "@pisagor/contracts";
 import { toolbarRecipe } from "@pisagor/recipes";
 import { handleRovingFocusKeyDown } from "@pisagor/utils";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Toolbar",
   recipe: toolbarRecipe,
 });
-// #endregion
-
-// #region Parts
-export const ToolbarRoot = withProvider<ToolbarRootContract>("div", {
+const Root = withProvider("div", {
   name: "Root",
 });
 
-export const ToolbarHeading = withContext("div", {
+const Heading = withContext("div", {
   name: "Heading",
 });
 
-export const ToolbarTitle = withContext(ark.h2, {
+const Title = withContext(ark.h2, {
   name: "Title",
 });
 
-export const ToolbarDescription = withContext("p", {
+const Description = withContext("p", {
   name: "Description",
 });
 
-export const ToolbarActions = withContext("div", {
+const Actions = withContext("div", {
   defaultProps: {
     "aria-orientation": "horizontal",
     onKeydown: handleRovingFocusKeyDown,
@@ -39,8 +36,8 @@ export const ToolbarActions = withContext("div", {
 });
 // #endregion
 
-// #region Types
-export interface ToolbarProps extends ToolbarRootContract, ToolbarContract {
+// #region Shorthand
+export interface ToolbarProps extends ToolbarContract {
   actions?: VNodeChild;
   description?: VNodeChild;
   title?: VNodeChild;
@@ -49,9 +46,7 @@ export interface ToolbarProps extends ToolbarRootContract, ToolbarContract {
   descriptionProps?: Record<string, unknown>;
   titleProps?: Record<string, unknown>;
 }
-// #endregion
 
-// #region Shorthand
 export const ToolbarShorthand = defineComponent({
   inheritAttrs: false,
   name: "Toolbar",
@@ -97,17 +92,17 @@ export const ToolbarShorthand = defineComponent({
 
       if (hasHeading) {
         nodes.push(
-          h(ToolbarHeading, { class: props.classNames?.heading }, () => [
+          h(Heading, { class: props.classNames?.heading }, () => [
             props.title !== undefined
               ? h(
-                  ToolbarTitle,
+                  Title,
                   { ...props.titleProps, class: props.classNames?.title },
                   () => props.title,
                 )
               : null,
             props.description !== undefined
               ? h(
-                  ToolbarDescription,
+                  Description,
                   {
                     ...props.descriptionProps,
                     class: props.classNames?.description,
@@ -122,23 +117,23 @@ export const ToolbarShorthand = defineComponent({
       if (props.actions !== undefined) {
         nodes.push(
           h(
-            ToolbarActions,
+            Actions,
             { ...props.actionsProps, class: props.classNames?.actions },
             () => props.actions,
           ),
         );
       }
 
-      return h(ToolbarRoot, { ...attrs, class: props.class }, () => nodes);
+      return h(Root, { ...attrs, class: props.class }, () => nodes);
     };
   },
 });
 // #endregion
 
 export const Toolbar = Object.assign(ToolbarShorthand, {
-  Actions: ToolbarActions,
-  Description: ToolbarDescription,
-  Heading: ToolbarHeading,
-  Root: ToolbarRoot,
-  Title: ToolbarTitle,
+  Actions,
+  Description,
+  Heading,
+  Root,
+  Title,
 });

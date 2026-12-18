@@ -63,8 +63,7 @@
     variant: surface.variant,
   })}
   data-depth={surface.depth}
-  data-part="root"
-  data-scope="surface"
+  data-surface-root=""
   data-variant={surface.variant}
 >
   {@render children?.()}

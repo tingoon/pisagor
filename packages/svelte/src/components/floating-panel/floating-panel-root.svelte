@@ -3,10 +3,9 @@
     FloatingPanel as FloatingPanelPrimitive,
     type FloatingPanelRootProps,
   } from "@ark-ui/svelte";
-  import type { FloatingPanelRootContract } from "@pisagor/contracts";
   import { withProvider } from "./floating-panel.context";
 
-  type Props = FloatingPanelRootProps & FloatingPanelRootContract;
+  type Props = FloatingPanelRootProps;
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.

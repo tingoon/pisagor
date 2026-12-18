@@ -53,7 +53,7 @@ export const menuRecipe = tv({
 });
 
 export const menuItemRecipe = tv({
-  root: menuRecipe().item(),
+  base: menuRecipe().item(),
   defaultVariants: {
     /** Visual emphasis. */
     variant: "default",

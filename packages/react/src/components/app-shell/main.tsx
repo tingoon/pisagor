@@ -28,8 +28,7 @@ export function AppShellMain({ className, style, ...rest }: AppShellMainProps) {
     <main
       {...rest}
       className={slots.main({ className })}
-      data-part="main"
-      data-scope="app-shell"
+      data-app-shell-main=""
       style={{ gridArea: "main", ...style }}
     />
   );
@@ -50,9 +49,8 @@ export function AppShellHeader({
         regionPositionClasses(slots, position, "row", "header"),
         className,
       )}
-      data-part="header"
+      data-app-shell-header=""
       data-position={position}
-      data-scope="app-shell"
     />
   );
 }
@@ -64,8 +62,7 @@ export function AppShellContent({ className, ...rest }: AppShellContentProps) {
     <div
       {...rest}
       className={slots.content({ className })}
-      data-part="content"
-      data-scope="app-shell"
+      data-app-shell-content=""
     />
   );
 }

@@ -176,9 +176,7 @@ export const sidebarRecipe = tv({
       "[[data-placement=right][data-collapsible=offcanvas]_&]:-inset-s-2",
       "motion-reduce:transition-none!",
     ],
-    scrollArea: [
-      "[--fade-size:3rem] **:data-[scope=scroll-area]:data-[part=scrollbar]:hidden",
-    ],
+    scrollArea: ["[--fade-size:3rem] **:data-[scroll-area-scrollbar]:hidden"],
     separator: ["bg-border mx-2 w-auto"],
     trigger: "size-7",
     wrapper: [

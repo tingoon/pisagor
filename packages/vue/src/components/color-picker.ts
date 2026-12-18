@@ -7,10 +7,6 @@ import {
   useColorPickerContext as useColorPicker,
 } from "@ark-ui/vue";
 import { PhEyedropper, PhX } from "@phosphor-icons/vue";
-import type {
-  ColorPickerContract,
-  ColorPickerRootContract,
-} from "@pisagor/contracts";
 import { colorPickerRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import {
@@ -20,7 +16,7 @@ import {
   type PropType,
   Teleport,
 } from "vue";
-import { type LoosePropValue, createSlotRecipeContext } from "../internal";
+import { type LoosePropValue, createSlotContext } from "../utils";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
@@ -29,15 +25,15 @@ type FormControlVariant = "primary" | "secondary";
 type ClassValue = Parameters<typeof cn>[0];
 type ArkPart = Parameters<typeof h>[0];
 
-// #region Context
-const { withContext, withProvider, useStyles } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider, useStyles } = createSlotContext({
   name: "ColorPicker",
   recipe: colorPickerRecipe,
 });
 // #endregion
 
 // #region Types
-export interface ColorPickerRootProps extends ColorPickerRootContract {
+export interface ColorPickerRootProps {
   /** The default color string when uncontrolled. Ignored when `value` is set. */
   defaultValue?: string;
   positioning?: unknown;
@@ -45,21 +41,6 @@ export interface ColorPickerRootProps extends ColorPickerRootContract {
   value?: string;
   /** Called with the color string when the value changes. */
   onValueChange?: (value: string) => void;
-}
-
-export interface ColorPickerProps
-  extends ColorPickerRootProps, ColorPickerContract {
-  /**
-   * Whether to show a clear button when a color is selected.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /**
-   * Visual shell variant for the field input. When omitted, resolves from
-   * `Surface`.
-   */
-  variant?: FormControlVariant;
 }
 
 export type ColorPickerClearTriggerProps = HTMLArkProps<"button">;
@@ -70,9 +51,6 @@ export interface ColorPickerAreaProps {
 }
 
 export type ColorPickerSwatchPreviewProps = HTMLArkProps<"div">;
-// #endregion
-
-// #region Parts
 /**
  * Parses a color string into an Ark UI color object.
  *
@@ -196,7 +174,7 @@ const ChannelSlider = withContext(ColorPickerPrimitive.ChannelSlider, {
 
 const ChannelSliderLabel = withContext(
   ColorPickerPrimitive.ChannelSliderLabel,
-  { name: "ChannelSliderLabel", slot: "label" },
+  { name: "ChannelSliderLabel", slot: "channelSliderLabel" },
 );
 
 const ChannelSliderTrack = withContext(
@@ -211,7 +189,7 @@ const ChannelSliderThumb = withContext(
 
 const ChannelSliderValueText = withContext(
   ColorPickerPrimitive.ChannelSliderValueText,
-  { name: "ChannelSliderValueText", slot: "valueText" },
+  { name: "ChannelSliderValueText", slot: "channelSliderValueText" },
 );
 
 // Cast: the Ark input props union is too complex for `withContext` to infer.
@@ -473,6 +451,20 @@ const DefaultContent = defineComponent({
     };
   },
 });
+
+export interface ColorPickerProps extends ColorPickerRootProps {
+  /**
+   * Whether to show a clear button when a color is selected.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /**
+   * Visual shell variant for the field input. When omitted, resolves from
+   * `Surface`.
+   */
+  variant?: FormControlVariant;
+}
 
 export const ColorPickerShorthand = defineComponent({
   inheritAttrs: false,

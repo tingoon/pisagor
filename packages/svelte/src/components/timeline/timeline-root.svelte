@@ -20,8 +20,7 @@
   {...rest}
   class={recipe({ class: cn(className), orientation })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="timeline"
+  data-timeline-root=""
 >
   {@render children?.()}
 </ol>

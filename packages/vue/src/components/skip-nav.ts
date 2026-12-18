@@ -1,5 +1,4 @@
 import { ark } from "@ark-ui/vue";
-import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
@@ -7,16 +6,16 @@ import type { ClassValue } from "../internal";
 import { useLocale } from "./provider/context";
 
 // #region Types
-export interface SkipNavLinkProps extends SkipNavRootContract {
+export interface SkipNavLinkProps {
   class?: unknown;
 }
 
 export interface SkipNavContentProps {
   /**
-   * The id that SkipNavLink links to.
+   * The id that Link links to.
    *
    * @remarks
-   *   Must match the `id` passed to the paired `SkipNavLink`.
+   *   Must match the `id` passed to the paired `Link`.
    * @defaultValue "skip-nav-content"
    */
   id?: string;
@@ -29,9 +28,9 @@ type ArkPart = Parameters<typeof h>[0];
 const SKIP_NAV_ID = "skip-nav-content";
 
 // #region Parts
-export const SkipNavLink = defineComponent({
+export const Link = defineComponent({
   inheritAttrs: false,
-  name: "SkipNavLink",
+  name: "Link",
   props: {
     class: {
       default: undefined,
@@ -62,9 +61,9 @@ export const SkipNavLink = defineComponent({
   },
 });
 
-export const SkipNavContent = defineComponent({
+const Content = defineComponent({
   inheritAttrs: false,
-  name: "SkipNavContent",
+  name: "Content",
   props: {
     class: {
       default: undefined,
@@ -97,6 +96,6 @@ export const SkipNavContent = defineComponent({
 // #endregion
 
 export const SkipNav = {
-  Content: SkipNavContent,
-  Link: SkipNavLink,
+  Content,
+  Link,
 };

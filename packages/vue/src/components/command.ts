@@ -9,7 +9,6 @@ import type {
   CommandContract,
   CommandDialogContract,
   CommandPresetItem,
-  CommandRootContract,
 } from "@pisagor/contracts";
 import { commandRecipe } from "@pisagor/recipes";
 import {
@@ -20,28 +19,27 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Combobox, type ComboboxRootProps } from "./combobox";
 import { Dialog, type DialogRootProps } from "./dialog";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Command",
   recipe: commandRecipe,
 });
 // #endregion
 
 // #region Types
-export interface CommandRootProps<T extends CollectionItem = CollectionItem>
-  extends
-    Omit<
-      ComboboxRootProps<T>,
-      "emptyText" | "items" | "placeholder" | "recipe"
-    >,
-    CommandRootContract {}
+export interface CommandRootProps<
+  T extends CollectionItem = CollectionItem,
+> extends Omit<
+  ComboboxRootProps<T>,
+  "emptyText" | "items" | "placeholder" | "recipe"
+> {}
 
 export type CommandSeparatorProps = HTMLArkProps<"div">;
 
@@ -52,18 +50,6 @@ export type CommandFooterProps = HTMLArkProps<"div">;
 export interface CommandItem extends Omit<CommandPresetItem, "label" | "icon"> {
   icon?: VNodeChild;
   label: string;
-}
-
-export interface CommandProps
-  extends
-    Omit<CommandRootProps<CommandItem>, "collection">,
-    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
-  /** Text shown when no item matches. Also available as the `empty` slot. */
-  emptyText?: VNodeChild;
-  /** Items; grouped by `group` and filtered as the user types. */
-  items: CommandItem[];
-  /** Search input placeholder. */
-  placeholder?: string;
 }
 
 export interface CommandDialogProps
@@ -77,9 +63,6 @@ export interface CommandDialogProps
   /** Visually hidden dialog title. */
   title?: string;
 }
-// #endregion
-
-// #region Parts
 /** Always-open combobox tuned for command palettes. */
 const Root = withProvider<CommandRootProps>(Combobox.Root, {
   defaultProps: {
@@ -157,6 +140,19 @@ const SearchInput = defineComponent({
 });
 
 /** Slots: `empty` (no-match content) and `footer` (keyboard hints, …). */
+
+export interface CommandProps
+  extends
+    Omit<CommandRootProps<CommandItem>, "collection">,
+    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
+  /** Text shown when no item matches. Also available as the `empty` slot. */
+  emptyText?: VNodeChild;
+  /** Items; grouped by `group` and filtered as the user types. */
+  items: CommandItem[];
+  /** Search input placeholder. */
+  placeholder?: string;
+}
+
 export const CommandShorthand = defineComponent({
   inheritAttrs: false,
   name: "Command",
@@ -259,7 +255,7 @@ export const CommandShorthand = defineComponent({
  * Command palette in a dialog. Slots: `trigger` (single element, rendered
  * `as-child`) and `default` (the palette, usually `Command.Root`).
  */
-export const CommandDialog = defineComponent({
+export const Dialog = defineComponent({
   inheritAttrs: false,
   name: "Command.Dialog",
   props: {
@@ -313,7 +309,7 @@ export type {
 export const Command = Object.assign(CommandShorthand, {
   Content,
   Control,
-  Dialog: CommandDialog,
+  Dialog,
   Empty,
   Footer,
   Input,

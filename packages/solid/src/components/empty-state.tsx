@@ -6,10 +6,10 @@ import type {
 import { emptyStateRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "EmptyState",
   recipe: emptyStateRecipe,
 });
@@ -17,11 +17,30 @@ const { withContext, withProvider } = createSlotRecipeContext({
 
 // #region Types
 export type EmptyStateRootProps = HTMLArkProps<"div"> & EmptyStateRootContract;
-export type EmptyStateMediaProps = ComponentProps<"div">;
 export type EmptyStateTitleProps = HTMLArkProps<"h3">;
-export type EmptyStateDescriptionProps = ComponentProps<"p">;
 export type EmptyStateActionsProps = ComponentProps<"div">;
+export const Root: Component<EmptyStateRootProps> = withProvider<
+  ComponentProps<typeof ark.div> & EmptyStateRootContract
+>(ark.div, { name: "Root" });
 
+const Media = withContext<ComponentProps<"div">>("div", {
+  name: "Media",
+});
+
+const Title = withContext<ComponentProps<typeof ark.h3>>(ark.h3, {
+  name: "Title",
+});
+
+const Description = withContext<ComponentProps<"p">>("p", {
+  name: "Description",
+});
+
+const Actions = withContext<ComponentProps<"div">>("div", {
+  name: "Actions",
+});
+// #endregion
+
+// #region Shorthand
 export interface EmptyStateProps
   extends Omit<EmptyStateRootProps, "children" | "title">, EmptyStateContract {
   actions?: JSX.Element;
@@ -37,32 +56,7 @@ export interface EmptyStateProps
   /** Extra props forwarded to the title element */
   titleProps?: Omit<EmptyStateTitleProps, "children" | "class">;
 }
-// #endregion
 
-// #region Parts
-export const EmptyStateRoot: Component<EmptyStateRootProps> = withProvider<
-  ComponentProps<typeof ark.div> & EmptyStateRootContract
->(ark.div, { name: "Root" });
-
-export const EmptyStateMedia = withContext<ComponentProps<"div">>("div", {
-  name: "Media",
-});
-
-export const EmptyStateTitle = withContext<ComponentProps<typeof ark.h3>>(
-  ark.h3,
-  { name: "Title" },
-);
-
-export const EmptyStateDescription = withContext<ComponentProps<"p">>("p", {
-  name: "Description",
-});
-
-export const EmptyStateActions = withContext<ComponentProps<"div">>("div", {
-  name: "Actions",
-});
-// #endregion
-
-// #region Shorthand
 export function EmptyStateShorthand(props: EmptyStateProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
@@ -77,42 +71,39 @@ export function EmptyStateShorthand(props: EmptyStateProps): JSX.Element {
   ]);
 
   return (
-    <EmptyStateRoot {...rest}>
+    <Root {...rest}>
       <Show when={local.media !== undefined}>
-        <EmptyStateMedia {...local.mediaProps} class={local.classNames?.media}>
+        <Media {...local.mediaProps} class={local.classNames?.media}>
           {local.media}
-        </EmptyStateMedia>
+        </Media>
       </Show>
       <Show when={local.title !== undefined}>
-        <EmptyStateTitle {...local.titleProps} class={local.classNames?.title}>
+        <Title {...local.titleProps} class={local.classNames?.title}>
           {local.title}
-        </EmptyStateTitle>
+        </Title>
       </Show>
       <Show when={local.description !== undefined}>
-        <EmptyStateDescription
+        <Description
           {...local.descriptionProps}
           class={local.classNames?.description}
         >
           {local.description}
-        </EmptyStateDescription>
+        </Description>
       </Show>
       <Show when={local.actions !== undefined}>
-        <EmptyStateActions
-          {...local.actionsProps}
-          class={local.classNames?.actions}
-        >
+        <Actions {...local.actionsProps} class={local.classNames?.actions}>
           {local.actions}
-        </EmptyStateActions>
+        </Actions>
       </Show>
-    </EmptyStateRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const EmptyState = Object.assign(EmptyStateShorthand, {
-  Actions: EmptyStateActions,
-  Description: EmptyStateDescription,
-  Media: EmptyStateMedia,
-  Root: EmptyStateRoot,
-  Title: EmptyStateTitle,
+  Actions,
+  Description,
+  Media,
+  Root,
+  Title,
 });

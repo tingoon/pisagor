@@ -1,28 +1,14 @@
 import { QrCode as ArkQrCode } from "@ark-ui/react/qr-code";
-import type { QrCodeRootProps as QrCodeRootPrimitiveProps } from "@ark-ui/react/qr-code";
-import type { QrCodeContract, QrCodeRootContract } from "@pisagor/contracts";
 import { qrCodeRecipe } from "@pisagor/recipes";
-import type { ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import type { ComponentProps, ReactNode } from "react";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "QrCode",
   recipe: qrCodeRecipe,
 });
-// #endregion
 
-// #region Types
-export type QrCodeRootProps = QrCodeRootPrimitiveProps & QrCodeRootContract;
-
-export interface QrCodeProps
-  extends Omit<QrCodeRootProps, "children">, QrCodeContract {
-  /** Content centered over the code (e.g. a logo). */
-  overlay?: ReactNode;
-}
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkQrCode.Root, "root");
 
 const Frame = withContext(ArkQrCode.Frame, "frame");
@@ -38,27 +24,26 @@ const DownloadTrigger = withContext(
 // #endregion
 
 // #region Shorthand
-export function QrCodeShorthand({ classNames, overlay, ...rest }: QrCodeProps) {
+export interface QrCodeProps extends Omit<
+  ComponentProps<typeof Root>,
+  "children"
+> {
+  /** Content centered over the code (e.g. a logo). */
+  overlay?: ReactNode;
+}
+
+function QrCodeShorthand({ overlay, ...rest }: QrCodeProps) {
   return (
     <Root {...rest}>
-      <Frame className={classNames?.frame}>
-        <Pattern className={classNames?.pattern} />
+      <Frame>
+        <Pattern />
       </Frame>
 
-      {overlay !== undefined && (
-        <Overlay className={classNames?.overlay}>{overlay}</Overlay>
-      )}
+      {overlay !== undefined && <Overlay>{overlay}</Overlay>}
     </Root>
   );
 }
 // #endregion
-
-export type {
-  QrCodeDownloadTriggerProps,
-  QrCodeFrameProps,
-  QrCodeOverlayProps,
-  QrCodePatternProps,
-} from "@ark-ui/react/qr-code";
 
 export const QrCode = Object.assign(QrCodeShorthand, {
   DownloadTrigger,

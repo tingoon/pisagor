@@ -27,13 +27,12 @@ const content = loading ? await Astro.slots.render("default") : "";
   {...rest}
   aria-busy={loading || undefined}
   class={slots.base({ className })}
-  data-part="root"
-  data-scope="button"
   data-size={size}
   data-state={loading ? "loading" : "idle"}
   data-variant={variant}
   disabled={disabled || loading}
   type={type}
+  data-button-root=""
 >
   {loading ? (
     <>

@@ -1,17 +1,13 @@
 import { ark } from "@ark-ui/vue";
-import type { LinkBoxRootContract } from "@pisagor/contracts";
 import { linkBoxRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "LinkBox",
   recipe: linkBoxRecipe,
 });
-// #endregion
-
-// #region Parts
-export const LinkBoxRoot = withProvider<LinkBoxRootContract>(ark.div, {
+const Root = withProvider(ark.div, {
   name: "Root",
 });
 
@@ -19,10 +15,10 @@ export const LinkOverlayLink = withContext(ark.a, { name: "Overlay" });
 // #endregion
 
 // #region Types
-export type LinkBoxRootProps = LinkBoxRootContract & { class?: unknown };
+export type LinkBoxRootProps = { class?: unknown };
 export type LinkOverlayLinkProps = { class?: unknown };
 // #endregion
 
-export const LinkBox = Object.assign(LinkBoxRoot, {
+export const LinkBox = Object.assign(Root, {
   Overlay: LinkOverlayLink,
 });

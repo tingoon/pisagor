@@ -1,73 +1,20 @@
 import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
 import { Portal } from "@ark-ui/react/portal";
-import type {
-  DialogContentProps,
-  DialogPositionerProps,
-  DialogRootProps,
-} from "@ark-ui/react/dialog";
 import { XIcon } from "@phosphor-icons/react";
-import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
-import type { ReactNode, ReactElement } from "react";
-import { createSlotContext } from "../internal";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
-import type { DialogBodyProps, DialogFooterProps } from "./dialog";
 import { Dialog } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Sheet",
   recipe: sheetRecipe,
 });
-// #endregion
 
-// #region Types
-export type SheetRootProps = DialogRootProps & SheetRootContract;
-
-export type SheetPositionerProps = DialogPositionerProps;
-
-export type SheetContentProps = DialogContentProps;
-
-export type SheetBodyProps = DialogBodyProps;
-
-export type SheetFooterProps = DialogFooterProps;
-
-export interface SheetProps extends SheetRootProps, SheetContract {
-  /** Footer action area. */
-  actions?: ReactNode;
-  /** Supporting copy in the header. */
-  description?: ReactNode;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Sheet title. */
-  title?: ReactNode;
-  /** Trigger content that opens the sheet. */
-  trigger?: ReactNode;
-}
-
-export type {
-  DialogBackdropProps as SheetBackdropProps,
-  DialogCloseTriggerProps as SheetCloseTriggerProps,
-  DialogDescriptionProps as SheetDescriptionProps,
-  DialogHeaderProps as SheetHeaderProps,
-  DialogTitleProps as SheetTitleProps,
-  DialogTriggerProps as SheetTriggerProps,
-} from "./dialog";
-// #endregion
-
-// #region Anatomy
 // Sheet is a Dialog with edge placement: the root also opens Dialog's styles
 // context, so shared parts (header, title, …) are Dialog's own and the
 // sheet-specific slots layer on top of them.
@@ -89,17 +36,39 @@ const Footer = withContext(Dialog.Footer, "footer");
 
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext(ArkDialog.CloseTrigger, {
-  slot: "inline",
-  name: "CloseTrigger",
+  slot: "inlineCloseTrigger",
+  name: "InlineCloseTrigger",
   defaultProps: { "data-scope": "dialog" },
 });
 // #endregion
 
 // #region Shorthand
-export function SheetShorthand({
+export interface SheetProps extends ComponentProps<typeof Root> {
+  /** Footer action area. */
+  actions?: ReactNode;
+  /** Supporting copy in the header. */
+  description?: ReactNode;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Sheet title. */
+  title?: ReactNode;
+  /** Trigger content that opens the sheet. */
+  trigger?: ReactElement;
+}
+
+function SheetShorthand({
   actions,
   children,
-  classNames,
   description,
   modal = true,
   scrollFade = false,
@@ -113,15 +82,13 @@ export function SheetShorthand({
 
   return (
     <Root {...rest} modal={modal}>
-      {trigger !== undefined && (
-        <Dialog.Trigger render={trigger as ReactElement} />
-      )}
+      {trigger !== undefined && <Dialog.Trigger render={trigger} />}
 
       <Portal>
         {modal && <Dialog.Backdrop />}
 
-        <Positioner className={classNames?.positioner}>
-          <Content className={classNames?.content}>
+        <Positioner>
+          <Content>
             {hasHeader && (
               <Dialog.Header>
                 {title !== undefined && <Dialog.Title>{title}</Dialog.Title>}
@@ -134,17 +101,14 @@ export function SheetShorthand({
 
             {children !== undefined && (
               <ScrollArea scrollFade={scrollFade}>
-                <Body className={classNames?.body}>{children}</Body>
+                <Body>{children}</Body>
               </ScrollArea>
             )}
 
-            {actions !== undefined && (
-              <Footer className={classNames?.footer}>{actions}</Footer>
-            )}
+            {actions !== undefined && <Footer>{actions}</Footer>}
 
             {showCloseButton && (
               <InlineCloseTrigger
-                className={classNames?.inline}
                 render={
                   <Button
                     aria-label={m("sheet.close")}

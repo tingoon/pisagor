@@ -202,9 +202,8 @@ export function AppShellRoot({
         <div
           {...rest}
           className={slots.root({ className })}
-          data-part="root"
+          data-app-shell-root=""
           data-resizing={regionResizing ? "" : undefined}
-          data-scope="app-shell"
           ref={shellRef}
           style={{ ...shellStyle, ...gridStyle, ...style }}
         >

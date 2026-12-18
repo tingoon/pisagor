@@ -1,28 +1,27 @@
 import SliderShorthand from "./slider.svelte";
-import SliderControl from "./slider-control.svelte";
-import SliderHeader from "./slider-header.svelte";
-import SliderLabel from "./slider-label.svelte";
-import SliderMarker from "./slider-marker.svelte";
-import SliderMarkerGroup from "./slider-marker-group.svelte";
-import SliderMarkerLabel from "./slider-marker-label.svelte";
-import SliderMarkerTick from "./slider-marker-tick.svelte";
-import SliderRange from "./slider-range.svelte";
-import SliderRoot from "./slider-root.svelte";
-import SliderThumb from "./slider-thumb.svelte";
-import SliderTrack from "./slider-track.svelte";
-import SliderValueText from "./slider-value-text.svelte";
-
+import Control from "./slider-control.svelte";
+import Header from "./slider-header.svelte";
+import Label from "./slider-label.svelte";
+import Marker from "./slider-marker.svelte";
+import MarkerGroup from "./slider-marker-group.svelte";
+import MarkerLabel from "./slider-marker-label.svelte";
+import MarkerTick from "./slider-marker-tick.svelte";
+import Range from "./slider-range.svelte";
+import Root from "./slider-root.svelte";
+import Thumb from "./slider-thumb.svelte";
+import Track from "./slider-track.svelte";
+import ValueText from "./slider-value-text.svelte";
 export const Slider = Object.assign(SliderShorthand, {
-  Control: SliderControl,
-  Header: SliderHeader,
-  Label: SliderLabel,
-  Marker: SliderMarker,
-  MarkerGroup: SliderMarkerGroup,
-  MarkerLabel: SliderMarkerLabel,
-  MarkerTick: SliderMarkerTick,
-  Range: SliderRange,
-  Root: SliderRoot,
-  Thumb: SliderThumb,
-  Track: SliderTrack,
-  ValueText: SliderValueText,
+  Control,
+  Header,
+  Label,
+  Marker,
+  MarkerGroup,
+  MarkerLabel,
+  MarkerTick,
+  Range,
+  Root,
+  Thumb,
+  Track,
+  ValueText,
 });

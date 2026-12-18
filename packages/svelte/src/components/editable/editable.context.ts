@@ -1,9 +1,7 @@
 import { editableRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 
-export const { useStyles, withContext, withProvider } = createSlotRecipeContext(
-  {
-    name: "Editable",
-    recipe: editableRecipe,
-  },
-);
+export const { useStyles, withContext, withProvider } = createSlotContext({
+  name: "Editable",
+  recipe: editableRecipe,
+});

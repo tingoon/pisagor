@@ -27,7 +27,7 @@ export const listboxItemRecipe = tv({
     variant: "default",
   },
   slots: {
-    root: [
+    item: [
       "group/listbox-item",
       "relative",
       "flex items-center gap-2",
@@ -39,13 +39,13 @@ export const listboxItemRecipe = tv({
       "data-disabled:pointer-events-none data-disabled:opacity-64",
       "[&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
     ],
-    indicator: [
+    itemIndicator: [
       "flex shrink-0 items-center justify-center",
       "[&_svg]:text-primary!",
       "zoom-in-95 fade-in-0 animate-in",
       "motion-reduce:animate-none!",
     ],
-    text: [
+    itemText: [
       "min-w-0",
       "flex-1",
       "text-ellipsis whitespace-nowrap",
@@ -55,7 +55,7 @@ export const listboxItemRecipe = tv({
   variants: {
     variant: {
       default: {
-        root: [
+        item: [
           "text-popover-foreground",
           "data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground",
           "hover:bg-accent hover:text-accent-foreground",
@@ -63,7 +63,7 @@ export const listboxItemRecipe = tv({
         ],
       },
       destructive: {
-        root: [
+        item: [
           "text-destructive",
           "hover:bg-destructive/10",
           "data-highlighted:bg-destructive/10",

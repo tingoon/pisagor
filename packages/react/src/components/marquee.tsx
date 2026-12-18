@@ -1,32 +1,56 @@
 import { Marquee as ArkMarquee } from "@ark-ui/react/marquee";
-import type { MarqueeRootProps as MarqueeRootPrimitiveProps } from "@ark-ui/react/marquee";
-import type { MarqueeRootContract, MarqueeContract } from "@pisagor/contracts";
+import type { MarqueeContract } from "@pisagor/contracts";
 import { marqueeRecipe } from "@pisagor/recipes";
-import type { FunctionComponent, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Children, isValidElement } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Marquee",
   recipe: marqueeRecipe,
 });
-// #endregion
 
-// #region Types
-export interface MarqueeRootProps
-  extends
-    Omit<MarqueeRootPrimitiveProps, "side">,
-    Omit<MarqueeRootContract, "items"> {
+const RootBase = withProvider(ArkMarquee.Root, "root");
+
+/** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
+function Root({
+  orientation = "horizontal",
+  children,
+  spacing = "calc(var(--spacing) * 4)",
+  speed = 50,
+  ...rest
+}: Omit<ComponentProps<typeof RootBase>, "side"> & {
   /** @defaultValue "horizontal" */
   orientation?: "horizontal" | "vertical";
+}) {
+  const side = orientation === "horizontal" ? "start" : "bottom";
+
+  return (
+    <RootBase
+      {...rest}
+      data-orientation={orientation}
+      side={side}
+      spacing={spacing}
+      speed={speed}
+    >
+      {children}
+    </RootBase>
+  );
 }
 
+const Viewport = withContext(ArkMarquee.Viewport, "viewport");
+
+const Content = withContext(ArkMarquee.Content, "content");
+
+const Item = withContext(ArkMarquee.Item, "item");
+
+const Edge = withContext(ArkMarquee.Edge, "edge");
+// #endregion
+
+// #region Shorthand
 export interface MarqueeProps
-  extends
-    Omit<MarqueeRootProps, "children" | "recipe">,
-    MarqueeRootContract,
-    MarqueeContract {
+  extends Omit<ComponentProps<typeof Root>, "children">, MarqueeContract {
   items?: ReactNode[];
   /**
    * Whether to show the fading edges.
@@ -35,51 +59,8 @@ export interface MarqueeProps
    */
   showEdges?: boolean;
 }
-// #endregion
 
-// #region Anatomy
-const MarqueeRootBase = withProvider(
-  ArkMarquee.Root,
-  "root",
-) as FunctionComponent<
-  MarqueeRootPrimitiveProps & Omit<MarqueeRootContract, "items">
->;
-
-/** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
-export function MarqueeRoot({
-  orientation = "horizontal",
-  children,
-  spacing = "calc(var(--spacing) * 4)",
-  speed = 50,
-  ...rest
-}: MarqueeRootProps) {
-  const side = orientation === "horizontal" ? "start" : "bottom";
-
-  return (
-    <MarqueeRootBase
-      {...rest}
-      data-orientation={orientation}
-      side={side}
-      spacing={spacing}
-      speed={speed}
-    >
-      {children}
-    </MarqueeRootBase>
-  );
-}
-
-const MarqueeViewport = withContext(ArkMarquee.Viewport, "viewport");
-
-const MarqueeContent = withContext(ArkMarquee.Content, "content");
-
-const MarqueeItem = withContext(ArkMarquee.Item, "item");
-
-const MarqueeEdge = withContext(ArkMarquee.Edge, "edge");
-// #endregion
-
-// #region Shorthand
-export function MarqueeShorthand({
-  classNames,
+function MarqueeShorthand({
   items,
   orientation = "horizontal",
   showEdges = true,
@@ -88,56 +69,38 @@ export function MarqueeShorthand({
   const horizontal = orientation === "horizontal";
 
   return (
-    <MarqueeRoot {...rest} orientation={orientation}>
-      <MarqueeViewport className={classNames?.viewport}>
-        <MarqueeContent className={classNames?.content}>
+    <Root {...rest} orientation={orientation}>
+      <Viewport>
+        <Content>
           {Children.toArray(items).map((item) =>
             isValidElement(item) ? (
-              <MarqueeItem className={classNames?.item} key={item.key}>
-                {item}
-              </MarqueeItem>
+              <Item key={item.key}>{item}</Item>
             ) : (
-              <MarqueeItem className={classNames?.item} key={String(item)}>
-                {item}
-              </MarqueeItem>
+              <Item key={String(item)}>{item}</Item>
             ),
           )}
-        </MarqueeContent>
-      </MarqueeViewport>
+        </Content>
+      </Viewport>
       {showEdges ? (
         <>
-          <MarqueeEdge
-            className={classNames?.edge}
-            side={horizontal ? "start" : "top"}
-          />
-          <MarqueeEdge
-            className={classNames?.edge}
-            side={horizontal ? "end" : "bottom"}
-          />
+          <Edge side={horizontal ? "start" : "top"} />
+          <Edge side={horizontal ? "end" : "bottom"} />
         </>
       ) : null}
-    </MarqueeRoot>
+    </Root>
   );
 }
 // #endregion
 
 // #region Display Names
-MarqueeRoot.displayName = "Marquee.Root";
+Root.displayName = "Marquee.Root";
 MarqueeShorthand.displayName = "Marquee";
-
 // #endregion
 
-export type {
-  MarqueeContentProps,
-  MarqueeEdgeProps,
-  MarqueeItemProps,
-  MarqueeViewportProps,
-} from "@ark-ui/react/marquee";
-
 export const Marquee = Object.assign(MarqueeShorthand, {
-  Content: MarqueeContent,
-  Edge: MarqueeEdge,
-  Item: MarqueeItem,
-  Root: MarqueeRoot,
-  Viewport: MarqueeViewport,
+  Content,
+  Edge,
+  Item,
+  Root,
+  Viewport,
 });

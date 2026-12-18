@@ -4,21 +4,6 @@ import {
 } from "@ark-ui/react/tree-view";
 import { createTreeCollection as arkCreateTreeCollection } from "@ark-ui/react/collection";
 import type { TreeCollection as ArkTreeCollection } from "@ark-ui/react/collection";
-import type {
-  TreeViewCellProps,
-  TreeViewIndentGuideProps,
-  TreeViewLabelProps,
-  TreeViewNodeCheckboxProps,
-  TreeViewNodeExpandTriggerProps,
-  TreeViewNodeGroupContentProps,
-  TreeViewNodeGroupProps as TreeViewNodeGroupPrimitiveProps,
-  TreeViewNodeIndicatorProps,
-  TreeViewNodeProps as TreeViewNodePrimitiveProps,
-  TreeViewNodeRenameInputProps,
-  TreeViewNodeTextProps,
-  TreeViewRootProps as TreeViewRootPrimitiveProps,
-  TreeViewTreeProps,
-} from "@ark-ui/react/tree-view";
 import {
   CaretRightIcon,
   CheckIcon,
@@ -27,12 +12,7 @@ import {
   FolderOpenIcon,
   MinusIcon,
 } from "@phosphor-icons/react";
-import type {
-  TreeViewBranchRootContract,
-  TreeViewContract,
-  TreeViewItemRootContract,
-  TreeViewRootContract,
-} from "@pisagor/contracts";
+import type { TreeViewContract } from "@pisagor/contracts";
 import {
   formControlToggleRecipe,
   treeViewBranchRecipe,
@@ -40,12 +20,34 @@ import {
   treeViewRecipe,
 } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
-import type { ComponentPropsWithRef, JSX, ReactNode } from "react";
+import type {
+  ComponentProps,
+  ComponentPropsWithRef,
+  JSX,
+  ReactNode,
+} from "react";
 import { use } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
+export interface TreeNodeType<T = unknown> {
+  children?: TreeNodeType<T>[] | undefined;
+  expandedIcon?: JSX.ElementType | null;
+  icon?: JSX.ElementType | null;
+  id: string;
+  name: string;
+}
+
+export type TreeCollection = ArkTreeCollection;
+
+export type TreeViewNodeGroupProps = ArkTreeView.NodeGroupProps;
+
+export type TreeViewNodeProps = ArkTreeView.NodeProps;
+
+export type NodeProviderProps<T extends TreeNodeType = TreeNodeType> =
+  ArkTreeView.NodeProviderProps<T>;
+
+// #region Anatomy
 const { withContext, withProvider, useSlots } = createSlotContext({
   name: "TreeView",
   recipe: treeViewRecipe,
@@ -69,79 +71,7 @@ function useItemSlots() {
 
   return item?.slots ?? treeViewItemRecipe();
 }
-// #endregion
 
-// #region Types
-export interface TreeNodeType<T = unknown> {
-  children?: TreeNodeType<T>[] | undefined;
-  expandedIcon?: JSX.ElementType | null;
-  icon?: JSX.ElementType | null;
-  id: string;
-  name: string;
-}
-
-export type TreeCollection = ArkTreeCollection;
-
-export type TreeViewRootProps<T extends TreeNodeType = TreeNodeType> =
-  TreeViewRootPrimitiveProps<T> & TreeViewRootContract;
-
-export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
-  extends Omit<TreeViewRootProps<T>, "children">, TreeViewContract {
-  /**
-   * Default folder icon (`null` hides it). A node's own `icon` wins.
-   *
-   * @defaultValue FolderIcon
-   */
-  branchIcon?: JSX.ElementType | null;
-  /**
-   * Default open-folder icon (`null` hides it). A node's own `expandedIcon`
-   * wins.
-   *
-   * @defaultValue FolderOpenIcon
-   */
-  branchExpandedIcon?: JSX.ElementType | null;
-  /**
-   * Whether to render a checkbox per node (use with `checkedValue`).
-   *
-   * @defaultValue false
-   */
-  checkbox?: boolean;
-  /** Icons by file extension (see `createFileIcons`). */
-  fileIcons?: Record<string, JSX.ElementType | null>;
-  /**
-   * Default file icon. A node's own `icon` or a `fileIcons` match wins.
-   *
-   * @defaultValue FileIcon
-   */
-  itemIcon?: JSX.ElementType;
-  /** Visible label rendered above the tree. */
-  label?: ReactNode;
-}
-
-export type TreeViewNodeGroupProps = TreeViewNodeGroupPrimitiveProps &
-  TreeViewBranchRootContract;
-
-export type TreeViewNodeProps = TreeViewNodePrimitiveProps &
-  TreeViewItemRootContract;
-
-export type NodeProviderProps<T extends TreeNodeType = TreeNodeType> =
-  ArkTreeView.NodeProviderProps<T>;
-
-export type {
-  TreeViewCellProps,
-  TreeViewIndentGuideProps,
-  TreeViewLabelProps,
-  TreeViewNodeCheckboxProps,
-  TreeViewNodeExpandTriggerProps,
-  TreeViewNodeGroupContentProps,
-  TreeViewNodeIndicatorProps,
-  TreeViewNodeRenameInputProps,
-  TreeViewNodeTextProps,
-  TreeViewTreeProps,
-};
-// #endregion
-
-// #region Anatomy
 export const createTreeCollection = <T extends TreeNodeType>(
   options: Parameters<typeof arkCreateTreeCollection<T>>[0],
 ) =>
@@ -158,7 +88,13 @@ export const createFileIcons = (args: CreateFileIconsArgs) => ({ ...args });
 const Root = withProvider(
   ArkTreeView.Root,
   "root",
-) as ArkTreeView.RootComponent<TreeViewRootContract>;
+) as ArkTreeView.RootComponent;
+
+export type TreeViewRootProps<T extends TreeNodeType = TreeNodeType> = Omit<
+  ComponentProps<typeof Root>,
+  "collection"
+> &
+  Pick<ArkTreeView.RootProps<T>, "collection">;
 
 const Label = withContext(ArkTreeView.Label, "label");
 
@@ -169,12 +105,12 @@ const NodeProvider = <T extends TreeNodeType>(props: NodeProviderProps<T>) => (
 );
 
 const NodeGroup = withBranchProvider(ArkTreeView.NodeGroup, {
-  slot: "root",
+  slot: "nodeGroup",
   name: "NodeGroup",
 });
 
 const NodeBase = withItemProvider(ArkTreeView.Node, {
-  slot: "root",
+  slot: "node",
   name: "Node",
 });
 
@@ -188,29 +124,29 @@ function Node({ className, ...props }: TreeViewNodeProps) {
 const Cell = withContext(ArkTreeView.Cell, "cell");
 
 const NodeExpandTrigger = withBranchContext(ArkTreeView.NodeExpandTrigger, {
-  slot: "trigger",
+  slot: "nodeExpandTrigger",
   name: "NodeExpandTrigger",
 });
 
 const NodeIndicator = withBranchContext(ArkTreeView.NodeIndicator, {
-  slot: "indicator",
+  slot: "nodeIndicator",
   name: "NodeIndicator",
 });
 
 const NodeText = withBranchContext(ArkTreeView.NodeText, {
-  slot: "title",
+  slot: "nodeText",
   name: "NodeText",
 });
 
 const NodeGroupContent = withBranchContext(ArkTreeView.NodeGroupContent, {
-  slot: "content",
+  slot: "nodeGroupContent",
   name: "NodeGroupContent",
 });
 
 const IndentGuide = withBranchContext(ArkTreeView.IndentGuide, "indentGuide");
 
 /** Node checkbox; render checked / indeterminate `NodeIndicator`s inside. */
-function NodeCheckbox({ className, ...props }: TreeViewNodeCheckboxProps) {
+function NodeCheckbox({ className, ...props }: ArkTreeView.NodeCheckboxProps) {
   const slots = useItemSlots();
   const surfaceVariant = useFormControlSurface();
 
@@ -230,7 +166,7 @@ function NodeCheckbox({ className, ...props }: TreeViewNodeCheckboxProps) {
 function NodeRenameInput({
   className,
   ...props
-}: TreeViewNodeRenameInputProps) {
+}: ArkTreeView.NodeRenameInputProps) {
   const slots = useItemSlots();
 
   return (
@@ -266,8 +202,7 @@ function NodeIcon({
     <span
       {...props}
       className={slots.icon({ className })}
-      data-part="item-icon"
-      data-scope="tree-view"
+      data-tree-view-item-icon=""
     >
       <Icon />
     </span>
@@ -417,7 +352,40 @@ function ShorthandItemLabel({
   );
 }
 
-export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
+export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
+  extends Omit<TreeViewRootProps<T>, "children">, TreeViewContract {
+  /**
+   * Default folder icon (`null` hides it). A node's own `icon` wins.
+   *
+   * @defaultValue FolderIcon
+   */
+  branchIcon?: JSX.ElementType | null;
+  /**
+   * Default open-folder icon (`null` hides it). A node's own `expandedIcon`
+   * wins.
+   *
+   * @defaultValue FolderOpenIcon
+   */
+  branchExpandedIcon?: JSX.ElementType | null;
+  /**
+   * Whether to render a checkbox per node (use with `checkedValue`).
+   *
+   * @defaultValue false
+   */
+  checkbox?: boolean;
+  /** Icons by file extension (see `createFileIcons`). */
+  fileIcons?: Record<string, JSX.ElementType | null>;
+  /**
+   * Default file icon. A node's own `icon` or a `fileIcons` match wins.
+   *
+   * @defaultValue FileIcon
+   */
+  itemIcon?: JSX.ElementType;
+  /** Visible label rendered above the tree. */
+  label?: ReactNode;
+}
+
+function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
   branchClassNames,
   branchExpandedIcon,
   branchIcon,
@@ -442,8 +410,8 @@ export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
 
   return (
     <Root {...rest}>
-      {label ? <Label className={classNames?.label}>{label}</Label> : null}
-      <Tree className={classNames?.tree}>
+      {label ? <Label>{label}</Label> : null}
+      <Tree>
         {rest.collection.rootNode.children?.map((node, index) => (
           <ShorthandNode
             indexPath={[index]}

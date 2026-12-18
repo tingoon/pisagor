@@ -1,16 +1,10 @@
 ---
-import type {
-  ProgressContract,
-  ProgressRootContract,
-} from "@pisagor/contracts";
+import type { ProgressContract } from "@pisagor/contracts";
 import { fieldRecipe, progressRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 import { createSlotRecipeContext } from "../internal";
 
-interface Props
-  extends HTMLAttributes<"div">,
-    ProgressRootContract,
-    ProgressContract {
+interface Props extends HTMLAttributes<"div">, ProgressContract {
   /**
    * The orientation of the progress bar.
    *
@@ -110,8 +104,7 @@ const showHeader = Boolean(label) || isValueVisible;
         <span
           aria-live="polite"
           class={`${slots.valueText({ class: classNames?.valueText })} ${fieldLabelClass}`}
-          data-part="value-text"
-          data-scope="progress"
+          data-progress-value-text=""
         >
           {valueText}
         </span>

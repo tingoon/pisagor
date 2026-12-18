@@ -28,7 +28,7 @@
 
   onMount(() => {
     const wrapper = anchorEl?.closest(
-      '[data-scope="table"][data-part="wrapper"]',
+      "[data-table-wrapper]",
     ) as HTMLElement | null;
     scrollElement = wrapper;
     if (wrapper) {
@@ -64,7 +64,7 @@
 
 {#if rows.length > 0}
   {#if paddingTop > 0}
-    <tr data-part="virtual-spacer" data-scope="data-grid" bind:this={anchorEl}>
+    <tr data-data-grid-virtual-spacer="" bind:this={anchorEl}>
       <td
         colspan={table.getAllColumns().length}
         style={`height: ${paddingTop}px`}
@@ -82,7 +82,7 @@
   {/each}
 
   {#if paddingBottom > 0}
-    <tr data-part="virtual-spacer" data-scope="data-grid">
+    <tr data-data-grid-virtual-spacer="">
       <td
         colspan={table.getAllColumns().length}
         style={`height: ${paddingBottom}px`}

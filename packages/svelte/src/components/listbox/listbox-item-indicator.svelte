@@ -9,7 +9,7 @@
   let { children, ...rest }: ListboxItemIndicatorProps = $props();
   const part = withListboxItemContext(() => rest, {
     name: "ItemIndicator",
-    slot: "indicator",
+    slot: "itemIndicator",
   });
 </script>
 

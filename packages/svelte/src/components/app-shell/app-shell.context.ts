@@ -1,5 +1,5 @@
 import { type AppShellRecipe, appShellRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export type AppShellPlacement = "start" | "end";
@@ -98,11 +98,10 @@ export type AppShellContextValue = AppShellStateValue & {
   slots: AppShellRecipe;
 };
 
-export const { Context: AppShellStylesContext, useStyles } =
-  createSlotRecipeContext({
-    name: "AppShell",
-    recipe: appShellRecipe,
-  });
+export const { Context: AppShellStylesContext, useStyles } = createSlotContext({
+  name: "AppShell",
+  recipe: appShellRecipe,
+});
 
 const stateCtx = createContext("AppShell")<AppShellStateValue>();
 export const setAppShellStateContext = stateCtx.setContext;

@@ -1,9 +1,5 @@
 import { ark } from "@ark-ui/vue";
-import type {
-  MenuItemRootContract,
-  MenuRootContract,
-  MenuContract,
-} from "@pisagor/contracts";
+import type { MenuItemRootContract } from "@pisagor/contracts";
 import { menuItemRecipe, menuRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import {
@@ -14,18 +10,18 @@ import {
   type PropType,
   provide,
 } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Menu",
   recipe: menuRecipe,
 });
 // #endregion
 
 // #region Types
-export interface MenuRootProps extends MenuRootContract {
+export interface MenuRootProps {
   class?: unknown;
 }
 
@@ -39,15 +35,15 @@ export interface MenuLinkProps {
   class?: unknown;
 }
 
-export type MenuProps = MenuRootProps & MenuContract;
+export type MenuProps = MenuRootProps;
 // #endregion
 
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-const MenuRootBase = withProvider<MenuRootContract>("nav", { name: "Root" });
+const RootBase = withProvider("nav", { name: "Root" });
 
-export const MenuRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "Menu",
   setup(_, { attrs, slots }) {
@@ -55,7 +51,7 @@ export const MenuRoot = defineComponent({
 
     return () =>
       h(
-        MenuRootBase,
+        RootBase,
         {
           ...attrs,
           "aria-label": m("menu.label", attrs["aria-label"]),
@@ -66,31 +62,31 @@ export const MenuRoot = defineComponent({
 });
 
 /** True inside `Menu.List`, so separators render as `<li>`. */
-const MenuInsideListKey: InjectionKey<boolean> = Symbol("MenuInsideList");
+const InsideListKey: InjectionKey<boolean> = Symbol("MenuInsideList");
 
-const MenuListBase = withContext("ul", {
+const ListBase = withContext("ul", {
   defaultProps: { role: "list" },
   name: "List",
 });
 
-export const MenuList = defineComponent({
+const List = defineComponent({
   inheritAttrs: false,
   name: "Menu.List",
   setup(_, { attrs, slots }) {
-    provide(MenuInsideListKey, true);
+    provide(InsideListKey, true);
 
-    return () => h(MenuListBase, attrs, slots);
+    return () => h(ListBase, attrs, slots);
   },
 });
 
-export const MenuGroup = withContext("div", {
+const Group = withContext("div", {
   defaultProps: { role: "group" },
   name: "Group",
 });
 
-export const MenuGroupLabel = withContext("div", { name: "GroupLabel" });
+export const GroupLabel = withContext("div", { name: "GroupLabel" });
 
-export const MenuItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
   name: "Menu.Item",
   props: {
@@ -136,7 +132,7 @@ export const MenuItem = defineComponent({
   },
 });
 
-export const MenuLink = defineComponent({
+export const Link = defineComponent({
   inheritAttrs: false,
   name: "Menu.Link",
   props: {
@@ -174,38 +170,38 @@ export const MenuLink = defineComponent({
   },
 });
 
-const MenuSeparatorDiv = withContext("div", {
+const SeparatorDiv = withContext("div", {
   defaultProps: { "aria-hidden": true, role: "separator" },
   name: "Separator",
 });
 
-const MenuSeparatorItem = withContext("li", {
+const SeparatorItem = withContext("li", {
   defaultProps: { "aria-hidden": true, role: "separator" },
   name: "Separator",
 });
 
-export const MenuSeparator = defineComponent({
+const Separator = defineComponent({
   inheritAttrs: false,
   name: "Menu.Separator",
   setup(_, { attrs }) {
-    const insideList = inject(MenuInsideListKey, false);
+    const insideList = inject(InsideListKey, false);
 
-    return () => h(insideList ? MenuSeparatorItem : MenuSeparatorDiv, attrs);
+    return () => h(insideList ? SeparatorItem : SeparatorDiv, attrs);
   },
 });
 
-export const MenuShortcut = withContext("span", {
+const Shortcut = withContext("span", {
   name: "Shortcut",
 });
 // #endregion
 
-export const Menu = Object.assign(MenuRoot, {
-  Group: MenuGroup,
-  GroupLabel: MenuGroupLabel,
-  Item: MenuItem,
-  Link: MenuLink,
-  List: MenuList,
-  Root: MenuRoot,
-  Separator: MenuSeparator,
-  Shortcut: MenuShortcut,
+export const Menu = Object.assign(Root, {
+  Group,
+  GroupLabel,
+  Item,
+  Link,
+  List,
+  Root,
+  Separator,
+  Shortcut,
 });

@@ -3,6 +3,14 @@ import type { ComponentProps, ElementType, FunctionComponent } from "react";
 import type { ClassValue, VariantProps } from "tailwind-variants";
 import { useFormControlSurface } from "../components/surface/use-form-control-surface";
 
+/**
+ * Native tag string hosts get empty-uid `data-{scope}-{part}`. Machine parts
+ * omit it.
+ */
+function isPlainHost(component: ElementType) {
+  return typeof component === "string";
+}
+
 type SlotClassProps = {
   className?: ClassValue;
 };
@@ -17,13 +25,36 @@ export type SlotRecipeFn = ((
   variants?: Record<string, unknown>;
 };
 
+/** Per-slot class overrides carried on the root and applied by slot context. */
+export type SlotRecipeClassNames<Slot extends string> = Partial<
+  Record<Slot, ClassValue>
+>;
+
 export interface SlotRecipeStyles<
   Slots extends Record<string, SlotFn>,
   Variants,
 > {
+  classNames?: SlotRecipeClassNames<keyof Slots & string>;
   slots: Slots;
   variants: Variants;
 }
+
+/**
+ * Variant props plus the root `recipe` / `classNames` that `withProvider` owns.
+ * Prefer `ComponentProps<typeof Root>` when the provider component is already
+ * in scope — this alias is for props declared before that component.
+ */
+export type SlotRecipeRootProps<R extends SlotRecipeFn> =
+  RecipeVariantProps<R> & {
+    /** Per-slot class overrides. Merged by `withProvider` / `withContext`. */
+    classNames?: SlotRecipeClassNames<keyof ReturnType<R> & string>;
+    /**
+     * Style recipe override.
+     *
+     * @defaultValue the recipe passed to `createSlotContext`
+     */
+    recipe?: R;
+  };
 
 type RecipeVariantProps<R extends SlotRecipeFn> =
   string extends keyof VariantProps<R> ? Record<never, never> : VariantProps<R>;
@@ -36,13 +67,20 @@ export interface WithSlotOptions<Slot extends string = string> {
   /** Recipe slot key (typed against the recipe). */
   slot: Slot;
   /**
-   * DevTools part label / `data-part` override. When omitted: `base` → `Root` /
-   * `root`, otherwise PascalCase of `slot`.
+   * DevTools part label. When omitted: `base` → `Root`, otherwise PascalCase of
+   * `slot`. Also supplies the part segment of `data-{scope}-{part}` when `part`
+   * is omitted.
    */
   name?: string;
-  /** Explicit `data-part` value. When omitted, derived from `name` or `slot`. */
+  /**
+   * Part segment of `data-{scope}-{part}`. When omitted, derived from `name` or
+   * `slot`.
+   */
   part?: string;
-  /** Overrides `data-scope` on this part (default: recipe context name). */
+  /**
+   * Scope segment of `data-{scope}-{part}` (default: kebab-case of the recipe
+   * context name).
+   */
   dataScope?: string;
   defaultProps?: Record<string, unknown>;
 }
@@ -54,7 +92,10 @@ export interface CreateSlotContextOptions<
   Name extends string,
   R extends SlotRecipeFn,
 > {
-  /** PascalCase component name (DevTools prefix; kebab-cased for `data-scope`). */
+  /**
+   * PascalCase component name (DevTools prefix; kebab-cased scope segment of
+   * `data-{scope}-{part}`).
+   */
   name: Name;
   recipe: R;
 }
@@ -82,12 +123,25 @@ function splitRecipeProps(
   const rest: Record<string, unknown> = {};
 
   for (const [key, value] of Object.entries(props)) {
-    if (key === "recipe") continue;
+    if (key === "recipe" || key === "classNames") continue;
     if (keys.has(key)) variants[key] = value;
     else rest[key] = value;
   }
 
   return { rest, variants: definedOnly(variants) };
+}
+
+/** V1 `data-scope` on `defaultProps` still overrides the scope segment. */
+function legacyDataScope(props?: Record<string, unknown>) {
+  const value = props?.["data-scope"];
+  return typeof value === "string" ? value : undefined;
+}
+
+/** Drop the v1 attribute so it is not emitted beside `data-{scope}-{part}`. */
+function withoutDataScope(props?: Record<string, unknown>) {
+  if (props == null || !("data-scope" in props)) return props;
+  const { "data-scope": _dataScope, ...rest } = props;
+  return rest;
 }
 
 function toKebabCase(value: string) {
@@ -115,8 +169,8 @@ function resolveSlotArg<Slot extends string>(
 }
 
 /**
- * `data-part` + DevTools name from slot, with optional `name` / `part`
- * overrides. `base` → part `Root`, data-part `root`.
+ * Part segment + DevTools name from slot, with optional `name` / `part`
+ * overrides. `base` → part `Root`, part segment `root`.
  */
 function partMeta(slot: string, nameOverride?: string, partOverride?: string) {
   const partName = nameOverride ?? partNameFromSlot(slot);
@@ -158,29 +212,40 @@ export function createSlotContext<
     return readStyles().slots;
   }
 
+  /** Per-slot class overrides from the Root `classNames` prop. */
+  function useClassNames() {
+    return readStyles().classNames;
+  }
+
   /** Resolved variant values (after `defaultVariants`). */
   function useVariants() {
     return readStyles().variants;
   }
 
+  /**
+   * Zag anatomy v2 identity for plain hosts. Empty uid — machine parts carry
+   * the real `scope.id` from Zag and must not be overwritten with `""`.
+   */
   function dataIdentity(
     options: Omit<WithSlotOptions<Slot>, "slot">,
     slot: Slot,
   ) {
     const { dataPart } = partMeta(slot, options.name, options.part);
+    const scope =
+      options.dataScope ?? legacyDataScope(options.defaultProps) ?? dataScope;
+
     return {
-      "data-part": dataPart,
-      "data-scope":
-        options.dataScope ?? options.defaultProps?.["data-scope"] ?? dataScope,
+      [`data-${scope}-${dataPart}`]: "",
     };
   }
 
-  /** Host props minus recipe/variant keys the provider owns. */
+  /** Host props minus recipe, classNames, and variant keys the provider owns. */
   type ProviderProps<C extends ElementType> = Omit<
     ComponentProps<C>,
-    "recipe" | keyof Variants
+    "classNames" | "recipe" | keyof Variants
   > &
     Variants & {
+      classNames?: SlotRecipeClassNames<Slot>;
       recipe?: R;
     };
 
@@ -200,6 +265,8 @@ export function createSlotContext<
 
     function ProviderComponent(props: ProviderProps<C>) {
       const recipe = ((props as { recipe?: R }).recipe ?? defaultRecipe) as R;
+      const classNames = (props as { classNames?: SlotRecipeClassNames<Slot> })
+        .classNames;
       const { rest, variants } = splitRecipeProps(
         props as Record<string, unknown>,
         recipe,
@@ -237,14 +304,14 @@ export function createSlotContext<
 
       return createElement(
         StylesContext,
-        { value: { slots, variants: resolved } },
+        { value: { classNames, slots, variants: resolved } },
         createElement(Component, {
           ...dataAttrs,
-          ...options.defaultProps,
+          ...withoutDataScope(options.defaultProps),
           ...dom,
-          ...dataIdentity(options, slot),
+          ...(isPlainHost(Component) ? dataIdentity(options, slot) : {}),
           className: (slots[slot] as SlotFn)({
-            className: [defaultClassName, className],
+            className: [classNames?.[slot], defaultClassName, className],
           }),
         } as ComponentProps<C>),
       );
@@ -270,7 +337,8 @@ export function createSlotContext<
     const { partName } = partMeta(slot, options.name, options.part);
 
     function SlotComponent(props: ComponentProps<C>) {
-      const slots = useSlots();
+      const styles = readStyles();
+      const slots = styles.slots;
       const { className, ...rest } = props as ComponentProps<C> & {
         className?: ClassValue;
       };
@@ -278,11 +346,11 @@ export function createSlotContext<
         ClassValue | undefined;
 
       return createElement(Component, {
-        ...options.defaultProps,
+        ...withoutDataScope(options.defaultProps),
         ...rest,
-        ...dataIdentity(options, slot),
+        ...(isPlainHost(Component) ? dataIdentity(options, slot) : {}),
         className: (slots[slot] as SlotFn)({
-          className: [defaultClassName, className],
+          className: [styles.classNames?.[slot], defaultClassName, className],
         }),
       } as ComponentProps<C>);
     }
@@ -294,6 +362,7 @@ export function createSlotContext<
 
   return {
     Context: StylesContext,
+    useClassNames,
     useSlots,
     useVariants,
     withContext,

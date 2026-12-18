@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { SortableItemRootContract } from "@pisagor/contracts";
   import { sortableItemRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
@@ -7,7 +6,7 @@
 
   type Props = HTMLAttributes<HTMLLIElement> & {
     value: string;
-  } & SortableItemRootContract;
+  };
 
   let {
     value,
@@ -39,8 +38,7 @@
   {...rest}
   {...itemProps}
   class={slots.root({ class: cn(className), disabled: sortable.disabled })}
-  data-part="item"
-  data-scope="sortable"
+  data-sortable-item=""
 >
   {@render children?.()}
 </li>

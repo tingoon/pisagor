@@ -4,7 +4,7 @@
     type DialogTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
+  import type { SheetRootContract } from "@pisagor/contracts";
   import { XIcon } from "phosphor-svelte";
   import type { Snippet } from "svelte";
   import Button from "../button.svelte";
@@ -24,7 +24,7 @@
 
   type Props = Omit<DialogRootProps, "children"> &
     SheetRootContract &
-    Omit<SheetContract, "actions" | "description" | "title" | "trigger"> & {
+    Omit<"actions" | "description" | "title" | "trigger"> & {
       /** Footer action area. */
       actions?: Snippet;
       /** Body content, rendered inside a scroll area. */

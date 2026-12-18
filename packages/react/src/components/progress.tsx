@@ -1,38 +1,30 @@
 import { Progress as ArkProgress } from "@ark-ui/react/progress";
-import type {
-  ProgressRangeProps,
-  ProgressTrackProps,
-  ProgressValueTextProps,
-} from "@ark-ui/react/progress";
 import type { ProgressContract } from "@pisagor/contracts";
 import { progressRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
+// #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Progress",
   recipe: progressRecipe,
 });
+
+const Root = withProvider(ArkProgress.Root, "root");
+
+const Header = withContext("div", "header");
+
+const ValueText = withContext(ArkProgress.ValueText, "valueText");
+
+const Track = withContext(ArkProgress.Track, "track");
+
+const Range = withContext(ArkProgress.Range, "range");
 // #endregion
-
-// #region Anatomy
-const ProgressRoot = withProvider(ArkProgress.Root, "root");
-
-const ProgressHeader = withContext("div", "header");
-
-const ProgressValueText = withContext(ArkProgress.ValueText, "valueText");
-
-const ProgressTrack = withContext(ArkProgress.Track, "track");
-
-const ProgressRange = withContext(ArkProgress.Range, "range");
-// #endregion
-
-// #region Types
-export type ProgressRootProps = ComponentProps<typeof ProgressRoot>;
 
 export interface ProgressProps
-  extends Omit<ProgressRootProps, "children" | "value">, ProgressContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "value">,
+    ProgressContract {
   /**
    * Whether to show indeterminate progress.
    *
@@ -50,13 +42,12 @@ export interface ProgressProps
   children?: ReactNode;
   label?: ReactNode;
   /** Extra props forwarded to the progress range element */
-  rangeProps?: Omit<ProgressRangeProps, "children" | "className">;
+  rangeProps?: Omit<ArkProgress.RangeProps, "children" | "className">;
   /** Extra props forwarded to the progress track element */
-  trackProps?: Omit<ProgressTrackProps, "children" | "className">;
+  trackProps?: Omit<ArkProgress.TrackProps, "children" | "className">;
   /** Extra props forwarded to the progress value text element */
-  valueProps?: Omit<ProgressValueTextProps, "children" | "className">;
+  valueProps?: Omit<ArkProgress.ValueTextProps, "children" | "className">;
 }
-// #endregion
 
 // #region Closed
 export function Progress({
@@ -71,13 +62,12 @@ export function Progress({
   trackProps,
   valueProps,
   className,
-  classNames,
   ...rest
 }: ProgressProps) {
   const showHeader = label || isValueVisible;
 
   return (
-    <ProgressRoot
+    <Root
       {...rest}
       className={className}
       defaultValue={defaultValue}
@@ -85,23 +75,18 @@ export function Progress({
       value={indeterminate ? null : value}
     >
       {showHeader && (
-        <ProgressHeader className={classNames?.header}>
+        <Header>
           {label && <ArkProgress.Label>{label}</ArkProgress.Label>}
-          {isValueVisible && (
-            <ProgressValueText
-              {...valueProps}
-              className={classNames?.valueText}
-            />
-          )}
-        </ProgressHeader>
+          {isValueVisible && <ValueText {...valueProps} />}
+        </Header>
       )}
 
       {children}
 
-      <ProgressTrack {...trackProps} className={classNames?.track}>
-        <ProgressRange {...rangeProps} className={classNames?.range} />
-      </ProgressTrack>
-    </ProgressRoot>
+      <Track {...trackProps}>
+        <Range {...rangeProps} />
+      </Track>
+    </Root>
   );
 }
 // #endregion
@@ -110,9 +95,3 @@ export function Progress({
 Progress.displayName = "Progress";
 
 // #endregion
-
-export type {
-  ProgressRangeProps,
-  ProgressTrackProps,
-  ProgressValueTextProps,
-} from "@ark-ui/react/progress";

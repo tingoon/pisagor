@@ -1,9 +1,6 @@
 <script lang="ts">
   import { createListCollection, Portal } from "@ark-ui/svelte";
-  import type {
-    PhoneInputContract,
-    PhoneInputRootContract,
-  } from "@pisagor/contracts";
+  import type { PhoneInputRootContract } from "@pisagor/contracts";
   import {
     type PhoneInputVariantProps,
     phoneInputRecipe,
@@ -53,8 +50,7 @@
       ComponentProps<typeof ComboboxContent>,
       "class" | "children"
     >;
-  } & PhoneInputRootContract &
-    PhoneInputContract;
+  } & PhoneInputRootContract;
 
   let {
     size = "md",
@@ -189,8 +185,7 @@
 <InputGroup
   class={className}
   data-disabled={disabled || undefined}
-  data-part="root"
-  data-scope="phone-input"
+  data-phone-input-root=""
   data-size={size}
   {size}
   {variant}
@@ -206,8 +201,7 @@
     <InputGroup.Addon
       align="inline-start"
       class={slots.countryTrigger({ class: classNames?.countryTrigger })}
-      data-part="country-trigger"
-      data-scope="phone-input"
+      data-phone-input-country-trigger=""
     >
       <Combobox.Control class={slots.countryControl()}>
         <Combobox.Trigger

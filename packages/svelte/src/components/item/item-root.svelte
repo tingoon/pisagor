@@ -39,8 +39,7 @@
   as="div"
   {...rest}
   class={slots.root({ class: cn(className), variant })}
-  data-part="root"
-  data-scope="item"
+  data-item-root=""
   data-variant={variant}
 >
   {@render children?.()}

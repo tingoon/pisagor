@@ -3,28 +3,26 @@
     AngleSlider as AngleSliderPrimitive,
     type AngleSliderRootProps,
   } from "@ark-ui/svelte";
-  import type { CircularSliderRootContract } from "@pisagor/contracts";
   import { circularSliderRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { setCircularSliderContext } from "./circular-slider.context";
 
-  type Props = Omit<AngleSliderRootProps, "onValueChange"> &
-    CircularSliderRootContract & {
-      /** Called with the angle in degrees when the value changes. */
-      onValueChange?: (value: number) => void;
-      /**
-       * Diameter in pixels.
-       *
-       * @defaultValue 100
-       */
-      size?: number;
-      /**
-       * Ring thickness in pixels.
-       *
-       * @defaultValue 6
-       */
-      thickness?: number;
-    };
+  type Props = Omit<AngleSliderRootProps, "onValueChange"> & {
+    /** Called with the angle in degrees when the value changes. */
+    onValueChange?: (value: number) => void;
+    /**
+     * Diameter in pixels.
+     *
+     * @defaultValue 100
+     */
+    size?: number;
+    /**
+     * Ring thickness in pixels.
+     *
+     * @defaultValue 6
+     */
+    thickness?: number;
+  };
 
   let {
     children,

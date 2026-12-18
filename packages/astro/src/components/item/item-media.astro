@@ -12,9 +12,8 @@ const { slots } = useStyles();
 <div
   {...rest}
   class={slots.media({ class: className, variant })}
-  data-part="media"
-  data-scope="item"
   data-variant={variant}
+  data-item-media=""
 >
   <slot />
 </div>

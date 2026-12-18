@@ -3,19 +3,14 @@
     Accordion as AccordionPrimitive,
     type AccordionItemProps as ArkAccordionItemProps,
   } from "@ark-ui/svelte";
-  import type {
-    AccordionItemRootContract,
-    AccordionItemContract,
-  } from "@pisagor/contracts";
+  import type { AccordionItemRootContract } from "@pisagor/contracts";
   import { withItemProvider } from "./accordion.context";
 
-  type Props = ArkAccordionItemProps &
-    AccordionItemRootContract &
-    AccordionItemContract;
+  type Props = ArkAccordionItemProps & AccordionItemRootContract;
 
   let { children, ...rest }: Props = $props();
 
-  const root = withItemProvider(() => rest, { name: "Item", slot: "root" });
+  const root = withItemProvider(() => rest, { name: "Item", slot: "item" });
 </script>
 
 <AccordionPrimitive.Item {...root.props}>

@@ -29,11 +29,6 @@
   });
 </script>
 
-<div
-  {...rest}
-  class={slots.root({ class: cn(className) })}
-  data-part="root"
-  data-scope="frame"
->
+<div {...rest} class={slots.root({ class: cn(className) })} data-frame-root="">
   {@render children?.()}
 </div>

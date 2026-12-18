@@ -3,10 +3,9 @@
     Progress as ProgressPrimitive,
     type ProgressRootProviderProps,
   } from "@ark-ui/svelte";
-  import type { CircularProgressRootContract } from "@pisagor/contracts";
   import { withProvider } from "./circular-progress.context";
 
-  type Props = ProgressRootProviderProps & CircularProgressRootContract;
+  type Props = ProgressRootProviderProps;
 
   let { children, ...rest }: Props = $props();
   const root = withProvider(() => rest, { name: "Root" });

@@ -1,4 +1,3 @@
-import type { ScrollspyRootContract } from "@pisagor/contracts";
 import { scrollspyRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { onCleanup, onMount, splitProps } from "solid-js";
@@ -9,8 +8,7 @@ const SCROLLSPY_ANCHOR = "data-scrollspy-anchor";
 const SCROLLSPY_OFFSET = "data-scrollspy-offset";
 const SCROLLSPY_ANCHOR_SELECTOR = `[${SCROLLSPY_ANCHOR}]`;
 
-export interface ScrollspyProps
-  extends ComponentProps<"div">, ScrollspyRootContract {
+export interface ScrollspyProps extends ComponentProps<"div"> {
   history?: boolean;
   offset?: number;
   smooth?: boolean;
@@ -22,9 +20,7 @@ export interface ScrollspyProps
 function resolveScrollElement(target: ScrollTarget): HTMLElement | null {
   if (target === document) return document.documentElement;
   if (!(target instanceof HTMLElement)) return document.documentElement;
-  const viewport = target.querySelector(
-    '[data-scope="scroll-area"][data-part="viewport"]',
-  );
+  const viewport = target.querySelector("[data-scroll-area-viewport]");
   if (viewport instanceof HTMLElement) return viewport;
 
   return target;
@@ -33,9 +29,7 @@ function resolveScrollElement(target: ScrollTarget): HTMLElement | null {
 function resolveScrollTarget(target: ScrollTarget): HTMLElement | Window {
   if (target === document || !target) return window;
   if (target instanceof HTMLElement) {
-    const viewport = target.querySelector(
-      '[data-scope="scroll-area"][data-part="viewport"]',
-    );
+    const viewport = target.querySelector("[data-scroll-area-viewport]");
     if (viewport instanceof HTMLElement) return viewport;
 
     return target;
@@ -216,8 +210,7 @@ export function Scrollspy(props: ScrollspyProps): JSX.Element {
     <div
       {...rest}
       class={recipeFn()({ class: local.class })}
-      data-part="root"
-      data-scope="scrollspy"
+      data-scrollspy-root=""
       ref={(el) => {
         selfEl = el;
       }}

@@ -1,25 +1,21 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { LinkBoxRootContract } from "@pisagor/contracts";
 import { linkBoxRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "LinkBox",
   recipe: linkBoxRecipe,
 });
 // #endregion
 
 // #region Types
-export type LinkBoxRootProps = HTMLArkProps<"div"> & LinkBoxRootContract;
+export type LinkBoxRootProps = HTMLArkProps<"div">;
 
 export type LinkOverlayLinkProps = HTMLArkProps<"a">;
-// #endregion
-
-// #region Parts
-export const LinkBoxRoot: Component<LinkBoxRootProps> = withProvider<
-  ComponentProps<typeof ark.div> & LinkBoxRootContract
+export const Root: Component<LinkBoxRootProps> = withProvider<
+  ComponentProps<typeof ark.div>
 >(ark.div, { name: "Root" });
 
 export const LinkOverlayLink = withContext<ComponentProps<typeof ark.a>>(
@@ -28,6 +24,6 @@ export const LinkOverlayLink = withContext<ComponentProps<typeof ark.a>>(
 );
 // #endregion
 
-export const LinkBox = Object.assign(LinkBoxRoot, {
+export const LinkBox = Object.assign(Root, {
   Overlay: LinkOverlayLink,
 });

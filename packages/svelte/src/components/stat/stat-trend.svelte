@@ -26,8 +26,7 @@
 <div
   {...rest}
   class={recipe({ class: cn(className), trend })}
-  data-part="trend"
-  data-scope="stat"
+  data-stat-trend=""
   data-trend={trend}
 >
   {#if icon === undefined}

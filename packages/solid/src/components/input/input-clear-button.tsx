@@ -36,8 +36,7 @@ export function InputClearButton(props: InputClearButtonProps): JSX.Element {
     <InputGroupButton
       aria-label={m("inputClearButton.clear")}
       {...rest}
-      data-part="clear-button"
-      data-scope="input"
+      data-input-clear-button=""
       onClick={local.onClear}
       size="icon-xs"
       type="button"

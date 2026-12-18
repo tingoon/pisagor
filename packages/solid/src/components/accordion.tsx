@@ -8,37 +8,31 @@ import type {
 } from "@ark-ui/solid";
 import type {
   AccordionItemRootContract,
-  AccordionItemContract,
   AccordionPresetItem as BaseAccordionPresetItem,
-  AccordionRootContract,
   AccordionContract,
 } from "@pisagor/contracts";
 import { accordionItemRecipe, accordionRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
-import { CaretDownIcon, createSlotRecipeContext } from "../internal";
+import { CaretDownIcon, createSlotContext } from "../internal";
 
-// #region Context
-const { withProvider: withAccordionProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withProvider: withAccordionProvider } = createSlotContext({
   name: "Accordion",
   recipe: accordionRecipe,
 });
 
-const { withContext, withProvider: withItemProvider } = createSlotRecipeContext(
-  {
-    name: "Accordion",
-    recipe: accordionItemRecipe,
-  },
-);
+const { withContext, withProvider: withItemProvider } = createSlotContext({
+  name: "Accordion",
+  recipe: accordionItemRecipe,
+});
 // #endregion
 
 // #region Types
-export type AccordionRootProps = AccordionRootPrimitiveProps &
-  AccordionRootContract;
+export type AccordionRootProps = AccordionRootPrimitiveProps;
 
 export type AccordionItemProps = AccordionItemPrimitiveProps &
-  AccordionItemRootContract &
-  AccordionItemContract;
+  AccordionItemRootContract;
 
 export type AccordionItemBodyProps = ComponentProps<"div">;
 
@@ -49,16 +43,6 @@ interface AccordionPresetItem extends Omit<
   title: JSX.Element;
   content: JSX.Element;
 }
-
-export interface AccordionProps
-  extends
-    Omit<AccordionRootProps, "children">,
-    Omit<AccordionContract, "items"> {
-  items?: AccordionPresetItem[];
-}
-// #endregion
-
-// #region Parts
 const Root = withAccordionProvider<AccordionRootProps>(
   AccordionPrimitive.Root,
   {
@@ -70,7 +54,7 @@ const Root = withAccordionProvider<AccordionRootProps>(
 
 const Item = withItemProvider<AccordionItemProps>(AccordionPrimitive.Item, {
   name: "Item",
-  slot: "root",
+  slot: "item",
 }) as Component<AccordionItemProps>;
 
 const ItemTrigger = withContext<AccordionItemTriggerProps>(
@@ -97,6 +81,13 @@ const ItemBody = withContext<AccordionItemBodyProps>("div", {
 // #endregion
 
 // #region Shorthand
+export interface AccordionProps
+  extends
+    Omit<AccordionRootProps, "children">,
+    Omit<AccordionContract, "items"> {
+  items?: AccordionPresetItem[];
+}
+
 export function AccordionShorthand(props: AccordionProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items", "size"]);
 

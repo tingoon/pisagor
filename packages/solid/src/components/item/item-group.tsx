@@ -25,8 +25,7 @@ export function ItemGroup(props: ItemGroupProps): JSX.Element {
       <div
         {...rest}
         class={slots().group({ class: local.class })}
-        data-part="group"
-        data-scope="item"
+        data-item-group=""
         data-variant={variant()}
         role="list"
       >
@@ -44,8 +43,7 @@ export function ItemSeparator(props: ItemSeparatorProps): JSX.Element {
     <Separator
       {...rest}
       class={slots().separator({ class: local.class })}
-      data-part="separator"
-      data-scope="item"
+      data-item-separator=""
       orientation="horizontal"
     />
   );

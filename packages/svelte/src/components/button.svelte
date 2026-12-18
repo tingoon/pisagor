@@ -35,8 +35,7 @@
   {...rest}
   aria-busy={loading || undefined}
   class={slots.root({ class: cn(className) })}
-  data-part="root"
-  data-scope="button"
+  data-button-root=""
   data-size={size}
   data-state={loading ? "loading" : "idle"}
   data-variant={variant}

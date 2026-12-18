@@ -1,11 +1,9 @@
-import type { SpinnerRootContract } from "@pisagor/contracts";
 import { spinnerRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { splitProps } from "solid-js";
 import { useLocale } from "./provider/context";
 
-export type SpinnerProps = JSX.SvgSVGAttributes<SVGSVGElement> &
-  SpinnerRootContract;
+export type SpinnerProps = JSX.SvgSVGAttributes<SVGSVGElement>;
 
 export function Spinner(props: SpinnerProps): JSX.Element {
   const { m } = useLocale();
@@ -27,8 +25,7 @@ export function Spinner(props: SpinnerProps): JSX.Element {
           : m("spinner.loading", local["aria-label"])
       }
       class={recipe()({ class: local.class })}
-      data-part="root"
-      data-scope="spinner"
+      data-spinner-root=""
       fill="none"
       role="img"
       viewBox="0 0 256 256"

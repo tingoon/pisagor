@@ -2,9 +2,7 @@ import type { StatusRootContract } from "@pisagor/contracts";
 import { statusRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-// #region Types
 export type StatusProps = ComponentProps<"span"> & StatusRootContract;
-// #endregion
 
 // #region Component
 export function Status({
@@ -18,8 +16,7 @@ export function Status({
     <span
       {...rest}
       className={recipe({ className, size, variant })}
-      data-part="indicator"
-      data-scope="status"
+      data-status-indicator=""
       data-size={size}
     />
   );

@@ -5,6 +5,7 @@ export const dropdownMenuRecipe = tv({
     arrow: [],
     arrowTip: ["border-s border-t"],
     root: [],
+    sub: [],
     content: [
       "z-[calc(var(--z-index-popover)+var(--nested-layer-count,0))]",
       "max-h-(--available-height) not-[class*='w-']:min-w-32",
@@ -45,6 +46,30 @@ export const dropdownMenuRecipe = tv({
   },
 });
 
+const dropdownMenuItemSlot = [
+  "group/dropdown-menu-item",
+  "relative",
+  "w-full",
+  "px-2.5 py-1.5",
+  "flex items-center gap-2",
+  "text-sm select-none",
+  "rounded-xl",
+  "outline-hidden",
+  "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+  "data-disabled:pointer-events-none data-disabled:opacity-64",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+];
+
+const dropdownMenuItemHighlight = [
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
+];
+
+const dropdownMenuItemDestructive = [
+  "text-destructive",
+  "data-highlighted:bg-destructive/10",
+  "**:[svg]:text-destructive!",
+];
+
 export const dropdownMenuItemRecipe = tv({
   defaultVariants: {
     /** Inset layout. */
@@ -53,40 +78,40 @@ export const dropdownMenuItemRecipe = tv({
     variant: "default",
   },
   slots: {
-    root: [
-      "group/dropdown-menu-item",
-      "relative",
-      "w-full",
-      "px-2.5 py-1.5",
-      "flex items-center gap-2",
-      "text-sm select-none",
-      "rounded-xl",
-      "outline-hidden",
-      "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      "data-disabled:pointer-events-none data-disabled:opacity-64",
-      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
-    ],
-    indicator: [
+    item: dropdownMenuItemSlot,
+    quickItem: dropdownMenuItemSlot,
+    checkboxItem: dropdownMenuItemSlot,
+    radioItem: dropdownMenuItemSlot,
+    triggerItem: dropdownMenuItemSlot,
+    itemIndicator: [
       "pointer-events-none absolute inset-s-2 flex size-3.5 items-center justify-center",
     ],
-    text: ["flex items-center gap-2"],
+    itemText: ["flex items-center gap-2"],
   },
   variants: {
     inset: {
-      true: { root: "ps-8" },
+      true: {
+        item: "ps-8",
+        quickItem: "ps-8",
+        checkboxItem: "ps-8",
+        radioItem: "ps-8",
+        triggerItem: "ps-8",
+      },
     },
     variant: {
       default: {
-        root: [
-          "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
-        ],
+        item: dropdownMenuItemHighlight,
+        quickItem: dropdownMenuItemHighlight,
+        checkboxItem: dropdownMenuItemHighlight,
+        radioItem: dropdownMenuItemHighlight,
+        triggerItem: dropdownMenuItemHighlight,
       },
       destructive: {
-        root: [
-          "text-destructive",
-          "data-highlighted:bg-destructive/10",
-          "**:[svg]:text-destructive!",
-        ],
+        item: dropdownMenuItemDestructive,
+        quickItem: dropdownMenuItemDestructive,
+        checkboxItem: dropdownMenuItemDestructive,
+        radioItem: dropdownMenuItemDestructive,
+        triggerItem: dropdownMenuItemDestructive,
       },
     },
   },

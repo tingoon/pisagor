@@ -31,9 +31,8 @@ export function AppShellNavigation(
         regionPositionClasses(styles.slots, position(), "row", "navigation"),
         local.class,
       )}
-      data-part="navigation"
+      data-app-shell-navigation=""
       data-position={position()}
-      data-scope="app-shell"
       ref={(el) => {
         navigationEl = el;
       }}

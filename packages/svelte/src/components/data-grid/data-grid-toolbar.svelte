@@ -14,8 +14,7 @@
 <div
   {...rest}
   class={slots.toolbar({ class: cn(className) })}
-  data-part="toolbar"
-  data-scope="data-grid"
+  data-data-grid-toolbar=""
 >
   {@render children?.()}
 </div>

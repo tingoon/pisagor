@@ -24,15 +24,15 @@ export const fieldRecipe = tv({
       "group-has-data-[orientation=horizontal]/field:text-balance",
       "@md/field-group:group-data-[orientation=responsive]/field:text-balance",
       "last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&]:-mt-1.5",
-      "in-[[data-scope=field][data-part=root]:has([data-scope=radio-group][data-part=item])]:ms-6 in-[[data-scope=field][data-part=root]:has([data-scope=radio-group][data-part=item])]:-mt-1.5!",
+      "in-[[data-field-root]:has([data-radio-group-item])]:ms-6 in-[[data-field-root]:has([data-radio-group-item])]:-mt-1.5!",
       "[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
     ],
     error: ["text-destructive text-sm font-normal"],
     group: [
       "group/field-group @container/field-group",
       "flex w-full flex-col gap-4",
-      "data-[scope=checkbox]:data-[part=group]:gap-3",
-      "*:data-[scope=field]:data-[part=group]:gap-4",
+      "data-[checkbox-group]:gap-3",
+      "*:data-[field-group]:gap-4",
     ],
     helper: ["text-muted-foreground text-sm"],
     inline: ["absolute inset-0 top-1/2"],
@@ -40,9 +40,9 @@ export const fieldRecipe = tv({
       "group/field-label peer/field-label",
       "text-sm leading-snug font-medium select-none",
       "flex w-fit gap-1",
-      "has-[>[data-scope=field][data-part=root]]:bg-card has-[>[data-scope=field][data-part=root]]:w-full has-[>[data-scope=field][data-part=root]]:flex-col has-[>[data-scope=field][data-part=root]]:rounded-lg has-[>[data-scope=field][data-part=root]]:border *:data-[scope=field]:data-[part=root]:p-2.5",
-      "in-[[data-scope=surface][data-part=root][data-variant=default]]:has-[>[data-scope=field][data-part=root]]:bg-muted in-[[data-scope=surface][data-part=root][data-variant=default]]:has-[>[data-scope=field][data-part=root]]:shadow-none",
-      "in-[[data-scope=surface][data-part=root][data-variant=secondary]]:has-[>[data-scope=field][data-part=root]]:bg-card in-[[data-scope=surface][data-part=root][data-variant=tertiary]]:has-[>[data-scope=field][data-part=root]]:bg-card",
+      "has-[>[data-field-root]]:bg-card has-[>[data-field-root]]:w-full has-[>[data-field-root]]:flex-col has-[>[data-field-root]]:rounded-lg has-[>[data-field-root]]:border *:data-[field-root]:p-2.5",
+      "in-[[data-surface-root][data-variant=default]]:has-[>[data-field-root]]:bg-muted in-[[data-surface-root][data-variant=default]]:has-[>[data-field-root]]:shadow-none",
+      "in-[[data-surface-root][data-variant=secondary]]:has-[>[data-field-root]]:bg-card in-[[data-surface-root][data-variant=tertiary]]:has-[>[data-field-root]]:bg-card",
       "has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5",
       "group-data-disabled/field:opacity-64",
       "dark:has-data-[state=checked]:bg-primary/10",
@@ -61,7 +61,7 @@ export const fieldRecipe = tv({
     ],
     set: [
       "flex flex-col gap-6",
-      "has-[>[data-scope=checkbox][data-part=group]]:gap-3 has-[>[data-scope=radio-group][data-part=root]]:gap-3",
+      "has-[>[data-checkbox-group]]:gap-3 has-[>[data-radio-group-root]]:gap-3",
     ],
     title: [
       "w-fit",
@@ -75,17 +75,17 @@ export const fieldRecipe = tv({
       horizontal: {
         root: [
           "flex-row items-center",
-          "*:data-[scope=field]:data-[part=label]:flex-auto",
-          "has-[>[data-scope=field][data-part=content]]:items-start has-[>[data-scope=field][data-part=content]]:[&>[role=checkbox],&>[role=radio]]:mt-px",
+          "*:data-[field-label]:flex-auto",
+          "has-[>[data-field-content]]:items-start has-[>[data-field-content]]:[&>[role=checkbox],&>[role=radio]]:mt-px",
         ],
       },
       responsive: {
         root: [
           "flex-col *:w-full [&>.sr-only]:w-auto",
           "@md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto",
-          "@md/field-group:*:data-[scope=field]:data-[part=label]:flex-auto",
-          "@md/field-group:has-[>[data-scope=field][data-part=content]]:items-start",
-          "@md/field-group:has-[>[data-scope=field][data-part=content]]:[&>[role=checkbox],&>[role=radio]]:mt-px",
+          "@md/field-group:*:data-[field-label]:flex-auto",
+          "@md/field-group:has-[>[data-field-content]]:items-start",
+          "@md/field-group:has-[>[data-field-content]]:[&>[role=checkbox],&>[role=radio]]:mt-px",
         ],
       },
       vertical: {

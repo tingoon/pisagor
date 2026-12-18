@@ -21,8 +21,7 @@
 <span
   {...rest}
   class={recipe({ class: cn(className), size, variant })}
-  data-part="indicator"
-  data-scope="status"
+  data-status-indicator=""
   data-size={size}
 >
   {@render children?.()}

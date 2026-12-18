@@ -16,8 +16,7 @@
 <div
   {...rest}
   class={ctx.slots.menuSkeleton({ class: cn(className) })}
-  data-part="menu-skeleton"
-  data-scope="sidebar"
+  data-sidebar-menu-skeleton=""
   data-sidebar="menu-skeleton"
   {style}
 >

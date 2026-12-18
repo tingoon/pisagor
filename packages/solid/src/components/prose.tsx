@@ -1,10 +1,8 @@
-import type { ProseRootContract } from "@pisagor/contracts";
 import { proseRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 
-export interface ProseProps
-  extends Omit<ComponentProps<"div">, "innerHTML">, ProseRootContract {
+export interface ProseProps extends Omit<ComponentProps<"div">, "innerHTML"> {
   html?: string;
   /**
    * Sanitizer applied to `html` before injection, e.g. `(html) =>
@@ -29,8 +27,7 @@ export function Prose(props: ProseProps): JSX.Element {
         <div
           {...rest}
           class={recipe()({ class: local.class })}
-          data-part="root"
-          data-scope="prose"
+          data-prose-root=""
         >
           {local.children}
         </div>
@@ -41,8 +38,7 @@ export function Prose(props: ProseProps): JSX.Element {
         <div
           {...rest}
           class={recipe()({ class: local.class })}
-          data-part="root"
-          data-scope="prose"
+          data-prose-root=""
           innerHTML={local.sanitize ? local.sanitize(html()) : html()}
         />
       )}

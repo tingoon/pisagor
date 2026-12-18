@@ -1,7 +1,6 @@
 <script lang="ts">
   import type {
     CarouselPresetItem,
-    CarouselRootContract,
     CarouselContract,
   } from "@pisagor/contracts";
   import { CaretLeftIcon, CaretRightIcon } from "phosphor-svelte";
@@ -25,8 +24,7 @@
     "children" | "slideCount"
   > & {
     slides?: PresetItem[];
-  } & CarouselRootContract &
-    CarouselContract;
+  } & CarouselContract;
 
   let { slides = [], ...rest }: Props = $props();
 </script>

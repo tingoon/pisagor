@@ -1,11 +1,11 @@
 import { ark, type HTMLArkProps } from "@ark-ui/vue";
-import type { CardRootContract, CardContract } from "@pisagor/contracts";
+import type { CardRootContract } from "@pisagor/contracts";
 import { type CardVariantProps, cardRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Card",
   recipe: cardRecipe,
 });
@@ -20,15 +20,12 @@ export interface CardRootProps extends CardRootContract {
 
 export type CardHeaderProps = HTMLArkProps<"div">;
 
-export type CardProps = CardRootProps & CardContract;
-// #endregion
-
-// #region Parts
-export const CardRoot = withProvider<CardRootContract>(ark.div, {
+export type CardProps = CardRootProps;
+const Root = withProvider<CardRootContract>(ark.div, {
   name: "Root",
 });
 
-export const CardMedia = defineComponent({
+const Media = defineComponent({
   inheritAttrs: false,
   name: "Card.Media",
   props: {
@@ -62,25 +59,25 @@ export const CardMedia = defineComponent({
   },
 });
 
-export const CardHeader = withContext("div", { name: "Header" });
+const Header = withContext("div", { name: "Header" });
 
-export const CardTitle = withContext(ark.h3, { name: "Title" });
+const Title = withContext(ark.h3, { name: "Title" });
 
-export const CardDescription = withContext("p", { name: "Description" });
+const Description = withContext("p", { name: "Description" });
 
-export const CardAction = withContext("div", { name: "Action" });
+const Action = withContext("div", { name: "Action" });
 
-export const CardContent = withContext("div", { name: "Content" });
+const Content = withContext("div", { name: "Content" });
 
-export const CardFooter = withContext("div", { name: "Footer" });
+const Footer = withContext("div", { name: "Footer" });
 // #endregion
 
-export const Card = Object.assign(CardRoot, {
-  Action: CardAction,
-  Content: CardContent,
-  Description: CardDescription,
-  Footer: CardFooter,
-  Header: CardHeader,
-  Media: CardMedia,
-  Title: CardTitle,
+export const Card = Object.assign(Root, {
+  Action,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Media,
+  Title,
 });

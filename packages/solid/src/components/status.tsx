@@ -26,8 +26,7 @@ export function Status(props: StatusProps): JSX.Element {
         size: local.size,
         variant: local.variant,
       })}
-      data-part="indicator"
-      data-scope="status"
+      data-status-indicator=""
       data-size={local.size}
     />
   );

@@ -6,7 +6,7 @@ export const floatingPanelRecipe = tv({
     body: [
       "flex flex-col gap-4",
       "p-(--space)",
-      "in-[[data-scope=floating-panel][data-part=content]:has([data-scope=floating-panel][data-part=footer]:not(.border-t))]:pb-1",
+      "in-[[data-floating-panel-content]:has([data-floating-panel-footer]:not(.border-t))]:pb-1",
     ],
     content: [
       "[--space:--spacing(4)]",

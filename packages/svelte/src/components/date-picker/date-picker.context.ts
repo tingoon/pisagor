@@ -1,10 +1,10 @@
 import type { DatePickerRecipe } from "@pisagor/recipes";
 import { datePickerRecipe } from "@pisagor/recipes";
-import { createSlotRecipeContext } from "../../internal";
+import { createSlotContext } from "../../internal";
 import { createContext } from "../../utils/create-context";
 
 export const { Context, useStyles, withContext, withProvider } =
-  createSlotRecipeContext({
+  createSlotContext({
     name: "DatePicker",
     recipe: datePickerRecipe,
   });

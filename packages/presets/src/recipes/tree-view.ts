@@ -1,5 +1,25 @@
 import { tv } from "tailwind-variants";
 
+const treeViewControlSlot = [
+  "peer",
+  "relative my-px",
+  "flex items-center gap-(--item-gap)",
+  "min-h-8 w-full",
+  "py-(--padding-block) ps-[calc(var(--padding-inline)+var(--indentation)*(var(--depth)-1)+var(--icon-size)*(var(--depth)-1)*0.5)] pe-(--padding-inline)",
+  "bg-transparent",
+  "font-inherit text-muted-foreground text-start select-none",
+  "rounded-md border-none",
+  "cursor-pointer",
+  "duration-fast transition-colors ease-out",
+  "hover:bg-muted hover:text-foreground",
+  "focus-visible:outline-ring outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2",
+  "data-selected:bg-accent data-selected:text-accent-foreground",
+  "data-focus:bg-muted data-focus:text-foreground",
+  "data-disabled:opacity-64 data-disabled:grayscale",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+  "motion-reduce:transition-none!",
+];
+
 export const treeViewRecipe = tv({
   slots: {
     root: [
@@ -10,25 +30,8 @@ export const treeViewRecipe = tv({
       "flex flex-col gap-2",
       "text-foreground",
     ],
-    control: [
-      "peer",
-      "relative my-px",
-      "flex items-center gap-(--item-gap)",
-      "min-h-8 w-full",
-      "py-(--padding-block) ps-[calc(var(--padding-inline)+var(--indentation)*(var(--depth)-1)+var(--icon-size)*(var(--depth)-1)*0.5)] pe-(--padding-inline)",
-      "bg-transparent",
-      "font-inherit text-muted-foreground text-start select-none",
-      "rounded-md border-none",
-      "cursor-pointer",
-      "duration-fast transition-colors ease-out",
-      "hover:bg-muted hover:text-foreground",
-      "focus-visible:outline-ring outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2",
-      "data-selected:bg-accent data-selected:text-accent-foreground",
-      "data-focus:bg-muted data-focus:text-foreground",
-      "data-disabled:opacity-64 data-disabled:grayscale",
-      "[&_svg]:size-4 [&_svg]:shrink-0",
-      "motion-reduce:transition-none!",
-    ],
+    control: treeViewControlSlot,
+    branchControl: treeViewControlSlot,
     cell: [],
     label: ["text-foreground text-sm font-medium select-none"],
     tree: [
@@ -38,43 +41,68 @@ export const treeViewRecipe = tv({
   },
 });
 
+const treeViewBranchRoot = "relative";
+
+const treeViewBranchContent = [
+  "relative overflow-hidden",
+  "data-[state=open]:animate-[expand_var(--duration-fast)_ease-out]",
+  "data-[state=closed]:animate-[collapse_var(--duration-fast)_ease-out]",
+  "motion-reduce:animate-none!",
+];
+
+const treeViewBranchIndentGuide = [
+  "absolute z-1",
+  "h-full w-px",
+  "bg-border",
+  "inset-s-[calc(var(--padding-inline)+var(--indentation)*(var(--depth)-1)+var(--icon-size)*0.5*var(--depth))]",
+  "pointer-events-none",
+];
+
+const treeViewBranchIndicator = [
+  "inline-flex shrink-0 items-center justify-center",
+  "text-muted-foreground",
+  "duration-fast origin-center transition-transform ease-out",
+  "data-[state=open]:rotate-90",
+  "[&_svg]:size-3.5 [&_svg]:shrink-0",
+  "motion-reduce:transition-none!",
+];
+
+const treeViewBranchTitle = [
+  "flex flex-1 items-center gap-(--item-gap)",
+  "overflow-hidden text-ellipsis whitespace-nowrap",
+];
+
 export const treeViewBranchRecipe = tv({
   slots: {
-    root: "relative",
-    content: [
-      "relative overflow-hidden",
-      "data-[state=open]:animate-[expand_var(--duration-fast)_ease-out]",
-      "data-[state=closed]:animate-[collapse_var(--duration-fast)_ease-out]",
-      "motion-reduce:animate-none!",
-    ],
-    indentGuide: [
-      "absolute z-1",
-      "h-full w-px",
-      "bg-border",
-      "inset-s-[calc(var(--padding-inline)+var(--indentation)*(var(--depth)-1)+var(--icon-size)*0.5*var(--depth))]",
-      "pointer-events-none",
-    ],
-    indicator: [
-      "inline-flex shrink-0 items-center justify-center",
-      "text-muted-foreground",
-      "duration-fast origin-center transition-transform ease-out",
-      "data-[state=open]:rotate-90",
-      "[&_svg]:size-3.5 [&_svg]:shrink-0",
-      "motion-reduce:transition-none!",
-    ],
-    title: [
-      "flex flex-1 items-center gap-(--item-gap)",
-      "overflow-hidden text-ellipsis whitespace-nowrap",
-    ],
-    trigger: [],
+    // Vue / Solid (Branch*)
+    branch: treeViewBranchRoot,
+    branchContent: treeViewBranchContent,
+    branchIndentGuide: treeViewBranchIndentGuide,
+    branchIndicator: treeViewBranchIndicator,
+    branchText: treeViewBranchTitle,
+    branchTrigger: [],
+    // React (Node*)
+    nodeGroup: treeViewBranchRoot,
+    nodeGroupContent: treeViewBranchContent,
+    indentGuide: treeViewBranchIndentGuide,
+    nodeIndicator: treeViewBranchIndicator,
+    nodeText: treeViewBranchTitle,
+    nodeExpandTrigger: [],
   },
 });
 
+const treeViewItemTitle = [
+  "flex flex-1 items-center gap-(--item-gap)",
+  "text-ellipsis whitespace-nowrap",
+  "overflow-hidden",
+];
+
 export const treeViewItemRecipe = tv({
   slots: {
-    root: [],
+    node: [],
+    branch: [],
     checkbox: "[&_svg]:size-3!",
-    icon: "in-[[data-scope=tree-view][data-part=node]:has([data-scope=tree-view][data-part=node-checkbox])]:hidden",
+    icon: "in-[[data-tree-view-node]:has([data-tree-view-node-checkbox])]:hidden",
     renameInput: [
       "h-full min-w-0",
       "flex-1",
@@ -85,11 +113,9 @@ export const treeViewItemRecipe = tv({
       "selection:bg-primary/20 selection:text-foreground",
       "focus-visible:border-primary focus-visible:ring-0.75 focus-visible:ring-ring/32 outline-hidden",
     ],
-    title: [
-      "flex flex-1 items-center gap-(--item-gap)",
-      "text-ellipsis whitespace-nowrap",
-      "overflow-hidden",
-    ],
+    title: treeViewItemTitle,
+    nodeText: treeViewItemTitle,
+    branchText: treeViewItemTitle,
   },
 });
 

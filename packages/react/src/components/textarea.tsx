@@ -1,13 +1,8 @@
 import { Field as ArkField } from "@ark-ui/react/field";
-import type { FieldTextareaProps } from "@ark-ui/react/field";
-import type {
-  TextareaContract,
-  TextareaRootContract,
-} from "@pisagor/contracts";
 import { textareaRecipe } from "@pisagor/recipes";
-import type { ChangeEventHandler, ReactNode, RefAttributes } from "react";
+import type { ChangeEventHandler, ComponentProps, ReactNode } from "react";
 import { useClearableInput } from "../hooks";
-import { createSlotContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Input } from "./input";
 import {
   InputGroupAddon,
@@ -15,39 +10,14 @@ import {
 } from "./input-group/input-group-core";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
-// #region Context
+// #region Anatomy
 const { Context, withContext, withProvider, useSlots } = createSlotContext({
   name: "Textarea",
   recipe: textareaRecipe,
 });
-// #endregion
 
-// #region Types
-type TextareaRootProps = FieldTextareaProps &
-  RefAttributes<HTMLTextAreaElement> &
-  TextareaRootContract;
-
-export interface TextareaProps extends TextareaRootProps, TextareaContract {
-  /**
-   * Whether to show a clear button when the textarea has a value.
-   *
-   * @defaultValue false
-   */
-  clearable?: boolean;
-  /** Called with the string value when the textarea changes. */
-  onValueChange?: (value: string) => void;
-}
-
-type TextareaGroupProps = {
-  children: ReactNode;
-  className?: string;
-  variant?: TextareaRootContract["variant"];
-};
-// #endregion
-
-// #region Anatomy
 const Root = withProvider(ArkField.Textarea, {
-  slot: "rootLayout",
+  slot: "root",
   name: "Root",
 });
 
@@ -55,7 +25,15 @@ const ClearableRoot = withContext(ArkField.Textarea, "clearableRoot");
 
 const GroupBase = withContext(InputGroupRoot, "group");
 
-function Group({ variant, children, className }: TextareaGroupProps) {
+function Group({
+  variant,
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+  variant?: ComponentProps<typeof Root>["variant"];
+}) {
   return (
     <GroupBase className={className} variant={variant}>
       {children}
@@ -97,6 +75,17 @@ function Provider({
 // #endregion
 
 // #region Closed
+export interface TextareaProps extends ComponentProps<typeof Root> {
+  /**
+   * Whether to show a clear button when the textarea has a value.
+   *
+   * @defaultValue false
+   */
+  clearable?: boolean;
+  /** Called with the string value when the textarea changes. */
+  onValueChange?: (value: string) => void;
+}
+
 function TextareaShorthand({
   size = "md",
   variant,
@@ -110,7 +99,6 @@ function TextareaShorthand({
   onValueChange,
   recipe,
   className,
-  classNames,
   ...rest
 }: TextareaProps) {
   const { canClear, handleChange, handleClear, mergedRef } = useClearableInput({
@@ -161,7 +149,7 @@ function TextareaShorthand({
       size={size}
       variant={variant}
     >
-      <Group className={classNames?.group} variant={variant}>
+      <Group variant={variant}>
         <ClearableRoot
           {...rest}
           className={className}

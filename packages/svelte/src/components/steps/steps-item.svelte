@@ -1,14 +1,13 @@
 <script lang="ts">
   import { Steps as StepsPrimitive, type StepsItemProps } from "@ark-ui/svelte";
-  import type { StepsItemRootContract } from "@pisagor/contracts";
   import { withStepsItemProvider } from "./steps.context";
 
-  type Props = StepsItemProps & StepsItemRootContract;
+  type Props = StepsItemProps;
 
   let { children, ...rest }: Props = $props();
   const root = withStepsItemProvider(() => rest, {
     name: "Item",
-    slot: "root",
+    slot: "item",
   });
 </script>
 

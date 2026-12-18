@@ -1,11 +1,10 @@
-import type { VisuallyHiddenRootContract } from "@pisagor/contracts";
 import { visuallyHiddenRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 
 // #region Types
-export interface VisuallyHiddenProps extends VisuallyHiddenRootContract {
+export interface VisuallyHiddenProps {
   class?: unknown;
 }
 // #endregion

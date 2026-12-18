@@ -1,9 +1,8 @@
 ---
-import type { DataListRootContract } from "@pisagor/contracts";
 import { dataListRecipe } from "@pisagor/recipes";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<"dl">, DataListRootContract {
+interface Props extends HTMLAttributes<"dl"> {
   /**
    * The orientation of the data list.
    *
@@ -24,8 +23,7 @@ const {
   {...rest}
   class={recipe({ className })}
   data-orientation={orientation}
-  data-part="root"
-  data-scope="data-list"
+  data-data-list-root=""
 >
   <slot />
 </dl>

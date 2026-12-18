@@ -13,9 +13,8 @@
 </script>
 
 <div
+  {...{ [`data-provider-${part}`]: "" }}
   data-motion={motion}
-  data-part={part}
-  data-scope="provider"
   dir={locale().dir}
   style="display: contents"
 >

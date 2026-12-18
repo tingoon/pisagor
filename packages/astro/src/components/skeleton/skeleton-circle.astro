@@ -14,11 +14,6 @@ const {
 const slots = recipe({ size });
 ---
 
-<div
-  {...rest}
-  class={slots.circle({ className })}
-  data-part="circle"
-  data-scope="skeleton"
->
+<div {...rest} class={slots.circle({ className })} data-skeleton-circle="">
   <slot />
 </div>

@@ -24,24 +24,21 @@ import type {
   DatePickerViewProps,
   DatePickerYearSelectProps,
 } from "@ark-ui/solid";
-import type {
-  CalendarRootContract,
-  CalendarTableCellRootContract,
-} from "@pisagor/contracts";
+import type { CalendarRootContract } from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
-import { CaretDownIcon, createSlotRecipeContext } from "../internal";
+import { CaretDownIcon, createSlotContext } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   Context: CalendarSlotsContext,
   withContext,
   withProvider,
   useStyles,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Calendar",
   recipe: calendarRecipe,
 });
@@ -84,8 +81,7 @@ type CalendarTableRowProps = DatePickerTableRowProps;
 
 type CalendarTableHeaderProps = DatePickerTableHeaderProps;
 
-type CalendarTableCellProps = DatePickerTableCellProps &
-  CalendarTableCellRootContract;
+type CalendarTableCellProps = DatePickerTableCellProps;
 
 interface CalendarWeekDaysProps extends CalendarTableHeadProps {
   /**
@@ -110,9 +106,6 @@ interface CalendarTableNextMonthProps extends CalendarTableBodyProps {
 type CalendarRootProps = DatePickerRootProps & CalendarRootContract;
 
 type CalendarProps = CalendarRootProps;
-// #endregion
-
-// #region Parts
 export const parseDate = arkParseDate;
 
 const RootBase = withProvider<CalendarProps>(CalendarPrimitive.Root, {
@@ -150,7 +143,7 @@ const ViewDate = withContext<CalendarViewDateProps>(
   {
     name: "ViewDate",
     part: "range-text",
-    slot: "rangeText",
+    slot: "viewDate",
   },
 );
 
@@ -163,8 +156,7 @@ function TodayTrigger(props: ButtonProps): JSX.Element {
       {(calendar) => (
         <Button
           {...rest}
-          data-part="today-trigger"
-          data-scope="calendar"
+          data-calendar-today-trigger=""
           onClick={() => calendar().selectToday()}
           size={local.size ?? "lg"}
           variant={local.variant ?? "outline"}
@@ -185,7 +177,7 @@ const MonthSelectBase = withContext<CalendarMonthSelectProps>(
   {
     name: "MonthSelect",
     part: "select",
-    slot: "select",
+    slot: "monthSelect",
   },
 );
 
@@ -194,7 +186,7 @@ const YearSelectBase = withContext<CalendarYearSelectProps>(
   {
     name: "YearSelect",
     part: "select",
-    slot: "select",
+    slot: "yearSelect",
   },
 );
 
@@ -203,16 +195,11 @@ function YearSelect(props: CalendarYearSelectProps): JSX.Element {
   const { slots } = useStyles();
 
   return (
-    <div
-      class={slots.selectWrapper()}
-      data-part="year-select-wrapper"
-      data-scope="calendar"
-    >
+    <div class={slots.selectWrapper()} data-calendar-year-select-wrapper="">
       <YearSelectBase {...rest} class={local.class} />
       <CaretDownIcon
         class={slots.selectIcon()}
-        data-part="year-select-icon"
-        data-scope="calendar"
+        data-calendar-year-select-icon=""
       />
     </div>
   );
@@ -223,16 +210,11 @@ function MonthSelect(props: CalendarMonthSelectProps): JSX.Element {
   const { slots } = useStyles();
 
   return (
-    <div
-      class={slots.selectWrapper()}
-      data-part="month-select-wrapper"
-      data-scope="calendar"
-    >
+    <div class={slots.selectWrapper()} data-calendar-month-select-wrapper="">
       <MonthSelectBase {...rest} class={local.class} />
       <CaretDownIcon
         class={slots.selectIcon()}
-        data-part="month-select-icon"
-        data-scope="calendar"
+        data-calendar-month-select-icon=""
       />
     </div>
   );

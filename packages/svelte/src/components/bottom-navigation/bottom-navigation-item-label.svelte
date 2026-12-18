@@ -5,7 +5,7 @@
   let { children, ...rest }: HTMLAttributes<HTMLSpanElement> = $props();
   const part = withBottomNavigationItemContext(() => rest, {
     name: "ItemLabel",
-    slot: "label",
+    slot: "itemLabel",
   });
 </script>
 

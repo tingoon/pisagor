@@ -1,17 +1,14 @@
 import type {
   DataListContract,
-  DataListItemContract,
-  DataListItemRootContract,
   DataListPresetItem as BaseDataListPresetItem,
-  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "DataList",
   recipe: dataListItemRecipe,
 });
@@ -26,29 +23,19 @@ interface DataListPresetItem extends Omit<
   value: JSX.Element;
 }
 
-export interface DataListRootProps
-  extends ComponentProps<"dl">, DataListRootContract {
+export interface DataListRootProps extends ComponentProps<"dl"> {
   orientation?: "horizontal" | "vertical";
 }
 
-export interface DataListProps
-  extends
-    Omit<DataListRootProps, "children" | "recipe">,
-    DataListRootContract,
-    DataListContract {
-  items?: DataListPresetItem[];
-}
+type DataListItemRootProps = ComponentProps<"div">;
 
-type DataListItemRootProps = ComponentProps<"div"> & DataListItemRootContract;
-
-export interface DataListItemProps
-  extends Omit<DataListItemRootProps, "value">, DataListItemContract {
+export interface DataListItemProps extends Omit<
+  DataListItemRootProps,
+  "value"
+> {
   value?: JSX.Element;
 }
-// #endregion
-
-// #region Parts
-export function DataListRoot(props: DataListRootProps): JSX.Element {
+export function Root(props: DataListRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["orientation", "recipe", "class"]);
 
   return (
@@ -56,64 +43,64 @@ export function DataListRoot(props: DataListRootProps): JSX.Element {
       {...rest}
       class={(local.recipe ?? dataListRecipe)({ class: local.class })}
       data-orientation={local.orientation ?? "horizontal"}
-      data-part="root"
-      data-scope="data-list"
+      data-data-list-root=""
     />
   );
 }
 
-const DataListItemRoot: Component<DataListItemRootProps> = withProvider<
-  ComponentProps<"div"> & DataListItemRootContract
+const ItemRoot: Component<DataListItemRootProps> = withProvider<
+  ComponentProps<"div">
 >("div", {
   name: "Item",
-  slot: "root",
+  slot: "item",
 });
 
-const DataListItemLabel = withContext<ComponentProps<"dt">>("dt", {
+const ItemLabel = withContext<ComponentProps<"dt">>("dt", {
   name: "ItemLabel",
-  slot: "label",
+  slot: "itemLabel",
 });
 
-const DataListItemValue = withContext<ComponentProps<"dd">>("dd", {
+const ItemValue = withContext<ComponentProps<"dd">>("dd", {
   name: "ItemValue",
-  slot: "value",
+  slot: "itemValue",
 });
 
-export function DataListItem(props: DataListItemProps): JSX.Element {
+export function Item(props: DataListItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ["value", "children", "classNames"]);
 
   return (
-    <DataListItemRoot {...rest}>
+    <ItemRoot {...rest}>
       <Show when={local.children != null}>
-        <DataListItemLabel class={local.classNames?.label}>
-          {local.children}
-        </DataListItemLabel>
+        <ItemLabel class={local.classNames?.label}>{local.children}</ItemLabel>
       </Show>
       <Show when={local.value != null}>
-        <DataListItemValue class={local.classNames?.value}>
-          {local.value}
-        </DataListItemValue>
+        <ItemValue class={local.classNames?.value}>{local.value}</ItemValue>
       </Show>
-    </DataListItemRoot>
+    </ItemRoot>
   );
 }
 // #endregion
 
 // #region Shorthand
+export interface DataListProps
+  extends Omit<DataListRootProps, "children" | "recipe">, DataListContract {
+  items?: DataListPresetItem[];
+}
+
 export function DataListShorthand(props: DataListProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (
-    <DataListRoot {...rest}>
+    <Root {...rest}>
       <For each={local.items}>
-        {(item) => <DataListItem value={item.value}>{item.label}</DataListItem>}
+        {(item) => <Item value={item.value}>{item.label}</Item>}
       </For>
-    </DataListRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const DataList = Object.assign(DataListShorthand, {
-  Item: DataListItem,
-  Root: DataListRoot,
+  Item,
+  Root,
 });

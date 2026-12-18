@@ -63,8 +63,7 @@
   <div
     {...rest}
     class={ctx.slots.toolbar({ class: cn(className) })}
-    data-part="toolbar"
-    data-scope="rich-text-editor"
+    data-rich-text-editor-toolbar=""
   >
     {#if children}
       {@render children()}

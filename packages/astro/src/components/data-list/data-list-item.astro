@@ -1,17 +1,9 @@
 ---
-import type {
-  DataListItemContract,
-  DataListItemRootContract,
-} from "@pisagor/contracts";
-
 import type { HTMLAttributes } from "astro/types";
 
 import { withContext, withProvider } from "./data-list.context";
 
-interface Props
-  extends HTMLAttributes<"div">,
-    DataListItemRootContract,
-    DataListItemContract {
+interface Props extends HTMLAttributes<"div"> {
   /** Value rendered as `dd`. */
   value?: string;
 }
@@ -19,20 +11,20 @@ interface Props
 const { value, classNames, ...rest } = Astro.props;
 const item = withProvider(rest, {
   name: "Item",
-  slot: "base",
+  slot: "item",
 });
 const label = withContext(
   { class: classNames?.label },
   {
     name: "ItemLabel",
-    slot: "label",
+    slot: "itemLabel",
   },
 );
 const valuePart = withContext(
   { class: classNames?.value },
   {
     name: "ItemValue",
-    slot: "value",
+    slot: "itemValue",
   },
 );
 const hasLabel = Astro.slots.has("default");

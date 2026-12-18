@@ -7,52 +7,28 @@ import {
   InfoIcon,
   WarningCircleIcon,
   WarningIcon,
-  createSlotRecipeContext,
 } from "../internal";
+import { createSlotContext } from "../utils";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Alert",
   recipe: alertRecipe,
 });
-// #endregion
 
-// #region Types
-export type AlertRootProps = ComponentProps<"div"> & AlertRootContract;
+const Root = withProvider<ComponentProps<"div"> & AlertRootContract>("div", {
+  name: "Root",
+});
 
-export type AlertTitleProps = ComponentProps<"div">;
-
-export type AlertDescriptionProps = ComponentProps<"div">;
-
-export type AlertActionProps = ComponentProps<"div">;
-
-export interface AlertProps
-  extends Omit<AlertRootProps, "children" | "title">, AlertContract {
-  action?: JSX.Element;
-  description?: JSX.Element;
-  icon?: JSX.Element;
-  title?: JSX.Element;
-  /** Extra props forwarded to the alert action element */
-  actionProps?: Omit<AlertActionProps, "children" | "class">;
-  /** Extra props forwarded to the alert description element */
-  descriptionProps?: Omit<AlertDescriptionProps, "children" | "class">;
-  /** Extra props forwarded to the alert title element */
-  titleProps?: Omit<AlertTitleProps, "children" | "class">;
-}
-// #endregion
-
-// #region Parts
-export const AlertRoot = withProvider<AlertRootProps>("div", { name: "Root" });
-
-export const AlertTitle = withContext<AlertTitleProps>("div", {
+const Title = withContext<ComponentProps<"div">>("div", {
   name: "Title",
 });
 
-export const AlertDescription = withContext<AlertDescriptionProps>("div", {
+const Description = withContext<ComponentProps<"div">>("div", {
   name: "Description",
 });
 
-export const AlertAction = withContext<AlertActionProps>("div", {
+const Action = withContext<ComponentProps<"div">>("div", {
   name: "Action",
 });
 // #endregion
@@ -73,6 +49,25 @@ function defaultAlertIcon(variant: string | null | undefined): JSX.Element {
   }
 }
 
+export interface AlertProps
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    AlertContract {
+  action?: JSX.Element;
+  description?: JSX.Element;
+  icon?: JSX.Element;
+  title?: JSX.Element;
+  /** Extra props forwarded to the alert action element */
+  actionProps?: Omit<ComponentProps<typeof Action>, "children" | "class">;
+  /** Extra props forwarded to the alert description element */
+  descriptionProps?: Omit<
+    ComponentProps<typeof Description>,
+    "children" | "class"
+  >;
+  /** Extra props forwarded to the alert title element */
+  titleProps?: Omit<ComponentProps<typeof Title>, "children" | "class">;
+}
+
 export function AlertShorthand(props: AlertProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "action",
@@ -82,38 +77,30 @@ export function AlertShorthand(props: AlertProps): JSX.Element {
     "icon",
     "title",
     "titleProps",
-    "classNames",
   ]);
 
   return (
-    <AlertRoot {...rest}>
+    <Root {...rest}>
       {"icon" in local ? local.icon : defaultAlertIcon(props.variant)}
       <Show when={local.title !== undefined}>
-        <AlertTitle {...local.titleProps} class={local.classNames?.title}>
-          {local.title}
-        </AlertTitle>
+        <Title {...local.titleProps}>{local.title}</Title>
       </Show>
       <Show when={local.description !== undefined}>
-        <AlertDescription
-          {...local.descriptionProps}
-          class={local.classNames?.description}
-        >
+        <Description {...local.descriptionProps}>
           {local.description}
-        </AlertDescription>
+        </Description>
       </Show>
       <Show when={local.action !== undefined}>
-        <AlertAction {...local.actionProps} class={local.classNames?.action}>
-          {local.action}
-        </AlertAction>
+        <Action {...local.actionProps}>{local.action}</Action>
       </Show>
-    </AlertRoot>
+    </Root>
   );
 }
 // #endregion
 
 export const Alert = Object.assign(AlertShorthand, {
-  Action: AlertAction,
-  Description: AlertDescription,
-  Root: AlertRoot,
-  Title: AlertTitle,
+  Action,
+  Description,
+  Root,
+  Title,
 });

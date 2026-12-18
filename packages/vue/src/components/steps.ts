@@ -1,14 +1,9 @@
 import { Steps as StepsPrimitive } from "@ark-ui/vue";
 import { PhCaretLeft, PhCaretRight, PhCheck } from "@phosphor-icons/vue";
-import type {
-  StepsPresetItem as BaseStepsPresetItem,
-  StepsContract,
-  StepsItemRootContract,
-  StepsRootContract,
-} from "@pisagor/contracts";
+import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 
@@ -17,7 +12,7 @@ const {
   useStyles: useStepsStyles,
   withContext: withStepsContext,
   withProvider: withStepsProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsRecipe,
 });
@@ -26,7 +21,7 @@ const {
   useStyles,
   withContext: withStepsItemContext,
   withProvider: withStepsItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "Steps",
   recipe: stepsItemRecipe,
 });
@@ -35,9 +30,9 @@ const {
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Types
-export type StepsItemProps = StepsItemRootContract;
+export type StepsItemProps = {};
 
-export type StepsRootProps = StepsRootContract;
+export type StepsRootProps = {};
 
 /** Content for a shorthand item field: text, a vnode, or a render function. */
 type StepsItemContent = VNodeChild | (() => VNodeChild);
@@ -50,19 +45,6 @@ export interface StepsPresetItem extends Omit<
   description?: StepsItemContent;
   icon?: StepsItemContent;
   title?: StepsItemContent;
-}
-
-export interface StepsProps extends StepsRootProps, StepsContract {
-  /** Content shown once every step is complete; also the `completed` slot. */
-  completedContent?: StepsItemContent;
-  /** Steps to render; `count` is derived from the list length. */
-  items: StepsPresetItem[];
-  /**
-   * Whether to render the back / next buttons.
-   *
-   * @defaultValue true
-   */
-  showControls?: boolean;
 }
 
 export type {
@@ -78,57 +60,54 @@ export type {
 // #endregion
 
 // #region Parts
-export const StepsRoot = withStepsProvider<StepsRootContract>(
-  StepsPrimitive.Root,
-  { name: "Root", slot: "root" },
-);
+const Root = withStepsProvider(StepsPrimitive.Root, {
+  name: "Root",
+  slot: "root",
+});
 
-export const StepsList = withStepsContext(StepsPrimitive.List, {
+const List = withStepsContext(StepsPrimitive.List, {
   name: "List",
 });
 
-export const StepsItem = withStepsItemProvider<StepsItemRootContract>(
-  StepsPrimitive.Item,
-  {
-    name: "Item",
-    slot: "root",
-  },
-);
+const Item = withStepsItemProvider(StepsPrimitive.Item, {
+  name: "Item",
+  slot: "item",
+});
 
-export const StepsTrigger = withStepsItemContext(StepsPrimitive.Trigger, {
+const Trigger = withStepsItemContext(StepsPrimitive.Trigger, {
   name: "Trigger",
 });
 
-export const StepsIndicator = withStepsItemContext(StepsPrimitive.Indicator, {
+const Indicator = withStepsItemContext(StepsPrimitive.Indicator, {
   name: "Indicator",
 });
 
-export const StepsSeparator = withStepsItemContext(StepsPrimitive.Separator, {
+const Separator = withStepsItemContext(StepsPrimitive.Separator, {
   name: "Separator",
 });
 
-export const StepsTitle = withStepsItemContext("span", {
+const Title = withStepsItemContext("span", {
   name: "Title",
 });
 
-export const StepsDescription = withStepsItemContext("span", {
+const Description = withStepsItemContext("span", {
   name: "Description",
 });
 
-export const StepsContent = withStepsContext(StepsPrimitive.Content, {
+const Content = withStepsContext(StepsPrimitive.Content, {
   name: "Content",
 });
 
-export const StepsCompletedContent = withStepsContext(
+export const CompletedContent = withStepsContext(
   StepsPrimitive.CompletedContent,
   { name: "CompletedContent" },
 );
 
-export const StepsPrevTrigger = withStepsContext(StepsPrimitive.PrevTrigger, {
+export const PrevTrigger = withStepsContext(StepsPrimitive.PrevTrigger, {
   name: "PrevTrigger",
 });
 
-export const StepsNextTrigger = withStepsContext(StepsPrimitive.NextTrigger, {
+export const NextTrigger = withStepsContext(StepsPrimitive.NextTrigger, {
   name: "NextTrigger",
 });
 // #endregion
@@ -145,7 +124,7 @@ const ShorthandIndicator = defineComponent({
     const styles = useStyles();
 
     return () =>
-      h(StepsIndicator, null, () => [
+      h(Indicator, null, () => [
         h("span", { class: styles.slots.label() }, slots.default?.()),
         h(PhCheck, { class: styles.slots.check() }),
       ]);
@@ -182,12 +161,12 @@ const ShorthandControl = defineComponent({
         { class: styles.slots.control({ class: classNames?.control }) },
         [
           h(
-            StepsNextTrigger,
+            NextTrigger,
             { asChild: true, class: classNames?.nextTrigger },
             () => h(Button, null, () => [m("steps.next"), h(PhCaretRight)]),
           ),
           h(
-            StepsPrevTrigger,
+            PrevTrigger,
             { asChild: true, class: classNames?.prevTrigger },
             () =>
               h(Button, { variant: "outline" }, () => [
@@ -200,6 +179,19 @@ const ShorthandControl = defineComponent({
     };
   },
 });
+
+export interface StepsProps extends StepsRootProps {
+  /** Content shown once every step is complete; also the `completed` slot. */
+  completedContent?: StepsItemContent;
+  /** Steps to render; `count` is derived from the list length. */
+  items: StepsPresetItem[];
+  /**
+   * Whether to render the back / next buttons.
+   *
+   * @defaultValue true
+   */
+  showControls?: boolean;
+}
 
 export const StepsShorthand = defineComponent({
   inheritAttrs: false,
@@ -228,11 +220,11 @@ export const StepsShorthand = defineComponent({
           ? undefined
           : () => renderContent(props.completedContent));
 
-      return h(StepsRoot as ArkPart, { ...attrs, count: items.length }, () => [
-        h(StepsList, { class: classNames?.list }, () =>
+      return h(Root as ArkPart, { ...attrs, count: items.length }, () => [
+        h(List, { class: classNames?.list }, () =>
           items.map((item, index) =>
-            h(StepsItem as ArkPart, { index, key: item.value ?? index }, () => [
-              h(StepsTrigger, null, () => [
+            h(Item as ArkPart, { index, key: item.value ?? index }, () => [
+              h(Trigger, null, () => [
                 h(ShorthandIndicator, null, () =>
                   item.icon === undefined
                     ? String(index + 1)
@@ -242,16 +234,16 @@ export const StepsShorthand = defineComponent({
                   ? h(ShorthandText, null, () => [
                       item.title === undefined
                         ? null
-                        : h(StepsTitle, null, () => renderContent(item.title)),
+                        : h(Title, null, () => renderContent(item.title)),
                       item.description === undefined
                         ? null
-                        : h(StepsDescription, null, () =>
+                        : h(Description, null, () =>
                             renderContent(item.description),
                           ),
                     ])
                   : null,
               ]),
-              h(StepsSeparator),
+              h(Separator),
             ]),
           ),
         ),
@@ -259,7 +251,7 @@ export const StepsShorthand = defineComponent({
           item.content === undefined
             ? null
             : h(
-                StepsContent as ArkPart,
+                Content as ArkPart,
                 {
                   class: classNames?.content,
                   index,
@@ -270,7 +262,7 @@ export const StepsShorthand = defineComponent({
         ),
         completed
           ? h(
-              StepsCompletedContent,
+              CompletedContent,
               { class: classNames?.completedContent },
               completed,
             )
@@ -283,16 +275,16 @@ export const StepsShorthand = defineComponent({
 // #endregion
 
 export const Steps = Object.assign(StepsShorthand, {
-  CompletedContent: StepsCompletedContent,
-  Content: StepsContent,
-  Description: StepsDescription,
-  Indicator: StepsIndicator,
-  Item: StepsItem,
-  List: StepsList,
-  NextTrigger: StepsNextTrigger,
-  PrevTrigger: StepsPrevTrigger,
-  Root: StepsRoot,
-  Separator: StepsSeparator,
-  Title: StepsTitle,
-  Trigger: StepsTrigger,
+  CompletedContent,
+  Content,
+  Description,
+  Indicator,
+  Item,
+  List,
+  NextTrigger,
+  PrevTrigger,
+  Root,
+  Separator,
+  Title,
+  Trigger,
 });

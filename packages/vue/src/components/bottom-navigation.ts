@@ -1,8 +1,4 @@
 import { ark } from "@ark-ui/vue";
-import type {
-  BottomNavigationItemRootContract,
-  BottomNavigationRootContract,
-} from "@pisagor/contracts";
 import {
   bottomNavigationItemRecipe,
   bottomNavigationRecipe,
@@ -16,14 +12,14 @@ import {
   provide,
   type Ref,
 } from "vue";
-import { createSlotRecipeContext } from "../internal";
+import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-// #region Context
+// #region Anatomy
 const {
   withContext: withBottomNavigationContext,
   withProvider: withBottomNavigationProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationRecipe,
 });
@@ -31,18 +27,18 @@ const {
 const {
   withContext: withBottomNavigationItemContext,
   withProvider: withBottomNavigationItemProvider,
-} = createSlotRecipeContext({
+} = createSlotContext({
   name: "BottomNavigation",
   recipe: bottomNavigationItemRecipe,
 });
 
-const BottomNavigationValueKey: InjectionKey<Ref<string | undefined>> = Symbol(
+const ValueKey: InjectionKey<Ref<string | undefined>> = Symbol(
   "BottomNavigationValue",
 );
 // #endregion
 
 // #region Types
-export interface BottomNavigationRootProps extends BottomNavigationRootContract {
+export interface BottomNavigationRootProps {
   class?: unknown;
   /**
    * Value of the item for the current page; that item gets
@@ -53,7 +49,7 @@ export interface BottomNavigationRootProps extends BottomNavigationRootContract 
 
 export type BottomNavigationProps = BottomNavigationRootProps;
 
-export interface BottomNavigationItemProps extends BottomNavigationItemRootContract {
+export interface BottomNavigationItemProps {
   class?: unknown;
   /** Marks the item as the current page. Defaults to `value === root value`. */
   current?: boolean;
@@ -62,15 +58,11 @@ export interface BottomNavigationItemProps extends BottomNavigationItemRootContr
   /** Identifier compared with the root `value`. */
   value?: string;
 }
-// #endregion
+const Nav = withBottomNavigationProvider("nav", {
+  name: "Root",
+});
 
-// #region Parts
-const BottomNavigationNav =
-  withBottomNavigationProvider<BottomNavigationRootContract>("nav", {
-    name: "Root",
-  });
-
-export const BottomNavigationRoot = defineComponent({
+const Root = defineComponent({
   inheritAttrs: false,
   name: "BottomNavigation",
   props: {
@@ -79,39 +71,34 @@ export const BottomNavigationRoot = defineComponent({
   setup(props, { attrs, slots }) {
     const { m } = useLocale();
     provide(
-      BottomNavigationValueKey,
+      ValueKey,
       computed(() => props.value),
     );
 
     return () =>
-      h(
-        BottomNavigationNav,
-        { "aria-label": m("bottomNavigation.label"), ...attrs },
-        slots,
-      );
+      h(Nav, { "aria-label": m("bottomNavigation.label"), ...attrs }, slots);
   },
 });
 
-export const BottomNavigationList = withBottomNavigationContext("div", {
+const List = withBottomNavigationContext("div", {
   name: "List",
 });
 
-const BottomNavigationItemBase =
-  withBottomNavigationItemProvider<BottomNavigationItemRootContract>(ark.a, {
-    name: "Item",
-    slot: "root",
-  });
+const ItemBase = withBottomNavigationItemProvider(ark.a, {
+  name: "Item",
+  slot: "item",
+});
 
-export const BottomNavigationItem = defineComponent({
+const Item = defineComponent({
   inheritAttrs: false,
-  name: "BottomNavigationItem",
+  name: "Item",
   props: {
     current: { default: undefined, type: Boolean },
     disabled: { default: false, type: Boolean },
     value: { default: undefined, type: String },
   },
   setup(props, { attrs, slots }) {
-    const rootValue = inject(BottomNavigationValueKey, undefined);
+    const rootValue = inject(ValueKey, undefined);
 
     return () => {
       const root = rootValue?.value;
@@ -122,7 +109,7 @@ export const BottomNavigationItem = defineComponent({
           props.value === root);
 
       return h(
-        BottomNavigationItemBase,
+        ItemBase,
         {
           ...attrs,
           "aria-current": isCurrent ? "page" : undefined,
@@ -137,27 +124,21 @@ export const BottomNavigationItem = defineComponent({
   },
 });
 
-export const BottomNavigationItemIcon = withBottomNavigationItemContext(
-  "span",
-  {
-    defaultProps: { "aria-hidden": true },
-    name: "ItemIcon",
-    slot: "icon",
-  },
-);
+export const ItemIcon = withBottomNavigationItemContext("span", {
+  defaultProps: { "aria-hidden": true },
+  name: "ItemIcon",
+  slot: "itemIcon",
+});
 
-export const BottomNavigationItemLabel = withBottomNavigationItemContext(
-  "span",
-  {
-    name: "ItemLabel",
-    slot: "label",
-  },
-);
+export const ItemLabel = withBottomNavigationItemContext("span", {
+  name: "ItemLabel",
+  slot: "itemLabel",
+});
 // #endregion
 
-export const BottomNavigation = Object.assign(BottomNavigationRoot, {
-  Item: BottomNavigationItem,
-  ItemIcon: BottomNavigationItemIcon,
-  ItemLabel: BottomNavigationItemLabel,
-  List: BottomNavigationList,
+export const BottomNavigation = Object.assign(Root, {
+  Item,
+  ItemIcon,
+  ItemLabel,
+  List,
 });

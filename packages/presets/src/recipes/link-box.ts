@@ -4,7 +4,7 @@ export const linkBoxRecipe = tv({
   slots: {
     root: [
       "relative",
-      "[&_a[href]:not([data-scope=link-box][data-part=overlay])]:relative [&_a[href]:not([data-scope=link-box][data-part=overlay])]:z-1",
+      "[&_a[href]:not([data-link-box-overlay])]:relative [&_a[href]:not([data-link-box-overlay])]:z-1",
     ],
     overlay: [
       "static",

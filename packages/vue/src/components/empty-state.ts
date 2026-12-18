@@ -5,30 +5,27 @@ import type {
 } from "@pisagor/contracts";
 import { emptyStateRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
-import { type ClassValue, createSlotRecipeContext } from "../internal";
+import { type ClassValue, createSlotContext } from "../internal";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "EmptyState",
   recipe: emptyStateRecipe,
 });
-// #endregion
-
-// #region Parts
-export const EmptyStateRoot = withProvider<EmptyStateRootContract>(ark.div, {
+const Root = withProvider<EmptyStateRootContract>(ark.div, {
   name: "Root",
 });
 
-export const EmptyStateMedia = withContext("div", { name: "Media" });
+const Media = withContext("div", { name: "Media" });
 
-export const EmptyStateTitle = withContext(ark.h3, { name: "Title" });
+const Title = withContext(ark.h3, { name: "Title" });
 
-export const EmptyStateDescription = withContext("p", { name: "Description" });
+const Description = withContext("p", { name: "Description" });
 
-export const EmptyStateActions = withContext("div", { name: "Actions" });
+const Actions = withContext("div", { name: "Actions" });
 // #endregion
 
-// #region Types
+// #region Shorthand
 export interface EmptyStateProps
   extends EmptyStateRootContract, EmptyStateContract {
   actions?: VNodeChild;
@@ -41,9 +38,7 @@ export interface EmptyStateProps
   mediaProps?: Record<string, unknown>;
   titleProps?: Record<string, unknown>;
 }
-// #endregion
 
-// #region Shorthand
 export const EmptyStateShorthand = defineComponent({
   inheritAttrs: false,
   name: "EmptyState",
@@ -96,7 +91,7 @@ export const EmptyStateShorthand = defineComponent({
       if (props.media !== undefined) {
         nodes.push(
           h(
-            EmptyStateMedia,
+            Media,
             { ...props.mediaProps, class: props.classNames?.media },
             () => props.media,
           ),
@@ -105,7 +100,7 @@ export const EmptyStateShorthand = defineComponent({
       if (props.title !== undefined) {
         nodes.push(
           h(
-            EmptyStateTitle,
+            Title,
             { ...props.titleProps, class: props.classNames?.title },
             () => props.title,
           ),
@@ -114,7 +109,7 @@ export const EmptyStateShorthand = defineComponent({
       if (props.description !== undefined) {
         nodes.push(
           h(
-            EmptyStateDescription,
+            Description,
             {
               ...props.descriptionProps,
               class: props.classNames?.description,
@@ -126,23 +121,23 @@ export const EmptyStateShorthand = defineComponent({
       if (props.actions !== undefined) {
         nodes.push(
           h(
-            EmptyStateActions,
+            Actions,
             { ...props.actionsProps, class: props.classNames?.actions },
             () => props.actions,
           ),
         );
       }
 
-      return h(EmptyStateRoot, { ...attrs, class: props.class }, () => nodes);
+      return h(Root, { ...attrs, class: props.class }, () => nodes);
     };
   },
 });
 // #endregion
 
 export const EmptyState = Object.assign(EmptyStateShorthand, {
-  Actions: EmptyStateActions,
-  Description: EmptyStateDescription,
-  Media: EmptyStateMedia,
-  Root: EmptyStateRoot,
-  Title: EmptyStateTitle,
+  Actions,
+  Description,
+  Media,
+  Root,
+  Title,
 });

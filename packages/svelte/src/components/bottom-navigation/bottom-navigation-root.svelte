@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { BottomNavigationRootContract } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { useLocale } from "../provider/context";
   import {
@@ -7,14 +6,13 @@
     withBottomNavigationProvider,
   } from "./bottom-navigation.context";
 
-  type Props = HTMLAttributes<HTMLElement> &
-    BottomNavigationRootContract & {
-      /**
-       * Value of the item for the current page; that item gets
-       * `aria-current="page"`.
-       */
-      value?: string;
-    };
+  type Props = HTMLAttributes<HTMLElement> & {
+    /**
+     * Value of the item for the current page; that item gets
+     * `aria-current="page"`.
+     */
+    value?: string;
+  };
 
   let { children, value, ...rest }: Props = $props();
   const { m } = useLocale();

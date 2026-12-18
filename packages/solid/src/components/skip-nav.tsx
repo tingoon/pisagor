@@ -1,5 +1,4 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
@@ -7,17 +6,15 @@ import { useLocale } from "./provider/context";
 
 const SKIP_NAV_ID = "skip-nav-content";
 
-export interface SkipNavLinkProps
-  extends HTMLArkProps<"a">, SkipNavRootContract {
+export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
   id?: string;
 }
 
-export interface SkipNavContentProps
-  extends ComponentProps<"div">, SkipNavRootContract {
+export interface SkipNavContentProps extends ComponentProps<"div"> {
   id?: string;
 }
 
-export function SkipNavLink(props: SkipNavLinkProps): JSX.Element {
+export function Link(props: SkipNavLinkProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "children",
@@ -32,8 +29,7 @@ export function SkipNavLink(props: SkipNavLinkProps): JSX.Element {
     <ark.a
       {...rest}
       class={slots().link({ class: local.class })}
-      data-part="link"
-      data-scope="skip-nav"
+      data-skip-nav-link=""
       href={`#${id()}`}
     >
       {m("skipNav.label", local.children)}
@@ -41,7 +37,7 @@ export function SkipNavLink(props: SkipNavLinkProps): JSX.Element {
   );
 }
 
-export function SkipNavContent(props: SkipNavContentProps): JSX.Element {
+export function Content(props: SkipNavContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["id", "recipe", "class"]);
   const slots = () => (local.recipe ?? skipNavRecipe)();
 
@@ -49,8 +45,7 @@ export function SkipNavContent(props: SkipNavContentProps): JSX.Element {
     <div
       {...rest}
       class={slots().content({ class: local.class })}
-      data-part="content"
-      data-scope="skip-nav"
+      data-skip-nav-content=""
       id={local.id ?? SKIP_NAV_ID}
       tabIndex={-1}
     />
@@ -58,6 +53,6 @@ export function SkipNavContent(props: SkipNavContentProps): JSX.Element {
 }
 
 export const SkipNav = {
-  Content: SkipNavContent,
-  Link: SkipNavLink,
+  Content,
+  Link,
 };

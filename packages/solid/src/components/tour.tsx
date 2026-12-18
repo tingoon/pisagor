@@ -21,7 +21,6 @@ import type {
   TourTitleProps,
   UseTourProps,
 } from "@ark-ui/solid";
-import type { TourRootContract } from "@pisagor/contracts";
 import type { TourRecipeSlot } from "@pisagor/recipes";
 import { tourRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
@@ -31,14 +30,14 @@ import {
   CaretLeftIcon,
   CaretRightIcon,
   XIcon,
-  createSlotRecipeContext,
+  createSlotContext,
 } from "../internal";
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 
-// #region Context
-const { useStyles, withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { useStyles, withContext, withProvider } = createSlotContext({
   name: "Tour",
   recipe: tourRecipe,
 });
@@ -47,39 +46,11 @@ const { useStyles, withContext, withProvider } = createSlotRecipeContext({
 // #region Types
 export type TourStepType = TourStepDetails;
 
-export type TourRootProps = TourRootPrimitiveProps & TourRootContract;
+export type TourRootProps = TourRootPrimitiveProps;
 
 export type TourHeaderProps = HTMLArkProps<"div">;
 
 export type TourBodyProps = HTMLArkProps<"div">;
-
-export interface TourProps
-  extends
-    UseTourProps,
-    Omit<TourRootPrimitiveProps, "children" | "tour">,
-    TourRootContract {
-  /** Page content rendered next to the trigger (usually the step targets). */
-  children?: JSX.Element;
-  /** Per-slot class name overrides. */
-  classNames?: Partial<Record<TourRecipeSlot, string>>;
-  /**
-   * Whether to render an arrow on tooltip steps.
-   *
-   * @defaultValue false
-   */
-  showArrow?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Element that starts the tour when clicked (render fn preferred). */
-  trigger?: DialogTriggerRender;
-}
-// #endregion
-
-// #region Parts
 const Root = withProvider<TourRootProps>(TourPrimitive.Root, {
   name: "Root",
   slot: "root",
@@ -150,7 +121,7 @@ const CloseTrigger = withContext<TourCloseTriggerProps>(
 /** Corner close button placement used by the shorthand. */
 const InlineCloseTrigger = withContext<TourCloseTriggerProps>(
   TourPrimitive.CloseTrigger,
-  { name: "CloseTrigger", slot: "close" },
+  { name: "InlineCloseTrigger", slot: "inlineCloseTrigger" },
 );
 // #endregion
 
@@ -160,6 +131,28 @@ function CloseLabel(): JSX.Element {
   const styles = useStyles();
 
   return <span class={styles.slots.closeLabel()}>{m("tour.close")}</span>;
+}
+
+export interface TourProps
+  extends UseTourProps, Omit<TourRootPrimitiveProps, "children" | "tour"> {
+  /** Page content rendered next to the trigger (usually the step targets). */
+  children?: JSX.Element;
+  /** Per-slot class name overrides. */
+  classNames?: Partial<Record<TourRecipeSlot, string>>;
+  /**
+   * Whether to render an arrow on tooltip steps.
+   *
+   * @defaultValue false
+   */
+  showArrow?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Element that starts the tour when clicked (render fn preferred). */
+  trigger?: DialogTriggerRender;
 }
 
 export function TourShorthand(props: TourProps): JSX.Element {
@@ -259,7 +252,7 @@ export function TourShorthand(props: TourProps): JSX.Element {
                 asChild={(triggerProps) => (
                   <Button
                     {...triggerProps()}
-                    class={local.classNames?.closeButton}
+                    class={local.classNames?.inlineCloseTriggerButton}
                     size="icon-md"
                     variant="ghost"
                   >
@@ -267,7 +260,7 @@ export function TourShorthand(props: TourProps): JSX.Element {
                     <CloseLabel />
                   </Button>
                 )}
-                class={local.classNames?.close}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

@@ -25,13 +25,12 @@
   const slots = $derived(styles.slots);
 </script>
 
-<li class={slots.wrapper()} data-part="item-wrapper" data-scope="menu">
+<li class={slots.wrapper()} data-menu-item-wrapper="">
   <Ark
     as="button"
     {...rest}
     class={cn(recipe({ variant }), className)}
-    data-part="item"
-    data-scope="menu"
+    data-menu-item=""
     data-variant={variant}
     {type}
   >

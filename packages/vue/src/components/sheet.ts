@@ -6,7 +6,7 @@ import type {
   DialogRootProps,
 } from "@ark-ui/vue";
 import { PhX } from "@phosphor-icons/vue";
-import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
+import type { SheetRootContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
 import {
   defineComponent,
@@ -15,14 +15,14 @@ import {
   Teleport,
   type VNodeChild,
 } from "vue";
-import { contentProp, createSlotRecipeContext, slotOrProp } from "../internal";
+import { contentProp, createSlotContext, slotOrProp } from "../utils";
 import { Button } from "./button";
 import { Dialog, type DialogBodyProps, type DialogFooterProps } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
 
-// #region Context
-const { withContext, withProvider } = createSlotRecipeContext({
+// #region Anatomy
+const { withContext, withProvider } = createSlotContext({
   name: "Sheet",
   recipe: sheetRecipe,
 });
@@ -39,28 +39,6 @@ export type SheetBodyProps = DialogBodyProps;
 
 export type SheetFooterProps = DialogFooterProps;
 
-export interface SheetProps
-  extends Omit<SheetRootProps, "title">, SheetContract {
-  /** Footer action area. Also available as the `actions` slot. */
-  actions?: VNodeChild;
-  /** Supporting copy in the header. Also available as the `description` slot. */
-  description?: VNodeChild;
-  /**
-   * Whether to add a fade effect to the body scroll area.
-   *
-   * @defaultValue false
-   */
-  scrollFade?: boolean;
-  /**
-   * Whether to show a close button at the top end corner.
-   *
-   * @defaultValue true
-   */
-  showCloseButton?: boolean;
-  /** Sheet title. Also available as the `title` slot. */
-  title?: VNodeChild;
-}
-
 export type {
   DialogBackdropProps as SheetBackdropProps,
   DialogCloseTriggerProps as SheetCloseTriggerProps,
@@ -69,9 +47,6 @@ export type {
   DialogTitleProps as SheetTitleProps,
   DialogTriggerProps as SheetTriggerProps,
 } from "./dialog";
-// #endregion
-
-// #region Parts
 // Sheet is a Dialog with edge placement: the root also opens Dialog's styles
 // context, so shared parts (header, title, …) are Dialog's own and the
 // sheet-specific slots layer on top of them.
@@ -100,8 +75,8 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
   DialogPrimitive.CloseTrigger,
   {
     defaultProps: { "data-scope": "dialog" },
-    name: "CloseTrigger",
-    slot: "inline",
+    name: "InlineCloseTrigger",
+    slot: "inlineCloseTrigger",
   },
 );
 // #endregion
@@ -111,6 +86,28 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
  * Slots: `trigger` (single element, rendered `as-child`), `title`,
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
+
+export interface SheetProps extends Omit<SheetRootProps, "title"> {
+  /** Footer action area. Also available as the `actions` slot. */
+  actions?: VNodeChild;
+  /** Supporting copy in the header. Also available as the `description` slot. */
+  description?: VNodeChild;
+  /**
+   * Whether to add a fade effect to the body scroll area.
+   *
+   * @defaultValue false
+   */
+  scrollFade?: boolean;
+  /**
+   * Whether to show a close button at the top end corner.
+   *
+   * @defaultValue true
+   */
+  showCloseButton?: boolean;
+  /** Sheet title. Also available as the `title` slot. */
+  title?: VNodeChild;
+}
+
 export const SheetShorthand = defineComponent({
   inheritAttrs: false,
   name: "Sheet",

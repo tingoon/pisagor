@@ -1,11 +1,10 @@
-import ScrollAreaShorthand from "./scroll-area.svelte";
-import ScrollAreaContent from "./scroll-area-content.svelte";
-import ScrollAreaCorner from "./scroll-area-corner.svelte";
-import ScrollAreaRoot from "./scroll-area-root.svelte";
-import ScrollAreaScrollbar from "./scroll-area-scrollbar.svelte";
-import ScrollAreaThumb from "./scroll-area-thumb.svelte";
-import ScrollAreaViewport from "./scroll-area-viewport.svelte";
-
+import Area from "./scroll-area.svelte";
+import AreaContent from "./scroll-area-content.svelte";
+import AreaCorner from "./scroll-area-corner.svelte";
+import AreaRoot from "./scroll-area-root.svelte";
+import AreaScrollbar from "./scroll-area-scrollbar.svelte";
+import AreaThumb from "./scroll-area-thumb.svelte";
+import AreaViewport from "./scroll-area-viewport.svelte";
 export type {
   ScrollAreaContentProps,
   ScrollAreaCornerProps,
@@ -15,10 +14,10 @@ export type {
 } from "@ark-ui/svelte";
 
 export const ScrollArea = Object.assign(ScrollAreaShorthand, {
-  Content: ScrollAreaContent,
-  Corner: ScrollAreaCorner,
-  Root: ScrollAreaRoot,
-  Scrollbar: ScrollAreaScrollbar,
-  Thumb: ScrollAreaThumb,
-  Viewport: ScrollAreaViewport,
+  Content: AreaContent,
+  Corner: AreaCorner,
+  Root: AreaRoot,
+  Scrollbar: AreaScrollbar,
+  Thumb: AreaThumb,
+  Viewport: AreaViewport,
 });
