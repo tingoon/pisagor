@@ -1,3 +1,4 @@
+import type { NavbarContract, NavbarRootContract } from "@pisagor/contracts";
 import { navbarRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
@@ -11,28 +12,30 @@ const { withContext, withProvider } = createSlotContext({
 });
 // #endregion
 
-export type NavbarRootProps = ComponentProps<"header">;
+export type NavbarRootProps = ComponentProps<"header"> & NavbarRootContract;
 
-export type NavbarProps = NavbarRootProps;
+export type NavbarProps = NavbarRootProps & NavbarContract;
 
 export type NavbarPartProps = ComponentProps<"div">;
 export type NavbarNavProps = ComponentProps<"nav">;
 
-export const Root: Component<NavbarRootProps> = withProvider<
-  ComponentProps<"header">
+const Root: Component<NavbarRootProps> = withProvider<
+  ComponentProps<"header"> & NavbarRootContract
 >("header", { name: "Root" });
 
-export const Brand: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Brand",
-});
+const Brand: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Brand",
+  },
+);
 
-export const Content: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Content",
-});
+const Content: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Content",
+  },
+);
 
 const NavBase: Component<NavbarNavProps> = withContext<ComponentProps<"nav">>(
   "nav",
@@ -41,7 +44,7 @@ const NavBase: Component<NavbarNavProps> = withContext<ComponentProps<"nav">>(
   },
 );
 
-export function Nav(props: NavbarNavProps): JSX.Element {
+function Nav(props: NavbarNavProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["aria-label"]);
 
@@ -50,11 +53,12 @@ export function Nav(props: NavbarNavProps): JSX.Element {
   );
 }
 
-export const Actions: Component<NavbarPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Actions",
-});
+const Actions: Component<NavbarPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Actions",
+  },
+);
 
 export const Navbar = Object.assign(Root, {
   Actions,

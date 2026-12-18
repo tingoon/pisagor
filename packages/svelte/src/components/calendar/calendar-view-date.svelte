@@ -13,5 +13,5 @@
 
 <CalendarPrimitive.RangeText
   {...rest}
-  class={slots.rangeText({ class: cn(className) })}
+  class={slots.viewDate({ class: cn(className) })}
 />

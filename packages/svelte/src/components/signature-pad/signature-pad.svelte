@@ -1,6 +1,9 @@
 <script lang="ts">
   import type { SignaturePadRootProps } from "@ark-ui/svelte";
-  import type { SignaturePadRootContract } from "@pisagor/contracts";
+  import type {
+    SignaturePadContract,
+    SignaturePadRootContract,
+  } from "@pisagor/contracts";
 
   import { ArrowCounterClockwiseIcon } from "phosphor-svelte";
   import Button from "../button.svelte";
@@ -11,16 +14,17 @@
   import SignaturePadRoot from "./signature-pad-root.svelte";
   import SignaturePadSegment from "./signature-pad-segment.svelte";
 
-  type Props = Omit<SignaturePadRootProps, "children"> & {
-    /**
-     * Whether to show the clear button.
-     *
-     * @defaultValue true
-     */
-    clearable?: boolean;
-    /** Marks the control as invalid for styling and assistive tech. */
-    invalid?: boolean;
-  } & SignaturePadRootContract;
+  type Props = Omit<SignaturePadRootProps, "children"> &
+    SignaturePadContract & {
+      /**
+       * Whether to show the clear button.
+       *
+       * @defaultValue true
+       */
+      clearable?: boolean;
+      /** Marks the control as invalid for styling and assistive tech. */
+      invalid?: boolean;
+    } & SignaturePadRootContract;
 
   let {
     clearable = true,

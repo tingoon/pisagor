@@ -7,12 +7,12 @@
   const brandItemRecipe = tv({
     extend: itemRecipe,
     slots: {
-      base: "rounded-xl",
+      root: "rounded-xl",
       title: "text-emerald-900 dark:text-emerald-100",
     },
     variants: {
       variant: {
-        default: { base: "border-emerald-500/40 bg-emerald-500/5" },
+        default: { root: "border-emerald-500/40 bg-emerald-500/5" },
       },
     },
   });

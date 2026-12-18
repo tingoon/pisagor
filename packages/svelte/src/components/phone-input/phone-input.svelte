@@ -1,6 +1,9 @@
 <script lang="ts">
   import { createListCollection, Portal } from "@ark-ui/svelte";
-  import type { PhoneInputRootContract } from "@pisagor/contracts";
+  import type {
+    PhoneInputContract,
+    PhoneInputRootContract,
+  } from "@pisagor/contracts";
   import {
     type PhoneInputVariantProps,
     phoneInputRecipe,
@@ -50,7 +53,8 @@
       ComponentProps<typeof ComboboxContent>,
       "class" | "children"
     >;
-  } & PhoneInputRootContract & {
+  } & PhoneInputRootContract &
+    PhoneInputContract & {
       recipe?: typeof phoneInputRecipe;
     };
 

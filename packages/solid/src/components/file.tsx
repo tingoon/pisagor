@@ -5,6 +5,8 @@ import { Show, splitProps } from "solid-js";
 import { FileIcon, createSlotContext } from "../internal";
 import { Format } from "./format";
 
+export type FileContentProps = ComponentProps<"div">;
+export type FileRootProps = ComponentProps<"div"> & FileRootContract;
 // #region Anatomy
 const { useStyles, withContext, withProvider } = createSlotContext({
   name: "File",
@@ -21,11 +23,11 @@ export interface FileSizeProps extends Omit<ComponentProps<"div">, "children"> {
 }
 
 export type FileActionsProps = ComponentProps<"div">;
-export const Root: Component<FileRootProps> = withProvider<
+const Root: Component<FileRootProps> = withProvider<
   ComponentProps<"div"> & FileRootContract
 >("div", { name: "Root" });
 
-export function Media(props: FileMediaProps): JSX.Element {
+function Media(props: FileMediaProps): JSX.Element {
   const [local, rest] = splitProps(props, ["variant", "children", "class"]);
   const styles = useStyles();
   const variant = () => local.variant ?? "icon";
@@ -42,25 +44,28 @@ export function Media(props: FileMediaProps): JSX.Element {
   );
 }
 
-export const Content: Component<FileContentProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Content",
-});
+const Content: Component<FileContentProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Content",
+  },
+);
 
-export const Name: Component<FileNameProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Name",
-});
+const Name: Component<FileNameProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Name",
+  },
+);
 
-export const Meta: Component<FileMetaProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Meta",
-});
+const Meta: Component<FileMetaProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Meta",
+  },
+);
 
-export function Size(props: FileSizeProps): JSX.Element {
+function Size(props: FileSizeProps): JSX.Element {
   const [local, rest] = splitProps(props, ["value", "class"]);
   const styles = useStyles();
 
@@ -75,11 +80,12 @@ export function Size(props: FileSizeProps): JSX.Element {
   );
 }
 
-export const Actions: Component<FileActionsProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  name: "Actions",
-});
+const Actions: Component<FileActionsProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    name: "Actions",
+  },
+);
 
 export interface FileProps
   extends Omit<FileRootProps, "children">, FileContract {
@@ -90,7 +96,7 @@ export interface FileProps
   media?: JSX.Element;
 }
 
-export function FileShorthand(props: FileProps): JSX.Element {
+function FileShorthand(props: FileProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "name",

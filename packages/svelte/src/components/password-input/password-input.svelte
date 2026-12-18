@@ -5,7 +5,10 @@
     PasswordInputRootProps as PasswordInputRootPrimitiveProps,
     PasswordInputVisibilityTriggerProps,
   } from "@ark-ui/svelte";
-  import type { PasswordInputRootContract } from "@pisagor/contracts";
+  import type {
+    PasswordInputContract,
+    PasswordInputRootContract,
+  } from "@pisagor/contracts";
   import {
     inputGroupControlRecipe,
     passwordInputRecipe,
@@ -31,7 +34,8 @@
 
   type Props = PasswordInputRootProps &
     Omit<PasswordInputInputProps, "size" | "children"> &
-    PasswordInputRootContract & {
+    PasswordInputRootContract &
+    PasswordInputContract & {
       clearable?: boolean;
       disabled?: boolean | null;
       indicatorProps?: Omit<PasswordInputIndicatorProps, "class">;

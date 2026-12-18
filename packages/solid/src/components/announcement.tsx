@@ -1,5 +1,8 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { AnnouncementContract } from "@pisagor/contracts";
+import type {
+  AnnouncementContract,
+  AnnouncementRootContract,
+} from "@pisagor/contracts";
 import { announcementRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -13,12 +16,14 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type AnnouncementRootProps = HTMLArkProps<"div"> & {
-  role?: "status" | "alert";
-};
+export type AnnouncementTitleProps = ComponentProps<"span">;
+export type AnnouncementRootProps = HTMLArkProps<"div"> &
+  AnnouncementRootContract & {
+    role?: "status" | "alert";
+  };
 
-export const Root: Component<AnnouncementRootProps> = withProvider<
-  ComponentProps<typeof ark.div>
+const Root: Component<AnnouncementRootProps> = withProvider<
+  ComponentProps<typeof ark.div> & AnnouncementRootContract
 >(ark.div, {
   defaultProps: { role: "status" },
   name: "Root",
@@ -40,7 +45,7 @@ export interface AnnouncementProps
   titleProps?: Omit<AnnouncementTitleProps, "children" | "class">;
 }
 
-export function AnnouncementShorthand(props: AnnouncementProps): JSX.Element {
+function AnnouncementShorthand(props: AnnouncementProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "badge",
     "title",

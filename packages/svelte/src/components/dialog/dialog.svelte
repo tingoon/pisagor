@@ -119,7 +119,7 @@
         {/if}
 
         {#if showCloseButton}
-          <DialogInlineCloseTrigger class={classNames?.inline}>
+          <DialogInlineCloseTrigger class={classNames?.inlineCloseTrigger}>
             {#snippet asChild(props)}
               <Button
                 {...props()}

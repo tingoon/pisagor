@@ -5,6 +5,7 @@ import Content from "./tooltip-content.svelte";
 import Positioner from "./tooltip-positioner.svelte";
 import Root from "./tooltip-root.svelte";
 import Trigger from "./tooltip-trigger.svelte";
+
 export type {
   TooltipArrowProps,
   TooltipArrowTipProps,

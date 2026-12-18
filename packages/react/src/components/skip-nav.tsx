@@ -1,11 +1,13 @@
 import { ark } from "@ark-ui/react/factory";
 import type { HTMLArkProps } from "@ark-ui/react/factory";
+import type { SkipNavRootContract } from "@pisagor/contracts";
 import { skipNavRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
 import { useLocale } from "./provider/context";
 
-export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
+export interface SkipNavLinkProps
+  extends HTMLArkProps<"a">, SkipNavRootContract {
   /**
    * The id of the element to skip to.
    *
@@ -14,16 +16,10 @@ export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
    * @defaultValue "skip-nav-content"
    */
   id?: string;
-
-  /**
-   * Style recipe override.
-   *
-   * @defaultValue skipNavRecipe
-   */
-  recipe?: typeof skipNavRecipe;
 }
 
-export interface SkipNavContentProps extends ComponentProps<"div"> {
+export interface SkipNavContentProps
+  extends ComponentProps<"div">, SkipNavRootContract {
   /**
    * The id that Link links to.
    *

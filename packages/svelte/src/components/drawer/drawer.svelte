@@ -4,7 +4,7 @@
     type DrawerTriggerProps,
     Portal,
   } from "@ark-ui/svelte";
-  import type { DrawerRootContract } from "@pisagor/contracts";
+  import type { DrawerContract, DrawerRootContract } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import { ScrollArea } from "../scroll-area";
   import DrawerBackdrop from "./drawer-backdrop.svelte";
@@ -22,7 +22,8 @@
   import DrawerTrigger from "./drawer-trigger.svelte";
 
   type Props = Omit<DrawerRootProps, "children"> &
-    Omit<DrawerRootContract, "placement"> & {
+    Omit<DrawerRootContract, "placement"> &
+    DrawerContract & {
       /** Footer action area. */
       actions?: Snippet;
       /** Body content, rendered inside a scroll area. */
@@ -67,8 +68,8 @@
 
     <DrawerPositioner class={classNames?.positioner}>
       <DrawerContent class={classNames?.content}>
-        <DrawerGrabber class={classNames?.grabberWrapper}>
-          <DrawerGrabberIndicator class={classNames?.grabber} />
+        <DrawerGrabber class={classNames?.grabber}>
+          <DrawerGrabberIndicator class={classNames?.grabberIndicator} />
         </DrawerGrabber>
 
         <DrawerContentInner class={classNames?.contentInner}>

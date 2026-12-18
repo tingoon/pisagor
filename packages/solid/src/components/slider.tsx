@@ -205,7 +205,7 @@ function SliderShorthand(props: SliderProps): JSX.Element {
           <Show when={local.showValue}>
             <ValueText
               {...local.valueTextProps}
-              class={local.classNames?.value}
+              class={local.classNames?.valueText}
             />
           </Show>
         </Header>

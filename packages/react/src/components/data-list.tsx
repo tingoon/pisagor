@@ -1,6 +1,7 @@
 import type {
   DataListContract,
   DataListPresetItem as BaseDataListPresetItem,
+  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
@@ -12,15 +13,18 @@ const { withContext, withProvider } = createSlotContext({
   recipe: dataListItemRecipe,
 });
 
+export type DataListRootProps = ComponentProps<"dl"> &
+  DataListRootContract & {
+    orientation?: "horizontal" | "vertical";
+  };
+
 function Root({
   orientation = "horizontal",
   children,
   recipe = dataListRecipe,
   className,
   ...rest
-}: ComponentProps<"dl"> & {
-  orientation?: "horizontal" | "vertical";
-}) {
+}: DataListRootProps) {
   return (
     <dl
       {...rest}
@@ -72,7 +76,9 @@ interface PresetItem extends Omit<BaseDataListPresetItem, "label" | "value"> {
 
 // #region Shorthand
 export interface DataListProps
-  extends Omit<ComponentProps<typeof Root>, "children">, DataListContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    DataListContract {
   items?: PresetItem[];
 
   /**

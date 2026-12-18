@@ -21,7 +21,7 @@ import {
 } from "vue";
 import { createSlotContext } from "../utils";
 import { Combobox, type ComboboxRootProps } from "./combobox";
-import { Dialog, type DialogRootProps } from "./dialog";
+import { Dialog as DialogPrimitive, type DialogRootProps } from "./dialog";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
@@ -255,7 +255,7 @@ export const CommandShorthand = defineComponent({
  * Command palette in a dialog. Slots: `trigger` (single element, rendered
  * `as-child`) and `default` (the palette, usually `Command.Root`).
  */
-export const Dialog = defineComponent({
+export const CommandDialog = defineComponent({
   inheritAttrs: false,
   name: "Command.Dialog",
   props: {
@@ -272,24 +272,38 @@ export const Dialog = defineComponent({
     return () => {
       const recipeSlots = props.recipe();
 
-      return h(Dialog.Root, { size: "lg", ...attrs }, () => [
+      return h(DialogPrimitive.Root, { size: "lg", ...attrs }, () => [
         slots.trigger
-          ? h(Dialog.Trigger, { asChild: true }, { default: slots.trigger })
+          ? h(
+              DialogPrimitive.Trigger,
+              { asChild: true },
+              { default: slots.trigger },
+            )
           : null,
 
         h(Teleport, { to: "body" }, [
-          h(Dialog.Backdrop),
+          h(DialogPrimitive.Backdrop),
 
-          h(Dialog.Positioner, null, () =>
-            h(Dialog.Content, { class: recipeSlots.dialogContent() }, () => [
-              h(Dialog.Header, { class: recipeSlots.dialogHeader() }, () => [
-                h(Dialog.Title, null, () => m("command.title", props.title)),
-                h(Dialog.Description, null, () =>
-                  m("command.description", props.description),
+          h(DialogPrimitive.Positioner, null, () =>
+            h(
+              DialogPrimitive.Content,
+              { class: recipeSlots.dialogContent() },
+              () => [
+                h(
+                  DialogPrimitive.Header,
+                  { class: recipeSlots.dialogHeader() },
+                  () => [
+                    h(DialogPrimitive.Title, null, () =>
+                      m("command.title", props.title),
+                    ),
+                    h(DialogPrimitive.Description, null, () =>
+                      m("command.description", props.description),
+                    ),
+                  ],
                 ),
-              ]),
-              slots.default?.(),
-            ]),
+                slots.default?.(),
+              ],
+            ),
           ),
         ]),
       ]);
@@ -309,7 +323,7 @@ export type {
 export const Command = Object.assign(CommandShorthand, {
   Content,
   Control,
-  Dialog,
+  Dialog: CommandDialog,
   Empty,
   Footer,
   Input,

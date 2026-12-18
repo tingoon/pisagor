@@ -6,7 +6,7 @@ import { tv } from "tailwind-variants";
 const brandCardRecipe = tv({
   extend: cardRecipe,
   slots: {
-    base: "border-emerald-500/40 bg-emerald-500/5",
+    root: "border-emerald-500/40 bg-emerald-500/5",
     title: "text-emerald-900 dark:text-emerald-100",
   },
   variants: {},

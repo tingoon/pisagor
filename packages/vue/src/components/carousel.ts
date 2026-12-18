@@ -67,7 +67,7 @@ const PrevTriggerBase = withContext(CarouselPrimitive.PrevTrigger, {
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export const PrevTrigger = defineComponent({
+const PrevTrigger = defineComponent({
   inheritAttrs: false,
   name: "Carousel.PrevTrigger",
   setup(_, { attrs, slots }) {
@@ -87,7 +87,7 @@ const NextTriggerBase = withContext(CarouselPrimitive.NextTrigger, {
 });
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export const NextTrigger = defineComponent({
+const NextTrigger = defineComponent({
   inheritAttrs: false,
   name: "Carousel.NextTrigger",
   setup(_, { attrs, slots }) {
@@ -125,16 +125,15 @@ export const AutoplayTrigger = defineComponent({
 });
 
 /** Shows the default slot while playing and `#fallback` while paused. */
-export const AutoplayIndicator = withContext(
-  CarouselPrimitive.AutoplayIndicator,
-  { name: "AutoplayIndicator" },
-);
+const AutoplayIndicator = withContext(CarouselPrimitive.AutoplayIndicator, {
+  name: "AutoplayIndicator",
+});
 
 export const ProgressText = withContext(CarouselPrimitive.ProgressText, {
   name: "ProgressText",
 });
 
-export const IndicatorGroup = withContext(CarouselPrimitive.IndicatorGroup, {
+const IndicatorGroup = withContext(CarouselPrimitive.IndicatorGroup, {
   name: "IndicatorGroup",
 });
 
@@ -142,7 +141,7 @@ const Indicator = withContext(CarouselPrimitive.Indicator, {
   name: "Indicator",
 });
 
-export const ItemGroup = withContext(CarouselPrimitive.ItemGroup, {
+const ItemGroup = withContext(CarouselPrimitive.ItemGroup, {
   name: "ItemGroup",
 });
 

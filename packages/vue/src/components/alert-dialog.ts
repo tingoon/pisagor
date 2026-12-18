@@ -242,7 +242,7 @@ export const AlertDialogShorthand = defineComponent({
               props.showCloseButton
                 ? h(
                     InlineCloseTrigger,
-                    { asChild: true, class: classNames?.inline },
+                    { asChild: true, class: classNames?.inlineCloseTrigger },
                     () =>
                       h(
                         Button,

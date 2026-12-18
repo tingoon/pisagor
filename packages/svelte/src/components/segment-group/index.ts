@@ -1,10 +1,11 @@
 import { SegmentGroup as SegmentGroupPrimitive } from "@ark-ui/svelte";
-import GroupIndicator from "./segment-group-indicator.svelte";
-import GroupItem from "./segment-group-item.svelte";
-import GroupItemControl from "./segment-group-item-control.svelte";
-import GroupItemText from "./segment-group-item-text.svelte";
-import GroupRoot from "./segment-group-root.svelte";
-import GroupShorthand from "./segment-group-shorthand.svelte";
+import Indicator from "./segment-group-indicator.svelte";
+import Item from "./segment-group-item.svelte";
+import ItemControl from "./segment-group-item-control.svelte";
+import ItemText from "./segment-group-item-text.svelte";
+import Root from "./segment-group-root.svelte";
+import SegmentGroupShorthand from "./segment-group-shorthand.svelte";
+
 export type {
   SegmentGroupIndicatorProps,
   SegmentGroupItemControlProps,
@@ -13,11 +14,11 @@ export type {
   SegmentGroupItemTextProps,
 } from "@ark-ui/svelte";
 
-export const SegmentGroup = Object.assign(GroupShorthand, {
-  Indicator: GroupIndicator,
-  Item: GroupItem,
-  ItemControl: GroupItemControl,
-  ItemHiddenInput: SegmentGroupPrimitive,
-  ItemText: GroupItemText,
-  Root: GroupRoot,
+export const SegmentGroup = Object.assign(SegmentGroupShorthand, {
+  Indicator,
+  Item,
+  ItemControl,
+  ItemHiddenInput: SegmentGroupPrimitive.ItemHiddenInput,
+  ItemText,
+  Root,
 });

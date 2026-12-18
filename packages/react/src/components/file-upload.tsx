@@ -136,7 +136,7 @@ function FileList({
           type={isImage ? "image/*" : ".*"}
         >
           {isImage ? (
-            <ItemPreviewImage className={itemClassNames?.previewImage} />
+            <ItemPreviewImage className={itemClassNames?.itemPreviewImage} />
           ) : (
             <span
               className={itemSlots.extension({
@@ -150,8 +150,8 @@ function FileList({
         <div
           className={itemSlots.content({ className: itemClassNames?.content })}
         >
-          <ItemName className={itemClassNames?.name} />
-          <ItemSizeText className={itemClassNames?.sizeText} />
+          <ItemName className={itemClassNames?.itemName} />
+          <ItemSizeText className={itemClassNames?.itemSizeText} />
           {errors?.map((code) => (
             <div
               className={itemSlots.error({ className: itemClassNames?.error })}
@@ -162,7 +162,7 @@ function FileList({
           ))}
         </div>
         <ItemDeleteTrigger
-          className={itemClassNames?.deleteTrigger}
+          className={itemClassNames?.itemDeleteTrigger}
           render={
             <Button
               className={itemSlots.deleteButton({
@@ -215,7 +215,7 @@ function DropzoneText({
 
 export interface FileUploadProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    Omit<ComponentProps<typeof Root>, "children" | "title" | "classNames">,
     FileUploadContract {
   /** Content rendered as a clear-all trigger (via `render`). */
   clearTrigger?: ReactElement;

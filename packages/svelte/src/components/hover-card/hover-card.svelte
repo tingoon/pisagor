@@ -1,4 +1,8 @@
 <script lang="ts">
+  import type {
+    HoverCardContract,
+    HoverCardRootContract,
+  } from "@pisagor/contracts";
   import {
     type HoverCardRootProps,
     type HoverCardTriggerProps,
@@ -12,21 +16,23 @@
   import HoverCardRoot from "./hover-card-root.svelte";
   import HoverCardTrigger from "./hover-card-trigger.svelte";
 
-  type Props = Omit<HoverCardRootProps, "children"> & {
-    /** Card content. */
-    children?: Snippet;
-    /**
-     * Whether to render the arrow pointing at the trigger.
-     *
-     * @defaultValue true
-     */
-    showArrow?: boolean;
-    /**
-     * Trigger that opens the card on hover or focus; spread `props()` onto your
-     * element.
-     */
-    trigger?: HoverCardTriggerProps["asChild"];
-  };
+  type Props = Omit<HoverCardRootProps, "children"> &
+    HoverCardContract &
+    HoverCardRootContract & {
+      /** Card content. */
+      children?: Snippet;
+      /**
+       * Whether to render the arrow pointing at the trigger.
+       *
+       * @defaultValue true
+       */
+      showArrow?: boolean;
+      /**
+       * Trigger that opens the card on hover or focus; spread `props()` onto
+       * your element.
+       */
+      trigger?: HoverCardTriggerProps["asChild"];
+    };
 
   let {
     children,

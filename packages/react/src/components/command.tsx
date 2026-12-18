@@ -7,12 +7,11 @@ import type {
   CommandContract,
   CommandDialogContract,
   CommandPresetItem,
+  CommandRootContract,
 } from "@pisagor/contracts";
 import { commandRecipe } from "@pisagor/recipes";
 import {
   type ComponentProps,
-  type ComponentPropsWithRef,
-  type FunctionComponent,
   Fragment,
   type ReactElement,
   type ReactNode,
@@ -45,11 +44,6 @@ const RootBase = withProvider(Combobox.Root, {
   },
 });
 
-/** Always-open combobox tuned for command palettes. */
-const Root = RootBase as (
-  props: ComponentProps<typeof RootBase>,
-) => ReturnType<FunctionComponent>;
-
 const Control = withContext(Combobox.Control, "control");
 
 const Input = Combobox.Input;
@@ -67,21 +61,29 @@ const Shortcut = withContext("span", "shortcut");
 const Footer = withContext("div", "footer");
 // #endregion
 
-type CommandRootProps<T extends CollectionItem = CollectionItem> = Omit<
+export type CommandRootProps<T extends CollectionItem = CollectionItem> = Omit<
   ComponentProps<typeof RootBase>,
-  "emptyText" | "items" | "placeholder" | "recipe"
-> & {
-  collection?: ComboboxRootProps<T>["collection"];
-};
+  "collection" | "emptyText" | "items" | "placeholder" | "recipe"
+> &
+  CommandRootContract & {
+    collection?: ComboboxRootProps<T>["collection"];
+  };
 
-export interface Item extends Omit<CommandPresetItem, "label" | "icon"> {
+/** Always-open combobox tuned for command palettes. */
+function Root<T extends CollectionItem = CollectionItem>(
+  props: CommandRootProps<T>,
+) {
+  return <RootBase {...(props as ComponentProps<typeof RootBase>)} />;
+}
+
+export interface CommandItem extends Omit<CommandPresetItem, "label" | "icon"> {
   icon?: ReactNode;
   label: string;
 }
 
 export interface CommandDialogProps
   extends
-    Omit<ComponentProps<typeof DialogPrimitive.Root>, "recipe">,
+    Omit<ComponentProps<typeof DialogPrimitive.Root>, "recipe" | "classNames">,
     Omit<CommandDialogContract, "description" | "title"> {
   /** The command palette. */
   children?: ReactNode;
@@ -98,14 +100,18 @@ export interface CommandDialogProps
 // #region Shorthand
 export interface CommandProps
   extends
-    Omit<CommandRootProps<Item>, "children" | "collection">,
-    Omit<CommandContract, "emptyText" | "items" | "placeholder"> {
+    Omit<
+      CommandRootProps<CommandItem>,
+      "children" | "classNames" | "collection" | "recipe"
+    >,
+    Omit<CommandContract, "emptyText" | "items" | "placeholder">,
+    CommandRootContract {
   /** Text shown when no item matches. */
   emptyText?: ReactNode;
   /** Footer content, such as keyboard hints. */
   footer?: ReactNode;
   /** Items; grouped by `group` and filtered as the user types. */
-  items: Item[];
+  items: CommandItem[];
   /** Search input placeholder. */
   placeholder?: string;
 }
@@ -132,7 +138,7 @@ function CommandShorthand({
   return (
     <Root
       {...rest}
-      collection={collection}
+      collection={collection as CommandRootProps["collection"]}
       onInputValueChange={(details) => {
         filter(details.inputValue);
         onInputValueChange?.(details);

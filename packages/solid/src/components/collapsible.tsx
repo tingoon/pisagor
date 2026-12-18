@@ -12,6 +12,10 @@ import { collapsibleRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { CaretDownIcon, createSlotContext } from "../internal";
+import type {
+  CollapsibleContract,
+  CollapsibleRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
@@ -21,7 +25,8 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type CollapsibleRootProps = CollapsibleRootPrimitiveProps;
+export type CollapsibleRootProps = CollapsibleRootPrimitiveProps &
+  CollapsibleRootContract;
 
 export type CollapsibleBodyProps = HTMLArkProps<"div">;
 const RootBase = withProvider<CollapsibleRootProps>(CollapsiblePrimitive.Root, {
@@ -68,10 +73,8 @@ const Body = withContext<CollapsibleBodyProps>("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
-export interface CollapsibleProps extends Omit<
-  CollapsibleRootProps,
-  "children"
-> {
+export interface CollapsibleProps
+  extends Omit<CollapsibleRootProps, "children">, CollapsibleContract {
   /** Content revealed when open. */
   children?: JSX.Element;
   /** Trigger label. */
@@ -84,7 +87,7 @@ export interface CollapsibleProps extends Omit<
   showIndicator?: boolean;
 }
 
-export function CollapsibleShorthand(props: CollapsibleProps): JSX.Element {
+function CollapsibleShorthand(props: CollapsibleProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

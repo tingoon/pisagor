@@ -10,19 +10,20 @@ import {
   useDataGridRowContext,
 } from "./data-grid.context";
 import type { DataGridFeatures } from "./data-grid.features";
-import GridBody from "./data-grid-body.svelte";
-import GridCell from "./data-grid-cell.svelte";
-import GridColumnResizer from "./data-grid-column-resizer.svelte";
-import GridEmpty from "./data-grid-empty.svelte";
-import GridFooter from "./data-grid-footer.svelte";
-import GridHead from "./data-grid-head.svelte";
-import GridHeader from "./data-grid-header.svelte";
-import GridHeaderRow from "./data-grid-header-row.svelte";
-import GridRoot from "./data-grid-root.svelte";
-import GridRow from "./data-grid-row.svelte";
-import GridRowProvider from "./data-grid-row-provider.svelte";
-import GridToolbar from "./data-grid-toolbar.svelte";
-import GridVirtualBody from "./data-grid-virtual-body.svelte";
+import Body from "./data-grid-body.svelte";
+import Cell from "./data-grid-cell.svelte";
+import ColumnResizer from "./data-grid-column-resizer.svelte";
+import Empty from "./data-grid-empty.svelte";
+import Footer from "./data-grid-footer.svelte";
+import Head from "./data-grid-head.svelte";
+import Header from "./data-grid-header.svelte";
+import HeaderRow from "./data-grid-header-row.svelte";
+import Root from "./data-grid-root.svelte";
+import Row from "./data-grid-row.svelte";
+import RowProvider from "./data-grid-row-provider.svelte";
+import Toolbar from "./data-grid-toolbar.svelte";
+import VirtualBody from "./data-grid-virtual-body.svelte";
+
 export type {
   ColumnSizingState,
   ColumnVisibilityState as VisibilityState,
@@ -59,21 +60,19 @@ export type HeaderContext<
   TValue = unknown,
 > = TableHeaderContext<DataGridFeatures, TData, TValue>;
 
-export type DataGridProps = import("svelte").ComponentProps<
-  typeof DataGridRoot
->;
+export type DataGridProps = import("svelte").ComponentProps<typeof Root>;
 
-export const DataGrid = Object.assign(DataGridRoot, {
-  Body: GridBody,
-  Cell: GridCell,
-  ColumnResizer: GridColumnResizer,
-  Empty: GridEmpty,
-  Footer: GridFooter,
-  Head: GridHead,
-  Header: GridHeader,
-  HeaderRow: GridHeaderRow,
-  Row: GridHeaderRow,
-  RowProvider: GridRowProvider,
-  Toolbar: GridToolbar,
-  VirtualBody: GridVirtualBody,
+export const DataGrid = Object.assign(Root, {
+  Body,
+  Cell,
+  ColumnResizer,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Row,
+  RowProvider,
+  Toolbar,
+  VirtualBody,
 });

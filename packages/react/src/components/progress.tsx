@@ -23,7 +23,7 @@ const Range = withContext(ArkProgress.Range, "range");
 
 export interface ProgressProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "value">,
+    Omit<ComponentProps<typeof Root>, "children" | "value" | "classNames">,
     ProgressContract {
   /**
    * Whether to show indeterminate progress.

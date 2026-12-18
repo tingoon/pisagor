@@ -2,7 +2,10 @@ import {
   Field as FieldPrimitive,
   type FieldTextareaProps,
 } from "@ark-ui/solid";
-import type { TextareaRootContract } from "@pisagor/contracts";
+import type {
+  TextareaRootContract,
+  TextareaContract,
+} from "@pisagor/contracts";
 import { textareaRecipe } from "@pisagor/recipes";
 import type { JSX, ParentProps } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -142,7 +145,7 @@ function Provider(
 // #endregion
 
 // #region Closed
-export interface TextareaProps extends TextareaRootProps {
+export interface TextareaProps extends TextareaRootProps, TextareaContract {
   /**
    * Whether to show a clear button when the textarea has a value.
    *

@@ -43,6 +43,10 @@ import { EyedropperIcon, XIcon, createSlotContext } from "../internal";
 import { Button } from "./button";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
+import type {
+  ColorPickerContract,
+  ColorPickerRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider, useStyles } = createSlotContext({
@@ -54,10 +58,13 @@ const { withContext, withProvider, useStyles } = createSlotContext({
 // #region Types
 type FormControlVariant = "primary" | "secondary";
 
-export interface ColorPickerRootProps extends Omit<
-  ColorPickerRootPrimitiveProps,
-  "defaultValue" | "value" | "onValueChange"
-> {
+export interface ColorPickerRootProps
+  extends
+    Omit<
+      ColorPickerRootPrimitiveProps,
+      "defaultValue" | "value" | "onValueChange"
+    >,
+    ColorPickerRootContract {
   /**
    * The default value of the color picker when uncontrolled.
    *
@@ -448,7 +455,8 @@ function DefaultContent(
   );
 }
 
-export interface ColorPickerProps extends ColorPickerRootProps {
+export interface ColorPickerProps
+  extends ColorPickerRootProps, ColorPickerContract {
   /** Popover content; defaults to the area, eye dropper, hue and alpha sliders. */
   children?: JSX.Element;
   /**
@@ -464,7 +472,7 @@ export interface ColorPickerProps extends ColorPickerRootProps {
   variant?: FormControlVariant;
 }
 
-export function ColorPickerShorthand(props: ColorPickerProps): JSX.Element {
+function ColorPickerShorthand(props: ColorPickerProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

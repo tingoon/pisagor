@@ -4,7 +4,10 @@ import {
   type EditableValueChangeDetails,
 } from "@ark-ui/vue";
 import { PhCheck, PhX } from "@phosphor-icons/vue";
-import type { EditableRootContract } from "@pisagor/contracts";
+import type {
+  EditableContract,
+  EditableRootContract,
+} from "@pisagor/contracts";
 import { buttonRecipe, editableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { type Component, defineComponent, h, type PropType } from "vue";
@@ -258,7 +261,8 @@ const SubmitTrigger = withContext(EditablePrimitive.SubmitTrigger, {
 // #region Shorthand
 const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
 
-export interface EditableShorthandProps extends EditableProps {
+export interface EditableShorthandProps
+  extends EditableProps, EditableContract {
   /** Render a `Textarea` instead of a single-line `Input`. */
   multiline?: boolean;
   /**

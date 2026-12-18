@@ -3,12 +3,7 @@ import { Portal } from "@ark-ui/react/portal";
 import { XIcon } from "@phosphor-icons/react";
 import type { AlertDialogContract } from "@pisagor/contracts";
 import { alertDialogRecipe } from "@pisagor/recipes";
-import type {
-  ComponentProps,
-  ComponentPropsWithRef,
-  ReactNode,
-  ReactElement,
-} from "react";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
 import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
@@ -82,7 +77,7 @@ export type AlertDialogCancelProps = ArkDialog.CloseTriggerProps &
 // #region Shorthand
 export interface AlertDialogProps
   extends
-    Omit<ComponentProps<typeof Root>, "title">,
+    Omit<ComponentProps<typeof Root>, "title" | "classNames">,
     Omit<AlertDialogContract, "actions" | "description" | "title" | "trigger"> {
   /** Footer action area. */
   actions?: ReactNode;

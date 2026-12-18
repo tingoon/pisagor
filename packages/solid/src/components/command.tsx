@@ -24,7 +24,7 @@ import type {
 } from "./combobox";
 import { Combobox } from "./combobox";
 import type { DialogRootProps, DialogTriggerRender } from "./dialog";
-import { Dialog, renderTrigger } from "./dialog";
+import { Dialog as DialogPrimitive, renderTrigger } from "./dialog";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
@@ -148,7 +148,7 @@ export interface CommandProps
   placeholder?: string;
 }
 
-export function CommandShorthand(props: CommandProps): JSX.Element {
+function CommandShorthand(props: CommandProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "classNames",
@@ -270,7 +270,7 @@ const ListArea = withContext<HTMLArkProps<"div">>("div", {
 });
 
 /** Command palette in a dialog. */
-export function Dialog(props: CommandDialogProps): JSX.Element {
+function Dialog(props: CommandDialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "children",
@@ -282,28 +282,30 @@ export function Dialog(props: CommandDialogProps): JSX.Element {
   const slots = () => (local.recipe ?? commandRecipe)();
 
   return (
-    <Dialog.Root size="lg" {...rest}>
+    <DialogPrimitive.Root size="lg" {...rest}>
       <Show when={local.trigger !== undefined}>
-        <Dialog.Trigger asChild={renderTrigger(local.trigger)} />
+        <DialogPrimitive.Trigger asChild={renderTrigger(local.trigger)} />
       </Show>
 
       <Portal>
-        <Dialog.Backdrop />
+        <DialogPrimitive.Backdrop />
 
-        <Dialog.Positioner>
-          <Dialog.Content class={slots().dialogContent()}>
-            <Dialog.Header class={slots().dialogHeader()}>
-              <Dialog.Title>{m("command.title", local.title)}</Dialog.Title>
-              <Dialog.Description>
+        <DialogPrimitive.Positioner>
+          <DialogPrimitive.Content class={slots().dialogContent()}>
+            <DialogPrimitive.Header class={slots().dialogHeader()}>
+              <DialogPrimitive.Title>
+                {m("command.title", local.title)}
+              </DialogPrimitive.Title>
+              <DialogPrimitive.Description>
                 {m("command.description", local.description)}
-              </Dialog.Description>
-            </Dialog.Header>
+              </DialogPrimitive.Description>
+            </DialogPrimitive.Header>
 
             {local.children}
-          </Dialog.Content>
-        </Dialog.Positioner>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Positioner>
       </Portal>
-    </Dialog.Root>
+    </DialogPrimitive.Root>
   );
 }
 // #endregion

@@ -1,4 +1,7 @@
-import type { SortableRootContract } from "@pisagor/contracts";
+import type {
+  SortableItemRootContract,
+  SortableRootContract,
+} from "@pisagor/contracts";
 import { sortableItemRecipe, sortableRecipe } from "@pisagor/recipes";
 import { formatMessage } from "@pisagor/utils";
 import type {
@@ -22,7 +25,7 @@ import { useLocale } from "./provider/context";
 
 export interface SortableRootProps
   extends
-    Omit<ComponentPropsWithRef<"div">, "onDragStart">,
+    Omit<ComponentPropsWithRef<"div">, "onDragStart" | "classNames">,
     SortableRootContract {
   /**
    * Layout axis for drop indicators and keyboard moves.
@@ -50,7 +53,8 @@ export interface SortableRootProps
   recipe?: typeof sortableRecipe;
 }
 
-export interface SortableItemProps extends ComponentPropsWithRef<"div"> {
+export interface SortableItemProps
+  extends ComponentPropsWithRef<"div">, SortableItemRootContract {
   /** Stable id matching an entry in `Sortable.Root` `items`. */
   value: string;
 }

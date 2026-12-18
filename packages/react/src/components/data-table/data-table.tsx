@@ -1,4 +1,7 @@
-import type { DataTableBodyContract } from "@pisagor/contracts";
+import type {
+  DataTableBodyContract,
+  DataTableRootContract,
+} from "@pisagor/contracts";
 import { dataTableRecipe } from "@pisagor/recipes";
 import type { RowData, TableOptions } from "@tanstack/react-table";
 import { flexRender, useTable } from "@tanstack/react-table";
@@ -39,7 +42,8 @@ export type DataTableProps<TData extends RowData> = {
    * @defaultValue dataTableFeatures
    */
   features?: DataTableFeatures;
-} & Omit<TableOptions<DataTableFeatures, TData>, "features">;
+} & Omit<TableOptions<DataTableFeatures, TData>, "features"> &
+  DataTableRootContract;
 
 interface DataTableHeaderProps {
   children: ReactNode;

@@ -1,8 +1,14 @@
 <script lang="ts">
+  import type {
+    TimelineItemContract,
+    TimelineItemRootContract,
+  } from "@pisagor/contracts";
   import type { HTMLAttributes } from "svelte/elements";
   import { withProvider } from "./timeline.context";
 
-  type Props = HTMLAttributes<HTMLLIElement>;
+  type Props = HTMLAttributes<HTMLLIElement> &
+    TimelineItemContract &
+    TimelineItemRootContract;
 
   let { children, ...rest }: Props = $props();
 

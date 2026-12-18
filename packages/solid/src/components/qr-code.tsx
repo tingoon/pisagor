@@ -6,7 +6,7 @@ import type {
   QrCodePatternProps,
   QrCodeRootProps as QrCodeRootPrimitiveProps,
 } from "@ark-ui/solid";
-import type { QrCodeRootContract } from "@pisagor/contracts";
+import type { QrCodeRootContract, QrCodeContract } from "@pisagor/contracts";
 import { qrCodeRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -45,12 +45,13 @@ const DownloadTrigger = withContext<QrCodeDownloadTriggerProps>(
 // #endregion
 
 // #region Shorthand
-export interface QrCodeProps extends Omit<QrCodeRootProps, "children"> {
+export interface QrCodeProps
+  extends Omit<QrCodeRootProps, "children">, QrCodeContract {
   /** Content centered over the code (e.g. a logo). */
   overlay?: JSX.Element;
 }
 
-export function QrCodeShorthand(props: QrCodeProps): JSX.Element {
+function QrCodeShorthand(props: QrCodeProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames", "overlay"]);
 
   return (

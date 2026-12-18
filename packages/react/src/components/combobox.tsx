@@ -24,7 +24,7 @@ const { withContext, withProvider } = createSlotContext({
   recipe: comboboxRecipe,
 });
 
-const Root = withProvider(ArkCombobox.Root, "root");
+const RootBase = withProvider(ArkCombobox.Root, "root");
 
 const Control = withContext(ArkCombobox.Control, "control");
 
@@ -37,6 +37,8 @@ const ClearTrigger = withContext(ArkCombobox.ClearTrigger, "clearTrigger");
 const Positioner = withContext(ArkCombobox.Positioner, "positioner");
 
 const Content = withContext(ArkCombobox.Content, "content");
+
+export type ComboboxContentProps = ComponentProps<typeof Content>;
 
 const ItemGroup = withContext(ArkCombobox.ItemGroup, "itemGroup");
 
@@ -59,10 +61,16 @@ interface PresetItem extends Omit<BaseComboboxPresetItem, "label"> {
 }
 
 export type ComboboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
-  ComponentProps<typeof Root>,
+  ComponentProps<typeof RootBase>,
   "collection"
 > &
   Pick<ArkCombobox.RootProps<T>, "collection">;
+
+function Root<T extends CollectionItem = CollectionItem>(
+  props: ComboboxRootProps<T>,
+) {
+  return <RootBase {...(props as ComponentProps<typeof RootBase>)} />;
+}
 
 // #region Shorthand
 function ClearButton() {
@@ -90,7 +98,10 @@ function ClearButton() {
 
 export interface ComboboxProps
   extends
-    Omit<ComboboxRootProps, "children" | "collection" | "onValueChange">,
+    Omit<
+      ComboboxRootProps,
+      "children" | "classNames" | "collection" | "onValueChange"
+    >,
     Omit<ComboboxContract, "items" | "placeholder"> {
   /**
    * Whether to show a clear button when the input has a value.
@@ -137,7 +148,7 @@ function ComboboxShorthand({
   return (
     <Root
       {...rest}
-      collection={collection}
+      collection={collection as ComboboxRootProps["collection"]}
       onValueChange={
         onValueChange ? (details) => onValueChange(details.value) : undefined
       }

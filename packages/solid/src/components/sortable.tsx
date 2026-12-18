@@ -1,4 +1,7 @@
-import type { SortableRootContract } from "@pisagor/contracts";
+import type {
+  SortableRootContract,
+  SortableItemRootContract,
+} from "@pisagor/contracts";
 import { sortableItemRecipe, sortableRecipe } from "@pisagor/recipes";
 import { formatMessage } from "@pisagor/utils";
 import type { Accessor, ComponentProps, JSX } from "solid-js";
@@ -75,7 +78,8 @@ export interface SortableRootProps
   recipe?: typeof sortableRecipe;
 }
 
-export interface SortableItemProps extends ComponentProps<"div"> {
+export interface SortableItemProps
+  extends ComponentProps<"div">, SortableItemRootContract {
   value: string;
 }
 
@@ -92,7 +96,7 @@ function reorder(list: string[], from: number, to: number) {
   return next;
 }
 
-export function Root(props: SortableRootProps): JSX.Element {
+function Root(props: SortableRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "orientation",
@@ -281,7 +285,7 @@ export function Root(props: SortableRootProps): JSX.Element {
   );
 }
 
-export function Item(props: SortableItemProps): JSX.Element {
+function Item(props: SortableItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "value",
     "recipe",
@@ -330,7 +334,7 @@ export function Item(props: SortableItemProps): JSX.Element {
   );
 }
 
-export function Handle(props: SortableHandleProps): JSX.Element {
+function Handle(props: SortableHandleProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["children", "class", "aria-label"]);
   const styles = useStyles();
@@ -389,7 +393,7 @@ export function Handle(props: SortableHandleProps): JSX.Element {
   );
 }
 
-export function ItemContent(props: SortableItemContentProps): JSX.Element {
+function ItemContent(props: SortableItemContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 

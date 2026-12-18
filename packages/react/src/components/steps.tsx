@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
-import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";

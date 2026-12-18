@@ -3,6 +3,7 @@
   import type {
     RadioGroupPresetItem as BaseRadioGroupPresetItem,
     RadioGroupContract,
+    RadioGroupRootContract,
   } from "@pisagor/contracts";
   import type { ComponentProps } from "svelte";
   import RadioGroupItem from "./radio-group-item.svelte";
@@ -13,9 +14,10 @@
   type RadioGroupPresetItem = Omit<BaseRadioGroupPresetItem, "label"> & {
     label: string;
   };
-  type Props = Omit<ComponentProps<typeof RadioGroupRoot>, "children"> & {
-    items?: RadioGroupPresetItem[];
-  } & RadioGroupContract;
+  type Props = Omit<ComponentProps<typeof RadioGroupRoot>, "children"> &
+    RadioGroupRootContract & {
+      items?: RadioGroupPresetItem[];
+    } & RadioGroupContract;
 
   let { items = [], ...rest }: Props = $props();
 </script>

@@ -5,6 +5,7 @@ import ItemContent from "./accordion-item-content.svelte";
 import ItemIndicator from "./accordion-item-indicator.svelte";
 import ItemTrigger from "./accordion-item-trigger.svelte";
 import Root from "./accordion-root.svelte";
+
 export const Accordion = Object.assign(AccordionShorthand, {
   Item,
   ItemBody,

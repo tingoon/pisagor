@@ -46,7 +46,10 @@ function Label({ className, ...rest }: ComponentProps<typeof ArkSlider.Label>) {
 // #region Closed
 export interface SliderProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "onValueChange">,
+    Omit<
+      ComponentProps<typeof Root>,
+      "children" | "onValueChange" | "classNames"
+    >,
     SliderContract {
   /**
    * The interval between markers.

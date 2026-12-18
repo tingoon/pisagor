@@ -93,6 +93,8 @@ function CheckboxShorthand({ label, tabIndex, ...rest }: CheckboxProps) {
 CheckboxShorthand.displayName = "Checkbox";
 // #endregion
 
+export type { CheckboxCheckedState } from "@ark-ui/react";
+
 export const Checkbox = Object.assign(CheckboxShorthand, {
   Control,
   Group,

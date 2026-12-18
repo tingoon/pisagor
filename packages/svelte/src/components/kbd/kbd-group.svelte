@@ -1,13 +1,15 @@
 <script lang="ts">
+  import type { KbdGroupRootContract } from "@pisagor/contracts";
   import { kbdGroupRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-  } & {
-    recipe?: typeof kbdGroupRecipe;
-  };
+  type Props = HTMLAttributes<HTMLElement> &
+    KbdGroupRootContract & {
+      children?: import("svelte").Snippet;
+    } & {
+      recipe?: typeof kbdGroupRecipe;
+    };
 
   let {
     recipe = kbdGroupRecipe,

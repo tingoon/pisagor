@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ToastRootContract } from "@pisagor/contracts";
   import {
     type CreateToasterReturn,
     Portal,
@@ -12,12 +13,13 @@
   type Props = Omit<
     import("@ark-ui/svelte").ToasterProps,
     "toaster" | "children" | "style"
-  > & {
-    style?: string | undefined;
-    toaster?: CreateToasterReturn;
-  } & {
-    recipe?: typeof toastRecipe;
-  };
+  > &
+    ToastRootContract & {
+      style?: string | undefined;
+      toaster?: CreateToasterReturn;
+    } & {
+      recipe?: typeof toastRecipe;
+    };
 
   let {
     toaster: toasterInstance = defaultToast,

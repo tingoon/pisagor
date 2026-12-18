@@ -2,7 +2,7 @@ import { RatingGroup as ArkRatingGroup } from "@ark-ui/react/rating-group";
 import { StarIcon } from "@phosphor-icons/react";
 import type { RatingContract } from "@pisagor/contracts";
 import { ratingRecipe } from "@pisagor/recipes";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { cloneElement } from "react";
 import { createSlotContext } from "../utils";
 
@@ -31,7 +31,10 @@ type RatingItemProps = ArkRatingGroup.ItemProps;
 // #region Closed
 export interface RatingProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "onValueChange">,
+    Omit<
+      ComponentProps<typeof Root>,
+      "children" | "onValueChange" | "classNames"
+    >,
     RatingContract {
   /**
    * Initial rating value when uncontrolled.

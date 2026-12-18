@@ -1,7 +1,5 @@
 import { ark } from "@ark-ui/react/factory";
-import type { HTMLArkProps } from "@ark-ui/react/factory";
 import { linkBoxRecipe } from "@pisagor/recipes";
-import type { ComponentProps } from "react";
 import { createSlotContext } from "../utils";
 
 // #region Anatomy

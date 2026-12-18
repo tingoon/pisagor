@@ -34,7 +34,7 @@ const DEFAULT_ICONS: Record<string, ReactNode> = {
 
 export interface AlertProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    Omit<ComponentProps<typeof Root>, "children" | "title" | "classNames">,
     AlertContract {
   action?: ReactNode;
   description?: ReactNode;

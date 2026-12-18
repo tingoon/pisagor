@@ -5,7 +5,10 @@ import type {
   ProgressTrackProps,
   ProgressValueTextProps,
 } from "@ark-ui/solid";
-import type { ProgressContract } from "@pisagor/contracts";
+import type {
+  ProgressContract,
+  ProgressRootContract,
+} from "@pisagor/contracts";
 import { progressRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -21,9 +24,10 @@ const { withContext, withProvider } = createSlotContext({
 
 type ProgressHeaderProps = ComponentProps<"div">;
 
-type ProgressRootProps = Omit<ProgressRootPrimitiveProps, "value"> & {
-  value?: number | null;
-};
+type ProgressRootProps = Omit<ProgressRootPrimitiveProps, "value"> &
+  ProgressRootContract & {
+    value?: number | null;
+  };
 
 export interface ProgressProps
   extends Omit<ProgressRootProps, "children">, ProgressContract {
@@ -38,7 +42,7 @@ export interface ProgressProps
 }
 
 const Root: Component<ProgressRootProps> = withProvider<
-  ComponentProps<typeof ProgressPrimitive.Root>
+  ComponentProps<typeof ProgressPrimitive.Root> & ProgressRootContract
 >(ProgressPrimitive.Root, { name: "Root" });
 
 const Header: Component<ProgressHeaderProps> = withContext<

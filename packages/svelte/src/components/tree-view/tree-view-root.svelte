@@ -6,9 +6,10 @@
     TreeView as TreeViewPrimitive,
     type TreeViewRootProps,
   } from "@ark-ui/svelte";
+  import type { TreeViewRootContract } from "@pisagor/contracts";
   import { withTreeViewProvider } from "./tree-view.context";
 
-  type Props = TreeViewRootProps<T>;
+  type Props = TreeViewRootProps<T> & TreeViewRootContract;
 
   let { children, ...rest }: Props = $props();
   const root = withTreeViewProvider(() => rest, {

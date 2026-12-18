@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 const brandToolbarRecipe = tv({
   extend: toolbarRecipe,
   slots: {
-    base: "border-emerald-500/30",
+    root: "border-emerald-500/30",
     title: "text-emerald-900 dark:text-emerald-100",
   },
   variants: {},

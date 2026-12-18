@@ -1,7 +1,10 @@
 <script lang="ts">
   import { Checkbox as CheckboxPrimitive } from "@ark-ui/svelte";
   import type { CheckboxRootProps } from "@ark-ui/svelte";
-  import type { CheckboxRootContract } from "@pisagor/contracts";
+  import type {
+    CheckboxContract,
+    CheckboxRootContract,
+  } from "@pisagor/contracts";
   import { CheckIcon, MinusIcon } from "phosphor-svelte";
   import type { Snippet } from "svelte";
   import CheckboxControl from "./checkbox-control.svelte";
@@ -10,7 +13,8 @@
   import CheckboxRoot from "./checkbox-root.svelte";
 
   type Props = Omit<CheckboxRootProps, "children"> &
-    CheckboxRootContract & {
+    CheckboxRootContract &
+    CheckboxContract & {
       /** Visible label rendered next to the control. */
       label?: string | Snippet;
       onValueChange?: (value: boolean) => void;

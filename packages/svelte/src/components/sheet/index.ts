@@ -10,6 +10,7 @@ import Content from "./sheet-content.svelte";
 import Footer from "./sheet-footer.svelte";
 import Positioner from "./sheet-positioner.svelte";
 import Root from "./sheet-root.svelte";
+
 export const Sheet = Object.assign(SheetShorthand, {
   Backdrop: DialogBackdrop,
   Body,

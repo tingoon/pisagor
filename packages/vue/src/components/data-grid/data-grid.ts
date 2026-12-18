@@ -6,12 +6,12 @@ import {
   handleColumnResizeKeyDown,
 } from "@pisagor/utils";
 import type {
-  Cell,
-  Column,
+  Cell as TableCell,
+  Column as TableColumn,
   ColumnResizeMode,
-  Header,
-  HeaderGroup,
-  Row,
+  Header as TableHeader,
+  HeaderGroup as TableHeaderGroup,
+  Row as TableRow,
   RowData,
   TableOptions,
   Table as TableType,
@@ -43,15 +43,15 @@ interface DataGridContextValue<TData extends RowData> {
 }
 
 interface DataGridHeaderGroupContextValue<TData extends RowData> {
-  headerGroup: HeaderGroup<DataGridFeatures, TData>;
+  headerGroup: TableHeaderGroup<DataGridFeatures, TData>;
 }
 
 interface DataGridHeaderCellContextValue<TData extends RowData> {
-  header: Header<DataGridFeatures, TData, unknown>;
+  header: TableHeader<DataGridFeatures, TData, unknown>;
 }
 
 interface DataGridRowContextValue<TData extends RowData> {
-  row: Row<DataGridFeatures, TData>;
+  row: TableRow<DataGridFeatures, TData>;
 }
 
 /** @typeParam TData - Row shape passed to `columns` and `data`. */
@@ -124,7 +124,7 @@ export function useDataGrid<TData extends RowData>() {
  * @returns The active header group.
  */
 export function useDataGridHeaderGroup<TData extends RowData>() {
-  return useDataGridHeaderGroupContextBase() as unknown as HeaderGroup<
+  return useDataGridHeaderGroupContextBase() as unknown as TableHeaderGroup<
     DataGridFeatures,
     TData
   >;
@@ -137,7 +137,10 @@ export function useDataGridHeaderGroup<TData extends RowData>() {
  * @returns The active table row.
  */
 export function useDataGridRow<TData extends RowData>() {
-  return useDataGridRowContextBase() as unknown as Row<DataGridFeatures, TData>;
+  return useDataGridRowContextBase() as unknown as TableRow<
+    DataGridFeatures,
+    TData
+  >;
 }
 
 function useDataGridHeaderCellContext<TData extends RowData>() {
@@ -146,7 +149,7 @@ function useDataGridHeaderCellContext<TData extends RowData>() {
 }
 
 function columnSizeStyle(
-  column: Column<DataGridFeatures, RowData, unknown>,
+  column: TableColumn<DataGridFeatures, RowData, unknown>,
   enabled: boolean,
 ): CSSProperties | undefined {
   if (!enabled) {
@@ -174,7 +177,7 @@ function flexRender(template: unknown, context: unknown): VNodeChild {
  * @returns The rendered cell content, or null for placeholder cells.
  */
 export function renderDataGridCell<TData extends RowData>(
-  cell: Cell<DataGridFeatures, TData, unknown>,
+  cell: TableCell<DataGridFeatures, TData, unknown>,
 ): VNodeChild {
   if (cell.getIsPlaceholder()) {
     return null;
@@ -190,11 +193,18 @@ export function renderDataGridCell<TData extends RowData>(
   return flexRender(cell.column.columnDef.cell, cell.getContext());
 }
 
-export type { Cell, Column, Header, HeaderGroup, Row, TableType };
+export type {
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableHeaderGroup,
+  TableRow,
+  TableType,
+};
 // #endregion
 
 // #region Parts
-const Root = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
   name: "Root",
   props: {
@@ -272,7 +282,7 @@ const Root = defineComponent({
   },
 });
 
-const Header = defineComponent({
+export const Header = defineComponent({
   inheritAttrs: false,
   name: "Header",
   setup(_, { slots }) {
@@ -291,13 +301,13 @@ const Header = defineComponent({
   },
 });
 
-const HeaderGroupProvider = defineComponent({
+export const HeaderGroupProvider = defineComponent({
   inheritAttrs: false,
   name: "HeaderGroupProvider",
   props: {
     headerGroup: {
       required: true,
-      type: Object as PropType<HeaderGroup<DataGridFeatures, RowData>>,
+      type: Object as PropType<TableHeaderGroup<DataGridFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -330,13 +340,13 @@ export const HeaderRow = defineComponent({
   },
 });
 
-const HeaderCellProvider = defineComponent({
+export const HeaderCellProvider = defineComponent({
   inheritAttrs: false,
   name: "HeaderCellProvider",
   props: {
     header: {
       required: true,
-      type: Object as PropType<Header<DataGridFeatures, RowData, unknown>>,
+      type: Object as PropType<TableHeader<DataGridFeatures, RowData, unknown>>,
     },
   },
   setup(props, { slots }) {
@@ -398,7 +408,7 @@ export const ColumnResizer = defineComponent({
 });
 
 function renderHeadCell(
-  header: Header<DataGridFeatures, RowData, unknown>,
+  header: TableHeader<DataGridFeatures, RowData, unknown>,
   props: DataGridHeadProps,
   attrs: Record<string, unknown>,
   slots: { default?: () => VNodeChild },
@@ -434,7 +444,7 @@ function renderHeadCell(
   );
 }
 
-const Head = defineComponent({
+export const Head = defineComponent({
   inheritAttrs: false,
   name: "Head",
   props: {
@@ -471,7 +481,7 @@ const Head = defineComponent({
   },
 });
 
-const Body = defineComponent({
+export const Body = defineComponent({
   inheritAttrs: false,
   name: "Body",
   props: {
@@ -505,7 +515,7 @@ export const RowProvider = defineComponent({
   props: {
     row: {
       required: true,
-      type: Object as PropType<Row<DataGridFeatures, RowData>>,
+      type: Object as PropType<TableRow<DataGridFeatures, RowData>>,
     },
   },
   setup(props, { slots }) {
@@ -626,7 +636,7 @@ export const VirtualBody = defineComponent({
   },
 });
 
-const Row = defineComponent({
+export const Row = defineComponent({
   inheritAttrs: false,
   name: "Row",
   props: {
@@ -664,7 +674,7 @@ const Row = defineComponent({
   },
 });
 
-const Cell = defineComponent({
+export const Cell = defineComponent({
   inheritAttrs: false,
   name: "Cell",
   props: {
@@ -732,7 +742,7 @@ const Cell = defineComponent({
   },
 });
 
-const Empty = defineComponent({
+export const Empty = defineComponent({
   inheritAttrs: false,
   name: "Empty",
   props: {
@@ -769,7 +779,7 @@ const Empty = defineComponent({
   },
 });
 
-const Toolbar = defineComponent({
+export const Toolbar = defineComponent({
   inheritAttrs: false,
   name: "Toolbar",
   props: {
@@ -794,7 +804,7 @@ const Toolbar = defineComponent({
   },
 });
 
-const Footer = defineComponent({
+export const Footer = defineComponent({
   inheritAttrs: false,
   name: "Footer",
   props: {

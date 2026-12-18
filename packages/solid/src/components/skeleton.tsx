@@ -3,6 +3,7 @@ import { skeletonRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
 
+export type SkeletonRootProps = ComponentProps<"div"> & SkeletonRootContract;
 export interface SkeletonTextProps
   extends ComponentProps<"div">, SkeletonRootContract {
   lines?: number;
@@ -17,7 +18,7 @@ export interface SkeletonTextProps
 
 export type SkeletonCircleProps = ComponentProps<"div"> & SkeletonRootContract;
 
-export function Root(props: SkeletonRootProps): JSX.Element {
+function Root(props: SkeletonRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });
@@ -31,7 +32,7 @@ export function Root(props: SkeletonRootProps): JSX.Element {
   );
 }
 
-export function Circle(props: SkeletonCircleProps): JSX.Element {
+function Circle(props: SkeletonCircleProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });
@@ -45,7 +46,7 @@ export function Circle(props: SkeletonCircleProps): JSX.Element {
   );
 }
 
-export function Text(props: SkeletonTextProps): JSX.Element {
+function Text(props: SkeletonTextProps): JSX.Element {
   const [local, rest] = splitProps(props, ["lines", "recipe", "size", "class"]);
   const slots = () =>
     (local.recipe ?? skeletonRecipe)({ size: local.size ?? "md" });

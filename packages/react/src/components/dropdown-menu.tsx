@@ -4,7 +4,6 @@ import type { DropdownMenuItemRootContract } from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import type {
   ComponentProps,
-  ComponentPropsWithRef,
   CSSProperties,
   ReactElement,
   ReactNode,

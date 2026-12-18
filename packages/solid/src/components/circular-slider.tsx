@@ -17,6 +17,10 @@ import type { JSX } from "solid-js";
 import { createMemo, For, Show, splitProps } from "solid-js";
 import { createSlotContext } from "../internal";
 import { createContext } from "../utils";
+import type {
+  CircularSliderContract,
+  CircularSliderRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider, useStyles } = createSlotContext({
@@ -38,7 +42,8 @@ const { CircularSliderGeometryContext, useCircularSliderGeometry } =
 // #endregion
 
 // #region Types
-type CircularSliderRootBaseProps = AngleSliderRootProps;
+type CircularSliderRootBaseProps = AngleSliderRootProps &
+  CircularSliderRootContract;
 
 export type CircularSliderRootProps = Omit<
   CircularSliderRootBaseProps,
@@ -285,10 +290,8 @@ function Marker(props: CircularSliderMarkerProps): JSX.Element {
 // #region Shorthand
 const CLOCK_MARKER_ANGLES = [0, 60, 120, 180, 240, 300];
 
-export interface CircularSliderProps extends Omit<
-  CircularSliderRootProps,
-  "children"
-> {
+export interface CircularSliderProps
+  extends Omit<CircularSliderRootProps, "children">, CircularSliderContract {
   /** Props forwarded to the hidden input element. */
   hiddenInputProps?: Omit<CircularSliderHiddenInputProps, "class">;
   /** Visible label rendered inside the slider. */
@@ -313,9 +316,7 @@ export interface CircularSliderProps extends Omit<
   valueSuffix?: JSX.Element;
 }
 
-export function CircularSliderShorthand(
-  props: CircularSliderProps,
-): JSX.Element {
+function CircularSliderShorthand(props: CircularSliderProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "hiddenInputProps",
@@ -362,7 +363,7 @@ export function CircularSliderShorthand(
         <Label class={local.classNames?.label}>{local.label}</Label>
       </Show>
       <Show when={local.showValue}>
-        <ValueText class={local.classNames?.value}>
+        <ValueText class={local.classNames?.valueText}>
           {local.valuePrefix}
           <ValueNumber />
           {local.valueSuffix}

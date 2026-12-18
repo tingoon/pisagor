@@ -11,6 +11,7 @@ import Root from "./slider-root.svelte";
 import Thumb from "./slider-thumb.svelte";
 import Track from "./slider-track.svelte";
 import ValueText from "./slider-value-text.svelte";
+
 export const Slider = Object.assign(SliderShorthand, {
   Control,
   Header,

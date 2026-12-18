@@ -16,7 +16,11 @@ import RPNPhoneInput, {
 } from "react-phone-number-input";
 import { createSlotContext } from "../../utils";
 import type { FormControlVariant } from "../../internal";
-import { Combobox, type ComboboxContentProps } from "../combobox";
+import {
+  Combobox,
+  type ComboboxContentProps,
+  type ComboboxRootProps,
+} from "../combobox";
 import type { InputProps } from "../input";
 import { InputGroup } from "../input-group";
 import { useLocale } from "../provider/context";
@@ -151,7 +155,7 @@ function CountrySelect({
   return (
     <Combobox.Root
       className={slots.countryRoot()}
-      collection={collection}
+      collection={collection as ComboboxRootProps["collection"]}
       disabled={isDisabled}
       onValueChange={(details) => {
         onChange(details.value[0] as Country | undefined);

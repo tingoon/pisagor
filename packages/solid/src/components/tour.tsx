@@ -35,6 +35,7 @@ import {
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
+import type { TourRootContract } from "@pisagor/contracts";
 
 // #region Anatomy
 const { useStyles, withContext, withProvider } = createSlotContext({
@@ -134,7 +135,10 @@ function CloseLabel(): JSX.Element {
 }
 
 export interface TourProps
-  extends UseTourProps, Omit<TourRootPrimitiveProps, "children" | "tour"> {
+  extends
+    UseTourProps,
+    Omit<TourRootPrimitiveProps, "children" | "tour">,
+    TourRootContract {
   /** Page content rendered next to the trigger (usually the step targets). */
   children?: JSX.Element;
   /** Per-slot class name overrides. */
@@ -155,7 +159,7 @@ export interface TourProps
   trigger?: DialogTriggerRender;
 }
 
-export function TourShorthand(props: TourProps): JSX.Element {
+function TourShorthand(props: TourProps): JSX.Element {
   const [local, rootProps, tourProps] = splitProps(
     props,
     ["children", "classNames", "showArrow", "showCloseButton", "trigger"],
@@ -252,7 +256,7 @@ export function TourShorthand(props: TourProps): JSX.Element {
                 asChild={(triggerProps) => (
                   <Button
                     {...triggerProps()}
-                    class={local.classNames?.inlineCloseTriggerButton}
+                    class={local.classNames?.inlineCloseTrigger}
                     size="icon-md"
                     variant="ghost"
                   >

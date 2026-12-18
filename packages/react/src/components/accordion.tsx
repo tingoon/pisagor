@@ -52,7 +52,9 @@ interface PresetItem extends Omit<
 
 // #region Shorthand
 export interface AccordionProps
-  extends Omit<ComponentProps<typeof Root>, "children">, AccordionContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    AccordionContract {
   items?: PresetItem[];
 }
 

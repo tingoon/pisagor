@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { AppShellRootContract } from "@pisagor/contracts";
   import { useHotkey } from "@ark-ui/svelte";
   import { appShellRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
@@ -19,18 +20,19 @@
     AppShellSideState,
   } from "./app-shell.context";
 
-  type Props = Omit<HTMLAttributes<HTMLDivElement>, "style"> & {
-    children?: import("svelte").Snippet;
-    style?: string | undefined;
-    /**
-     * Whether to disable the `mod+\\` hotkey that toggles the start panel.
-     *
-     * @defaultValue false
-     */
-    disableHotkey?: boolean;
-  } & {
-    recipe?: typeof appShellRecipe;
-  };
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "style"> &
+    AppShellRootContract & {
+      children?: import("svelte").Snippet;
+      style?: string | undefined;
+      /**
+       * Whether to disable the `mod+\\` hotkey that toggles the start panel.
+       *
+       * @defaultValue false
+       */
+      disableHotkey?: boolean;
+    } & {
+      recipe?: typeof appShellRecipe;
+    };
 
   let {
     disableHotkey = false,

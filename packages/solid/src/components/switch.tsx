@@ -5,7 +5,7 @@ import type {
   SwitchRootProps as SwitchRootPrimitiveProps,
   SwitchThumbProps,
 } from "@ark-ui/solid";
-import type { SwitchRootContract } from "@pisagor/contracts";
+import type { SwitchRootContract, SwitchContract } from "@pisagor/contracts";
 import { switchRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { splitProps } from "solid-js";
@@ -38,7 +38,8 @@ function HiddenInput(props: SwitchHiddenInputProps): JSX.Element {
 // #endregion
 
 // #region Closed
-export interface SwitchProps extends Omit<SwitchRootProps, "children"> {
+export interface SwitchProps
+  extends Omit<SwitchRootProps, "children">, SwitchContract {
   onValueChange?: (value: boolean) => void;
   /** Extra props forwarded to the switch control element */
   controlProps?: Omit<SwitchControlProps, "children" | "class">;

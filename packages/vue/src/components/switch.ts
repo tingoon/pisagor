@@ -5,7 +5,7 @@ import type {
   SwitchRootProps as SwitchRootPrimitiveProps,
   SwitchThumbProps,
 } from "@ark-ui/vue";
-import type { SwitchRootContract } from "@pisagor/contracts";
+import type { SwitchContract, SwitchRootContract } from "@pisagor/contracts";
 import { switchRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
@@ -35,7 +35,8 @@ const Thumb = withContext<SwitchThumbProps>(SwitchPrimitive.Thumb, {
 // #endregion
 
 // #region Closed
-export interface SwitchProps extends Omit<SwitchRootProps, "children"> {
+export interface SwitchProps
+  extends Omit<SwitchRootProps, "children">, SwitchContract {
   /** Extra props forwarded to the switch control element */
   controlProps?: Omit<SwitchControlProps, "children" | "class">;
   /** Extra props forwarded to the hidden input element (e.g. tabIndex) */

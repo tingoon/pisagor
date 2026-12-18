@@ -1,12 +1,7 @@
 import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
 import { Portal } from "@ark-ui/react/portal";
 import { drawerRecipe } from "@pisagor/recipes";
-import type {
-  ComponentProps,
-  ComponentPropsWithRef,
-  ReactNode,
-  ReactElement,
-} from "react";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
 import { createSlotContext } from "../utils";
 import { ScrollArea } from "./scroll-area";
 

@@ -10,7 +10,10 @@ import type {
   EditableSubmitTriggerProps,
   EditableValueChangeDetails,
 } from "@ark-ui/solid";
-import type { EditableRootContract } from "@pisagor/contracts";
+import type {
+  EditableRootContract,
+  EditableContract,
+} from "@pisagor/contracts";
 import { buttonRecipe, editableRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
@@ -151,10 +154,8 @@ const SubmitTrigger = withContext<EditableSubmitTriggerProps>(
 // #region Shorthand
 const iconSize = { lg: "icon-lg", md: "icon-md", sm: "icon-sm" } as const;
 
-export interface EditableShorthandProps extends Omit<
-  EditableProps,
-  "children"
-> {
+export interface EditableShorthandProps
+  extends Omit<EditableProps, "children">, EditableContract {
   /** Render a `Textarea` instead of a single-line `Input`. */
   multiline?: boolean;
   /**
@@ -167,7 +168,7 @@ export interface EditableShorthandProps extends Omit<
   size?: InputProps["size"];
 }
 
-export function EditableShorthand(props: EditableShorthandProps): JSX.Element {
+function EditableShorthand(props: EditableShorthandProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "classNames",

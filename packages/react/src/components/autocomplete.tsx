@@ -1,11 +1,8 @@
 import type { CollectionItem } from "@ark-ui/react/collection";
 import type { FormControlVariant } from "../internal";
-import type { ComboboxRootProps } from "./combobox";
+import type { ComboboxProps, ComboboxRootProps } from "./combobox";
 import { Combobox } from "./combobox";
-import {
-  Separator as SeparatorPrimitive,
-  type SeparatorProps,
-} from "./separator";
+import { type SeparatorProps } from "./separator";
 
 interface PresetItem {
   label: string;
@@ -20,7 +17,11 @@ function Root<T extends CollectionItem = CollectionItem>(
   props: AutocompleteRootProps<T>,
 ) {
   return (
-    <Combobox.Root {...props} allowCustomValue inputBehavior="autocomplete" />
+    <Combobox.Root
+      {...(props as ComboboxRootProps)}
+      allowCustomValue
+      inputBehavior="autocomplete"
+    />
   );
 }
 
@@ -73,7 +74,7 @@ function AutocompleteShorthand({
 }: AutocompleteProps) {
   return (
     <Combobox
-      {...rest}
+      {...(rest as ComboboxProps)}
       allowCustomValue
       clearable={clearable}
       inputBehavior="autocomplete"

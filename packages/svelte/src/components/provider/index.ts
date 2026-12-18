@@ -1,5 +1,5 @@
-import ProviderLocale from "./locale.svelte";
-import ProviderMotion from "./motion.svelte";
+import Locale from "./locale.svelte";
+import Motion from "./motion.svelte";
 import ProviderRoot from "./provider.svelte";
 
 export type {
@@ -14,6 +14,6 @@ export type {
 export { useLocale, useMotion, useProvider, useProviderValue } from "./context";
 
 export const Provider = Object.assign(ProviderRoot, {
-  Locale: ProviderLocale,
-  Motion: ProviderMotion,
+  Locale,
+  Motion,
 });

@@ -331,7 +331,7 @@ const Root = defineComponent({
                         Button,
                         {
                           "aria-label": m("sheet.close"),
-                          class: sheetRecipe().inline(),
+                          class: sheetRecipe().inlineCloseTrigger(),
                           size: "icon-sm",
                           variant: "ghost",
                         },
@@ -439,7 +439,7 @@ const Footer = withContext("div", {
   name: "Footer",
 });
 
-export const Gap = defineComponent({
+const Gap = defineComponent({
   inheritAttrs: false,
   name: "Gap",
   props: {
@@ -492,7 +492,7 @@ const Separator = defineComponent({
   },
 });
 
-export const Rail = defineComponent({
+const Rail = defineComponent({
   inheritAttrs: false,
   name: "Rail",
   props: {
@@ -579,7 +579,7 @@ const Trigger = defineComponent({
 
 export const Inset = withContext("main", { name: "Inset" });
 
-export const Input = defineComponent({
+const Input = defineComponent({
   inheritAttrs: false,
   name: "Input",
   props: {
@@ -613,12 +613,12 @@ const Group = withContext("div", {
   name: "Group",
 });
 
-export const GroupLabel = withContext("div", {
+const GroupLabel = withContext("div", {
   defaultProps: { "data-sidebar": "group-label" },
   name: "GroupLabel",
 });
 
-export const GroupAction = defineComponent({
+const GroupAction = defineComponent({
   inheritAttrs: false,
   name: "GroupAction",
   setup(_, { attrs, slots }) {
@@ -649,7 +649,7 @@ export const GroupContent = withContext("div", {
   name: "GroupContent",
 });
 
-export const Menu = withContext("ul", {
+const Menu = withContext("ul", {
   defaultProps: { "data-sidebar": "menu" },
   name: "Menu",
 });
@@ -719,7 +719,7 @@ export const MenuButton = defineComponent({
   },
 });
 
-export const MenuItem = withContext("li", {
+const MenuItem = withContext("li", {
   defaultProps: { "data-sidebar": "menu-item" },
   name: "MenuItem",
 });
@@ -757,12 +757,12 @@ export const MenuSkeleton = defineComponent({
   },
 });
 
-export const MenuSubItem = withContext("li", {
+const MenuSubItem = withContext("li", {
   defaultProps: { "data-sidebar": "menu-sub-item" },
   name: "MenuSubItem",
 });
 
-export const MenuSub = withContext("ul", {
+const MenuSub = withContext("ul", {
   defaultProps: { "data-sidebar": "menu-sub" },
   name: "MenuSub",
 });
@@ -793,7 +793,7 @@ export const MenuAction = defineComponent({
   },
 });
 
-export const MenuBadge = withContext("div", {
+const MenuBadge = withContext("div", {
   defaultProps: { "data-sidebar": "menu-badge" },
   name: "MenuBadge",
 });

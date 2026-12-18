@@ -1,6 +1,7 @@
 import { scrollspyRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { onCleanup, onMount, splitProps } from "solid-js";
+import type { ScrollspyRootContract } from "@pisagor/contracts";
 
 type ScrollTarget = HTMLElement | Document | null | undefined;
 
@@ -8,7 +9,8 @@ const SCROLLSPY_ANCHOR = "data-scrollspy-anchor";
 const SCROLLSPY_OFFSET = "data-scrollspy-offset";
 const SCROLLSPY_ANCHOR_SELECTOR = `[${SCROLLSPY_ANCHOR}]`;
 
-export interface ScrollspyProps extends ComponentProps<"div"> {
+export interface ScrollspyProps
+  extends ComponentProps<"div">, ScrollspyRootContract {
   history?: boolean;
   offset?: number;
   smooth?: boolean;

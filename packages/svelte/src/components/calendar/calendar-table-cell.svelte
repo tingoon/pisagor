@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { CalendarTableCellRootContract } from "@pisagor/contracts";
   import {
     DatePicker as CalendarPrimitive,
     type DatePickerTableCellProps,
@@ -8,7 +9,8 @@
   import { cn } from "@pisagor/utils";
 
   type Props = Omit<DatePickerTableCellTriggerProps, "value"> &
-    Pick<DatePickerTableCellProps, "value" | "visibleRange"> & {
+    Pick<DatePickerTableCellProps, "value" | "visibleRange"> &
+    CalendarTableCellRootContract & {
       recipe?: typeof calendarTableCellRecipe;
     };
 

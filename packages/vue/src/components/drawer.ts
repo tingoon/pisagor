@@ -11,7 +11,7 @@ import type {
   DrawerTitleProps,
   DrawerTriggerProps,
 } from "@ark-ui/vue";
-import type { DrawerRootContract } from "@pisagor/contracts";
+import type { DrawerContract, DrawerRootContract } from "@pisagor/contracts";
 import { drawerRecipe } from "@pisagor/recipes";
 import {
   defineComponent,
@@ -139,7 +139,8 @@ const CloseTrigger = withContext<DrawerCloseTriggerProps>(
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
 
-export interface DrawerProps extends Omit<DrawerRootProps, "title"> {
+export interface DrawerProps
+  extends Omit<DrawerRootProps, "title">, DrawerContract {
   /** Footer action area. Prefer the `actions` slot for markup. */
   actions?: VNodeChild;
   /** Supporting copy in the header. Also available as the `description` slot. */
@@ -188,8 +189,8 @@ export const DrawerShorthand = defineComponent({
 
           h(Positioner, { class: classNames?.positioner }, () =>
             h(Content, { class: classNames?.content }, () => [
-              h(Grabber, { class: classNames?.grabberWrapper }, () =>
-                h(GrabberIndicator, { class: classNames?.grabber }),
+              h(Grabber, { class: classNames?.grabber }, () =>
+                h(GrabberIndicator, { class: classNames?.grabberIndicator }),
               ),
 
               h(ContentInner, { class: classNames?.contentInner }, () => [

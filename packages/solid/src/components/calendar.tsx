@@ -24,7 +24,10 @@ import type {
   DatePickerViewProps,
   DatePickerYearSelectProps,
 } from "@ark-ui/solid";
-import type { CalendarRootContract } from "@pisagor/contracts";
+import type {
+  CalendarTableCellRootContract,
+  CalendarRootContract,
+} from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, splitProps } from "solid-js";
@@ -81,7 +84,8 @@ type CalendarTableRowProps = DatePickerTableRowProps;
 
 type CalendarTableHeaderProps = DatePickerTableHeaderProps;
 
-type CalendarTableCellProps = DatePickerTableCellProps;
+type CalendarTableCellProps = DatePickerTableCellProps &
+  CalendarTableCellRootContract;
 
 interface CalendarWeekDaysProps extends CalendarTableHeadProps {
   /**

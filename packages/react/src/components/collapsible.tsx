@@ -1,12 +1,7 @@
 import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { collapsibleRecipe } from "@pisagor/recipes";
-import type {
-  ComponentProps,
-  ComponentPropsWithRef,
-  ReactElement,
-  ReactNode,
-} from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { createSlotContext } from "../utils";
 
 // #region Anatomy

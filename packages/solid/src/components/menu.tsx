@@ -1,5 +1,9 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { MenuItemRootContract } from "@pisagor/contracts";
+import type {
+  MenuContract,
+  MenuItemRootContract,
+  MenuRootContract,
+} from "@pisagor/contracts";
 import { menuItemRecipe, menuRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { Component, ComponentProps, JSX } from "solid-js";
@@ -14,11 +18,9 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 });
 // #endregion
 
-export type MenuRootProps = ComponentProps<"nav"> & {
-  recipe?: typeof menuItemRecipe;
-};
+export type MenuRootProps = ComponentProps<"nav"> & MenuRootContract;
 
-export type MenuProps = MenuRootProps;
+export type MenuProps = MenuRootProps & MenuContract;
 
 export type MenuPartProps = ComponentProps<"div">;
 export type MenuListProps = ComponentProps<"ul">;
@@ -33,12 +35,11 @@ export type MenuGroupLabelProps = ComponentProps<"div">;
 export type MenuSeparatorProps = ComponentProps<"div">;
 export type MenuShortcutProps = ComponentProps<"span">;
 
-const RootBase: Component<MenuRootProps> = withProvider<ComponentProps<"nav">>(
-  "nav",
-  { name: "Root" },
-);
+const RootBase: Component<MenuRootProps> = withProvider<
+  ComponentProps<"nav"> & MenuRootContract
+>("nav", { name: "Root" });
 
-export function Root(props: MenuRootProps): JSX.Element {
+function Root(props: MenuRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["aria-label"]);
 
@@ -58,7 +59,7 @@ const ListBase: Component<MenuListProps> = withContext<ComponentProps<"ul">>(
   },
 );
 
-export function List(props: MenuListProps): JSX.Element {
+function List(props: MenuListProps): JSX.Element {
   return (
     <InsideListContext.Provider value={true}>
       <ListBase {...props} />
@@ -66,18 +67,19 @@ export function List(props: MenuListProps): JSX.Element {
   );
 }
 
-export const Group: Component<MenuPartProps> = withContext<
-  ComponentProps<"div">
->("div", {
-  defaultProps: { role: "group" },
-  name: "Group",
-});
+const Group: Component<MenuPartProps> = withContext<ComponentProps<"div">>(
+  "div",
+  {
+    defaultProps: { role: "group" },
+    name: "Group",
+  },
+);
 
-export const GroupLabel: Component<MenuGroupLabelProps> = withContext<
+const GroupLabel: Component<MenuGroupLabelProps> = withContext<
   ComponentProps<"div">
 >("div", { name: "GroupLabel" });
 
-export function Item(props: MenuItemProps): JSX.Element {
+function Item(props: MenuItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "type",
@@ -101,7 +103,7 @@ export function Item(props: MenuItemProps): JSX.Element {
   );
 }
 
-export function Link(props: MenuLinkProps): JSX.Element {
+function Link(props: MenuLinkProps): JSX.Element {
   const [local, rest] = splitProps(props, ["active", "class"]);
   const styles = useStyles();
   const active = () => local.active ?? false;
@@ -133,7 +135,7 @@ const SeparatorItem: Component<ComponentProps<"li">> = withContext<
   name: "Separator",
 });
 
-export function Separator(props: MenuSeparatorProps): JSX.Element {
+function Separator(props: MenuSeparatorProps): JSX.Element {
   const insideList = useContext(InsideListContext);
 
   return insideList ? (
@@ -143,7 +145,7 @@ export function Separator(props: MenuSeparatorProps): JSX.Element {
   );
 }
 
-export const Shortcut: Component<MenuShortcutProps> = withContext<
+const Shortcut: Component<MenuShortcutProps> = withContext<
   ComponentProps<"span">
 >("span", {
   name: "Shortcut",

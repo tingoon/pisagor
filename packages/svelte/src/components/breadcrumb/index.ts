@@ -5,8 +5,9 @@ import List from "./breadcrumb-list.svelte";
 import Page from "./breadcrumb-page.svelte";
 import Root from "./breadcrumb-root.svelte";
 import Separator from "./breadcrumb-separator.svelte";
-import Shorthand from "./breadcrumb-shorthand.svelte";
-export const Breadcrumb = Object.assign(Root, {
+import BreadcrumbShorthand from "./breadcrumb-shorthand.svelte";
+
+export const Breadcrumb = Object.assign(BreadcrumbShorthand, {
   Ellipsis,
   Item,
   Link,

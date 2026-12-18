@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Field, type FieldInputProps } from "@ark-ui/svelte";
-  import type { InputRootContract } from "@pisagor/contracts";
+  import type { InputContract, InputRootContract } from "@pisagor/contracts";
   import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
@@ -10,22 +10,23 @@
 
   type FormControlVariant = "primary" | "secondary";
 
-  type Props = Omit<FieldInputProps, "size"> & {
-    /**
-     * Whether to show a clear button when the input has a value.
-     *
-     * @defaultValue false
-     */
-    clearable?: boolean;
-    /** Called with the string value when the input changes. */
-    onValueChange?: (value: string) => void;
-    /**
-     * Clearable-slot style recipe.
-     *
-     * @defaultValue inputRecipe
-     */
-    slotRecipe?: typeof inputRecipe;
-  } & InputRootContract & {
+  type Props = Omit<FieldInputProps, "size"> &
+    InputContract & {
+      /**
+       * Whether to show a clear button when the input has a value.
+       *
+       * @defaultValue false
+       */
+      clearable?: boolean;
+      /** Called with the string value when the input changes. */
+      onValueChange?: (value: string) => void;
+      /**
+       * Clearable-slot style recipe.
+       *
+       * @defaultValue inputRecipe
+       */
+      slotRecipe?: typeof inputRecipe;
+    } & InputRootContract & {
       recipe?: typeof inputRootRecipe;
     };
 

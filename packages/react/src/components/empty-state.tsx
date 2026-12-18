@@ -23,7 +23,7 @@ const Actions = withContext("div", "actions");
 // #region Shorthand
 export interface EmptyStateProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    Omit<ComponentProps<typeof Root>, "children" | "title" | "classNames">,
     EmptyStateContract {
   actions?: ReactNode;
   description?: ReactNode;

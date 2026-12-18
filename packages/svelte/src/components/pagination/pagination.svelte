@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PaginationContract } from "@pisagor/contracts";
   import { Pagination as PaginationPrimitive } from "@ark-ui/svelte";
   import {
     CaretLeftIcon,
@@ -14,7 +15,8 @@
   import PaginationPrevTrigger from "./pagination-prev-trigger.svelte";
   import PaginationRoot from "./pagination-root.svelte";
 
-  type Props = Omit<ComponentProps<typeof PaginationRoot>, "children">;
+  type Props = Omit<ComponentProps<typeof PaginationRoot>, "children"> &
+    PaginationContract;
 
   let { classNames, ...rest }: Props = $props();
   const { m } = useLocale();

@@ -21,6 +21,7 @@ import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
+import type { PopoverContract } from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
@@ -102,7 +103,8 @@ const InlineCloseTrigger = withContext<PopoverCloseTriggerProps>(
 // #endregion
 
 // #region Shorthand
-export interface PopoverProps extends Omit<PopoverRootProps, "title"> {
+export interface PopoverProps
+  extends Omit<PopoverRootProps, "title">, PopoverContract {
   /** Footer action area. */
   actions?: JSX.Element;
   /** Supporting copy in the header. */
@@ -125,7 +127,7 @@ export interface PopoverProps extends Omit<PopoverRootProps, "title"> {
   trigger?: DialogTriggerRender;
 }
 
-export function PopoverShorthand(props: PopoverProps): JSX.Element {
+function PopoverShorthand(props: PopoverProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",

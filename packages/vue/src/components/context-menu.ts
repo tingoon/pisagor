@@ -4,6 +4,7 @@ import { defineComponent, h, type PropType, Teleport } from "vue";
 import type { ClassValue } from "../internal";
 import type { DropdownMenuRootProps } from "./dropdown-menu";
 import { DropdownMenu } from "./dropdown-menu";
+import type { DropdownMenuContract } from "@pisagor/contracts";
 
 // #region Types
 export type ContextMenuRootProps = DropdownMenuRootProps;
@@ -62,7 +63,8 @@ const Shortcut = defineComponent({
  * Slots: `trigger` (area that opens the menu on right-click or long press) and
  * `default` (menu items).
  */
-export interface ContextMenuProps extends ContextMenuRootProps {}
+export interface ContextMenuProps
+  extends ContextMenuRootProps, DropdownMenuContract {}
 
 export const ContextMenuShorthand = defineComponent({
   inheritAttrs: false,

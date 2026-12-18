@@ -88,7 +88,7 @@ export interface AccordionProps
   items?: AccordionPresetItem[];
 }
 
-export function AccordionShorthand(props: AccordionProps): JSX.Element {
+function AccordionShorthand(props: AccordionProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items", "size"]);
 
   return (

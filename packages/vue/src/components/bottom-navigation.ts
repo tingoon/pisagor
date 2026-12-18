@@ -130,7 +130,7 @@ export const ItemIcon = withBottomNavigationItemContext("span", {
   slot: "itemIcon",
 });
 
-export const ItemLabel = withBottomNavigationItemContext("span", {
+const ItemLabel = withBottomNavigationItemContext("span", {
   name: "ItemLabel",
   slot: "itemLabel",
 });

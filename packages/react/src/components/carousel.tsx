@@ -101,7 +101,7 @@ interface PresetItem extends Omit<BaseCarouselPresetItem, "content"> {
 // #region Shorthand
 export interface CarouselProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "count" | "recipe">,
+    Omit<ComponentProps<typeof Root>, "children" | "count" | "classNames">,
     CarouselContract {
   slides?: PresetItem[];
 }

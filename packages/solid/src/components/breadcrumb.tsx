@@ -2,6 +2,7 @@ import { ark, type HTMLArkProps } from "@ark-ui/solid";
 import type {
   BreadcrumbContract,
   BreadcrumbPresetItem as BaseBreadcrumbPresetItem,
+  BreadcrumbRootContract,
 } from "@pisagor/contracts";
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
@@ -39,7 +40,8 @@ export type BreadcrumbPageProps = HTMLArkProps<"span">;
 export type BreadcrumbSeparatorProps = HTMLArkProps<"li">;
 export type BreadcrumbEllipsisProps = HTMLArkProps<"span">;
 
-export interface BreadcrumbRootProps extends HTMLArkProps<"nav"> {
+export interface BreadcrumbRootProps
+  extends HTMLArkProps<"nav">, BreadcrumbRootContract {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *
@@ -126,7 +128,7 @@ export interface BreadcrumbProps
   separator?: JSX.Element;
 }
 
-export function BreadcrumbShorthand(props: BreadcrumbProps): JSX.Element {
+function BreadcrumbShorthand(props: BreadcrumbProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "class",
     "classNames",

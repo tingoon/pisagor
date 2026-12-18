@@ -5,13 +5,7 @@ import {
   inputOtpRecipe,
   inputRootRecipe,
 } from "@pisagor/recipes";
-import {
-  type ComponentProps,
-  type ComponentPropsWithRef,
-  Fragment,
-  createContext,
-  use,
-} from "react";
+import { type ComponentProps, Fragment, createContext, use } from "react";
 import { createSlotContext } from "../utils";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
@@ -35,16 +29,17 @@ function Root({
   size,
   variant,
   ...rest
-}: Omit<ComponentProps<typeof RootBase>, "count" | "onValueChange"> & {
-  /**
-   * Number of pin slots (Ark `count`). Shorthand also accepts `length`.
-   *
-   * @defaultValue 6
-   */
-  count?: number;
-  /** Called with the slot values when they change. */
-  onValueChange?: (value: string[]) => void;
-}) {
+}: Omit<ComponentProps<typeof RootBase>, "count" | "onValueChange"> &
+  InputOtpRootContract & {
+    /**
+     * Number of pin slots (Ark `count`). Shorthand also accepts `length`.
+     *
+     * @defaultValue 6
+     */
+    count?: number;
+    /** Called with the slot values when they change. */
+    onValueChange?: (value: string[]) => void;
+  }) {
   return (
     <OptionsContext value={{ size, variant }}>
       <RootBase

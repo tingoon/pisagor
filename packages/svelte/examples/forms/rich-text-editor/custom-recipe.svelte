@@ -6,7 +6,7 @@
   const brandRichTextEditorRecipe = tv({
     extend: richTextEditorRecipe,
     slots: {
-      base: "focus-within:border-emerald-600",
+      root: "focus-within:border-emerald-600",
       toolbar: "bg-emerald-500/5",
     },
     variants: {},

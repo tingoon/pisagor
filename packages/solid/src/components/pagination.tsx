@@ -20,6 +20,10 @@ import {
 } from "../internal";
 import { Button, type ButtonProps } from "./button";
 import { useLocale } from "./provider/context";
+import type {
+  PaginationContract,
+  PaginationRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
@@ -29,7 +33,8 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type PaginationRootProps = PaginationRootPrimitiveProps;
+export type PaginationRootProps = PaginationRootPrimitiveProps &
+  PaginationRootContract;
 
 export interface PaginationItemLinkProps extends ButtonProps {
   /** The page number to link to. */
@@ -107,12 +112,10 @@ function ItemLink(props: PaginationItemLinkProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
-export interface PaginationProps extends Omit<
-  PaginationRootProps,
-  "children"
-> {}
+export interface PaginationProps
+  extends Omit<PaginationRootProps, "children">, PaginationContract {}
 
-export function PaginationShorthand(props: PaginationProps): JSX.Element {
+function PaginationShorthand(props: PaginationProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["classNames"]);
 

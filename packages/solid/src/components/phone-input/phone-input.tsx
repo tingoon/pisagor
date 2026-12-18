@@ -1,5 +1,8 @@
 import { createListCollection } from "@ark-ui/solid";
-import type { PhoneInputRootContract } from "@pisagor/contracts";
+import type {
+  PhoneInputRootContract,
+  PhoneInputContract,
+} from "@pisagor/contracts";
 import {
   type PhoneInputVariantProps,
   phoneInputRecipe,
@@ -289,7 +292,8 @@ function formatNational(value: string | undefined, country: Country): string {
   return new AsYouType(country).input(value);
 }
 
-export interface PhoneInputProps extends PhoneInputRootContract {
+export interface PhoneInputProps
+  extends PhoneInputRootContract, PhoneInputContract {
   variant?: FormControlVariant;
   defaultCountry?: Country;
   invalid?: boolean;

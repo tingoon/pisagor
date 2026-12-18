@@ -3,6 +3,7 @@ import type {
   RadioGroupContract,
   RadioGroupItemRootContract,
   RadioGroupPresetItem as BaseRadioGroupPresetItem,
+  RadioGroupRootContract,
 } from "@pisagor/contracts";
 import {
   fieldRecipe,
@@ -20,10 +21,8 @@ export type RadioGroupRootProps = Omit<
   ArkRadioGroup.RootProps,
   "onValueChange"
 > & {
-  onValueChange?: (value: string | null) => void & {
-    recipe?: typeof radioGroupRecipe;
-  };
-};
+  onValueChange?: (value: string | null) => void;
+} & RadioGroupRootContract;
 
 type RadioGroupItemProps = ArkRadioGroup.ItemProps & RadioGroupItemRootContract;
 

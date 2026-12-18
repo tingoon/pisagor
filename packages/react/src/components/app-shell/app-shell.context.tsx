@@ -2,8 +2,7 @@ import { useUncontrolled } from "@mantine/hooks";
 import { appShellRecipe } from "@pisagor/recipes";
 
 import { type RefObject, useCallback } from "react";
-import { createSlotContext } from "../../internal";
-import { createContext } from "../../utils";
+import { createContext, createSlotContext } from "../../utils";
 
 export type AppShellPlacement = "start" | "end";
 

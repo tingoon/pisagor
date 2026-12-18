@@ -1,11 +1,12 @@
 import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import type { ToolbarContract } from "@pisagor/contracts";
+import type { ToolbarContract, ToolbarRootContract } from "@pisagor/contracts";
 import { toolbarRecipe } from "@pisagor/recipes";
 import { handleRovingFocusKeyDown } from "@pisagor/utils";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { createSlotContext } from "../internal";
 
+export type ToolbarDescriptionProps = ComponentProps<"p">;
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
   name: "Toolbar",
@@ -17,27 +18,27 @@ export type ToolbarTitleProps = HTMLArkProps<"h2">;
 export type ToolbarActionsProps = ComponentProps<"div">;
 type ToolbarHeadingProps = ComponentProps<"div">;
 
-export type ToolbarRootProps = ComponentProps<"div">;
+export type ToolbarRootProps = ComponentProps<"div"> & ToolbarRootContract;
 
-export const Root: Component<ToolbarRootProps> = withProvider<
-  ComponentProps<"div">
+const Root: Component<ToolbarRootProps> = withProvider<
+  ComponentProps<"div"> & ToolbarRootContract
 >("div", { name: "Root" });
 
-export const Heading: Component<ToolbarHeadingProps> = withContext<
+const Heading: Component<ToolbarHeadingProps> = withContext<
   ComponentProps<"div">
 >("div", { name: "Heading" });
 
-export const Title: Component<ToolbarTitleProps> = withContext<
+const Title: Component<ToolbarTitleProps> = withContext<
   ComponentProps<typeof ark.h2>
 >(ark.h2, {
   name: "Title",
 });
 
-export const Description: Component<ToolbarDescriptionProps> = withContext<
+const Description: Component<ToolbarDescriptionProps> = withContext<
   ComponentProps<"p">
 >("p", { name: "Description" });
 
-export const Actions: Component<ToolbarActionsProps> = withContext<
+const Actions: Component<ToolbarActionsProps> = withContext<
   ComponentProps<"div">
 >("div", {
   defaultProps: {
@@ -58,7 +59,7 @@ export interface ToolbarProps
   titleProps?: Omit<ToolbarTitleProps, "children" | "class">;
 }
 
-export function ToolbarShorthand(props: ToolbarProps): JSX.Element {
+function ToolbarShorthand(props: ToolbarProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
     "actionsProps",

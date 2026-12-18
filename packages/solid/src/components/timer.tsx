@@ -247,7 +247,7 @@ function ShorthandPlay(props: { class?: string }): JSX.Element {
   );
 }
 
-export function TimerShorthand(props: TimerProps): JSX.Element {
+function TimerShorthand(props: TimerProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "classNames",

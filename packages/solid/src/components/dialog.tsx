@@ -133,7 +133,7 @@ export interface DialogProps
   trigger?: DialogTriggerRender;
 }
 
-export function DialogShorthand(props: DialogProps): JSX.Element {
+function DialogShorthand(props: DialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -202,7 +202,7 @@ export function DialogShorthand(props: DialogProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.inline}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

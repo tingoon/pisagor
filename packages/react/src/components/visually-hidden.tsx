@@ -1,8 +1,9 @@
+import type { VisuallyHiddenRootContract } from "@pisagor/contracts";
 import { visuallyHiddenRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 
-type VisuallyHiddenProps = ComponentProps<"span">;
-
+export type VisuallyHiddenProps = ComponentProps<"span"> &
+  VisuallyHiddenRootContract;
 // #region Component
 /** Hides content visually while keeping it available to assistive technology. */
 export function VisuallyHidden({

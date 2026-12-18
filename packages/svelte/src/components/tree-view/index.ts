@@ -1,20 +1,21 @@
 import { TreeView as TreeViewPrimitive } from "@ark-ui/svelte";
-import View from "./tree-view.svelte";
-import ViewBranch from "./tree-view-branch.svelte";
-import ViewBranchContent from "./tree-view-branch-content.svelte";
-import ViewBranchControl from "./tree-view-branch-control.svelte";
-import ViewBranchIndentGuide from "./tree-view-branch-indent-guide.svelte";
-import ViewBranchIndicator from "./tree-view-branch-indicator.svelte";
-import ViewBranchText from "./tree-view-branch-text.svelte";
-import ViewBranchTrigger from "./tree-view-branch-trigger.svelte";
-import ViewItem from "./tree-view-item.svelte";
-import ViewItemText from "./tree-view-item-text.svelte";
-import ViewLabel from "./tree-view-label.svelte";
-import ViewNodeCheckbox from "./tree-view-node-checkbox.svelte";
-import ViewNodeProvider from "./tree-view-node-provider.svelte";
-import ViewNodeRenameInput from "./tree-view-node-rename-input.svelte";
-import ViewRoot from "./tree-view-root.svelte";
-import ViewTree from "./tree-view-tree.svelte";
+import TreeViewShorthand from "./tree-view.svelte";
+import Branch from "./tree-view-branch.svelte";
+import BranchContent from "./tree-view-branch-content.svelte";
+import BranchControl from "./tree-view-branch-control.svelte";
+import BranchIndentGuide from "./tree-view-branch-indent-guide.svelte";
+import BranchIndicator from "./tree-view-branch-indicator.svelte";
+import BranchText from "./tree-view-branch-text.svelte";
+import BranchTrigger from "./tree-view-branch-trigger.svelte";
+import Item from "./tree-view-item.svelte";
+import ItemText from "./tree-view-item-text.svelte";
+import Label from "./tree-view-label.svelte";
+import NodeCheckbox from "./tree-view-node-checkbox.svelte";
+import NodeProvider from "./tree-view-node-provider.svelte";
+import NodeRenameInput from "./tree-view-node-rename-input.svelte";
+import Root from "./tree-view-root.svelte";
+import Tree from "./tree-view-tree.svelte";
+
 export type { TreeCollection, TreeNodeType } from "./create-tree-collection";
 export {
   createFileIcons,
@@ -39,22 +40,22 @@ export type {
 } from "@ark-ui/svelte";
 
 export const TreeView = Object.assign(TreeViewShorthand, {
-  Branch: ViewBranch,
-  BranchContent: ViewBranchContent,
-  BranchControl: ViewBranchControl,
-  BranchIndentGuide: ViewBranchIndentGuide,
-  BranchIndicator: ViewBranchIndicator,
-  BranchText: ViewBranchText,
-  BranchTrigger: ViewBranchTrigger,
-  Context: TreeViewPrimitive,
-  Item: ViewItem,
-  ItemText: ViewItemText,
-  Label: ViewLabel,
-  NodeCheckbox: ViewNodeCheckbox,
-  NodeCheckboxIndicator: TreeViewPrimitive,
-  NodeContext: TreeViewPrimitive,
-  NodeProvider: ViewNodeProvider,
-  NodeRenameInput: ViewNodeRenameInput,
-  Root: ViewRoot,
-  Tree: ViewTree,
+  Branch,
+  BranchContent,
+  BranchControl,
+  BranchIndentGuide,
+  BranchIndicator,
+  BranchText,
+  BranchTrigger,
+  Context: TreeViewPrimitive.Context,
+  Item,
+  ItemText,
+  Label,
+  NodeCheckbox,
+  NodeCheckboxIndicator: TreeViewPrimitive.NodeCheckboxIndicator,
+  NodeContext: TreeViewPrimitive.NodeContext,
+  NodeProvider,
+  NodeRenameInput,
+  Root,
+  Tree,
 });

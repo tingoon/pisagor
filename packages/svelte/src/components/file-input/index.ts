@@ -1,9 +1,10 @@
-import Input from "./file-input.svelte";
-import InputControl from "./file-input-control.svelte";
-import InputLabel from "./file-input-label.svelte";
-import InputRoot from "./file-input-root.svelte";
+import FileInputShorthand from "./file-input.svelte";
+import Control from "./file-input-control.svelte";
+import Label from "./file-input-label.svelte";
+import Root from "./file-input-root.svelte";
+
 export const FileInput = Object.assign(FileInputShorthand, {
-  Control: InputControl,
-  Label: InputLabel,
-  Root: InputRoot,
+  Control,
+  Label,
+  Root,
 });

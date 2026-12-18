@@ -15,9 +15,12 @@ import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, Show, splitProps, useContext } from "solid-js";
 import { createSlotContext } from "../internal";
-import { Separator } from "./separator";
+import { Separator as SeparatorLine } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
+export type FieldDescriptionProps = ComponentProps<"p">;
+export type FieldTitleProps = ComponentProps<"div">;
+export type FieldContentProps = ComponentProps<"div">;
 // #region Anatomy
 const { Context: FieldStylesContext, withProvider } = createSlotContext({
   name: "Field",
@@ -53,7 +56,7 @@ export type FieldGroupProps = ComponentProps<"div"> & FieldRootContract;
 export type FieldRequiredIndicatorProps = ComponentProps<"span">;
 export type FieldSeparatorProps = ComponentProps<"div">;
 
-export const Root: Component<FieldRootProps> = withProvider<FieldRootContract>(
+const Root: Component<FieldRootProps> = withProvider<FieldRootContract>(
   FieldPrimitive.Root,
   { name: "Root" },
 );
@@ -70,7 +73,7 @@ function SetElement(props: FieldsetRootProps): JSX.Element {
   );
 }
 
-export function Set(props: FieldSetProps): JSX.Element {
+function Set(props: FieldSetProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe"]);
   const slots = createMemo(() => (local.recipe ?? fieldRecipe)());
 
@@ -88,7 +91,7 @@ export function Set(props: FieldSetProps): JSX.Element {
   );
 }
 
-export function Legend(props: FieldLegendProps): JSX.Element {
+function Legend(props: FieldLegendProps): JSX.Element {
   const [local, rest] = splitProps(props, ["variant", "class"]);
   const slots = useFieldSlots();
 
@@ -114,7 +117,7 @@ function GroupElement(props: ComponentProps<"div">): JSX.Element {
   );
 }
 
-export function Group(props: FieldGroupProps): JSX.Element {
+function Group(props: FieldGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["recipe"]);
   const slots = createMemo(() => (local.recipe ?? fieldRecipe)());
 
@@ -132,7 +135,7 @@ export function Group(props: FieldGroupProps): JSX.Element {
   );
 }
 
-export function Content(props: FieldContentProps): JSX.Element {
+function Content(props: FieldContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -145,7 +148,7 @@ export function Content(props: FieldContentProps): JSX.Element {
   );
 }
 
-export function Label(props: FieldLabelProps): JSX.Element {
+function Label(props: FieldLabelProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -157,9 +160,7 @@ export function Label(props: FieldLabelProps): JSX.Element {
   );
 }
 
-export function RequiredIndicator(
-  props: FieldRequiredIndicatorProps,
-): JSX.Element {
+function RequiredIndicator(props: FieldRequiredIndicatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
   const slots = useFieldSlots();
 
@@ -174,7 +175,7 @@ export function RequiredIndicator(
   );
 }
 
-export function Title(props: FieldTitleProps): JSX.Element {
+function Title(props: FieldTitleProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -187,7 +188,7 @@ export function Title(props: FieldTitleProps): JSX.Element {
   );
 }
 
-export function Description(props: FieldDescriptionProps): JSX.Element {
+function Description(props: FieldDescriptionProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -200,7 +201,7 @@ export function Description(props: FieldDescriptionProps): JSX.Element {
   );
 }
 
-export function Separator(props: FieldSeparatorProps): JSX.Element {
+function Separator(props: FieldSeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
   const slots = useFieldSlots();
   const surfaceVariant = useFormControlSurface();
@@ -212,7 +213,7 @@ export function Separator(props: FieldSeparatorProps): JSX.Element {
       data-content={!!local.children}
       data-field-separator=""
     >
-      <Separator class={slots().inline()} />
+      <SeparatorLine class={slots().inline()} />
       <Show when={!!local.children}>
         <span
           class={formControlSeparatorRecipe({
@@ -227,7 +228,7 @@ export function Separator(props: FieldSeparatorProps): JSX.Element {
   );
 }
 
-export function Helper(props: FieldHelperProps): JSX.Element {
+function Helper(props: FieldHelperProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 
@@ -239,7 +240,7 @@ export function Helper(props: FieldHelperProps): JSX.Element {
   );
 }
 
-export function Error(props: FieldErrorProps): JSX.Element {
+function Error(props: FieldErrorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const slots = useFieldSlots();
 

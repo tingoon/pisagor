@@ -1,4 +1,8 @@
 <script lang="ts">
+  import type {
+    DataListItemContract,
+    DataListItemRootContract,
+  } from "@pisagor/contracts";
   import { dataListItemRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { Snippet } from "svelte";
@@ -8,12 +12,14 @@
   import DataListItemLabel from "./data-list-item-label.svelte";
   import DataListItemValue from "./data-list-item-value.svelte";
 
-  type Props = HTMLAttributes<HTMLDivElement> & {
-    children?: Snippet;
-    value?: string | Snippet;
-  } & {
-    recipe?: typeof dataListItemRecipe;
-  };
+  type Props = HTMLAttributes<HTMLDivElement> &
+    DataListItemContract &
+    DataListItemRootContract & {
+      children?: Snippet;
+      value?: string | Snippet;
+    } & {
+      recipe?: typeof dataListItemRecipe;
+    };
 
   let {
     value,
@@ -35,16 +41,16 @@
 
 <div
   {...rest}
-  class={slots.root({ class: cn(className) })}
+  class={slots.item({ class: cn(className) })}
   data-data-list-item=""
 >
   {#if children}
-    <DataListItemLabel class={classNames?.label}>
+    <DataListItemLabel class={classNames?.itemLabel}>
       {@render children()}
     </DataListItemLabel>
   {/if}
   {#if value != null}
-    <DataListItemValue class={classNames?.value}>
+    <DataListItemValue class={classNames?.itemValue}>
       {#if typeof value === "string"}
         {value}
       {:else}

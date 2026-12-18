@@ -1,14 +1,13 @@
 import { ark } from "@ark-ui/react/factory";
-import type { HTMLArkProps } from "@ark-ui/react/factory";
 import { CaretRightIcon } from "@phosphor-icons/react";
 import type {
   BreadcrumbContract,
   BreadcrumbPresetItem as BaseBreadcrumbPresetItem,
+  BreadcrumbRootContract,
 } from "@pisagor/contracts";
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react";
 import { Fragment } from "react";
-import { cn } from "@pisagor/utils";
 import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
@@ -16,7 +15,8 @@ interface PresetItem extends Omit<BaseBreadcrumbPresetItem, "label"> {
   label: ReactNode;
 }
 
-export interface BreadcrumbRootProps extends ComponentPropsWithRef<"nav"> {
+export interface BreadcrumbRootProps
+  extends ComponentPropsWithRef<"nav">, BreadcrumbRootContract {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *

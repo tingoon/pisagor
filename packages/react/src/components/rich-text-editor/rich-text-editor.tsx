@@ -9,7 +9,7 @@ import { richTextEditorRecipe } from "@pisagor/recipes";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useMemo } from "react";
-import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { createSlotContext } from "../../utils";
 import { useLocale } from "../provider/context";
 import { Toggle } from "../toggle";
@@ -32,20 +32,10 @@ const RootBase = withProvider("div", {
   },
 });
 
-function Root({
-  defaultValue,
-  disabled = false,
-  invalid = false,
-  name,
-  readOnly = false,
-  value,
-  "aria-label": ariaLabel,
-  children,
-  id,
-  onBlur,
-  onValueChange,
-  ...rest
-}: Omit<ComponentProps<typeof RootBase>, "defaultValue" | "onChange"> & {
+export type RichTextEditorRootProps = Omit<
+  ComponentProps<typeof RootBase>,
+  "defaultValue" | "onChange"
+> & {
   /** Initial HTML content for uncontrolled usage. */
   defaultValue?: string;
   /** Controlled HTML content. */
@@ -81,7 +71,22 @@ function Root({
    */
   "aria-label"?: string;
   children?: ReactNode;
-}) {
+};
+
+function Root({
+  defaultValue,
+  disabled = false,
+  invalid = false,
+  name,
+  readOnly = false,
+  value,
+  "aria-label": ariaLabel,
+  children,
+  id,
+  onBlur,
+  onValueChange,
+  ...rest
+}: RichTextEditorRootProps) {
   const { m } = useLocale();
   const resolvedAriaLabel =
     ariaLabel ?? (id ? undefined : m("richTextEditor.label"));

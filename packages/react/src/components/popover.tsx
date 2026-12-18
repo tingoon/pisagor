@@ -4,7 +4,6 @@ import { XIcon } from "@phosphor-icons/react";
 import { popoverRecipe } from "@pisagor/recipes";
 import type {
   ComponentProps,
-  ComponentPropsWithRef,
   CSSProperties,
   ReactElement,
   ReactNode,

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { CollapsibleRootContract } from "@pisagor/contracts";
   import {
     Collapsible as CollapsiblePrimitive,
     type CollapsibleRootProps,
@@ -7,9 +8,10 @@
   import { cn } from "@pisagor/utils";
   import { Context } from "./collapsible.context";
 
-  type Props = CollapsibleRootProps & {
-    recipe?: typeof collapsibleRecipe;
-  };
+  type Props = CollapsibleRootProps &
+    CollapsibleRootContract & {
+      recipe?: typeof collapsibleRecipe;
+    };
 
   let {
     lazyMount,

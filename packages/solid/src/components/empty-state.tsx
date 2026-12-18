@@ -16,10 +16,12 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
+export type EmptyStateDescriptionProps = ComponentProps<"p">;
+export type EmptyStateMediaProps = ComponentProps<"div">;
 export type EmptyStateRootProps = HTMLArkProps<"div"> & EmptyStateRootContract;
 export type EmptyStateTitleProps = HTMLArkProps<"h3">;
 export type EmptyStateActionsProps = ComponentProps<"div">;
-export const Root: Component<EmptyStateRootProps> = withProvider<
+const Root: Component<EmptyStateRootProps> = withProvider<
   ComponentProps<typeof ark.div> & EmptyStateRootContract
 >(ark.div, { name: "Root" });
 
@@ -57,7 +59,7 @@ export interface EmptyStateProps
   titleProps?: Omit<EmptyStateTitleProps, "children" | "class">;
 }
 
-export function EmptyStateShorthand(props: EmptyStateProps): JSX.Element {
+function EmptyStateShorthand(props: EmptyStateProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
     "actionsProps",

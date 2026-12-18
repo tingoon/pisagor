@@ -4,6 +4,7 @@ import {
   Timer as TimerPrimitive,
   useTimerContext as useTimer,
 } from "@ark-ui/vue";
+import type { TimerContract } from "@pisagor/contracts";
 import { PhArrowCounterClockwise, PhPause, PhPlay } from "@phosphor-icons/vue";
 import { timerItemGroupRecipe, timerRecipe } from "@pisagor/recipes";
 import { cn, type MessageKey } from "@pisagor/utils";
@@ -71,7 +72,7 @@ const ItemGroupBase = withTimerItemGroupProvider("div", {
   slot: "itemGroup",
 });
 
-export const ItemGroup = defineComponent({
+const ItemGroup = defineComponent({
   inheritAttrs: false,
   name: "Timer.ItemGroup",
   props: {
@@ -126,7 +127,7 @@ const Item = defineComponent({
   },
 });
 
-export const ItemLabel = withTimerItemGroupContext("div", {
+const ItemLabel = withTimerItemGroupContext("div", {
   name: "ItemLabel",
   slot: "itemLabel",
 });
@@ -147,7 +148,7 @@ const Control = withTimerContext(TimerPrimitive.Control, {
   name: "Control",
 });
 
-export const ActionTrigger = withTimerContext(TimerPrimitive.ActionTrigger, {
+const ActionTrigger = withTimerContext(TimerPrimitive.ActionTrigger, {
   name: "ActionTrigger",
 });
 
@@ -168,13 +169,13 @@ function defineAction(action: TimerActionTriggerProps["action"], name: string) {
   });
 }
 
-export const Pause = defineAction("pause", "Timer.Pause");
+const Pause = defineAction("pause", "Timer.Pause");
 
-export const Resume = defineAction("resume", "Timer.Resume");
+const Resume = defineAction("resume", "Timer.Resume");
 
 export const Start = defineAction("start", "Timer.Start");
 
-export const Reset = defineAction("reset", "Timer.Reset");
+const Reset = defineAction("reset", "Timer.Reset");
 
 export const Restart = defineAction("restart", "Timer.Restart");
 
@@ -217,7 +218,7 @@ const ShorthandPlay = defineComponent({
   },
 });
 
-export interface TimerProps extends TimerRootProps {
+export interface TimerProps extends TimerRootProps, TimerContract {
   /**
    * Whether to render play/pause and reset buttons.
    *

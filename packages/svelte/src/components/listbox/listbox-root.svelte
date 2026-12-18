@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ListboxRootContract } from "@pisagor/contracts";
   import {
     type CollectionItem,
     Listbox as ListboxPrimitive,
@@ -10,7 +11,7 @@
 
   type Props = Omit<ArkListboxRootProps<CollectionItem>, "onValueChange"> & {
     onValueChange?: (value: string[]) => void;
-  } & Omit<"emptyText" | "items"> & {
+  } & Omit<ListboxRootContract, "emptyText" | "items"> & {
       recipe?: typeof listboxRecipe;
     };
 

@@ -31,7 +31,7 @@ export interface ItemMediaProps extends ItemVariantProps {
 export interface ItemHeaderProps {
   class?: unknown;
 }
-const Root = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
   name: "Item",
   props: {
@@ -90,7 +90,7 @@ const Root = defineComponent({
   },
 });
 
-const Media = defineComponent({
+export const Media = defineComponent({
   inheritAttrs: false,
   name: "Item.Media",
   props: {
@@ -124,15 +124,15 @@ const Media = defineComponent({
   },
 });
 
-const Content = withContext("div", { name: "Content" });
+export const Content = withContext("div", { name: "Content" });
 
-const Title = withContext("div", { name: "Title" });
+export const Title = withContext("div", { name: "Title" });
 
-const Description = withContext("p", { name: "Description" });
+export const Description = withContext("p", { name: "Description" });
 
-const Actions = withContext("div", { name: "Actions" });
+export const Actions = withContext("div", { name: "Actions" });
 
-const Header = withContext("div", { name: "Header" });
+export const Header = withContext("div", { name: "Header" });
 
-const Footer = withContext("div", { name: "Footer" });
+export const Footer = withContext("div", { name: "Footer" });
 // #endregion

@@ -1,5 +1,5 @@
 import { QrCode as QrCodePrimitive } from "@ark-ui/vue";
-import type { QrCodeRootContract } from "@pisagor/contracts";
+import type { QrCodeContract, QrCodeRootContract } from "@pisagor/contracts";
 import { qrCodeRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { createSlotContext } from "../utils";
@@ -31,7 +31,7 @@ const Root = withProvider<QrCodeRootContract>(QrCodePrimitive.Root, {
   slot: "root",
 });
 
-export const Frame = withContext(QrCodePrimitive.Frame, {
+const Frame = withContext(QrCodePrimitive.Frame, {
   name: "Frame",
 });
 
@@ -43,13 +43,13 @@ const Overlay = withContext(QrCodePrimitive.Overlay, {
   name: "Overlay",
 });
 
-export const DownloadTrigger = withContext(QrCodePrimitive.DownloadTrigger, {
+const DownloadTrigger = withContext(QrCodePrimitive.DownloadTrigger, {
   name: "DownloadTrigger",
 });
 // #endregion
 
 // #region Shorthand
-export interface QrCodeProps extends QrCodeRootProps {
+export interface QrCodeProps extends QrCodeRootProps, QrCodeContract {
   /** Content centered over the code (logo, icon); also the `overlay` slot. */
   overlay?: unknown;
 }

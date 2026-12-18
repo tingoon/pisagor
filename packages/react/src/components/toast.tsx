@@ -1,3 +1,4 @@
+import type { ToastRootContract } from "@pisagor/contracts";
 import { Portal } from "@ark-ui/react/portal";
 import {
   Toast as ArkToast,
@@ -20,10 +21,10 @@ import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
 
 export type ToasterRootProps = Omit<
-  ArkToast.erProps,
+  ComponentProps<typeof ArkToaster>,
   "toaster" | "children"
 > & {
-  recipe?: typeof toastRecipe;
+  recipe?: typeof toastRecipe & ToastRootContract;
 };
 
 export interface ToasterProps extends ToasterRootProps {

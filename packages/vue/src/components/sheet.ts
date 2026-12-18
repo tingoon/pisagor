@@ -6,7 +6,7 @@ import type {
   DialogRootProps,
 } from "@ark-ui/vue";
 import { PhX } from "@phosphor-icons/vue";
-import type { SheetRootContract } from "@pisagor/contracts";
+import type { SheetContract, SheetRootContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
 import {
   defineComponent,
@@ -87,7 +87,8 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
 
-export interface SheetProps extends Omit<SheetRootProps, "title"> {
+export interface SheetProps
+  extends Omit<SheetRootProps, "title">, SheetContract {
   /** Footer action area. Also available as the `actions` slot. */
   actions?: VNodeChild;
   /** Supporting copy in the header. Also available as the `description` slot. */
@@ -164,7 +165,7 @@ export const SheetShorthand = defineComponent({
               props.showCloseButton
                 ? h(
                     InlineCloseTrigger,
-                    { asChild: true, class: classNames?.inline },
+                    { asChild: true, class: classNames?.inlineCloseTrigger },
                     () =>
                       h(
                         Button,

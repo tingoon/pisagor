@@ -13,7 +13,6 @@ import type {
 } from "@pisagor/contracts";
 import { actionBarRecipe } from "@pisagor/recipes";
 import type {
-  ComponentProps,
   ComponentPropsWithRef,
   MouseEvent,
   ReactElement,

@@ -2,6 +2,7 @@
   import type { AccordionRootProps } from "@ark-ui/svelte";
   import type {
     AccordionPresetItem as BaseAccordionPresetItem,
+    AccordionRootContract,
     AccordionContract,
   } from "@pisagor/contracts";
   import AccordionItem from "./accordion-item.svelte";
@@ -19,11 +20,12 @@
     title: string;
   };
 
-  type Props = Omit<AccordionRootProps, "children"> & {
-    items?: AccordionPresetItem[];
-    /** Size scale applied to every item. */
-    size?: "sm" | "md" | "lg";
-  } & AccordionContract;
+  type Props = Omit<AccordionRootProps, "children"> &
+    AccordionRootContract & {
+      items?: AccordionPresetItem[];
+      /** Size scale applied to every item. */
+      size?: "sm" | "md" | "lg";
+    } & AccordionContract;
 
   let { items, size, ...rest }: Props = $props();
 </script>

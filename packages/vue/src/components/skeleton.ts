@@ -50,7 +50,7 @@ const Root = defineComponent({
   },
 });
 
-export const Circle = defineComponent({
+const Circle = defineComponent({
   inheritAttrs: false,
   name: "Circle",
   props: {

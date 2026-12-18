@@ -2,9 +2,11 @@ import { Listbox as ArkListbox } from "@ark-ui/react/listbox";
 import { createListCollection } from "@ark-ui/react/collection";
 import type { CollectionItem } from "@ark-ui/react/collection";
 import type {
+  ListboxItemContract,
   ListboxItemRootContract,
   ListboxPresetItem as BaseListboxPresetItem,
   ListboxContract,
+  ListboxRootContract,
 } from "@pisagor/contracts";
 import {
   dropdownMenuRecipe,
@@ -26,12 +28,11 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
   "onValueChange"
 > & {
   onValueChange?: (value: string | string[]) => void;
-} & Omit<"emptyText" | "items">;
+} & ListboxRootContract;
 
 export type ListboxItemProps = ArkListbox.ItemProps &
-  ListboxItemRootContract & {
-    recipe?: typeof listboxRecipe;
-  };
+  ListboxItemRootContract &
+  ListboxItemContract;
 
 // #region Anatomy
 const { Context: ListboxStylesContext, withContext: withListboxContext } =

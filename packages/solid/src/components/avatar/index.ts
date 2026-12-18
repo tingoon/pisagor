@@ -1,8 +1,4 @@
-import {
-  AvatarGroupCount,
-  AvatarGroupRoot,
-  AvatarGroupShorthand,
-} from "./avatar-group";
+import { Count, Root, AvatarGroupShorthand } from "./avatar-group";
 
 export type { AvatarFallbackProps, AvatarImageProps } from "@ark-ui/solid";
 
@@ -14,6 +10,6 @@ export type {
 } from "./avatar-group";
 
 export const AvatarGroup = Object.assign(AvatarGroupShorthand, {
-  Count: AvatarGroupCount,
-  Root: AvatarGroupRoot,
+  Count,
+  Root,
 });

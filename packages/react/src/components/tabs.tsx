@@ -37,7 +37,9 @@ export type TabsContentProps = ArkTabs.ContentProps;
 
 // #region Shorthand
 export interface TabsProps
-  extends Omit<ComponentProps<typeof Root>, "children">, TabsContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    TabsContract {
   items?: PresetItem[];
   /**
    * Whether to render the animated active-tab indicator.

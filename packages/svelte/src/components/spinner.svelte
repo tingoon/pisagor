@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { SpinnerRootContract } from "@pisagor/contracts";
   import { spinnerRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { CircleNotchIcon } from "phosphor-svelte";
@@ -11,9 +12,9 @@
     class?: ClassValue;
     "aria-hidden"?: boolean | "true" | "false" | undefined;
     "aria-label"?: string | undefined;
-  } & {
-    recipe?: typeof spinnerRecipe;
-  };
+  } & SpinnerRootContract & {
+      recipe?: typeof spinnerRecipe;
+    };
 
   let {
     "aria-hidden": ariaHidden,

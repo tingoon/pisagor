@@ -136,7 +136,7 @@ export const Tree = withContext(TreeViewPrimitive.Tree, {
 });
 
 /** Provides a node (`node` + `indexPath`) to the parts rendered inside it. */
-export const NodeProvider = defineComponent({
+const NodeProvider = defineComponent({
   inheritAttrs: false,
   name: "TreeView.NodeProvider",
   setup(_, { attrs, slots }) {
@@ -145,30 +145,30 @@ export const NodeProvider = defineComponent({
   },
 });
 
-export const Branch = withBranchProvider(TreeViewPrimitive.Branch, {
+const Branch = withBranchProvider(TreeViewPrimitive.Branch, {
   name: "Branch",
   slot: "branch",
 });
 
-export const BranchControl = withContext(TreeViewPrimitive.BranchControl, {
+const BranchControl = withContext(TreeViewPrimitive.BranchControl, {
   name: "BranchControl",
   slot: "branchControl",
 });
 
-export const BranchIndicator = withBranchContext(
-  TreeViewPrimitive.BranchIndicator,
-  { name: "BranchIndicator", slot: "branchIndicator" },
-);
+const BranchIndicator = withBranchContext(TreeViewPrimitive.BranchIndicator, {
+  name: "BranchIndicator",
+  slot: "branchIndicator",
+});
 
 export const BranchText = withBranchContext(TreeViewPrimitive.BranchText, {
   name: "BranchText",
   slot: "branchText",
 });
 
-export const BranchTrigger = withBranchContext(
-  TreeViewPrimitive.BranchTrigger,
-  { name: "BranchTrigger", slot: "branchTrigger" },
-);
+const BranchTrigger = withBranchContext(TreeViewPrimitive.BranchTrigger, {
+  name: "BranchTrigger",
+  slot: "branchTrigger",
+});
 
 export const BranchContent = withBranchContext(
   TreeViewPrimitive.BranchContent,
@@ -182,7 +182,7 @@ export const BranchIndentGuide = withBranchContext(
 
 const ItemBase = withItemProvider(TreeViewPrimitive.Item, {
   name: "Item",
-  slot: "item",
+  slot: "node",
 });
 
 /** Item; shares the row (`control`) styles with `BranchControl`. */
@@ -208,7 +208,7 @@ const Item = defineComponent({
 });
 
 /** Item text; styled by the item recipe `title` slot. */
-export const ItemText = defineComponent({
+const ItemText = defineComponent({
   inheritAttrs: false,
   name: "TreeView.ItemText",
   props: {
@@ -259,7 +259,7 @@ export const NodeCheckbox = defineComponent({
   },
 });
 
-export const NodeCheckboxIndicator = TreeViewPrimitive.NodeCheckboxIndicator;
+const NodeCheckboxIndicator = TreeViewPrimitive.NodeCheckboxIndicator;
 
 /** Rename input; styled by the item recipe `renameInput` slot. */
 export const NodeRenameInput = defineComponent({
@@ -365,11 +365,15 @@ function renderBranchLabel(node: TreeNodeType, options: ShorthandOptions) {
           ? options.branchIcon
           : PhFolder;
 
-    return h(BranchText, { class: options.branchClassNames?.title }, () => [
-      renderCheckbox(options),
-      h(NodeIcon, { class: options.itemClassNames?.icon, icon }),
-      node.name,
-    ]);
+    return h(
+      BranchText,
+      { class: options.branchClassNames?.branchText },
+      () => [
+        renderCheckbox(options),
+        h(NodeIcon, { class: options.itemClassNames?.icon, icon }),
+        node.name,
+      ],
+    );
   });
 }
 
@@ -391,7 +395,7 @@ function renderItemLabel(node: TreeNodeType, options: ShorthandOptions) {
           })
         : h(
             ItemText,
-            { class: options.itemClassNames?.title },
+            { class: options.itemClassNames?.nodeText },
             () => node.name,
           ),
     ];
@@ -405,24 +409,32 @@ function renderNode(
 ): VNode {
   return h(NodeProvider, { indexPath, key: node.id, node }, () =>
     node.children
-      ? h(Branch as ArkPart, { class: options.branchClassNames?.base }, () => [
-          h(BranchControl, { class: options.classNames?.control }, () => [
+      ? h(
+          Branch as ArkPart,
+          { class: options.branchClassNames?.branch },
+          () => [
+            h(BranchControl, { class: options.classNames?.control }, () => [
+              h(
+                BranchIndicator,
+                { class: options.branchClassNames?.branchIndicator },
+                () => h(PhCaretRight),
+              ),
+              renderBranchLabel(node, options),
+            ]),
             h(
-              BranchIndicator,
-              { class: options.branchClassNames?.indicator },
-              () => h(PhCaretRight),
+              BranchContent,
+              { class: options.branchClassNames?.branchContent },
+              () => [
+                h(BranchIndentGuide, {
+                  class: options.branchClassNames?.branchIndentGuide,
+                }),
+                ...(node.children ?? []).map((child, index) =>
+                  renderNode(child, [...indexPath, index], options),
+                ),
+              ],
             ),
-            renderBranchLabel(node, options),
-          ]),
-          h(BranchContent, { class: options.branchClassNames?.content }, () => [
-            h(BranchIndentGuide, {
-              class: options.branchClassNames?.indentGuide,
-            }),
-            ...(node.children ?? []).map((child, index) =>
-              renderNode(child, [...indexPath, index], options),
-            ),
-          ]),
-        ])
+          ],
+        )
       : h(Item, { class: options.classNames?.control }, () => [
           renderCheckbox(options),
           renderItemLabel(node, options),

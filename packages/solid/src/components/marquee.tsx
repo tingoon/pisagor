@@ -6,7 +6,7 @@ import type {
   MarqueeRootProps as MarqueeRootPrimitiveProps,
   MarqueeViewportProps,
 } from "@ark-ui/solid";
-import type { MarqueeContract } from "@pisagor/contracts";
+import type { MarqueeContract, MarqueeRootContract } from "@pisagor/contracts";
 import { marqueeRecipe } from "@pisagor/recipes";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
@@ -21,15 +21,18 @@ const { withContext, withProvider } = createSlotContext({
 
 // #region Types
 export interface MarqueeRootProps
-  extends Omit<MarqueeRootPrimitiveProps, "side">, Omit<"items"> {
+  extends
+    Omit<MarqueeRootPrimitiveProps, "side">,
+    Omit<MarqueeRootContract, "items"> {
   /** @defaultValue "horizontal" */
   orientation?: "horizontal" | "vertical";
 }
-const RootBase: Component<MarqueeRootPrimitiveProps & Omit<"items">> =
-  withProvider<ComponentProps<typeof MarqueePrimitive.Root>>(
-    MarqueePrimitive.Root,
-    { name: "Root" },
-  );
+const RootBase: Component<
+  MarqueeRootPrimitiveProps & Omit<MarqueeRootContract, "items">
+> = withProvider<ComponentProps<typeof MarqueePrimitive.Root>>(
+  MarqueePrimitive.Root,
+  { name: "Root" },
+);
 
 /** Root; maps `orientation` to the Ark `side` and sets spacing / speed defaults. */
 function Root(props: MarqueeRootProps): JSX.Element {
@@ -66,7 +69,10 @@ const Edge = withContext<MarqueeEdgeProps>(MarqueePrimitive.Edge, {
 
 // #region Shorthand
 export interface MarqueeProps
-  extends Omit<MarqueeRootProps, "children" | "recipe">, MarqueeContract {
+  extends
+    Omit<MarqueeRootProps, "children" | "recipe">,
+    MarqueeRootContract,
+    MarqueeContract {
   items?: JSX.Element[];
   /**
    * Whether to show the fading edges.
@@ -76,7 +82,7 @@ export interface MarqueeProps
   showEdges?: boolean;
 }
 
-export function MarqueeShorthand(props: MarqueeProps): JSX.Element {
+function MarqueeShorthand(props: MarqueeProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "items",

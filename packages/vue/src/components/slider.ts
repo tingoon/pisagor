@@ -254,7 +254,7 @@ const SliderShorthand = defineComponent({
               props.showValue
                 ? h(ValueText, {
                     ...props.valueTextProps,
-                    class: props.classNames?.value,
+                    class: props.classNames?.valueText,
                   })
                 : null,
             ]),

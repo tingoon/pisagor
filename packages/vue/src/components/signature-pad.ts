@@ -10,7 +10,10 @@ import type {
   SignaturePadSegmentProps,
 } from "@ark-ui/vue";
 import { PhArrowCounterClockwise } from "@phosphor-icons/vue";
-import type { SignaturePadRootContract } from "@pisagor/contracts";
+import type {
+  SignaturePadContract,
+  SignaturePadRootContract,
+} from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
@@ -58,10 +61,8 @@ const ClearTrigger = withContext<SignaturePadClearTriggerProps>(
 // #endregion
 
 // #region Closed
-export interface SignaturePadProps extends Omit<
-  SignaturePadRootProps,
-  "children"
-> {
+export interface SignaturePadProps
+  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
   /**
    * Whether to show the clear button.
    *

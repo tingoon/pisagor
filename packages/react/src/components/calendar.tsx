@@ -3,6 +3,7 @@ import {
   parseDate as arkParseDate,
 } from "@ark-ui/react/date-picker";
 import { CaretDownIcon } from "@phosphor-icons/react";
+import type { CalendarTableCellRootContract } from "@pisagor/contracts";
 import { calendarRecipe, calendarTableCellRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 import { createSlotContext } from "../utils";
@@ -275,7 +276,7 @@ function TableCell({
   recipe = calendarTableCellRecipe,
   className,
   ...rest
-}: ArkDatePicker.TableCellProps) {
+}: ArkDatePicker.TableCellProps & CalendarTableCellRootContract) {
   const slots = recipe();
 
   return (

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { SkipNavRootContract } from "@pisagor/contracts";
   import { Ark } from "@ark-ui/svelte";
   import { skipNavRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
@@ -6,12 +7,13 @@
 
   const SKIP_NAV_ID = "skip-nav-content";
 
-  type Props = Omit<HTMLAnchorAttributes, "href" | "id"> & {
-    children?: import("svelte").Snippet;
-    id?: string;
-  } & {
-    recipe?: typeof skipNavRecipe;
-  };
+  type Props = Omit<HTMLAnchorAttributes, "href" | "id"> &
+    SkipNavRootContract & {
+      children?: import("svelte").Snippet;
+      id?: string;
+    } & {
+      recipe?: typeof skipNavRecipe;
+    };
 
   let {
     id = SKIP_NAV_ID,

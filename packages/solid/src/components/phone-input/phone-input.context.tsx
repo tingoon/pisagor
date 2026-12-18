@@ -1,3 +1,4 @@
+import type { PhoneInputContract } from "@pisagor/contracts";
 import type {
   PhoneInputRecipe,
   PhoneInputVariantProps,
@@ -11,7 +12,7 @@ type FormControlVariant = "primary" | "secondary";
 type PhoneInputSize = NonNullable<PhoneInputVariantProps["size"]>;
 
 interface PhoneInputContextValue {
-  classNames?: {}["classNames"];
+  classNames?: PhoneInputContract["classNames"];
   inputProps?: Omit<
     InputProps,
     "class" | "onChange" | "onBlur" | "size" | "type" | "value"

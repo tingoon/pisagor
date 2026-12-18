@@ -1,5 +1,5 @@
 import { type CardVariantProps, cardRecipe } from "@pisagor/recipes";
-import type { ComponentProps, ComponentPropsWithRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { createSlotContext } from "../utils";
 
 // #region Anatomy

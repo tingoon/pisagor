@@ -1,5 +1,8 @@
 import { Field as FieldPrimitive, type FieldTextareaProps } from "@ark-ui/vue";
-import type { TextareaRootContract } from "@pisagor/contracts";
+import type {
+  TextareaContract,
+  TextareaRootContract,
+} from "@pisagor/contracts";
 import { textareaRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
 import {
@@ -159,7 +162,8 @@ const Provider = defineComponent({
 // #endregion
 
 // #region Closed
-export interface TextareaProps extends Omit<TextareaRootProps, "onChange"> {
+export interface TextareaProps
+  extends Omit<TextareaRootProps, "onChange">, TextareaContract {
   /**
    * Whether to show a clear button when the textarea has a value.
    *

@@ -31,6 +31,10 @@ import type { InputProps } from "./input";
 import { InputGroup } from "./input-group";
 import { useLocale } from "./provider/context";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
+import type {
+  DatePickerContract,
+  DatePickerRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const {
@@ -54,12 +58,16 @@ export type DatePickerInputProps = DatePickerInputPrimitiveProps & {
   recipe?: typeof datePickerRecipe;
 };
 
-export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
+export type DatePickerTimeInputProps = Omit<
+  InputProps,
+  "clearable" | "recipe"
+> &
+  DatePickerRootContract;
 
-export interface DatePickerRootProps extends Omit<
-  DatePickerRootPrimitiveProps,
-  "onValueChange"
-> {
+export interface DatePickerRootProps
+  extends
+    Omit<DatePickerRootPrimitiveProps, "onValueChange">,
+    DatePickerRootContract {
   /** Visual shell variant. Defaults to `primary`. */
   variant?: FormControlVariant;
   onValueChange?: (value: DatePickerRootProps["value"]) => void;
@@ -274,7 +282,8 @@ function ShorthandClearTrigger(): JSX.Element {
   );
 }
 
-export interface DatePickerProps extends DatePickerRootProps {
+export interface DatePickerProps
+  extends DatePickerRootProps, DatePickerContract {
   /** Calendar content; defaults to month/year navigation and the day grid. */
   children?: JSX.Element;
   /**
@@ -294,7 +303,7 @@ export interface DatePickerProps extends DatePickerRootProps {
   size?: InputProps["size"];
 }
 
-export function DatePickerShorthand(props: DatePickerProps): JSX.Element {
+function DatePickerShorthand(props: DatePickerProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ToastItemContract } from "@pisagor/contracts";
   import { Toast as ToastPrimitive } from "@ark-ui/svelte";
   import type {
     ToastActionTriggerProps,
@@ -37,7 +38,7 @@
     iconProps?: Omit<HTMLAttributes<HTMLDivElement>, "class">;
     titleProps?: Omit<ToastTitleProps, "children" | "class">;
     toast: ToastOptions;
-  } & Pick<"classNames">;
+  } & Pick<ToastItemContract, "classNames">;
 
   let {
     actionsProps,

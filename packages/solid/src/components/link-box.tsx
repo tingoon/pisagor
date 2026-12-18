@@ -14,14 +14,13 @@ const { withContext, withProvider } = createSlotContext({
 export type LinkBoxRootProps = HTMLArkProps<"div">;
 
 export type LinkOverlayLinkProps = HTMLArkProps<"a">;
-export const Root: Component<LinkBoxRootProps> = withProvider<
+const Root: Component<LinkBoxRootProps> = withProvider<
   ComponentProps<typeof ark.div>
 >(ark.div, { name: "Root" });
 
-export const LinkOverlayLink = withContext<ComponentProps<typeof ark.a>>(
-  ark.a,
-  { name: "Overlay" },
-);
+const LinkOverlayLink = withContext<ComponentProps<typeof ark.a>>(ark.a, {
+  name: "Overlay",
+});
 // #endregion
 
 export const LinkBox = Object.assign(Root, {

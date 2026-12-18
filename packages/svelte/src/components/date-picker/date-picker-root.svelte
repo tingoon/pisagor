@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { DatePickerRootContract } from "@pisagor/contracts";
   import {
     DatePicker as DatePickerPrimitive,
     type DatePickerRootProps as ArkRootProps,
@@ -9,13 +10,14 @@
 
   type FormControlVariant = "primary" | "secondary";
 
-  type Props = Omit<ArkRootProps, "onValueChange"> & {
-    calendarRecipe?: typeof calendarRecipe;
-    onValueChange?: (value: ArkRootProps["value"]) => void;
-    variant?: FormControlVariant;
-  } & {
-    recipe?: typeof datePickerRecipe;
-  };
+  type Props = Omit<ArkRootProps, "onValueChange"> &
+    DatePickerRootContract & {
+      calendarRecipe?: typeof calendarRecipe;
+      onValueChange?: (value: ArkRootProps["value"]) => void;
+      variant?: FormControlVariant;
+    } & {
+      recipe?: typeof datePickerRecipe;
+    };
 
   let {
     variant,

@@ -158,7 +158,7 @@ const fileParts = {
   Size,
 };
 
-export const Item = Object.assign(FileShorthand, fileParts);
+export const FileItem = Object.assign(FileShorthand, fileParts);
 
 /** @deprecated Use `Item`. `File` shadows the global `File` constructor. */
 export const File = Object.assign(FileShorthand, fileParts);

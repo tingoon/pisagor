@@ -18,6 +18,7 @@ import type {
   UseTourProps,
 } from "@ark-ui/vue";
 import { PhCaretLeft, PhCaretRight, PhX } from "@phosphor-icons/vue";
+import type { TourRootContract } from "@pisagor/contracts";
 import { type TourRecipeSlot, tourRecipe } from "@pisagor/recipes";
 import {
   computed,
@@ -144,7 +145,7 @@ type TourEmit = NonNullable<Parameters<typeof useTour>[1]>;
  */
 
 export interface TourProps
-  extends UseTourProps, Omit<TourRootPrimitiveProps, "tour"> {
+  extends UseTourProps, Omit<TourRootPrimitiveProps, "tour">, TourRootContract {
   /** Per-slot class name overrides. */
   classNames?: Partial<Record<TourRecipeSlot, string>>;
   /**
@@ -323,7 +324,7 @@ export const TourShorthand = defineComponent({
                         h(
                           Button,
                           {
-                            class: classNames?.inlineCloseTriggerButton,
+                            class: classNames?.inlineCloseTrigger,
                             size: "icon-md",
                             variant: "ghost",
                           },

@@ -7,6 +7,7 @@ import type {
   RadioGroupRootProps as RadioGroupRootPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
+  RadioGroupRootContract,
   RadioGroupContract,
   RadioGroupItemRootContract,
   RadioGroupPresetItem as BaseRadioGroupPresetItem,
@@ -35,11 +36,10 @@ interface RadioGroupPresetItem extends Omit<BaseRadioGroupPresetItem, "label"> {
 export type RadioGroupRootProps = Omit<
   RadioGroupRootPrimitiveProps,
   "onValueChange"
-> & {
-  onValueChange?: (value: string | null) => void & {
-    recipe?: typeof radioGroupRecipe;
+> &
+  RadioGroupRootContract & {
+    onValueChange?: (value: string | null) => void;
   };
-};
 
 type RadioGroupItemProps = RadioGroupItemPrimitiveProps &
   RadioGroupItemRootContract;
@@ -114,7 +114,7 @@ export interface RadioGroupProps
   items?: RadioGroupPresetItem[];
 }
 
-export function RadioGroupShorthand(props: RadioGroupProps): JSX.Element {
+function RadioGroupShorthand(props: RadioGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (

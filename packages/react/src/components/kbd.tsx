@@ -1,4 +1,4 @@
-import type { KbdRootContract } from "@pisagor/contracts";
+import type { KbdGroupRootContract, KbdRootContract } from "@pisagor/contracts";
 import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 
@@ -6,6 +6,8 @@ export type KbdProps = ComponentProps<"kbd"> &
   KbdRootContract & {
     recipe?: typeof kbdRecipe;
   };
+
+export type KbdGroupProps = ComponentPropsWithRef<"div"> & KbdGroupRootContract;
 
 // #region Anatomy
 function Root({
@@ -24,11 +26,7 @@ function Root({
   );
 }
 
-function Group({
-  recipe = kbdGroupRecipe,
-  className,
-  ...rest
-}: ComponentPropsWithRef<"div">) {
+function Group({ recipe = kbdGroupRecipe, className, ...rest }: KbdGroupProps) {
   return <div {...rest} className={recipe({ className })} data-kbd-group="" />;
 }
 // #endregion

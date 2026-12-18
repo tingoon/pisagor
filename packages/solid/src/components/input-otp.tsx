@@ -8,7 +8,10 @@ import type {
   PinInputLabelProps,
   PinInputRootProps,
 } from "@ark-ui/solid";
-import type { InputOtpRootContract } from "@pisagor/contracts";
+import type {
+  InputOtpRootContract,
+  InputOtpContract,
+} from "@pisagor/contracts";
 import {
   type FormControlShellVariantProps,
   inputOtpRecipe,
@@ -125,7 +128,8 @@ const Separator = withContext<InputOTPSeparatorProps>("hr", {
 // #endregion
 
 // #region Shorthand
-export interface InputOTPProps extends Omit<InputOTPRootProps, "children"> {
+export interface InputOTPProps
+  extends Omit<InputOTPRootProps, "children">, InputOtpContract {
   /**
    * Number of input slots.
    *
@@ -136,7 +140,7 @@ export interface InputOTPProps extends Omit<InputOTPRootProps, "children"> {
   groupSize?: number;
 }
 
-export function InputOTPShorthand(props: InputOTPProps): JSX.Element {
+function InputOTPShorthand(props: InputOTPProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "groupSize",

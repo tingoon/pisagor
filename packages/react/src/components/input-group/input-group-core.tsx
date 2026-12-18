@@ -1,4 +1,5 @@
 import type {
+  InputGroupTextRootContract,
   InputGroupAddonRootContract,
   InputGroupButtonRootContract,
 } from "@pisagor/contracts";
@@ -18,9 +19,7 @@ import { Button, type ButtonProps } from "../button";
 import { useFormControlSurface } from "../surface/use-form-control-surface";
 
 export type InputGroupProps = ComponentProps<"div"> &
-  FormControlGroupShellVariantProps & {
-    recipe?: typeof inputGroupAddonRecipe;
-  };
+  FormControlGroupShellVariantProps;
 
 export type InputGroupAddonProps = ComponentProps<"div"> &
   InputGroupAddonRootContract;
@@ -29,7 +28,8 @@ export type InputGroupButtonProps = Omit<ButtonProps, "size" | "recipe"> &
   InputGroupButtonVariantProps &
   InputGroupButtonRootContract;
 
-type InputGroupTextProps = ComponentProps<"span">;
+export type InputGroupTextProps = ComponentProps<"span"> &
+  InputGroupTextRootContract;
 
 // #region Anatomy
 export function InputGroupRoot({

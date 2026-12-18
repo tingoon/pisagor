@@ -10,6 +10,7 @@ import Positioner from "./dialog-positioner.svelte";
 import Root from "./dialog-root.svelte";
 import Title from "./dialog-title.svelte";
 import Trigger from "./dialog-trigger.svelte";
+
 export type {
   DialogBackdropProps,
   DialogCloseTriggerProps,

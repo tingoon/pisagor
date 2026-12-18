@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { NavigationMenuRootContract } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { useLocale } from "../provider/context";
@@ -7,9 +8,10 @@
     withProvider,
   } from "./navigation-menu.context";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: Snippet;
-  };
+  type Props = HTMLAttributes<HTMLElement> &
+    NavigationMenuRootContract & {
+      children?: Snippet;
+    };
 
   let { children, ...rest }: Props = $props();
   const { m } = useLocale();

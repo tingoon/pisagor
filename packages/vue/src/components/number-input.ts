@@ -1,6 +1,9 @@
 import { NumberInput as NumberInputPrimitive } from "@ark-ui/vue";
 import { PhMinus, PhPlus } from "@phosphor-icons/vue";
-import type { NumberInputRootContract } from "@pisagor/contracts";
+import type {
+  NumberInputContract,
+  NumberInputRootContract,
+} from "@pisagor/contracts";
 import { numberInputRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { type Component, defineComponent, h, type PropType } from "vue";
@@ -170,7 +173,8 @@ const ClearTrigger = defineComponent({
 // #endregion
 
 // #region Shorthand
-export interface NumberInputProps extends NumberInputRootProps {
+export interface NumberInputProps
+  extends NumberInputRootProps, NumberInputContract {
   /**
    * Whether to show a clear button when the input has a value.
    *

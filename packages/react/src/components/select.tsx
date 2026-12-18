@@ -1,45 +1,69 @@
 import { Portal } from "@ark-ui/react/portal";
 import { Select as ArkSelect } from "@ark-ui/react/select";
-import { createListCollection } from "@ark-ui/react/collection";
+import {
+  createListCollection,
+  type CollectionItem,
+} from "@ark-ui/react/collection";
 import { CaretUpDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import type {
   SelectContract,
   SelectPresetItem as BaseSelectPresetItem,
+  SelectRootContract,
 } from "@pisagor/contracts";
 import { selectRecipe } from "@pisagor/recipes";
-import type { ComponentProps } from "react";
 import { createSlotContext } from "../utils";
+import { useFormControlSurface } from "./surface/use-form-control-surface";
 import { useLocale } from "./provider/context";
 import { Separator } from "./separator";
 
 // #region Anatomy
-const { withContext, withProvider, useSlots } = createSlotContext({
+const { Context, withContext, useSlots } = createSlotContext({
   name: "Select",
   recipe: selectRecipe,
 });
 
 const SelectContext = ArkSelect.Context;
 
-const RootBase = withProvider(ArkSelect.Root, "root");
+export type SelectRootProps<T extends CollectionItem = CollectionItem> = Omit<
+  ArkSelect.RootProps<T>,
+  "onValueChange"
+> &
+  SelectRootContract &
+  Pick<SelectContract, "classNames"> & {
+    onValueChange?: (value: string | string[]) => void;
+  };
 
-function Root({
+function Root<T extends CollectionItem = CollectionItem>({
   children,
   onValueChange,
+  size = "md",
+  variant,
+  surfaceVariant,
+  recipe = selectRecipe,
+  classNames,
   ...rest
-}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
-  onValueChange?: (value: string | string[]) => void;
-}) {
-  return (
-    <RootBase
-      {...rest}
-      onValueChange={
-        onValueChange ? (details) => onValueChange(details.value) : undefined
-      }
-    >
-      {children}
+}: SelectRootProps<T>) {
+  const surfaceFromContext = useFormControlSurface();
+  const resolved = {
+    size,
+    surfaceVariant: surfaceVariant ?? surfaceFromContext,
+    variant,
+  };
+  const slots = recipe(resolved);
 
-      <ArkSelect.HiddenSelect />
-    </RootBase>
+  return (
+    <Context value={{ classNames, slots, variants: resolved as never }}>
+      <ArkSelect.Root
+        {...rest}
+        onValueChange={
+          onValueChange ? (details) => onValueChange(details.value) : undefined
+        }
+      >
+        {children}
+
+        <ArkSelect.HiddenSelect />
+      </ArkSelect.Root>
+    </Context>
   );
 }
 
@@ -99,7 +123,7 @@ interface PresetItem extends Omit<BaseSelectPresetItem, "label"> {
 // #region Shorthand
 export interface SelectProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "collection">,
+    Omit<SelectRootProps, "children" | "collection" | "classNames">,
     Omit<SelectContract, "items" | "placeholder"> {
   /**
    * Whether to show a clear button when a value is selected.

@@ -3,12 +3,7 @@ import { Portal } from "@ark-ui/react/portal";
 import { XIcon } from "@phosphor-icons/react";
 import type { DialogContract } from "@pisagor/contracts";
 import { dialogRecipe } from "@pisagor/recipes";
-import type {
-  ComponentProps,
-  ComponentPropsWithRef,
-  ReactNode,
-  ReactElement,
-} from "react";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
 import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
@@ -52,7 +47,7 @@ const InlineCloseTrigger = withContext(ArkDialog.CloseTrigger, {
 // #region Shorthand
 export interface DialogProps
   extends
-    Omit<ComponentProps<typeof Root>, "title">,
+    Omit<ComponentProps<typeof Root>, "title" | "classNames">,
     Omit<DialogContract, "actions" | "description" | "title" | "trigger"> {
   actions?: ReactNode;
   description?: ReactNode;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { BottomNavigationItemRootContract } from "@pisagor/contracts";
   import { Ark } from "@ark-ui/svelte";
   import type { HTMLAnchorAttributes } from "svelte/elements";
   import {
@@ -6,14 +7,15 @@
     withBottomNavigationItemProvider,
   } from "./bottom-navigation.context";
 
-  type Props = HTMLAnchorAttributes & {
-    /** Marks the item as the current page. Defaults to `value === root value`. */
-    current?: boolean;
-    /** Whether the item is disabled. */
-    disabled?: boolean;
-    /** Identifier compared with the root `value`. */
-    value?: string;
-  };
+  type Props = HTMLAnchorAttributes &
+    BottomNavigationItemRootContract & {
+      /** Marks the item as the current page. Defaults to `value === root value`. */
+      current?: boolean;
+      /** Whether the item is disabled. */
+      disabled?: boolean;
+      /** Identifier compared with the root `value`. */
+      value?: string;
+    };
 
   let {
     children,

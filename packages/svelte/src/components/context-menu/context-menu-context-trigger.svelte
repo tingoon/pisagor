@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ContextMenuRootContract } from "@pisagor/contracts";
   import {
     Menu as MenuPrimitive,
     type MenuContextTriggerProps,
@@ -6,9 +7,10 @@
   import { contextMenuRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
 
-  type Props = MenuContextTriggerProps & {
-    recipe?: typeof contextMenuRecipe;
-  };
+  type Props = MenuContextTriggerProps &
+    ContextMenuRootContract & {
+      recipe?: typeof contextMenuRecipe;
+    };
 
   let {
     recipe = contextMenuRecipe,

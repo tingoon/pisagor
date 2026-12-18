@@ -6,8 +6,6 @@ const brandTextareaRecipe = tv({
   extend: textareaRecipe,
   slots: {
     clearableRoot: "caret-emerald-600",
-    rootLayout:
-      "caret-emerald-600 focus-visible:border-emerald-600 focus-visible:ring-emerald-600/24",
   },
   variants: {},
 });

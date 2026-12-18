@@ -2,6 +2,7 @@ import {
   AngleSlider as AngleSliderPrimitive,
   useAngleSliderContext,
 } from "@ark-ui/vue";
+import type { CircularSliderContract } from "@pisagor/contracts";
 import { circularSliderRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType, unref } from "vue";
@@ -138,11 +139,11 @@ const Control = withContext(AngleSliderPrimitive.Control, {
   name: "Control",
 });
 
-export const MarkerGroup = withContext(AngleSliderPrimitive.MarkerGroup, {
+const MarkerGroup = withContext(AngleSliderPrimitive.MarkerGroup, {
   name: "MarkerGroup",
 });
 
-export const HiddenInput = AngleSliderPrimitive.HiddenInput;
+const HiddenInput = AngleSliderPrimitive.HiddenInput;
 
 const ValueTextBase = withContext(AngleSliderPrimitive.ValueText, {
   name: "ValueText",
@@ -150,7 +151,7 @@ const ValueTextBase = withContext(AngleSliderPrimitive.ValueText, {
 });
 
 /** Value text; renders the numeric angle when no children are given. */
-export const ValueText = defineComponent({
+const ValueText = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.ValueText",
   setup(_, { attrs, slots }) {
@@ -166,7 +167,7 @@ export const ValueText = defineComponent({
 });
 
 /** SVG progress ring (track + range) sized from the root geometry. */
-export const Ring = defineComponent({
+const Ring = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Ring",
   props: {
@@ -261,7 +262,7 @@ const Thumb = defineComponent({
 });
 
 /** Marker sized and offset from the ring geometry. */
-export const Marker = defineComponent({
+const Marker = defineComponent({
   inheritAttrs: false,
   name: "CircularSlider.Marker",
   props: {
@@ -312,7 +313,8 @@ const ValueNumber = defineComponent({
   },
 });
 
-export interface CircularSliderProps extends CircularSliderRootProps {
+export interface CircularSliderProps
+  extends CircularSliderRootProps, CircularSliderContract {
   /** Props forwarded to the hidden input element. */
   hiddenInputProps?: Record<string, unknown>;
   /** Visible label rendered inside the slider; also the `label` slot. */
@@ -400,7 +402,7 @@ export const CircularSliderShorthand = defineComponent({
         ]),
         label ? h(Label, { class: classNames?.label }, label) : null,
         props.showValue
-          ? h(ValueText, { class: classNames?.value }, () => [
+          ? h(ValueText, { class: classNames?.valueText }, () => [
               prefix?.(),
               h(ValueNumber),
               suffix?.(),

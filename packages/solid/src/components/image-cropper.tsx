@@ -11,6 +11,10 @@ import { imageCropperRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
 import { createSlotContext } from "../internal";
+import type {
+  ImageCropperContract,
+  ImageCropperRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { useStyles, withContext, withProvider } = createSlotContext({
@@ -20,7 +24,8 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type ImageCropperRootProps = ImageCropperRootPrimitiveProps;
+export type ImageCropperRootProps = ImageCropperRootPrimitiveProps &
+  ImageCropperRootContract;
 
 const handlePositions = ["n", "e", "s", "w", "ne", "se", "sw", "nw"] as const;
 const Root = withProvider<ImageCropperRootProps>(ImageCropperPrimitive.Root, {
@@ -68,10 +73,8 @@ const Grid = withContext<ImageCropperGridProps>(ImageCropperPrimitive.Grid, {
 // #endregion
 
 // #region Shorthand
-export interface ImageCropperProps extends Omit<
-  ImageCropperRootProps,
-  "children"
-> {
+export interface ImageCropperProps
+  extends Omit<ImageCropperRootProps, "children">, ImageCropperContract {
   /** Image URL. */
   src: string;
   /** Image alt text. */
@@ -84,7 +87,7 @@ export interface ImageCropperProps extends Omit<
   axis?: "horizontal" | "vertical" | "both" | "none";
 }
 
-export function ImageCropperShorthand(props: ImageCropperProps): JSX.Element {
+function ImageCropperShorthand(props: ImageCropperProps): JSX.Element {
   const [local, rest] = splitProps(props, ["alt", "axis", "classNames", "src"]);
   const axis = () => local.axis ?? "both";
 

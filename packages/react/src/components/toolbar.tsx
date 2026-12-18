@@ -32,7 +32,7 @@ const Actions = withContext("div", {
 // #region Shorthand
 export interface ToolbarProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "title">,
+    Omit<ComponentProps<typeof Root>, "children" | "title" | "classNames">,
     ToolbarContract {
   actions?: ReactNode;
   description?: ReactNode;

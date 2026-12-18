@@ -1,5 +1,6 @@
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 import { Portal } from "@ark-ui/react/portal";
+import type { ContextMenuRootContract } from "@pisagor/contracts";
 import { contextMenuRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import type {
   ComponentProps,
@@ -9,12 +10,15 @@ import type {
 } from "react";
 import { DropdownMenu } from "./dropdown-menu";
 
+export type ContextMenuContextTriggerProps = ArkMenu.ContextTriggerProps &
+  ContextMenuRootContract;
+
 // #region Anatomy
 function ContextTrigger({
   recipe = contextMenuRecipe,
   className,
   ...rest
-}: ArkMenu.ContextTriggerProps) {
+}: ContextMenuContextTriggerProps) {
   return <ArkMenu.ContextTrigger {...rest} className={recipe({ className })} />;
 }
 
@@ -33,20 +37,14 @@ Shortcut.displayName = "ContextMenu.Shortcut";
 // #endregion
 
 // #region Shorthand
-export interface ContextMenuProps extends ComponentProps<
-  typeof DropdownMenu.Root
+export interface ContextMenuProps extends Omit<
+  ComponentProps<typeof DropdownMenu.Root>,
+  "children"
 > {
   /** Menu items. */
   children?: ReactNode;
   /** Area that opens the menu on right-click or long press. */
   trigger?: ReactElement;
-
-  /**
-   * Style recipe override.
-   *
-   * @defaultValue contextMenuRecipe
-   */
-  recipe?: typeof contextMenuRecipe;
 }
 
 function ContextMenuShorthand({

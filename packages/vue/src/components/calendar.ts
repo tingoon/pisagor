@@ -131,7 +131,7 @@ const Trigger = defineComponent({
   },
 });
 
-export const PresetTrigger = defineComponent({
+const PresetTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.PresetTrigger",
   setup(_, { attrs, slots }) {
@@ -140,7 +140,7 @@ export const PresetTrigger = defineComponent({
   },
 });
 
-export const ViewDate = defineComponent({
+const ViewDate = defineComponent({
   inheritAttrs: false,
   name: "Calendar.ViewDate",
   props: {
@@ -155,12 +155,12 @@ export const ViewDate = defineComponent({
     return () =>
       h(DatePickerPrimitive.RangeText as ArkPart, {
         ...attrs,
-        class: cn(styles.slots.rangeText(), props.class),
+        class: cn(styles.slots.viewDate(), props.class),
       });
   },
 });
 
-export const TodayTrigger = defineComponent({
+const TodayTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TodayTrigger",
   props: {
@@ -190,7 +190,7 @@ export const TodayTrigger = defineComponent({
   },
 });
 
-export const ClearTrigger = defineComponent({
+const ClearTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.ClearTrigger",
   setup(_, { attrs, slots }) {
@@ -211,7 +211,7 @@ const MonthSelectBase = withContext(DatePickerPrimitive.MonthSelect, {
   slot: "monthSelect",
 });
 
-export const YearSelect = defineComponent({
+const YearSelect = defineComponent({
   inheritAttrs: false,
   name: "Calendar.YearSelect",
   props: {
@@ -247,7 +247,7 @@ export const YearSelect = defineComponent({
   },
 });
 
-export const MonthSelect = defineComponent({
+const MonthSelect = defineComponent({
   inheritAttrs: false,
   name: "Calendar.MonthSelect",
   props: {
@@ -283,7 +283,7 @@ export const MonthSelect = defineComponent({
   },
 });
 
-export const View = defineComponent({
+const View = defineComponent({
   inheritAttrs: false,
   name: "Calendar.View",
   props: {
@@ -349,7 +349,7 @@ const PrevTriggerBase = withContext(DatePickerPrimitive.PrevTrigger, {
  * Previous trigger with a localized default `aria-label`; pass your button /
  * icon.
  */
-export const PrevTrigger = defineComponent({
+const PrevTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.PrevTrigger",
   setup(_props, { attrs, slots }) {
@@ -369,7 +369,7 @@ const NextTriggerBase = withContext(DatePickerPrimitive.NextTrigger, {
 });
 
 /** Next trigger with a localized default `aria-label`; pass your button / icon. */
-export const NextTrigger = defineComponent({
+const NextTrigger = defineComponent({
   inheritAttrs: false,
   name: "Calendar.NextTrigger",
   setup(_props, { attrs, slots }) {
@@ -384,7 +384,7 @@ export const NextTrigger = defineComponent({
   },
 });
 
-export const Table = defineComponent({
+const Table = defineComponent({
   inheritAttrs: false,
   name: "Calendar.Table",
   props: {
@@ -470,7 +470,7 @@ export const TableDays = defineComponent({
   },
 });
 
-export const TableNextMonth = defineComponent({
+const TableNextMonth = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableNextMonth",
   props: {
@@ -512,7 +512,7 @@ export const TableNextMonth = defineComponent({
   },
 });
 
-export const TableHead = defineComponent({
+const TableHead = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableHead",
   setup(_, { attrs, slots }) {
@@ -578,7 +578,7 @@ export const TableBody = defineComponent({
   },
 });
 
-export const TableCell = defineComponent({
+const TableCell = defineComponent({
   inheritAttrs: false,
   name: "Calendar.TableCell",
   props: {

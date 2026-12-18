@@ -11,7 +11,7 @@ import type {
   DrawerTitleProps,
   DrawerTriggerProps,
 } from "@ark-ui/solid";
-import type { DrawerRootContract } from "@pisagor/contracts";
+import type { DrawerRootContract, DrawerContract } from "@pisagor/contracts";
 import { drawerRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -120,7 +120,8 @@ const CloseTrigger = withContext<DrawerCloseTriggerProps>(
 // #endregion
 
 // #region Shorthand
-export interface DrawerProps extends Omit<DrawerRootProps, "title"> {
+export interface DrawerProps
+  extends Omit<DrawerRootProps, "title">, DrawerContract {
   /** Footer action area. */
   actions?: JSX.Element;
   /** Supporting copy in the header. */
@@ -142,7 +143,7 @@ export interface DrawerProps extends Omit<DrawerRootProps, "title"> {
     | ((props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) => JSX.Element);
 }
 
-export function DrawerShorthand(props: DrawerProps): JSX.Element {
+function DrawerShorthand(props: DrawerProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
     "children",
@@ -179,7 +180,7 @@ export function DrawerShorthand(props: DrawerProps): JSX.Element {
 
         <Positioner class={local.classNames?.positioner}>
           <Content class={local.classNames?.content}>
-            <Grabber class={local.classNames?.grabberWrapper}>
+            <Grabber class={local.classNames?.grabber}>
               <GrabberIndicator class={local.classNames?.grabber} />
             </Grabber>
 

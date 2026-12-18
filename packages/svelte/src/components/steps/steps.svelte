@@ -1,5 +1,8 @@
 <script lang="ts">
-  import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
+  import type {
+    StepsPresetItem as BaseStepsPresetItem,
+    StepsContract,
+  } from "@pisagor/contracts";
   import { CaretLeftIcon, CaretRightIcon, CheckIcon } from "phosphor-svelte";
   import type { ComponentProps, Snippet } from "svelte";
   import Button from "../button.svelte";
@@ -30,18 +33,19 @@
     title?: Renderable;
   }
 
-  type Props = Omit<ComponentProps<typeof StepsRoot>, "children" | "count"> & {
-    /** Content shown once every step is complete. */
-    completedContent?: Renderable;
-    /** Steps to render; `count` is derived from the list length. */
-    items: StepsPresetItem[];
-    /**
-     * Whether to render the back / next buttons.
-     *
-     * @defaultValue true
-     */
-    showControls?: boolean;
-  };
+  type Props = Omit<ComponentProps<typeof StepsRoot>, "children" | "count"> &
+    StepsContract & {
+      /** Content shown once every step is complete. */
+      completedContent?: Renderable;
+      /** Steps to render; `count` is derived from the list length. */
+      items: StepsPresetItem[];
+      /**
+       * Whether to render the back / next buttons.
+       *
+       * @defaultValue true
+       */
+      showControls?: boolean;
+    };
 
   let {
     classNames,

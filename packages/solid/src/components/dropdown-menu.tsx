@@ -18,7 +18,10 @@ import type {
   MenuTriggerItemProps,
   MenuTriggerProps,
 } from "@ark-ui/solid";
-import type { DropdownMenuItemRootContract } from "@pisagor/contracts";
+import type {
+  DropdownMenuItemRootContract,
+  DropdownMenuContract,
+} from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -237,7 +240,8 @@ const ItemIndicator = withItemContext<DropdownMenuItemIndicatorProps>(
 // #endregion
 
 // #region Shorthand
-export interface DropdownMenuProps extends DropdownMenuRootProps {
+export interface DropdownMenuProps
+  extends DropdownMenuRootProps, DropdownMenuContract {
   /** Menu items. */
   children?: JSX.Element;
   /**
@@ -250,7 +254,7 @@ export interface DropdownMenuProps extends DropdownMenuRootProps {
   trigger?: DialogTriggerRender;
 }
 
-export function DropdownMenuShorthand(props: DropdownMenuProps): JSX.Element {
+function DropdownMenuShorthand(props: DropdownMenuProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

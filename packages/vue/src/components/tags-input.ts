@@ -4,6 +4,7 @@ import {
 } from "@ark-ui/vue";
 import { PhX } from "@phosphor-icons/vue";
 import type {
+  TagsInputContract,
   TagsInputItemRootContract,
   TagsInputRootContract,
 } from "@pisagor/contracts";
@@ -147,7 +148,7 @@ const Control = withContext(TagsInputPrimitive.Control, {
 });
 
 // Cast: the Ark input props union is too complex for `withContext` to infer.
-export const Input = withContext(TagsInputPrimitive.Input as Component, {
+const Input = withContext(TagsInputPrimitive.Input as Component, {
   name: "Input",
 });
 
@@ -156,7 +157,7 @@ const ClearTriggerBase = withContext(TagsInputPrimitive.ClearTrigger, {
 });
 
 /** Clear-all trigger with a localized default `aria-label`. */
-export const ClearTrigger = defineComponent({
+const ClearTrigger = defineComponent({
   inheritAttrs: false,
   name: "TagsInput.ClearTrigger",
   setup(_, { attrs, slots }) {
@@ -181,7 +182,7 @@ export const ItemPreview = withItemContext(TagsInputPrimitive.ItemPreview, {
   slot: "itemPreview",
 });
 
-export const ItemText = withItemContext(TagsInputPrimitive.ItemText, {
+const ItemText = withItemContext(TagsInputPrimitive.ItemText, {
   name: "ItemText",
   slot: "itemText",
 });
@@ -208,15 +209,18 @@ export const ItemDeleteTrigger = defineComponent({
 });
 
 // Cast: the Ark input props union is too complex for `withContext` to infer.
-export const ItemInput = withItemContext(
-  TagsInputPrimitive.ItemInput as Component,
-  { name: "ItemInput", slot: "itemInput" },
-);
+const ItemInput = withItemContext(TagsInputPrimitive.ItemInput as Component, {
+  name: "ItemInput",
+  slot: "itemInput",
+});
 // #endregion
 
 // #region Shorthand
 export interface TagsInputProps
-  extends TagsInputRootProps, Pick<TagsInputRootContract, "variant"> {
+  extends
+    TagsInputRootProps,
+    Pick<TagsInputRootContract, "variant">,
+    TagsInputContract {
   /**
    * Whether to show the clear-all button when there are tags.
    *

@@ -16,6 +16,9 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
+export type TimelineDescriptionProps = ComponentProps<"div">;
+export type TimelineTitleProps = ComponentProps<"div">;
+export type TimelineContentProps = ComponentProps<"div">;
 export type TimelineRootProps = ComponentProps<"ol"> &
   Omit<TimelineRootContract, "items"> & {
     recipe?: typeof timelineRecipe;
@@ -34,7 +37,7 @@ export interface TimelinePresetItem extends Omit<
   description?: JSX.Element;
   indicator?: JSX.Element;
 }
-export function Root(props: TimelineRootProps): JSX.Element {
+function Root(props: TimelineRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["orientation", "recipe", "class"]);
   const orientation = () => local.orientation ?? "vertical";
 
@@ -87,7 +90,7 @@ export interface TimelineProps
   items?: TimelinePresetItem[];
 }
 
-export function TimelineShorthand(props: TimelineProps): JSX.Element {
+function TimelineShorthand(props: TimelineProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (

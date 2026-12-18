@@ -15,6 +15,7 @@ import type {
   ListboxValueTextProps,
 } from "@ark-ui/solid";
 import type {
+  ListboxRootContract,
   ListboxItemRootContract,
   ListboxPresetItem as BaseListboxPresetItem,
   ListboxContract,
@@ -57,11 +58,11 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
   "onValueChange"
 > & {
   onValueChange?: (value: string | string[]) => void;
-} & Omit<"emptyText" | "items">;
+} & Omit<ListboxRootContract, "emptyText" | "items">;
 
 export type ListboxItemProps = ListboxItemPrimitiveProps &
   ListboxItemRootContract;
-export function Root<T extends CollectionItem = CollectionItem>(
+function Root<T extends CollectionItem = CollectionItem>(
   props: ListboxRootProps<T>,
 ): JSX.Element {
   const [local, rest] = splitProps(props as ListboxRootProps, [
@@ -104,28 +105,28 @@ const Item = withListboxItemProvider<ListboxItemProps>(ListboxPrimitive.Item, {
   slot: "item",
 });
 
-export const ItemText = withListboxItemContext<ListboxItemTextProps>(
+const ItemText = withListboxItemContext<ListboxItemTextProps>(
   ListboxPrimitive.ItemText,
   { name: "ItemText", slot: "itemText" },
 );
 
-export const ItemGroup = withListboxContext<ListboxItemGroupPrimitiveProps>(
+const ItemGroup = withListboxContext<ListboxItemGroupPrimitiveProps>(
   ListboxPrimitive.ItemGroup,
   { name: "ItemGroup" },
 );
 
-export const ItemGroupLabel = withListboxContext<ListboxItemGroupLabelProps>(
+const ItemGroupLabel = withListboxContext<ListboxItemGroupLabelProps>(
   ListboxPrimitive.ItemGroupLabel,
   { name: "ItemGroupLabel" },
 );
 
-export const ValueText = withListboxContext<ListboxValueTextProps>(
+const ValueText = withListboxContext<ListboxValueTextProps>(
   ListboxPrimitive.ValueText,
   { name: "ValueText" },
 );
 
 /** Selected-item indicator; render your own icon inside. */
-export const ItemIndicator = withListboxItemContext<ListboxItemIndicatorProps>(
+const ItemIndicator = withListboxItemContext<ListboxItemIndicatorProps>(
   ListboxPrimitive.ItemIndicator,
   { name: "ItemIndicator", slot: "itemIndicator" },
 );
@@ -136,7 +137,7 @@ const EmptyBase = withListboxContext<ListboxEmptyProps>(
 );
 
 /** Empty state with localized default text. */
-export function Empty(props: ListboxEmptyProps): JSX.Element {
+function Empty(props: ListboxEmptyProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["children"]);
 
@@ -145,7 +146,7 @@ export function Empty(props: ListboxEmptyProps): JSX.Element {
   );
 }
 
-export function Shortcut(props: DropdownMenuShortcutProps): JSX.Element {
+function Shortcut(props: DropdownMenuShortcutProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
 
   return (
@@ -166,7 +167,7 @@ export interface ListboxProps
   items?: ListboxPresetItem[];
 }
 
-export function ListboxShorthand(props: ListboxProps): JSX.Element {
+function ListboxShorthand(props: ListboxProps): JSX.Element {
   const [local, rest] = splitProps(props, ["collection", "items", "emptyText"]);
   const items = createMemo(() => local.items ?? []);
   const collection = createMemo(

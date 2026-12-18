@@ -198,14 +198,14 @@ function FileList(
             }
             when={isImage}
           >
-            <ItemPreviewImage class={props.itemClassNames?.previewImage} />
+            <ItemPreviewImage class={props.itemClassNames?.itemPreviewImage} />
           </Show>
         </ItemPreview>
         <div
           class={itemSlots.content({ class: props.itemClassNames?.content })}
         >
-          <ItemName class={props.itemClassNames?.name} />
-          <ItemSizeText class={props.itemClassNames?.sizeText} />
+          <ItemName class={props.itemClassNames?.itemName} />
+          <ItemSizeText class={props.itemClassNames?.itemSizeText} />
           <For each={errors}>
             {(code) => (
               <div
@@ -230,7 +230,7 @@ function FileList(
               <XIcon aria-hidden />
             </Button>
           )}
-          class={props.itemClassNames?.deleteTrigger}
+          class={props.itemClassNames?.itemDeleteTrigger}
         />
       </Item>
     );
@@ -311,7 +311,7 @@ export interface FileUploadProps
   trigger?: DialogTriggerRender;
 }
 
-export function FileUploadShorthand(props: FileUploadProps): JSX.Element {
+function FileUploadShorthand(props: FileUploadProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "clearTrigger",

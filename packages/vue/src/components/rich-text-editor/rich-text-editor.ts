@@ -115,7 +115,7 @@ const RootBase = withProvider<RichTextEditorRootProps>("div", {
   name: "Root",
 });
 
-const Root = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Root",
   props: richTextEditorRootProps,
@@ -234,7 +234,7 @@ const ToolbarBase = withContext<RichTextEditorToolbarProps>("div", {
   name: "Toolbar",
 });
 
-const Toolbar = defineComponent({
+export const Toolbar = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Toolbar",
   props: {
@@ -339,7 +339,7 @@ const ContentBase = withContext<RichTextEditorContentProps>("div", {
   name: "Content",
 });
 
-const Content = defineComponent({
+export const Content = defineComponent({
   inheritAttrs: false,
   name: "RichTextEditor.Content",
   props: {

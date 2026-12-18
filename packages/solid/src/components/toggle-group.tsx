@@ -84,7 +84,7 @@ export interface ToggleGroupRootProps
    */
   recipe?: typeof toggleGroupRecipe;
 }
-export function Root(props: ToggleGroupRootProps): JSX.Element {
+function Root(props: ToggleGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "size",
     "variant",
@@ -149,7 +149,7 @@ export function Root(props: ToggleGroupRootProps): JSX.Element {
 }
 
 /** Item; styled like `Toggle` from the group's `variant` / `size`. */
-export function Item(props: ToggleGroupItemProps): JSX.Element {
+function Item(props: ToggleGroupItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const ctx = useToggleGroup();
 
@@ -177,7 +177,7 @@ export interface ToggleGroupProps
   items?: ToggleGroupPresetItem[];
 }
 
-export function ToggleGroupShorthand(props: ToggleGroupProps): JSX.Element {
+function ToggleGroupShorthand(props: ToggleGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (

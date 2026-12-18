@@ -7,7 +7,10 @@ import type {
   CheckboxRootProps as CheckboxRootPrimitiveProps,
 } from "@ark-ui/vue";
 import { PhCheck, PhMinus } from "@phosphor-icons/vue";
-import type { CheckboxRootContract } from "@pisagor/contracts";
+import type {
+  CheckboxContract,
+  CheckboxRootContract,
+} from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
@@ -117,7 +120,7 @@ const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
 // #endregion
 
 // #region Shorthand
-export interface CheckboxProps extends CheckboxRootProps {
+export interface CheckboxProps extends CheckboxRootProps, CheckboxContract {
   /** Visible label rendered next to the control; also the `label` slot. */
   label?: string;
 }

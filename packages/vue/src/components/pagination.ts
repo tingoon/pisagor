@@ -2,6 +2,7 @@ import {
   Pagination as PaginationPrimitive,
   usePaginationContext,
 } from "@ark-ui/vue";
+import type { PaginationContract } from "@pisagor/contracts";
 import { PhCaretLeft, PhCaretRight, PhDotsThree } from "@phosphor-icons/vue";
 import { buttonRecipe, paginationRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
@@ -46,11 +47,11 @@ const Root = withProvider(PaginationPrimitive.Root, {
   slot: "root",
 });
 
-export const PrevTrigger = withContext(PaginationPrimitive.PrevTrigger, {
+const PrevTrigger = withContext(PaginationPrimitive.PrevTrigger, {
   name: "PrevTrigger",
 });
 
-export const NextTrigger = withContext(PaginationPrimitive.NextTrigger, {
+const NextTrigger = withContext(PaginationPrimitive.NextTrigger, {
   name: "NextTrigger",
 });
 
@@ -58,12 +59,12 @@ const Item = withContext(PaginationPrimitive.Item, {
   name: "Item",
 });
 
-export const Ellipsis = withContext(PaginationPrimitive.Ellipsis, {
+const Ellipsis = withContext(PaginationPrimitive.Ellipsis, {
   name: "Ellipsis",
 });
 
 /** Link styled as a page button; for URL-driven pagination. Not an Ark part. */
-export const ItemLink = defineComponent({
+const ItemLink = defineComponent({
   inheritAttrs: false,
   name: "ItemLink",
   props: {
@@ -130,7 +131,8 @@ export const ItemLink = defineComponent({
 // #endregion
 
 // #region Shorthand
-export interface PaginationProps extends PaginationRootProps {}
+export interface PaginationProps
+  extends PaginationRootProps, PaginationContract {}
 
 export const PaginationShorthand = defineComponent({
   inheritAttrs: false,

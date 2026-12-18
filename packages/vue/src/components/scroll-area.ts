@@ -1,5 +1,8 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@ark-ui/vue";
-import type { ScrollAreaRootContract } from "@pisagor/contracts";
+import type {
+  ScrollAreaContract,
+  ScrollAreaRootContract,
+} from "@pisagor/contracts";
 import { scrollAreaRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
@@ -35,7 +38,8 @@ const Corner = withContext(ScrollAreaPrimitive.Corner, {
 // #endregion
 
 // #region Shorthand
-export interface ScrollAreaProps extends ScrollAreaRootContract {
+export interface ScrollAreaProps
+  extends ScrollAreaRootContract, ScrollAreaContract {
   class?: unknown;
   scrollFade?: boolean;
   scrollbarProps?: Record<string, unknown>;

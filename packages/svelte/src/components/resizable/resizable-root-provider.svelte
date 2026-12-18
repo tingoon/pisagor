@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ResizableRootContract } from "@pisagor/contracts";
   import {
     Splitter as SplitterPrimitive,
     type SplitterRootProviderProps,
@@ -7,9 +8,10 @@
   import { cn } from "@pisagor/utils";
   import { Context } from "./resizable.context";
 
-  type Props = SplitterRootProviderProps & {
-    recipe?: typeof resizableRecipe;
-  };
+  type Props = SplitterRootProviderProps &
+    ResizableRootContract & {
+      recipe?: typeof resizableRecipe;
+    };
 
   let {
     children,

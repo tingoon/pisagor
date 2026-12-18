@@ -1,8 +1,8 @@
 import {
-  RichTextEditorContent,
-  RichTextEditorRoot,
+  Content,
   RichTextEditorShorthand,
-  RichTextEditorToolbar,
+  Root,
+  Toolbar,
 } from "./rich-text-editor";
 
 export type {
@@ -13,7 +13,7 @@ export type {
 export { useRichTextEditor } from "./rich-text-editor";
 
 export const RichTextEditor = Object.assign(RichTextEditorShorthand, {
-  Content: RichTextEditorContent,
-  Root: RichTextEditorRoot,
-  Toolbar: RichTextEditorToolbar,
+  Content,
+  Root,
+  Toolbar,
 });

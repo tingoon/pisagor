@@ -8,6 +8,7 @@ import type {
   ListboxItemRootContract,
   ListboxPresetItem as BaseListboxPresetItem,
   ListboxContract,
+  ListboxRootContract,
 } from "@pisagor/contracts";
 import {
   dropdownMenuRecipe,
@@ -47,7 +48,7 @@ export type ListboxRootProps<T extends CollectionItem = CollectionItem> = Omit<
 > & {
   collection?: ListCollection<T>;
   onValueChange?: (value: string | string[]) => void;
-} & Omit<"emptyText" | "items">;
+} & Omit<ListboxRootContract, "emptyText" | "items">;
 
 export interface ListboxItemProps extends ListboxItemRootContract {
   class?: ClassValue;
@@ -94,21 +95,20 @@ const Item = withListboxItemProvider<ListboxItemRootContract>(
   { name: "Item", slot: "item" },
 );
 
-export const ItemText = withListboxItemContext(ListboxPrimitive.ItemText, {
+const ItemText = withListboxItemContext(ListboxPrimitive.ItemText, {
   name: "ItemText",
   slot: "itemText",
 });
 
-export const ItemGroup = withListboxContext(ListboxPrimitive.ItemGroup, {
+const ItemGroup = withListboxContext(ListboxPrimitive.ItemGroup, {
   name: "ItemGroup",
 });
 
-export const ItemGroupLabel = withListboxContext(
-  ListboxPrimitive.ItemGroupLabel,
-  { name: "ItemGroupLabel" },
-);
+const ItemGroupLabel = withListboxContext(ListboxPrimitive.ItemGroupLabel, {
+  name: "ItemGroupLabel",
+});
 
-export const ValueText = withListboxContext(ListboxPrimitive.ValueText, {
+const ValueText = withListboxContext(ListboxPrimitive.ValueText, {
   name: "ValueText",
 });
 

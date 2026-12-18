@@ -446,7 +446,7 @@ const Handle = defineComponent({
   },
 });
 
-export const ItemContent = defineComponent({
+const ItemContent = defineComponent({
   inheritAttrs: false,
   name: "ItemContent",
   props: {

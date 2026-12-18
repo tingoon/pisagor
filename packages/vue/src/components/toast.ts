@@ -3,6 +3,10 @@ import {
   Toaster as ToasterPrimitive,
   createToaster,
 } from "@ark-ui/vue";
+import type {
+  ToastItemContract,
+  ToastItemRootContract,
+} from "@pisagor/contracts";
 import {
   PhCheckCircle,
   PhInfo,
@@ -50,7 +54,8 @@ export interface ToasterProps {
   style?: Record<string, unknown>;
 }
 
-export interface ToastItemProps {
+export interface ToastItemProps
+  extends ToastItemRootContract, ToastItemContract {
   toast: ToastData;
   class?: ClassValue;
   iconProps?: Record<string, unknown>;

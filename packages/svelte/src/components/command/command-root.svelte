@@ -1,13 +1,15 @@
 <script lang="ts">
+  import type { CommandRootContract } from "@pisagor/contracts";
   import { commandRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { ComponentProps } from "svelte";
   import ComboboxRoot from "../combobox/combobox-root.svelte";
   import { Context } from "./command.context";
 
-  type Props = Omit<ComponentProps<typeof ComboboxRoot>, "recipe"> & {
-    recipe?: typeof commandRecipe;
-  };
+  type Props = Omit<ComponentProps<typeof ComboboxRoot>, "recipe"> &
+    CommandRootContract & {
+      recipe?: typeof commandRecipe;
+    };
 
   let {
     recipe = commandRecipe,

@@ -9,7 +9,10 @@ import type {
   NumberInputScrubberProps,
   NumberInputValueTextProps,
 } from "@ark-ui/solid";
-import type { NumberInputRootContract } from "@pisagor/contracts";
+import type {
+  NumberInputRootContract,
+  NumberInputContract,
+} from "@pisagor/contracts";
 import { numberInputRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -151,10 +154,8 @@ function ClearTrigger(props: { class?: string }): JSX.Element {
 // #endregion
 
 // #region Shorthand
-export interface NumberInputProps extends Omit<
-  NumberInputRootProps,
-  "children"
-> {
+export interface NumberInputProps
+  extends Omit<NumberInputRootProps, "children">, NumberInputContract {
   /**
    * Whether to show a clear button when the input has a value.
    *
@@ -175,7 +176,7 @@ export interface NumberInputProps extends Omit<
   showTriggers?: boolean;
 }
 
-export function NumberInputShorthand(props: NumberInputProps): JSX.Element {
+function NumberInputShorthand(props: NumberInputProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "clearable",

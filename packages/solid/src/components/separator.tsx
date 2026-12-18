@@ -1,8 +1,10 @@
 import { separatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
+import type { SeparatorRootContract } from "@pisagor/contracts";
 
-export interface SeparatorProps extends ComponentProps<"div"> {
+export interface SeparatorProps
+  extends ComponentProps<"div">, SeparatorRootContract {
   orientation?: "horizontal" | "vertical";
   /**
    * Purely visual separator: hidden from assistive tech (`role="none"`).

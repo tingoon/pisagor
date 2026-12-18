@@ -9,7 +9,8 @@ import NextTrigger from "./carousel-next-trigger.svelte";
 import PrevTrigger from "./carousel-prev-trigger.svelte";
 import ProgressText from "./carousel-progress-text.svelte";
 import Root from "./carousel-root.svelte";
-import Shorthand from "./carousel-shorthand.svelte";
+import CarouselShorthand from "./carousel-shorthand.svelte";
+
 export type {
   CarouselAutoplayIndicatorProps,
   CarouselAutoplayTriggerProps,
@@ -17,7 +18,7 @@ export type {
   CarouselPrevTriggerProps,
 } from "@ark-ui/svelte";
 
-export const Carousel = Object.assign(Root, {
+export const Carousel = Object.assign(CarouselShorthand, {
   AutoplayIndicator,
   AutoplayTrigger,
   Control,

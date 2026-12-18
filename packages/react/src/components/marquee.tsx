@@ -50,7 +50,9 @@ const Edge = withContext(ArkMarquee.Edge, "edge");
 
 // #region Shorthand
 export interface MarqueeProps
-  extends Omit<ComponentProps<typeof Root>, "children">, MarqueeContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    MarqueeContract {
   items?: ReactNode[];
   /**
    * Whether to show the fading edges.

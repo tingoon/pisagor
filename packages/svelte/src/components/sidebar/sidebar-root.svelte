@@ -69,7 +69,7 @@
               <Button
                 {...props()}
                 aria-label={m("sheet.close")}
-                class={sheetRecipe().inline()}
+                class={sheetRecipe().inlineCloseTrigger()}
                 size="icon-sm"
                 variant="ghost"
               >

@@ -20,7 +20,9 @@ const Fallback = withContext(ArkAvatar.Fallback, "fallback");
 
 // #region Closed
 export interface AvatarProps
-  extends Omit<ComponentProps<typeof Root>, "children">, AvatarContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    AvatarContract {
   /** Alt text for the avatar image */
   alt?: string;
   fallback?: ReactNode;

@@ -1,7 +1,10 @@
 import { ark } from "@ark-ui/vue";
 import { PhCaretRight } from "@phosphor-icons/vue";
 import type {
+  BreadcrumbItemRootContract,
+  BreadcrumbItemContract,
   BreadcrumbPresetItem as BaseBreadcrumbPresetItem,
+  BreadcrumbRootContract,
   BreadcrumbContract,
 } from "@pisagor/contracts";
 import { breadcrumbItemRecipe, breadcrumbRecipe } from "@pisagor/recipes";
@@ -39,7 +42,10 @@ export interface BreadcrumbPresetItem extends Omit<
   label: VNodeChild;
 }
 
-export interface BreadcrumbRootProps extends Omit<"items"> {
+export interface BreadcrumbRootProps extends Omit<
+  BreadcrumbRootContract,
+  "items"
+> {
   /**
    * Accessible label for the breadcrumb navigation landmark.
    *
@@ -50,7 +56,8 @@ export interface BreadcrumbRootProps extends Omit<"items"> {
 
 type ArkPart = Parameters<typeof h>[0];
 
-export interface BreadcrumbItemProps {
+export interface BreadcrumbItemProps
+  extends BreadcrumbItemRootContract, BreadcrumbItemContract {
   class?: unknown;
 }
 const RootBase = withBreadcrumbProvider("nav", { name: "Root", slot: "root" });
@@ -84,11 +91,11 @@ const Item = withBreadcrumbItemProvider("li", {
   slot: "item",
 });
 
-export const Link = withBreadcrumbItemContext(ark.a, {
+const Link = withBreadcrumbItemContext(ark.a, {
   name: "Link",
 });
 
-export const Page = withBreadcrumbItemContext("span", {
+const Page = withBreadcrumbItemContext("span", {
   defaultProps: { "aria-current": "page" },
   name: "Page",
 });
@@ -106,7 +113,7 @@ const EllipsisBase = withBreadcrumbContext("span", {
  * Collapsed-items marker; render your icon inside. Adds localized screen-reader
  * text.
  */
-export const Ellipsis = defineComponent({
+const Ellipsis = defineComponent({
   inheritAttrs: false,
   name: "Breadcrumb.Ellipsis",
   setup(_, { attrs, slots }) {

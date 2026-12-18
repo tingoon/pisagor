@@ -2,7 +2,7 @@ import {
   Field as ArkField,
   FieldInput as ArkFieldInput,
 } from "@ark-ui/react/field";
-import type { InputRootContract } from "@pisagor/contracts";
+import type { InputContract, InputRootContract } from "@pisagor/contracts";
 import { inputRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { ChangeEventHandler, RefAttributes } from "react";
@@ -16,7 +16,8 @@ export interface InputProps
   extends
     Omit<ArkField.InputProps, "size">,
     RefAttributes<HTMLInputElement>,
-    InputRootContract {
+    InputRootContract,
+    InputContract {
   /**
    * Whether to show a clear button when the input has a value.
    *

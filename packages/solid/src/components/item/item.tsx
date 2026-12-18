@@ -6,6 +6,11 @@ import { createMemo, splitProps } from "solid-js";
 import { createSlotContext } from "../../internal";
 import { useItemGroup } from "./item-group.context";
 
+export type ItemFooterProps = ComponentProps<"div">;
+export type ItemDescriptionProps = ComponentProps<"p">;
+export type ItemTitleProps = ComponentProps<"div">;
+export type ItemContentProps = ComponentProps<"div">;
+export type ItemHeaderProps = ComponentProps<"div">;
 // #region Anatomy
 const {
   Context: ItemStylesContext,

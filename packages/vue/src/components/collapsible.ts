@@ -4,6 +4,10 @@ import { collapsibleRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { createSlotContext } from "../utils";
 import { contentProp, slotOrProp } from "../internal/shorthand";
+import type {
+  CollapsibleContract,
+  CollapsibleRootContract,
+} from "@pisagor/contracts";
 
 // #region Slot recipe context
 const { withContext, withProvider } = createSlotContext({
@@ -15,7 +19,7 @@ const { withContext, withProvider } = createSlotContext({
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Types
-export interface CollapsibleRootProps {
+export interface CollapsibleRootProps extends CollapsibleRootContract {
   /** Height kept visible while collapsed; keeps content mounted. */
   collapsedHeight?: number | string;
   lazyMount?: boolean;
@@ -76,7 +80,8 @@ const Body = withContext("div", { name: "Body" });
 // #endregion
 
 // #region Shorthand
-export interface CollapsibleProps extends CollapsibleRootProps {
+export interface CollapsibleProps
+  extends CollapsibleRootProps, CollapsibleContract {
   /**
    * Whether to render the caret indicator inside the trigger.
    *

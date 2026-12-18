@@ -48,7 +48,7 @@ const RootBase: Component<
   ComponentProps<typeof SegmentGroupPrimitive.Root> & SegmentGroupRootContract
 >(SegmentGroupPrimitive.Root, { name: "Root" });
 
-export function Root(props: SegmentGroupRootProps): JSX.Element {
+function Root(props: SegmentGroupRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "orientation",
     "variant",
@@ -100,7 +100,7 @@ export interface SegmentGroupProps
   items?: SegmentGroupPresetItem[];
 }
 
-export function SegmentGroupShorthand(props: SegmentGroupProps): JSX.Element {
+function SegmentGroupShorthand(props: SegmentGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "classNames", "items"]);
 
   return (

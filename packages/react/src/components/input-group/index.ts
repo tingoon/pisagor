@@ -1,4 +1,4 @@
-import { InputGroupInput, InputGroupTextarea } from "./input-group";
+import { Input, Textarea } from "./input-group";
 import {
   InputGroupAddon,
   InputGroupButton,
@@ -16,7 +16,7 @@ export type {
 export const InputGroup = Object.assign(InputGroupRoot, {
   Addon: InputGroupAddon,
   Button: InputGroupButton,
-  Input: InputGroupInput,
+  Input,
   Text: InputGroupText,
-  Textarea: InputGroupTextarea,
+  Textarea,
 });

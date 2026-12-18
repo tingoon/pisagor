@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { MenuRootContract } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { useLocale } from "../provider/context";
@@ -6,9 +7,10 @@
 
   const { m } = useLocale();
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: Snippet;
-  };
+  type Props = HTMLAttributes<HTMLElement> &
+    MenuRootContract & {
+      children?: Snippet;
+    };
 
   let { children, ...rest }: Props = $props();
 

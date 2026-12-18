@@ -255,7 +255,7 @@ function ShorthandNode({
             <Cell>
               <NodeExpandTrigger>
                 <NodeIndicator
-                  className={options.branchClassNames?.indicator}
+                  className={options.branchClassNames?.branchIndicator}
                   type="expanded"
                 >
                   <CaretRightIcon />
@@ -264,7 +264,7 @@ function ShorthandNode({
               <ShorthandBranchLabel node={node} options={options} />
             </Cell>
           </Node>
-          <NodeGroupContent className={options.branchClassNames?.content}>
+          <NodeGroupContent className={options.branchClassNames?.branchContent}>
             <IndentGuide className={options.branchClassNames?.indentGuide} />
             {node.children.map((child, index) => (
               <ShorthandNode
@@ -314,7 +314,7 @@ function ShorthandBranchLabel({
         : FolderIcon;
 
   return (
-    <NodeText className={options.branchClassNames?.title}>
+    <NodeText className={options.branchClassNames?.branchText}>
       <ShorthandCheckbox options={options} />
       <NodeIcon className={options.itemClassNames?.icon} icon={icon} />
       {node.name}
@@ -409,7 +409,7 @@ function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>({
   };
 
   return (
-    <Root {...rest}>
+    <Root {...(rest as unknown as ComponentProps<typeof Root>)}>
       {label ? <Label>{label}</Label> : null}
       <Tree>
         {rest.collection.rootNode.children?.map((node, index) => (

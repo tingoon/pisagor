@@ -2,7 +2,10 @@ import {
   PinInput as PinInputPrimitive,
   type PinInputValueChangeDetails,
 } from "@ark-ui/vue";
-import type { InputOtpRootContract } from "@pisagor/contracts";
+import type {
+  InputOtpContract,
+  InputOtpRootContract,
+} from "@pisagor/contracts";
 import { inputOtpRecipe, inputRootRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import {
@@ -114,7 +117,7 @@ const Control = withContext(PinInputPrimitive.Control, {
 });
 
 /** One character slot, styled like a form input. */
-export const Input = defineComponent({
+const Input = defineComponent({
   inheritAttrs: false,
   name: "InputOTP.Input",
   props: {
@@ -161,7 +164,7 @@ const Separator = withContext("hr", { name: "Separator" });
 // #endregion
 
 // #region Shorthand
-export interface InputOTPProps extends InputOTPRootProps {
+export interface InputOTPProps extends InputOTPRootProps, InputOtpContract {
   /** Insert a separator after every `groupSize` slots. */
   groupSize?: number;
   /**

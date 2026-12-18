@@ -239,7 +239,7 @@ const Content = defineComponent({
   },
 });
 
-export const Link = defineComponent({
+const Link = defineComponent({
   inheritAttrs: false,
   name: "Link",
   props: {

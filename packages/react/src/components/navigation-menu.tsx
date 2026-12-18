@@ -1,17 +1,17 @@
 import { ark } from "@ark-ui/react/factory";
 import type { HTMLArkProps } from "@ark-ui/react/factory";
+import type { NavigationMenuRootContract } from "@pisagor/contracts";
 import { navigationMenuRecipe } from "@pisagor/recipes";
 import { createContext, use, useId, useRef, useState } from "react";
 import type {
   ComponentProps,
   ComponentPropsWithRef,
-  FunctionComponent,
   KeyboardEvent,
 } from "react";
 import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
-type NavigationMenuProps = ComponentProps<"nav">;
+type NavigationMenuProps = ComponentProps<"nav"> & NavigationMenuRootContract;
 
 type NavigationMenuTriggerProps = HTMLArkProps<"button">;
 
@@ -91,10 +91,7 @@ interface ItemState {
 
 const ItemContext = createContext<ItemState | null>(null);
 
-const Nav = withProvider(
-  "nav",
-  "root",
-) as FunctionComponent<NavigationMenuProps>;
+const Nav = withProvider("nav", "root");
 
 function Root({ "aria-label": ariaLabel, ...rest }: NavigationMenuProps) {
   const { m } = useLocale();
@@ -109,7 +106,7 @@ function Root({ "aria-label": ariaLabel, ...rest }: NavigationMenuProps) {
 
 const ListBase = withContext("ul", "list");
 
-function List({ onKeyDown, ...rest }: ComponentProps<typeof Part>) {
+function List({ onKeyDown, ...rest }: ComponentProps<typeof ListBase>) {
   return (
     <ListBase
       {...rest}
@@ -215,7 +212,7 @@ function Content({
   className,
   onKeyDown,
   ...rest
-}: ComponentPropsWithRef<"div">) {
+}: ComponentPropsWithRef<"ul">) {
   const slots = useSlots();
   const item = use(ItemContext);
 

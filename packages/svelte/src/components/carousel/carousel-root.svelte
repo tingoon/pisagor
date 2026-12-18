@@ -1,11 +1,12 @@
 <script lang="ts">
+  import type { CarouselRootContract } from "@pisagor/contracts";
   import {
     Carousel as CarouselPrimitive,
     type CarouselRootProps as ArkRootProps,
   } from "@ark-ui/svelte";
   import { withProvider } from "./carousel.context";
 
-  type Props = ArkRootProps & Omit<"slides">;
+  type Props = ArkRootProps & Omit<CarouselRootContract, "slides">;
 
   let {
     children,

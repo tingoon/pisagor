@@ -61,7 +61,9 @@ export interface PresetItem extends Omit<
 
 // #region Shorthand
 export interface TimelineProps
-  extends Omit<ComponentProps<typeof Root>, "children">, TimelineContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    TimelineContract {
   items?: PresetItem[];
 
   /**

@@ -13,6 +13,7 @@ import type {
   TagsInputRootProviderProps as TagsInputRootProviderPrimitiveProps,
 } from "@ark-ui/solid";
 import type {
+  TagsInputContract,
   TagsInputItemRootContract,
   TagsInputRootContract,
 } from "@pisagor/contracts";
@@ -46,17 +47,20 @@ export type TagsInputRootProps = Omit<
   TagsInputRootBaseContract & {
     /** Called with the tag list when it changes. */
     onValueChange?: (value: string[]) => void;
-  };
+  } & Pick<TagsInputRootContract, "variant">;
 
 export type TagsInputRootProviderProps = TagsInputRootProviderPrimitiveProps &
-  TagsInputRootBaseContract;
+  TagsInputRootBaseContract &
+  Pick<TagsInputRootContract, "variant">;
 
 export type TagsInputItemProps = Omit<TagsInputItemPrimitiveProps, "size"> &
   Omit<TagsInputItemRootContract, "size" | "variant">;
-export const TagsInputContext = TagsInputPrimitive.Context;
+const TagsInputContext = TagsInputPrimitive.Context;
 
 const RootBase = withProvider<
-  Omit<TagsInputRootPrimitiveProps, "size"> & TagsInputRootBaseContract
+  Omit<TagsInputRootPrimitiveProps, "size"> &
+    TagsInputRootBaseContract &
+    Pick<TagsInputRootContract, "variant">
 >(TagsInputPrimitive.Root, { name: "Root", slot: "root" });
 
 /** Root; renders the hidden form input and exposes `data-size`. */
@@ -88,7 +92,9 @@ function Root(props: TagsInputRootProps): JSX.Element {
 }
 
 const RootProviderBase = withProvider<
-  Omit<TagsInputRootProviderPrimitiveProps, "size"> & TagsInputRootBaseContract
+  Omit<TagsInputRootProviderPrimitiveProps, "size"> &
+    TagsInputRootBaseContract &
+    Pick<TagsInputRootContract, "variant">
 >(TagsInputPrimitive.RootProvider, {
   name: "RootProvider",
   slot: "rootProvider",
@@ -174,7 +180,8 @@ const ItemInput = withItemContext<TagsInputItemInputProps>(
 export interface TagsInputProps
   extends
     Omit<TagsInputRootProps, "children">,
-    Pick<TagsInputRootContract, "variant"> {
+    Pick<TagsInputRootContract, "variant">,
+    TagsInputContract {
   /**
    * Whether to show the clear-all button when there are tags.
    *
@@ -185,7 +192,7 @@ export interface TagsInputProps
   placeholder?: string;
 }
 
-export function TagsInputShorthand(props: TagsInputProps): JSX.Element {
+function TagsInputShorthand(props: TagsInputProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "clearable",

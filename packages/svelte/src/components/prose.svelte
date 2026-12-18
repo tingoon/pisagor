@@ -1,19 +1,21 @@
 <script lang="ts">
+  import type { ProseRootContract } from "@pisagor/contracts";
   import { proseRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-    html?: string;
-    /**
-     * Sanitizer applied to `html` before injection, e.g. `(html) =>
-     * DOMPurify.sanitize(html)`. Recommended for user-generated content.
-     */
-    sanitize?: (html: string) => string;
-  } & {
-    recipe?: typeof proseRecipe;
-  };
+  type Props = HTMLAttributes<HTMLElement> &
+    ProseRootContract & {
+      children?: import("svelte").Snippet;
+      html?: string;
+      /**
+       * Sanitizer applied to `html` before injection, e.g. `(html) =>
+       * DOMPurify.sanitize(html)`. Recommended for user-generated content.
+       */
+      sanitize?: (html: string) => string;
+    } & {
+      recipe?: typeof proseRecipe;
+    };
 
   let {
     html,

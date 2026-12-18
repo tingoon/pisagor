@@ -6,6 +6,7 @@ import ItemLink from "./pagination-item-link.svelte";
 import NextTrigger from "./pagination-next-trigger.svelte";
 import PrevTrigger from "./pagination-prev-trigger.svelte";
 import Root from "./pagination-root.svelte";
+
 export type {
   PaginationContextProps,
   PaginationEllipsisProps,
@@ -15,5 +16,11 @@ export type {
 } from "@ark-ui/svelte";
 
 export const Pagination = Object.assign(PaginationShorthand, {
-  Context: PaginationPrimitive,
+  Context: PaginationPrimitive.Context,
+  Ellipsis,
+  Item,
+  ItemLink,
+  NextTrigger,
+  PrevTrigger,
+  Root,
 });

@@ -6,7 +6,10 @@
     TreeView as TreeViewPrimitive,
     type TreeViewRootProps,
   } from "@ark-ui/svelte";
-  import type { TreeViewContract } from "@pisagor/contracts";
+  import type {
+    TreeViewContract,
+    TreeViewRootContract,
+  } from "@pisagor/contracts";
   import {
     CaretRightIcon,
     CheckIcon,
@@ -34,6 +37,7 @@
   import { withTreeViewProvider } from "./tree-view.context";
 
   type Props = Omit<TreeViewRootProps<T>, "children"> &
+    TreeViewRootContract &
     TreeViewContract & {
       /**
        * Default open-folder icon (`null` hides it). A node's own `expandedIcon`
@@ -80,7 +84,7 @@
   }: Props = $props();
   const root = withTreeViewProvider(() => rest, {
     name: "Root",
-    slot: "root",
+    slot: "base",
   });
   const nodes = $derived(
     (rest.collection?.rootNode.children ?? []) as TreeNodeType[],
@@ -135,7 +139,7 @@
     {#if node.children}
       <TreeViewBranch class={branchClassNames?.base}>
         <TreeViewBranchControl class={classNames?.control}>
-          <TreeViewBranchIndicator class={branchClassNames?.indicator}>
+          <TreeViewBranchIndicator class={branchClassNames?.branchIndicator}>
             <CaretRightIcon />
           </TreeViewBranchIndicator>
           <TreeViewPrimitive.NodeContext>
@@ -143,7 +147,7 @@
               {#if nodeState().renaming}
                 <TreeViewNodeRenameInput class={itemClassNames?.renameInput} />
               {:else}
-                <TreeViewBranchText class={branchClassNames?.title}>
+                <TreeViewBranchText class={branchClassNames?.branchText}>
                   {@render nodeCheckbox()}
                   <TreeViewNodeIcon
                     class={itemClassNames?.icon}
@@ -155,7 +159,7 @@
             {/snippet}
           </TreeViewPrimitive.NodeContext>
         </TreeViewBranchControl>
-        <TreeViewBranchContent class={branchClassNames?.content}>
+        <TreeViewBranchContent class={branchClassNames?.branchContent}>
           <TreeViewBranchIndentGuide class={branchClassNames?.indentGuide} />
           {#each node.children as child, index (child.id)}
             {@render treeNode(child, [...indexPath, index])}

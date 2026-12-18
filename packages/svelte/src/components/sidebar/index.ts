@@ -21,6 +21,7 @@ import Rail from "./sidebar-rail.svelte";
 import Root from "./sidebar-root.svelte";
 import Separator from "./sidebar-separator.svelte";
 import Trigger from "./sidebar-trigger.svelte";
+
 export type { SidebarContextProps } from "./sidebar.context";
 export { useSidebar } from "./sidebar.context";
 

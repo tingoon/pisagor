@@ -13,6 +13,10 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
+export type CardFooterProps = ComponentProps<"div">;
+export type CardContentProps = ComponentProps<"div">;
+export type CardActionProps = ComponentProps<"div">;
+export type CardDescriptionProps = ComponentProps<"p">;
 export type CardRootProps = HTMLArkProps<"div"> & CardRootContract;
 
 export type CardMediaProps = ComponentProps<"div"> & CardVariantProps;
@@ -24,7 +28,7 @@ export type CardProps = CardRootProps;
 const Root = withProvider<CardRootProps>(ark.div, { name: "Root" });
 
 /** Part-level `variant` stays on Media (not lifted to Root). */
-export function Media(props: CardMediaProps): JSX.Element {
+function Media(props: CardMediaProps): JSX.Element {
   const [local, rest] = splitProps(props, ["variant", "class"]);
   const styles = useStyles();
   const variant = () => local.variant ?? "default";

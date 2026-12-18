@@ -3,6 +3,7 @@ import SwitchShorthand from "./switch.svelte";
 import Control from "./switch-control.svelte";
 import Root from "./switch-root.svelte";
 import Thumb from "./switch-thumb.svelte";
+
 export type {
   SwitchControlProps,
   SwitchHiddenInputProps,
@@ -11,7 +12,7 @@ export type {
 
 export const Switch = Object.assign(SwitchShorthand, {
   Control,
-  HiddenInput: SwitchPrimitive,
+  HiddenInput: SwitchPrimitive.HiddenInput,
   Root,
   Thumb,
 });

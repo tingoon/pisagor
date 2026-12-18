@@ -11,7 +11,10 @@ import type {
   StepsSeparatorProps,
   StepsTriggerProps,
 } from "@ark-ui/solid";
-import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
+import type {
+  StepsPresetItem as BaseStepsPresetItem,
+  StepsContract,
+} from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { For, Show, splitProps } from "solid-js";
@@ -167,7 +170,8 @@ function ShorthandControl(props: Pick<StepsProps, "classNames">): JSX.Element {
   );
 }
 
-export interface StepsProps extends Omit<StepsRootProps, "children" | "count"> {
+export interface StepsProps
+  extends Omit<StepsRootProps, "children" | "count">, StepsContract {
   /** Steps to render; `count` is derived from the list length. */
   items: StepsPresetItem[];
   /** Content shown once every step is complete. */
@@ -180,7 +184,7 @@ export interface StepsProps extends Omit<StepsRootProps, "children" | "count"> {
   showControls?: boolean;
 }
 
-export function StepsShorthand(props: StepsProps): JSX.Element {
+function StepsShorthand(props: StepsProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "classNames",
     "completedContent",

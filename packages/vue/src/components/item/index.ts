@@ -1,26 +1,26 @@
 import {
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemHeader,
-  ItemMedia,
-  ItemRoot,
-  ItemTitle,
+  Actions,
+  Content,
+  Description,
+  Footer,
+  Header,
+  Media,
+  Root,
+  Title,
 } from "./item";
 import { ItemGroup, ItemSeparator } from "./item-group";
 
 export type { ItemHeaderProps, ItemMediaProps, ItemProps } from "./item";
 export type { ItemGroupProps } from "./item-group";
 
-export const Item = Object.assign(ItemRoot, {
-  Actions: ItemActions,
-  Content: ItemContent,
-  Description: ItemDescription,
-  Footer: ItemFooter,
+export const Item = Object.assign(Root, {
+  Actions,
+  Content,
+  Description,
+  Footer,
   Group: ItemGroup,
-  Header: ItemHeader,
-  Media: ItemMedia,
+  Header,
+  Media,
   Separator: ItemSeparator,
-  Title: ItemTitle,
+  Title,
 });

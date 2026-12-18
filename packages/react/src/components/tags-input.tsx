@@ -1,6 +1,9 @@
 import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input";
 import { XIcon } from "@phosphor-icons/react";
-import type { TagsInputItemRootContract } from "@pisagor/contracts";
+import type {
+  TagsInputItemRootContract,
+  TagsInputRootContract,
+} from "@pisagor/contracts";
 import { tagsInputItemRecipe, tagsInputRecipe } from "@pisagor/recipes";
 import type { ComponentProps } from "react";
 import { createSlotContext } from "../utils";
@@ -31,10 +34,11 @@ function Root({
   size = "md",
   tabIndex,
   ...rest
-}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> & {
-  /** Called with the tag list when it changes. */
-  onValueChange?: (value: string[]) => void;
-}) {
+}: Omit<ComponentProps<typeof RootBase>, "onValueChange"> &
+  TagsInputRootContract & {
+    /** Called with the tag list when it changes. */
+    onValueChange?: (value: string[]) => void;
+  }) {
   return (
     <RootBase
       {...rest}
@@ -61,7 +65,7 @@ function RootProvider({
   children,
   size = "md",
   ...rest
-}: ComponentProps<typeof RootProviderBase>) {
+}: ComponentProps<typeof RootProviderBase> & TagsInputRootContract) {
   return (
     <RootProviderBase {...rest} data-size={size}>
       {children}
@@ -127,10 +131,8 @@ export type TagsInputItemProps = Omit<ArkTagsInput.ItemProps, "size"> &
   Omit<TagsInputItemRootContract, "size" | "variant">;
 
 // #region Shorthand
-export interface TagsInputProps extends Omit<
-  ComponentProps<typeof Root>,
-  "children"
-> {
+export interface TagsInputProps
+  extends Omit<ComponentProps<typeof Root>, "children">, TagsInputRootContract {
   /**
    * Whether to show the clear-all button when there are tags.
    *

@@ -1,13 +1,14 @@
 import { AngleSlider as AngleSliderPrimitive } from "@ark-ui/svelte";
-import Slider from "./circular-slider.svelte";
-import SliderControl from "./circular-slider-control.svelte";
-import SliderLabel from "./circular-slider-label.svelte";
-import SliderMarker from "./circular-slider-marker.svelte";
-import SliderMarkerGroup from "./circular-slider-marker-group.svelte";
-import SliderRing from "./circular-slider-ring.svelte";
-import SliderRoot from "./circular-slider-root.svelte";
-import SliderThumb from "./circular-slider-thumb.svelte";
-import SliderValueText from "./circular-slider-value-text.svelte";
+import CircularSliderShorthand from "./circular-slider.svelte";
+import Control from "./circular-slider-control.svelte";
+import Label from "./circular-slider-label.svelte";
+import Marker from "./circular-slider-marker.svelte";
+import MarkerGroup from "./circular-slider-marker-group.svelte";
+import Ring from "./circular-slider-ring.svelte";
+import Root from "./circular-slider-root.svelte";
+import Thumb from "./circular-slider-thumb.svelte";
+import ValueText from "./circular-slider-value-text.svelte";
+
 export type {
   AngleSliderControlProps as CircularSliderControlProps,
   AngleSliderHiddenInputProps as CircularSliderHiddenInputProps,
@@ -19,6 +20,14 @@ export type {
 } from "@ark-ui/svelte";
 
 export const CircularSlider = Object.assign(CircularSliderShorthand, {
-  Context: AngleSliderPrimitive,
-  HiddenInput: AngleSliderPrimitive,
+  Context: AngleSliderPrimitive.Context,
+  Control,
+  HiddenInput: AngleSliderPrimitive.HiddenInput,
+  Label,
+  Marker,
+  MarkerGroup,
+  Ring,
+  Root,
+  Thumb,
+  ValueText,
 });

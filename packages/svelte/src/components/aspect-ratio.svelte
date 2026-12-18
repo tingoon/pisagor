@@ -1,12 +1,16 @@
 <script lang="ts">
-  import type { AspectRatioContract } from "@pisagor/contracts";
+  import type {
+    AspectRatioRootContract,
+    AspectRatioContract,
+  } from "@pisagor/contracts";
   import { aspectRatioRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    children?: import("svelte").Snippet;
-  } & AspectRatioContract & {
+  type Props = HTMLAttributes<HTMLElement> &
+    AspectRatioRootContract & {
+      children?: import("svelte").Snippet;
+    } & AspectRatioContract & {
       recipe?: typeof aspectRatioRecipe;
     };
 

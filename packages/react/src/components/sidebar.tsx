@@ -23,10 +23,10 @@ import type { ComponentPropsWithRef, CSSProperties } from "react";
 import { useIsMobile } from "../hooks";
 import { createSlotContext } from "../utils";
 import { Button, type ButtonProps } from "./button";
-import { Input, type InputProps } from "./input";
+import { Input as InputField, type InputProps } from "./input";
 import { useLocale } from "./provider/context";
 import { ScrollArea } from "./scroll-area";
-import { Separator, type SeparatorProps } from "./separator";
+import { Separator as SeparatorLine, type SeparatorProps } from "./separator";
 import { Sheet } from "./sheet";
 import { Skeleton } from "./skeleton";
 import { Tooltip, type TooltipProps } from "./tooltip";
@@ -331,7 +331,7 @@ function Root(props: SidebarProps) {
                 render={
                   <Button
                     aria-label={m("sheet.close")}
-                    className={sheetRecipe().inline()}
+                    className={sheetRecipe().inlineCloseTrigger()}
                     size="icon-sm"
                     variant="ghost"
                   >
@@ -423,7 +423,7 @@ function Input({ className, ...rest }: InputProps) {
   const { slots } = useSidebar();
 
   return (
-    <Input
+    <InputField
       {...rest}
       className={slots.input({ className })}
       data-sidebar="input"
@@ -445,7 +445,7 @@ function Separator({ className, ...rest }: SeparatorProps) {
   const { slots } = useSidebar();
 
   return (
-    <Separator
+    <SeparatorLine
       {...rest}
       className={slots.separator({ className })}
       data-sidebar-separator=""

@@ -1,3 +1,4 @@
+import type { TextareaRootContract } from "@pisagor/contracts";
 import { Field as ArkField } from "@ark-ui/react/field";
 import { textareaRecipe } from "@pisagor/recipes";
 import type { ChangeEventHandler, ComponentProps, ReactNode } from "react";

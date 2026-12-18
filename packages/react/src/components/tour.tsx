@@ -7,7 +7,6 @@ import type { TourRecipeSlot } from "@pisagor/recipes";
 import { tourRecipe } from "@pisagor/recipes";
 import type {
   ComponentProps,
-  ComponentPropsWithRef,
   CSSProperties,
   ReactElement,
   ReactNode,
@@ -61,6 +60,7 @@ const InlineCloseTrigger = withContext(ArkTour.CloseTrigger, {
 // #endregion
 
 export type StepType = ArkTour.StepDetails;
+export type TourStepType = StepType;
 
 // #region Shorthand
 function CloseLabel() {
@@ -71,9 +71,16 @@ function CloseLabel() {
 }
 
 export interface TourProps
-  extends UseTourProps, Omit<ComponentProps<typeof Root>, "children" | "tour"> {
+  extends
+    UseTourProps,
+    Omit<
+      ComponentProps<typeof Root>,
+      "children" | "className" | "classNames" | "tour"
+    > {
   /** Page content rendered next to the trigger (usually the step targets). */
   children?: ReactNode;
+  /** Root class name. */
+  className?: string;
   /** Per-slot class name overrides. */
   classNames?: Partial<Record<TourRecipeSlot, string>>;
   /**
@@ -126,16 +133,18 @@ function TourShorthand({
 
   return (
     <Root
-      className={className}
-      classNames={classNames}
-      immediate={immediate}
-      lazyMount={lazyMount}
-      onExitComplete={onExitComplete}
-      present={present}
-      recipe={recipe}
-      skipAnimationOnMount={skipAnimationOnMount}
-      tour={tour}
-      unmountOnExit={unmountOnExit}
+      {...({
+        className,
+        classNames,
+        immediate,
+        lazyMount,
+        onExitComplete,
+        present,
+        recipe,
+        skipAnimationOnMount,
+        tour,
+        unmountOnExit,
+      } as ComponentProps<typeof Root>)}
     >
       {trigger !== undefined && (
         <ark.button onClick={() => tour.start()} render={trigger} />

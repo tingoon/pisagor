@@ -19,6 +19,7 @@ import ResizeTriggerHandle from "./resizable-resize-trigger-handle.svelte";
 import ResizeTriggerIndicator from "./resizable-resize-trigger-indicator.svelte";
 import Root from "./resizable-root.svelte";
 import RootProvider from "./resizable-root-provider.svelte";
+
 export type ExpandCollapseDetails = SplitterExpandCollapseDetails;
 export type PanelData = SplitterPanelData;
 export type ResizeDetails = SplitterResizeDetails;

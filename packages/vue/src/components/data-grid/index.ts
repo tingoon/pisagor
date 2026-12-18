@@ -5,19 +5,19 @@ import type {
   HeaderContext as TableHeaderContext,
 } from "@tanstack/vue-table";
 import {
-  DataGridBody,
-  DataGridCell,
-  DataGridEmpty,
-  DataGridFooter,
-  DataGridHead,
-  DataGridHeader,
-  DataGridHeaderRow,
-  DataGridColumnResizer as DataGridResizer,
-  DataGridRoot,
-  DataGridRow,
-  DataGridRowProvider,
-  DataGridToolbar,
-  DataGridVirtualBody,
+  Body,
+  Cell,
+  ColumnResizer,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Root,
+  Row,
+  RowProvider,
+  Toolbar,
+  VirtualBody,
   renderDataGridCell,
   useDataGrid,
   useDataGridHeaderGroup,
@@ -32,23 +32,29 @@ export type {
   RowSelectionState,
   SortingState,
 } from "@tanstack/vue-table";
-export type { Column, DataGridProps, Row, TableType } from "./data-grid";
+export type {
+  DataGridProps,
+  TableCell as Cell,
+  TableColumn as Column,
+  TableRow as Row,
+  TableType,
+} from "./data-grid";
 export type { DataGridFeatures } from "./data-grid.features";
 export { dataGridFeatures } from "./data-grid.features";
 
-export const DataGrid = Object.assign(DataGridRoot, {
-  Body: DataGridBody,
-  Cell: DataGridCell,
-  ColumnResizer: DataGridResizer,
-  Empty: DataGridEmpty,
-  Footer: DataGridFooter,
-  Head: DataGridHead,
-  Header: DataGridHeader,
-  HeaderRow: DataGridHeaderRow,
-  Row: DataGridRow,
-  RowProvider: DataGridRowProvider,
-  Toolbar: DataGridToolbar,
-  VirtualBody: DataGridVirtualBody,
+export const DataGrid = Object.assign(Root, {
+  Body,
+  Cell,
+  ColumnResizer,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Row,
+  RowProvider,
+  Toolbar,
+  VirtualBody,
 });
 
 export {

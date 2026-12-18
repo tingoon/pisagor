@@ -13,10 +13,11 @@ import List from "./combobox-list.svelte";
 import Positioner from "./combobox-positioner.svelte";
 import Root from "./combobox-root.svelte";
 import Trigger from "./combobox-trigger.svelte";
+
 export const Combobox = Object.assign(ComboboxShorthand, {
   ClearTrigger,
   Content,
-  Context: ComboboxPrimitive,
+  Context: ComboboxPrimitive.Context,
   Control,
   Empty,
   Input,

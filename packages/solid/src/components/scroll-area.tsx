@@ -7,7 +7,10 @@ import type {
   ScrollAreaThumbProps,
   ScrollAreaViewportProps,
 } from "@ark-ui/solid";
-import type { ScrollAreaRootContract } from "@pisagor/contracts";
+import type {
+  ScrollAreaRootContract,
+  ScrollAreaContract,
+} from "@pisagor/contracts";
 import {
   type ScrollAreaVariantProps,
   scrollAreaRecipe,
@@ -55,7 +58,8 @@ const Thumb: Component<ScrollAreaThumbProps> = withContext<
 // #endregion
 
 // #region Shorthand
-export interface ScrollAreaProps extends Omit<ScrollAreaRootProps, "children"> {
+export interface ScrollAreaProps
+  extends Omit<ScrollAreaRootProps, "children">, ScrollAreaContract {
   children?: JSX.Element;
   scrollbarProps?: Omit<
     ScrollAreaScrollbarProps,

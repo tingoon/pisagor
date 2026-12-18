@@ -514,7 +514,7 @@ export interface AppShellInspectorTriggerProps extends AppShellTriggerContract {
 // #endregion
 
 // #region Parts
-const Root = defineComponent({
+export const Root = defineComponent({
   inheritAttrs: false,
   name: "AppShell",
   props: {
@@ -768,7 +768,7 @@ export const Main = defineComponent({
   },
 });
 
-const Header = defineComponent({
+export const Header = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Header",
   props: {
@@ -799,7 +799,7 @@ const Header = defineComponent({
   },
 });
 
-const Content = defineComponent({
+export const Content = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Content",
   setup(_, { attrs, slots }) {
@@ -819,7 +819,7 @@ const Content = defineComponent({
   },
 });
 
-const Panel = defineComponent({
+export const Panel = defineComponent({
   inheritAttrs: false,
   name: "AppShell.Panel",
   props: {

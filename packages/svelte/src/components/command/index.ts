@@ -12,6 +12,7 @@ import List from "./command-list.svelte";
 import Root from "./command-root.svelte";
 import Separator from "./command-separator.svelte";
 import Shortcut from "./command-shortcut.svelte";
+
 export type { CommandItem } from "./command.types";
 
 export const Command = Object.assign(CommandShorthand, {

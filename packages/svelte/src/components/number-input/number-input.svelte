@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { NumberInputContract } from "@pisagor/contracts";
   import { MinusIcon, PlusIcon } from "phosphor-svelte";
   import type { ComponentProps, Snippet } from "svelte";
   import Button from "../button.svelte";
@@ -13,26 +14,27 @@
   import NumberInputRoot from "./number-input-root.svelte";
   import NumberInputScrubber from "./number-input-scrubber.svelte";
 
-  type Props = Omit<ComponentProps<typeof NumberInputRoot>, "children"> & {
-    /**
-     * Whether to show a clear button when the input has a value.
-     *
-     * @defaultValue false
-     */
-    clearable?: boolean;
-    /** Props forwarded to the text input. */
-    inputProps?: Record<string, unknown>;
-    /** Scrubbable label rendered above the control. */
-    label?: Snippet | string;
-    /** Placeholder text for the input. */
-    placeholder?: string | null;
-    /**
-     * Whether to render the decrement and increment buttons.
-     *
-     * @defaultValue true
-     */
-    showTriggers?: boolean;
-  };
+  type Props = Omit<ComponentProps<typeof NumberInputRoot>, "children"> &
+    NumberInputContract & {
+      /**
+       * Whether to show a clear button when the input has a value.
+       *
+       * @defaultValue false
+       */
+      clearable?: boolean;
+      /** Props forwarded to the text input. */
+      inputProps?: Record<string, unknown>;
+      /** Scrubbable label rendered above the control. */
+      label?: Snippet | string;
+      /** Placeholder text for the input. */
+      placeholder?: string | null;
+      /**
+       * Whether to render the decrement and increment buttons.
+       *
+       * @defaultValue true
+       */
+      showTriggers?: boolean;
+    };
 
   let {
     classNames,

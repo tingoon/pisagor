@@ -7,7 +7,10 @@
     TooltipRootProps,
     TooltipTriggerProps,
   } from "@ark-ui/svelte";
-  import type { TooltipContract } from "@pisagor/contracts";
+  import type {
+    TooltipContract,
+    TooltipRootContract,
+  } from "@pisagor/contracts";
   import { cn } from "@pisagor/utils";
   import type { Snippet } from "svelte";
   import type { ClassValue } from "svelte/elements";
@@ -18,23 +21,27 @@
   import TooltipRoot from "./tooltip-root.svelte";
   import TooltipTrigger from "./tooltip-trigger.svelte";
 
-  type Props = Omit<TooltipRootProps, "children"> & {
-    /** Whether to render the arrow. Defaults to `true`. */
-    showArrow?: boolean;
-    /** Extra props forwarded to the tooltip arrow element */
-    arrowProps?: Omit<TooltipArrowProps, "children" | "class">;
-    /** Trigger content (wrapped in an inline trigger element) */
-    children?: Snippet;
-    /** Class merged onto the tooltip content element */
-    class?: ClassValue;
-    content: string | Snippet;
-    /** Extra props forwarded to the tooltip content element */
-    contentProps?: Omit<TooltipContentProps, "children" | "class">;
-    /** Extra props forwarded to the tooltip positioner element */
-    positionerProps?: Omit<TooltipPositionerProps, "children" | "class">;
-    /** Extra props forwarded to the tooltip trigger element */
-    triggerProps?: Omit<TooltipTriggerProps, "asChild" | "children" | "class">;
-  } & TooltipContract;
+  type Props = Omit<TooltipRootProps, "children"> &
+    TooltipRootContract & {
+      /** Whether to render the arrow. Defaults to `true`. */
+      showArrow?: boolean;
+      /** Extra props forwarded to the tooltip arrow element */
+      arrowProps?: Omit<TooltipArrowProps, "children" | "class">;
+      /** Trigger content (wrapped in an inline trigger element) */
+      children?: Snippet;
+      /** Class merged onto the tooltip content element */
+      class?: ClassValue;
+      content: string | Snippet;
+      /** Extra props forwarded to the tooltip content element */
+      contentProps?: Omit<TooltipContentProps, "children" | "class">;
+      /** Extra props forwarded to the tooltip positioner element */
+      positionerProps?: Omit<TooltipPositionerProps, "children" | "class">;
+      /** Extra props forwarded to the tooltip trigger element */
+      triggerProps?: Omit<
+        TooltipTriggerProps,
+        "asChild" | "children" | "class"
+      >;
+    } & TooltipContract;
 
   let {
     arrowProps,

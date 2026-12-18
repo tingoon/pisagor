@@ -1,4 +1,4 @@
-import type { KbdRootContract } from "@pisagor/contracts";
+import type { KbdGroupRootContract, KbdRootContract } from "@pisagor/contracts";
 import { kbdGroupRecipe, kbdRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
@@ -8,9 +8,9 @@ export type KbdProps = ComponentProps<"kbd"> &
     recipe?: typeof kbdRecipe;
   };
 
-export type KbdGroupProps = ComponentProps<"div">;
+export type KbdGroupProps = ComponentProps<"div"> & KbdGroupRootContract;
 
-export function Root(props: KbdProps): JSX.Element {
+function Root(props: KbdProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "class",
     "recipe",
@@ -31,7 +31,7 @@ export function Root(props: KbdProps): JSX.Element {
   );
 }
 
-export function Group(props: KbdGroupProps): JSX.Element {
+function Group(props: KbdGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "recipe"]);
 
   return (

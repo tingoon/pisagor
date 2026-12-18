@@ -26,11 +26,12 @@ import ViewControl from "./calendar-view-control.svelte";
 import ViewDate from "./calendar-view-date.svelte";
 import WeekDays from "./calendar-week-days.svelte";
 import YearSelect from "./calendar-year-select.svelte";
+
 export { parseDate, setCalendarSlotsContext, useCalendar };
 
 export const Calendar = Object.assign(Root, {
   ClearTrigger,
-  Context: CalendarPrimitive,
+  Context: CalendarPrimitive.Context,
   Control,
   Label,
   MonthSelect,

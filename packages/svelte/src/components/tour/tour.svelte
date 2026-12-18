@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { TourRootContract } from "@pisagor/contracts";
   import {
     Ark,
     type DialogTriggerProps,
@@ -28,32 +29,33 @@
   import TourSpotlight from "./tour-spotlight.svelte";
   import TourTitle from "./tour-title.svelte";
 
-  type Props = UseTourProps & {
-    /** Page content the steps point at. */
-    children?: Snippet;
-    /** Per-slot class name overrides. */
-    classNames?: Partial<Record<TourRecipeSlot, string>>;
-    immediate?: boolean;
-    lazyMount?: boolean;
-    onExitComplete?: () => void;
-    present?: boolean;
-    /**
-     * Whether to show an arrow pointing at the step target.
-     *
-     * @defaultValue false
-     */
-    showArrow?: boolean;
-    /**
-     * Whether to show a close button at the top end corner.
-     *
-     * @defaultValue true
-     */
-    showCloseButton?: boolean;
-    skipAnimationOnMount?: boolean;
-    /** Element that starts the tour; spread `props()` onto your element. */
-    trigger?: DialogTriggerProps["asChild"];
-    unmountOnExit?: boolean;
-  };
+  type Props = UseTourProps &
+    TourRootContract & {
+      /** Page content the steps point at. */
+      children?: Snippet;
+      /** Per-slot class name overrides. */
+      classNames?: Partial<Record<TourRecipeSlot, string>>;
+      immediate?: boolean;
+      lazyMount?: boolean;
+      onExitComplete?: () => void;
+      present?: boolean;
+      /**
+       * Whether to show an arrow pointing at the step target.
+       *
+       * @defaultValue false
+       */
+      showArrow?: boolean;
+      /**
+       * Whether to show a close button at the top end corner.
+       *
+       * @defaultValue true
+       */
+      showCloseButton?: boolean;
+      skipAnimationOnMount?: boolean;
+      /** Element that starts the tour; spread `props()` onto your element. */
+      trigger?: DialogTriggerProps["asChild"];
+      unmountOnExit?: boolean;
+    };
 
   let {
     children,
@@ -158,7 +160,7 @@
             {#snippet asChild(props)}
               <Button
                 {...props()}
-                class={classNames?.inlineCloseTriggerButton}
+                class={classNames?.inlineCloseTrigger}
                 size="icon-md"
                 variant="ghost"
               >

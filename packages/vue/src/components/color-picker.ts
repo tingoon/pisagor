@@ -6,6 +6,7 @@ import {
   parseColor as parseColorArk,
   useColorPickerContext as useColorPicker,
 } from "@ark-ui/vue";
+import type { ColorPickerContract } from "@pisagor/contracts";
 import { PhEyedropper, PhX } from "@phosphor-icons/vue";
 import { colorPickerRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
@@ -452,7 +453,8 @@ const DefaultContent = defineComponent({
   },
 });
 
-export interface ColorPickerProps extends ColorPickerRootProps {
+export interface ColorPickerProps
+  extends ColorPickerRootProps, ColorPickerContract {
   /**
    * Whether to show a clear button when a color is selected.
    *

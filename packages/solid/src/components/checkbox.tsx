@@ -6,7 +6,11 @@ import type {
   CheckboxLabelProps,
   CheckboxRootProps as CheckboxRootPrimitiveProps,
 } from "@ark-ui/solid";
-import type { CheckboxRootContract } from "@pisagor/contracts";
+import type {
+  CheckboxRootContract,
+  CheckboxContract,
+  CheckboxGroupRootContract,
+} from "@pisagor/contracts";
 import { checkboxGroupRecipe, checkboxRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -20,10 +24,10 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export interface CheckboxGroupProps extends Omit<
-  CheckboxGroupPrimitiveProps,
-  "onValueChange"
-> {
+export interface CheckboxGroupProps
+  extends
+    Omit<CheckboxGroupPrimitiveProps, "onValueChange">,
+    CheckboxGroupRootContract {
   onValueChange?: (value: string[]) => void;
 
   /**
@@ -85,12 +89,13 @@ const Label = withContext<CheckboxLabelProps>(CheckboxPrimitive.Label, {
 // #endregion
 
 // #region Shorthand
-export interface CheckboxProps extends Omit<CheckboxRootProps, "children"> {
+export interface CheckboxProps
+  extends Omit<CheckboxRootProps, "children">, CheckboxContract {
   /** Visible label rendered next to the control. */
   label?: JSX.Element;
 }
 
-export function CheckboxShorthand(props: CheckboxProps): JSX.Element {
+function CheckboxShorthand(props: CheckboxProps): JSX.Element {
   const [local, rest] = splitProps(props, ["classNames", "label", "tabIndex"]);
 
   return (

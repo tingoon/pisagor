@@ -1,6 +1,9 @@
 import { Steps as StepsPrimitive } from "@ark-ui/vue";
 import { PhCaretLeft, PhCaretRight, PhCheck } from "@phosphor-icons/vue";
-import type { StepsPresetItem as BaseStepsPresetItem } from "@pisagor/contracts";
+import type {
+  StepsPresetItem as BaseStepsPresetItem,
+  StepsContract,
+} from "@pisagor/contracts";
 import { stepsItemRecipe, stepsRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
 import { createSlotContext } from "../utils";
@@ -98,16 +101,15 @@ const Content = withStepsContext(StepsPrimitive.Content, {
   name: "Content",
 });
 
-export const CompletedContent = withStepsContext(
-  StepsPrimitive.CompletedContent,
-  { name: "CompletedContent" },
-);
+const CompletedContent = withStepsContext(StepsPrimitive.CompletedContent, {
+  name: "CompletedContent",
+});
 
-export const PrevTrigger = withStepsContext(StepsPrimitive.PrevTrigger, {
+const PrevTrigger = withStepsContext(StepsPrimitive.PrevTrigger, {
   name: "PrevTrigger",
 });
 
-export const NextTrigger = withStepsContext(StepsPrimitive.NextTrigger, {
+const NextTrigger = withStepsContext(StepsPrimitive.NextTrigger, {
   name: "NextTrigger",
 });
 // #endregion
@@ -180,7 +182,7 @@ const ShorthandControl = defineComponent({
   },
 });
 
-export interface StepsProps extends StepsRootProps {
+export interface StepsProps extends StepsRootProps, StepsContract {
   /** Content shown once every step is complete; also the `completed` slot. */
   completedContent?: StepsItemContent;
   /** Steps to render; `count` is derived from the list length. */

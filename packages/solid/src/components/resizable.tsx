@@ -11,7 +11,10 @@ import type {
   SplitterRootProps,
   SplitterRootProviderProps,
 } from "@ark-ui/solid";
-import type { ResizableEdgeHandleRootContract } from "@pisagor/contracts";
+import type {
+  ResizableRootContract,
+  ResizableEdgeHandleRootContract,
+} from "@pisagor/contracts";
 import { resizableEdgeHandleRecipe, resizableRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
@@ -70,16 +73,17 @@ export type ResizableResizeTriggerProps = SplitterResizeTriggerProps;
 
 export type ResizableResizeTriggerHandleProps = HTMLArkProps<"div">;
 
-export type ResizableRootProps = SplitterRootProps;
+export type ResizableRootProps = SplitterRootProps & ResizableRootContract;
 
 export type ResizablePanelProps = SplitterPanelProps;
 export type ResizableResizeTriggerIndicatorProps =
   SplitterResizeTriggerIndicatorProps;
 export type ResizableContextProps = SplitterContextProps;
 
-export type ResizableRootProviderProps = SplitterRootProviderProps;
+export type ResizableRootProviderProps = SplitterRootProviderProps &
+  ResizableRootContract;
 
-export function EdgeHandle(props: ResizableEdgeHandleProps): JSX.Element {
+function EdgeHandle(props: ResizableEdgeHandleProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "placement",
     "handlePosition",
@@ -203,16 +207,16 @@ export function EdgeHandle(props: ResizableEdgeHandleProps): JSX.Element {
   );
 }
 
-export const Root: Component<ResizableRootProps> = withProvider(
+const Root: Component<ResizableRootProps> = withProvider<ResizableRootContract>(
   SplitterPrimitive.Root,
   { name: "Root" },
 );
 
-export function Panel(props: ResizablePanelProps): JSX.Element {
+function Panel(props: ResizablePanelProps): JSX.Element {
   return <SplitterPrimitive.Panel {...props} />;
 }
 
-export const ResizeTriggerIndicator: Component<ResizableResizeTriggerIndicatorProps> =
+const ResizeTriggerIndicator: Component<ResizableResizeTriggerIndicatorProps> =
   withContext(SplitterPrimitive.ResizeTriggerIndicator, {
     name: "ResizeTriggerIndicator",
   });
@@ -226,25 +230,25 @@ const ResizeTriggerBase = withContext<ResizableResizeTriggerProps>(
  * Resize trigger with a localized default `aria-label`; compose the indicator /
  * handle yourself.
  */
-export function ResizeTrigger(props: ResizableResizeTriggerProps): JSX.Element {
+function ResizeTrigger(props: ResizableResizeTriggerProps): JSX.Element {
   const { m } = useLocale();
 
   return <ResizeTriggerBase aria-label={m("resizable.resize")} {...props} />;
 }
 
 /** Visible grip inside a resize trigger; pass your own icon. */
-export const ResizeTriggerHandle =
-  withContext<ResizableResizeTriggerHandleProps>(ark.div, {
+const ResizeTriggerHandle = withContext<ResizableResizeTriggerHandleProps>(
+  ark.div,
+  {
     name: "ResizeTriggerHandle",
-  });
+  },
+);
 
-export function ResizableContext(props: ResizableContextProps): JSX.Element {
+function ResizableContext(props: ResizableContextProps): JSX.Element {
   return <SplitterPrimitive.Context {...props} />;
 }
 
-export function ResizableRootProvider(
-  props: ResizableRootProviderProps,
-): JSX.Element {
+function ResizableRootProvider(props: ResizableRootProviderProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "recipe", "class"]);
   const slots = createMemo(() => (local.recipe ?? resizableRecipe)());
 

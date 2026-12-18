@@ -5,8 +5,8 @@ import {
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../../internal";
-import { Input, type InputProps } from "../input/input";
-import { Textarea, type TextareaProps } from "../textarea";
+import { Input as InputField, type InputProps } from "../input/input";
+import { Textarea as TextareaField, type TextareaProps } from "../textarea";
 
 type ArkPart = Parameters<typeof h>[0];
 
@@ -39,7 +39,7 @@ export const Input = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(Input as ArkPart, {
+      h(InputField as ArkPart, {
         ...(attrs as object),
         class: cn(props.recipe(), props.class),
         classNames: {
@@ -65,11 +65,11 @@ export const Textarea = defineComponent({
   },
   setup(props, { attrs }) {
     return () =>
-      h(Textarea as ArkPart, {
+      h(TextareaField as ArkPart, {
         ...(attrs as object),
         classNames: {
           ...props.classNames,
-          rootLayout: cn(props.recipe(), props.classNames?.rootLayout),
+          clearableRoot: cn(props.recipe(), props.classNames?.clearableRoot),
         },
       });
   },

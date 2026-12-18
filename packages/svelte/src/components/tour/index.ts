@@ -15,6 +15,7 @@ import ProgressText from "./tour-progress-text.svelte";
 import Root from "./tour-root.svelte";
 import Spotlight from "./tour-spotlight.svelte";
 import Title from "./tour-title.svelte";
+
 export type {
   TourActionTriggerProps,
   TourArrowProps,
@@ -36,7 +37,7 @@ export { useTour, useTourContext } from "@ark-ui/svelte";
 
 export const Tour = Object.assign(TourShorthand, {
   ActionTrigger,
-  Actions: TourPrimitive,
+  Actions: TourPrimitive.Actions,
   Arrow,
   ArrowTip,
   Backdrop,

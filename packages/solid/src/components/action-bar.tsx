@@ -23,7 +23,7 @@ import { Badge, type BadgeProps } from "./badge";
 import { Button } from "./button";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
 import { useLocale } from "./provider/context";
-import { Separator, type SeparatorProps } from "./separator";
+import { Separator as SeparatorLine, type SeparatorProps } from "./separator";
 
 // #region Anatomy
 const {
@@ -124,7 +124,7 @@ export type ActionBarBodyProps = HTMLArkProps<"div">;
 
 // #region Constants
 const defaultPositioning = { gutter: "16px", placement: "bottom" } as const;
-export function Root(props: ActionBarRootProps): JSX.Element {
+function Root(props: ActionBarRootProps): JSX.Element {
   const [uncontrolledOpen, setUncontrolledOpen] = createSignal(
     props.defaultOpen ?? false,
   );
@@ -201,7 +201,7 @@ export function Root(props: ActionBarRootProps): JSX.Element {
   );
 }
 
-export function Trigger(props: ActionBarTriggerProps): JSX.Element {
+function Trigger(props: ActionBarTriggerProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "onClick"]);
   const styles = useStyles();
   const state = useActionBarState();
@@ -224,7 +224,7 @@ export function Trigger(props: ActionBarTriggerProps): JSX.Element {
   );
 }
 
-export function Positioner(props: ActionBarPositionerProps): JSX.Element {
+function Positioner(props: ActionBarPositionerProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class", "style"]);
   const styles = useStyles();
   const state = useActionBarState();
@@ -250,7 +250,7 @@ export function Positioner(props: ActionBarPositionerProps): JSX.Element {
   );
 }
 
-export function Content(props: ActionBarContentProps): JSX.Element {
+function Content(props: ActionBarContentProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
@@ -264,12 +264,12 @@ export function Content(props: ActionBarContentProps): JSX.Element {
   );
 }
 
-export function Separator(props: ActionBarSeparatorProps): JSX.Element {
+function Separator(props: ActionBarSeparatorProps): JSX.Element {
   const [local, rest] = splitProps(props, ["class"]);
   const styles = useStyles();
 
   return (
-    <Separator
+    <SeparatorLine
       {...rest}
       class={styles.slots.separator({ class: local.class })}
       data-action-bar-separator=""
@@ -278,7 +278,7 @@ export function Separator(props: ActionBarSeparatorProps): JSX.Element {
   );
 }
 
-export function Close(props: ActionBarCloseProps): JSX.Element {
+function Close(props: ActionBarCloseProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["onClick", "class"]);
   const styles = useStyles();
@@ -302,7 +302,7 @@ export function Close(props: ActionBarCloseProps): JSX.Element {
   );
 }
 
-export function Value(props: ActionBarValueProps): JSX.Element {
+function Value(props: ActionBarValueProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "count",
     "children",
@@ -323,8 +323,10 @@ export function Value(props: ActionBarValueProps): JSX.Element {
   );
 }
 
-export const Body: Component<ActionBarBodyProps> =
-  withContext<ActionBarBodyProps>("div", { name: "Body" });
+const Body: Component<ActionBarBodyProps> = withContext<ActionBarBodyProps>(
+  "div",
+  { name: "Body" },
+);
 // #endregion
 
 // #region Shorthand
@@ -346,7 +348,7 @@ export interface ActionBarProps
   trigger?: DialogTriggerRender;
 }
 
-export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
+function ActionBarShorthand(props: ActionBarProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actions",
     "children",
@@ -377,7 +379,7 @@ export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
             </Show>
 
             <Show when={local.count !== undefined && hasBody()}>
-              <Separator class={local.classNames?.separator} />
+              <SeparatorLine class={local.classNames?.separator} />
             </Show>
 
             <Show when={hasBody()}>
@@ -401,7 +403,7 @@ export function ActionBarShorthand(props: ActionBarProps): JSX.Element {
             </Show>
 
             <Show when={showClose() && hasBody()}>
-              <Separator class={local.classNames?.separator} />
+              <SeparatorLine class={local.classNames?.separator} />
             </Show>
 
             <Show when={showClose()}>

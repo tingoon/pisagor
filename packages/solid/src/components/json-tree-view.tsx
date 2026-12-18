@@ -3,6 +3,10 @@ import {
   type JsonTreeViewRootProps as JsonTreeViewRootPrimitiveProps,
   type JsonTreeViewTreeProps,
 } from "@ark-ui/solid";
+import type {
+  JsonTreeViewContract,
+  JsonTreeViewRootContract,
+} from "@pisagor/contracts";
 import { jsonTreeViewRecipe } from "@pisagor/recipes";
 import type { Component, JSX, ComponentProps } from "solid-js";
 import { splitProps } from "solid-js";
@@ -15,7 +19,8 @@ const { withContext, withProvider } = createSlotContext({
 });
 // #endregion
 
-export type JsonTreeViewRootProps = JsonTreeViewRootPrimitiveProps;
+export type JsonTreeViewRootProps = JsonTreeViewRootPrimitiveProps &
+  JsonTreeViewRootContract;
 
 const Root: Component<JsonTreeViewRootProps> = withProvider<
   ComponentProps<typeof JsonTreeViewPrimitive.Root>
@@ -25,10 +30,8 @@ const Tree: Component<JsonTreeViewTreeProps> = withContext<
   ComponentProps<typeof JsonTreeViewPrimitive.Tree>
 >(JsonTreeViewPrimitive.Tree, { name: "Tree" });
 
-export interface JsonTreeViewProps extends Omit<
-  JsonTreeViewRootProps,
-  "children"
-> {
+export interface JsonTreeViewProps
+  extends Omit<JsonTreeViewRootProps, "children">, JsonTreeViewContract {
   renderValue?: JsonTreeViewTreeProps["renderValue"];
   treeProps?: Omit<JsonTreeViewTreeProps, "arrow" | "class" | "renderValue">;
 }

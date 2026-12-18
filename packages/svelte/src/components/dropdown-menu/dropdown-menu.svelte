@@ -1,4 +1,8 @@
 <script lang="ts">
+  import type {
+    DropdownMenuContract,
+    DropdownMenuRootContract,
+  } from "@pisagor/contracts";
   import {
     type MenuRootProps,
     type MenuTriggerProps,
@@ -12,18 +16,20 @@
   import DropdownMenuRoot from "./dropdown-menu-root.svelte";
   import DropdownMenuTrigger from "./dropdown-menu-trigger.svelte";
 
-  type Props = Omit<MenuRootProps, "children"> & {
-    /** Menu items. */
-    children?: Snippet;
-    /**
-     * Whether to render an arrow pointing at the trigger.
-     *
-     * @defaultValue false
-     */
-    showArrow?: boolean;
-    /** Trigger that opens the menu; spread `props()` onto your element. */
-    trigger?: MenuTriggerProps["asChild"];
-  };
+  type Props = Omit<MenuRootProps, "children"> &
+    DropdownMenuContract &
+    DropdownMenuRootContract & {
+      /** Menu items. */
+      children?: Snippet;
+      /**
+       * Whether to render an arrow pointing at the trigger.
+       *
+       * @defaultValue false
+       */
+      showArrow?: boolean;
+      /** Trigger that opens the menu; spread `props()` onto your element. */
+      trigger?: MenuTriggerProps["asChild"];
+    };
 
   let {
     children,

@@ -28,7 +28,7 @@ type ArkPart = Parameters<typeof h>[0];
 const SKIP_NAV_ID = "skip-nav-content";
 
 // #region Parts
-export const Link = defineComponent({
+const Link = defineComponent({
   inheritAttrs: false,
   name: "Link",
   props: {

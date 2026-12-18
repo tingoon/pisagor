@@ -16,6 +16,7 @@ import type {
   FloatingPanelTitleProps,
   FloatingPanelTriggerProps,
 } from "@ark-ui/solid";
+import type { FloatingPanelRootContract } from "@pisagor/contracts";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
@@ -41,7 +42,8 @@ const { useStyles, withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps;
+export type FloatingPanelRootProps = FloatingPanelRootPrimitiveProps &
+  FloatingPanelRootContract;
 
 export type FloatingPanelFooterProps = HTMLArkProps<"div">;
 const Root = withProvider<FloatingPanelRootProps>(FloatingPanelPrimitive.Root, {
@@ -203,7 +205,7 @@ export interface FloatingPanelProps extends Omit<
   trigger?: DialogTriggerRender;
 }
 
-export function FloatingPanelShorthand(props: FloatingPanelProps): JSX.Element {
+function FloatingPanelShorthand(props: FloatingPanelProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",

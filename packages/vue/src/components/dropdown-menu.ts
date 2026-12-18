@@ -18,7 +18,10 @@ import type {
   MenuTriggerItemProps,
   MenuTriggerProps,
 } from "@ark-ui/vue";
-import type { DropdownMenuItemRootContract } from "@pisagor/contracts";
+import type {
+  DropdownMenuContract,
+  DropdownMenuItemRootContract,
+} from "@pisagor/contracts";
 import { dropdownMenuItemRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, Teleport } from "vue";
 import { createSlotContext } from "../utils";
@@ -270,7 +273,8 @@ const ItemIndicator = withItemContext<DropdownMenuItemIndicatorProps>(
  * Slots: `trigger` (single element, rendered `as-child`) and `default` (menu
  * items).
  */
-export interface DropdownMenuProps extends DropdownMenuRootProps {
+export interface DropdownMenuProps
+  extends DropdownMenuRootProps, DropdownMenuContract {
   /**
    * Whether to render an arrow pointing at the trigger.
    *

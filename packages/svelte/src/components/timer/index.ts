@@ -13,6 +13,7 @@ import Resume from "./timer-resume.svelte";
 import Root from "./timer-root.svelte";
 import Separator from "./timer-separator.svelte";
 import Start from "./timer-start.svelte";
+
 export type {
   TimerActionTriggerProps,
   TimerAreaProps,

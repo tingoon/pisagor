@@ -63,7 +63,9 @@ function Trend({
 
 // #region Shorthand
 export interface StatProps
-  extends Omit<ComponentProps<typeof Root>, "children">, StatContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    StatContract {
   description?: ReactNode;
   label?: ReactNode;
   trend?: ReactNode;

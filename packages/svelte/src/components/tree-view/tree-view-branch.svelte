@@ -1,11 +1,12 @@
 <script lang="ts">
+  import type { TreeViewBranchRootContract } from "@pisagor/contracts";
   import {
     TreeView as TreeViewPrimitive,
     type TreeViewBranchProps,
   } from "@ark-ui/svelte";
   import { withTreeViewBranchProvider } from "./tree-view.context";
 
-  type Props = TreeViewBranchProps;
+  type Props = TreeViewBranchProps & TreeViewBranchRootContract;
 
   let { children, ...rest }: Props = $props();
   const branch = withTreeViewBranchProvider(() => rest, {

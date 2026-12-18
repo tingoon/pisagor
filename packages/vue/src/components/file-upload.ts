@@ -93,7 +93,7 @@ const Label = withContext(FileUploadPrimitive.Label, {
   name: "Label",
 });
 
-export const Dropzone = withContext(FileUploadPrimitive.Dropzone, {
+const Dropzone = withContext(FileUploadPrimitive.Dropzone, {
   name: "Dropzone",
 });
 
@@ -106,7 +106,7 @@ const ClearTriggerBase = withContext(FileUploadPrimitive.ClearTrigger, {
 });
 
 /** Clear trigger with a localized default `aria-label`. */
-export const ClearTrigger = defineComponent({
+const ClearTrigger = defineComponent({
   inheritAttrs: false,
   name: "FileUpload.ClearTrigger",
   setup(_, { attrs, slots }) {
@@ -221,7 +221,7 @@ const FileList = defineComponent({
               () =>
                 isImage
                   ? h(PreviewImage, {
-                      class: itemClassNames?.previewImage,
+                      class: itemClassNames?.itemPreviewImage,
                     })
                   : h(
                       "span",
@@ -237,8 +237,8 @@ const FileList = defineComponent({
               "div",
               { class: itemSlots.content({ class: itemClassNames?.content }) },
               [
-                h(Name, { class: itemClassNames?.name }),
-                h(SizeText, { class: itemClassNames?.sizeText }),
+                h(Name, { class: itemClassNames?.itemName }),
+                h(SizeText, { class: itemClassNames?.itemSizeText }),
                 ...(errors ?? []).map((code) =>
                   h(
                     "div",
@@ -253,7 +253,7 @@ const FileList = defineComponent({
             ),
             h(
               DeleteTrigger,
-              { asChild: true, class: itemClassNames?.deleteTrigger },
+              { asChild: true, class: itemClassNames?.itemDeleteTrigger },
               () =>
                 h(
                   Button,

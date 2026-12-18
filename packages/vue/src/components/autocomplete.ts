@@ -7,7 +7,7 @@ import { defineComponent, h, type PropType } from "vue";
 import type { ClassValue } from "../internal";
 import type { ComboboxProps, ComboboxRootProps } from "./combobox";
 import { Combobox } from "./combobox";
-import { Separator } from "./separator";
+import { Separator as SeparatorPrimitive } from "./separator";
 
 type FormControlVariant = "primary" | "secondary";
 
@@ -63,20 +63,20 @@ const Control = defineComponent({
   },
 });
 
-export const Input = Combobox.Input;
+const Input = Combobox.Input;
 
-export const ItemGroup = Combobox.ItemGroup;
-export const ItemGroupLabel = Combobox.ItemGroupLabel;
+const ItemGroup = Combobox.ItemGroup;
+const ItemGroupLabel = Combobox.ItemGroupLabel;
 const Item = Combobox.Item;
 const Content = Combobox.Content;
 const Trigger = Combobox.Trigger;
-export const ClearTrigger = Combobox.ClearTrigger;
+const ClearTrigger = Combobox.ClearTrigger;
 const Empty = Combobox.Empty;
 
 const List = Combobox.List;
-export const Collection = Combobox.List;
+const Collection = Combobox.List;
 
-const Separator = defineComponent({
+const SeparatorPart = defineComponent({
   inheritAttrs: false,
   name: "Separator",
   props: {
@@ -88,7 +88,7 @@ const Separator = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        Separator as ArkPart,
+        SeparatorPrimitive as ArkPart,
         {
           ...attrs,
           class: props.class,
@@ -154,6 +154,6 @@ export const Autocomplete = Object.assign(AutocompleteShorthand, {
   ItemGroupLabel,
   List,
   Root,
-  Separator,
+  Separator: SeparatorPart,
   Trigger,
 });

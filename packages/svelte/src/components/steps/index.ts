@@ -11,6 +11,7 @@ import Root from "./steps-root.svelte";
 import Separator from "./steps-separator.svelte";
 import Title from "./steps-title.svelte";
 import Trigger from "./steps-trigger.svelte";
+
 export type {
   StepsCompletedContentProps,
   StepsContentProps,

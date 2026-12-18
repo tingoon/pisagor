@@ -5,7 +5,7 @@ import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 import { use } from "react";
 import { createSlotContext } from "../utils";
-import { Separator } from "./separator";
+import { Separator as SeparatorLine } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Anatomy
@@ -143,7 +143,7 @@ function Separator({
       data-content={!!children}
       data-field-separator=""
     >
-      <Separator className={slots.inline()} />
+      <SeparatorLine className={slots.inline()} />
 
       {!!children && (
         <span
@@ -191,6 +191,10 @@ export type FieldHelperProps = ArkField.HelperTextProps;
 export type FieldErrorProps = ArkField.ErrorTextProps;
 
 export type FieldGroupProps = ComponentPropsWithRef<"div"> & FieldRootContract;
+
+export type FieldProps = ComponentProps<typeof Root>;
+
+export type FieldLabelProps = ComponentProps<typeof Label>;
 
 // #region Display Names
 Set.displayName = "Field.Set";

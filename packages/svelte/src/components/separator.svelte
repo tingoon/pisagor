@@ -1,19 +1,21 @@
 <script lang="ts">
+  import type { SeparatorRootContract } from "@pisagor/contracts";
   import { separatorRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
 
-  type Props = HTMLAttributes<HTMLDivElement> & {
-    orientation?: "horizontal" | "vertical";
-    /**
-     * Purely visual separator: hidden from assistive tech (`role="none"`).
-     *
-     * @defaultValue false
-     */
-    decorative?: boolean;
-  } & {
-    recipe?: typeof separatorRecipe;
-  };
+  type Props = HTMLAttributes<HTMLDivElement> &
+    SeparatorRootContract & {
+      orientation?: "horizontal" | "vertical";
+      /**
+       * Purely visual separator: hidden from assistive tech (`role="none"`).
+       *
+       * @defaultValue false
+       */
+      decorative?: boolean;
+    } & {
+      recipe?: typeof separatorRecipe;
+    };
 
   let {
     recipe = separatorRecipe,

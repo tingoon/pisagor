@@ -4,8 +4,9 @@ import {
   useProgressContext,
 } from "@ark-ui/react/progress";
 import type { UseProgressReturn } from "@ark-ui/react/progress";
+import type { CircularProgressRootContract } from "@pisagor/contracts";
 import { circularProgressRecipe } from "@pisagor/recipes";
-import type { ComponentProps, FunctionComponent, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { createSlotContext } from "../utils";
 
 // #region Anatomy
@@ -15,10 +16,7 @@ const { useClassNames, useSlots, withContext, withProvider } =
     recipe: circularProgressRecipe,
   });
 
-const Root = withProvider(
-  ArkProgress.RootProvider,
-  "root",
-) as FunctionComponent<ArkProgress.RootProviderProps>;
+const Root = withProvider(ArkProgress.RootProvider, "root");
 
 /**
  * Progressbar semantics for the root. Ark only exposes them on `Track` /
@@ -105,10 +103,10 @@ function Track({
 }
 // #endregion
 
-export interface CircularProgressProps extends Omit<
-  ArkProgress.RootProps,
-  "children"
-> {
+export interface CircularProgressProps
+  extends
+    Omit<ArkProgress.RootProps, "children">,
+    CircularProgressRootContract {
   /**
    * Visual size preset for the progress circle.
    *

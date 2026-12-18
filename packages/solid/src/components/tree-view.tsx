@@ -175,7 +175,7 @@ const BranchIndentGuide = withBranchContext<TreeViewBranchIndentGuideProps>(
 
 const ItemBase = withItemProvider<TreeViewItemProps>(TreeViewPrimitive.Item, {
   name: "Item",
-  slot: "item",
+  slot: "base",
 });
 
 /** Item; shares the row (`control`) styles with `BranchControl`. */
@@ -308,13 +308,15 @@ function ShorthandNode(props: {
           <Branch class={props.options.branchClassNames?.base}>
             <BranchControl class={props.options.classNames?.control}>
               <BranchIndicator
-                class={props.options.branchClassNames?.indicator}
+                class={props.options.branchClassNames?.branchIndicator}
               >
                 <CaretRightIcon />
               </BranchIndicator>
               <ShorthandBranchLabel node={props.node} options={props.options} />
             </BranchControl>
-            <BranchContent class={props.options.branchClassNames?.content}>
+            <BranchContent
+              class={props.options.branchClassNames?.branchContent}
+            >
               <BranchIndentGuide
                 class={props.options.branchClassNames?.indentGuide}
               />
@@ -362,7 +364,7 @@ function ShorthandBranchLabel(props: {
   return (
     <Show
       fallback={
-        <BranchText class={props.options.branchClassNames?.title}>
+        <BranchText class={props.options.branchClassNames?.branchText}>
           <ShorthandCheckbox options={props.options} />
           <NodeIcon class={props.options.itemClassNames?.icon} icon={icon()} />
           {props.node.name}
@@ -443,7 +445,7 @@ export interface TreeViewProps<T extends TreeNodeType = TreeNodeType>
   label?: JSX.Element;
 }
 
-export function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>(
+function TreeViewShorthand<T extends TreeNodeType = TreeNodeType>(
   props: TreeViewProps<T>,
 ): JSX.Element {
   const [local, rest] = splitProps(props, [

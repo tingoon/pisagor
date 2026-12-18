@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { MarqueeRootContract } from "@pisagor/contracts";
   import {
     Marquee as MarqueePrimitive,
     type MarqueeRootProps as ArkRootProps,
@@ -8,7 +9,7 @@
   type Props = Omit<ArkRootProps, "side"> & {
     /** @defaultValue "horizontal" */
     orientation?: "horizontal" | "vertical";
-  } & Omit<"items">;
+  } & Omit<MarqueeRootContract, "items">;
 
   /**
    * Root; maps `orientation` to the Ark `side` and sets spacing / speed

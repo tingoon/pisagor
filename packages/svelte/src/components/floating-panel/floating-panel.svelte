@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { FloatingPanelRootContract } from "@pisagor/contracts";
   import {
     type FloatingPanelRootProps,
     type FloatingPanelTriggerProps,
@@ -30,44 +31,45 @@
   import FloatingPanelTitle from "./floating-panel-title.svelte";
   import FloatingPanelTrigger from "./floating-panel-trigger.svelte";
 
-  type Props = Omit<FloatingPanelRootProps, "children"> & {
-    /** Footer action area. */
-    actions?: Snippet;
-    /** Body content, rendered inside a scroll area. */
-    children?: Snippet;
-    /** Per-slot class name overrides. */
-    classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
-    /** Leading header content, such as an icon. */
-    icon?: Snippet;
-    /**
-     * Whether to render resize handles on every edge and corner.
-     *
-     * @defaultValue true
-     */
-    resizable?: boolean;
-    /**
-     * Whether to add a fade effect to the body scroll area.
-     *
-     * @defaultValue false
-     */
-    scrollFade?: boolean;
-    /**
-     * Whether to show the close button.
-     *
-     * @defaultValue true
-     */
-    showCloseButton?: boolean;
-    /**
-     * Whether to show the minimize, maximize and restore buttons.
-     *
-     * @defaultValue true
-     */
-    showStageControls?: boolean;
-    /** Panel title. */
-    title?: string | Snippet;
-    /** Trigger that opens the panel; spread `props()` onto your element. */
-    trigger?: FloatingPanelTriggerProps["asChild"];
-  };
+  type Props = Omit<FloatingPanelRootProps, "children"> &
+    FloatingPanelRootContract & {
+      /** Footer action area. */
+      actions?: Snippet;
+      /** Body content, rendered inside a scroll area. */
+      children?: Snippet;
+      /** Per-slot class name overrides. */
+      classNames?: Partial<Record<FloatingPanelRecipeSlot, string>>;
+      /** Leading header content, such as an icon. */
+      icon?: Snippet;
+      /**
+       * Whether to render resize handles on every edge and corner.
+       *
+       * @defaultValue true
+       */
+      resizable?: boolean;
+      /**
+       * Whether to add a fade effect to the body scroll area.
+       *
+       * @defaultValue false
+       */
+      scrollFade?: boolean;
+      /**
+       * Whether to show the close button.
+       *
+       * @defaultValue true
+       */
+      showCloseButton?: boolean;
+      /**
+       * Whether to show the minimize, maximize and restore buttons.
+       *
+       * @defaultValue true
+       */
+      showStageControls?: boolean;
+      /** Panel title. */
+      title?: string | Snippet;
+      /** Trigger that opens the panel; spread `props()` onto your element. */
+      trigger?: FloatingPanelTriggerProps["asChild"];
+    };
 
   let {
     actions,

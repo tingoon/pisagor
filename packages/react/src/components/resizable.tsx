@@ -1,13 +1,11 @@
 import { Splitter as ArkSplitter } from "@ark-ui/react/splitter";
 import { DotsSixVerticalIcon } from "@phosphor-icons/react";
-import type { ResizableEdgeHandleRootContract } from "@pisagor/contracts";
+import type {
+  ResizableRootContract,
+  ResizableEdgeHandleRootContract,
+} from "@pisagor/contracts";
 import { resizableEdgeHandleRecipe, resizableRecipe } from "@pisagor/recipes";
-import {
-  type ComponentProps,
-  type ComponentPropsWithRef,
-  useCallback,
-  useRef,
-} from "react";
+import { type ComponentProps, useCallback, useRef } from "react";
 import { createSlotContext } from "../utils";
 import { useLocale } from "./provider/context";
 
@@ -21,7 +19,9 @@ export type HandlePosition = "bottom" | "center" | "top";
 export type EdgePlacement = "end" | "start";
 
 export interface ResizableEdgeHandleProps
-  extends ComponentProps<"button">, ResizableEdgeHandleRootContract {
+  extends
+    Omit<ComponentProps<"button">, "classNames">,
+    ResizableEdgeHandleRootContract {
   /** Which edge of the resizable region the handle sits on. */
   placement: EdgePlacement;
   /** Vertical placement of the visible grip. @defaultValue `"center"` */
@@ -44,13 +44,6 @@ export interface ResizableEdgeHandleProps
   onResizeStart?: () => void;
   /** Called when the width settles after drag or double-click reset. */
   onWidthChange: (width: number) => void;
-
-  /**
-   * Style recipe override.
-   *
-   * @defaultValue resizableRecipe
-   */
-  recipe?: typeof resizableRecipe;
 }
 
 export type ResizableResizeTriggerProps = ArkSplitter.ResizeTriggerProps & {
@@ -64,8 +57,8 @@ export type ResizableResizeTriggerIndicatorProps =
 
 export type ResizableContextProps = ArkSplitter.ContextProps;
 
-export type ResizableRootProviderProps = ArkSplitter.RootProviderProps;
-
+export type ResizableRootProviderProps = ArkSplitter.RootProviderProps &
+  ResizableRootContract;
 // #region Anatomy
 const {
   Context: ResizableStylesContext,
@@ -122,7 +115,7 @@ function EdgeHandle({
       aria-valuemax={maxWidth}
       aria-valuemin={minWidth}
       aria-valuenow={Math.round(width)}
-      className={edgeHandle.base({ className })}
+      className={edgeHandle.root({ className })}
       data-handle-position={handlePosition}
       data-resizable-edge-handle=""
       onDoubleClick={(event) => {

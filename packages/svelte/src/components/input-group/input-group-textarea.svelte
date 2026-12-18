@@ -16,6 +16,5 @@
       inputGroupTextareaControlRecipe(),
       classNames?.clearableRoot,
     ),
-    rootLayout: cn(inputGroupTextareaControlRecipe(), classNames?.rootLayout),
   }}
 />

@@ -1,11 +1,12 @@
 <script lang="ts">
+  import type { HoverCardRootContract } from "@pisagor/contracts";
   import {
     HoverCard as HoverCardPrimitive,
     type HoverCardRootProps,
   } from "@ark-ui/svelte";
   import { withProvider } from "./hover-card.context";
 
-  type Props = HoverCardRootProps;
+  type Props = HoverCardRootProps & HoverCardRootContract;
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.

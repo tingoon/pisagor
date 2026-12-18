@@ -41,11 +41,11 @@ export type TabsListProps = TabListProps &
 export type TabsTriggerProps = TabTriggerProps;
 export type TabsContentProps = TabContentProps;
 
-export const Root: Component<LocalTabsRootProps> = withProvider<
+const Root: Component<LocalTabsRootProps> = withProvider<
   ComponentProps<typeof TabsPrimitive.Root> & TabsRootContract
 >(TabsPrimitive.Root, { name: "Root" });
 
-export function List(props: TabsListProps): JSX.Element {
+function List(props: TabsListProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "children",
@@ -70,11 +70,11 @@ export function List(props: TabsListProps): JSX.Element {
   );
 }
 
-export const Trigger: Component<TabsTriggerProps> = withContext<
+const Trigger: Component<TabsTriggerProps> = withContext<
   ComponentProps<typeof TabsPrimitive.Trigger>
 >(TabsPrimitive.Trigger, { name: "Trigger" });
 
-export const Content: Component<TabsContentProps> = withContext<
+const Content: Component<TabsContentProps> = withContext<
   ComponentProps<typeof TabsPrimitive.Content>
 >(TabsPrimitive.Content, { name: "Content" });
 
@@ -89,7 +89,7 @@ export interface TabsProps
   showIndicator?: boolean;
 }
 
-export function TabsShorthand(props: TabsProps): JSX.Element {
+function TabsShorthand(props: TabsProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "items",

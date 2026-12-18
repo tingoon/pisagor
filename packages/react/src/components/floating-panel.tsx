@@ -8,12 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import type { FloatingPanelRecipeSlot } from "@pisagor/recipes";
 import { floatingPanelRecipe } from "@pisagor/recipes";
-import type {
-  ComponentProps,
-  ComponentPropsWithRef,
-  ReactNode,
-  ReactElement,
-} from "react";
+import type { ComponentProps, ReactNode, ReactElement } from "react";
 import { createSlotContext } from "../utils";
 import { Button } from "./button";
 import { useLocale } from "./provider/context";

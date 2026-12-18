@@ -1,6 +1,7 @@
-import NavContent from "./skip-nav-content.svelte";
-import NavLink from "./skip-nav-link.svelte";
+import Content from "./skip-nav-content.svelte";
+import Link from "./skip-nav-link.svelte";
+
 export const SkipNav = {
-  Content: SkipNavContent,
-  Link: SkipNavLink,
+  Content,
+  Link,
 };

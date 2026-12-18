@@ -21,7 +21,7 @@
 <DataList.Root>
   {#each data as item}
     <DataList.Item
-      classNames={{ label: "inline-flex items-center gap-1.5" }}
+      classNames={{ itemLabel: "inline-flex items-center gap-1.5" }}
       value={item.value}
     >
       {item.label}

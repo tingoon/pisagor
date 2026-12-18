@@ -1,5 +1,4 @@
 import { buttonGroupRecipe } from "@pisagor/recipes";
-import type { ComponentProps } from "react";
 import { createSlotContext } from "../utils";
 import {
   Separator as SeparatorPrimitive,

@@ -11,6 +11,7 @@ import type {
   PopoverTitleProps,
   PopoverTriggerProps,
 } from "@ark-ui/vue";
+import type { PopoverContract } from "@pisagor/contracts";
 import { PhX } from "@phosphor-icons/vue";
 import { popoverRecipe } from "@pisagor/recipes";
 import {
@@ -122,7 +123,8 @@ const InlineCloseTrigger = withContext<PopoverCloseTriggerProps>(
  * Slots: `trigger` (single element, rendered `as-child`), `title`,
  * `description`, `default` (scrollable body) and `actions` (footer).
  */
-export interface PopoverProps extends Omit<PopoverRootProps, "title"> {
+export interface PopoverProps
+  extends Omit<PopoverRootProps, "title">, PopoverContract {
   /** Footer action area. Also available as the `actions` slot. */
   actions?: VNodeChild;
   /** Supporting copy in the header. Also available as the `description` slot. */

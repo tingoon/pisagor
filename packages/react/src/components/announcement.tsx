@@ -17,7 +17,10 @@ const Title = withContext("span", "title");
 // #region Shorthand
 export interface AnnouncementProps
   extends
-    Omit<ComponentProps<typeof Root>, "children" | "role" | "title">,
+    Omit<
+      ComponentProps<typeof Root>,
+      "children" | "role" | "title" | "classNames"
+    >,
     AnnouncementContract {
   role?: "status" | "alert";
   badge?: ReactNode;

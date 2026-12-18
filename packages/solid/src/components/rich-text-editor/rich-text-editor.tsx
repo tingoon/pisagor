@@ -343,7 +343,4 @@ export type {
   RichTextEditorToolbarProps,
 };
 
-const Root = Root;
-const Toolbar = Toolbar;
-const Content = Content;
-export { RichTextEditorShorthand };
+export { Content, RichTextEditorShorthand, Root, Toolbar };

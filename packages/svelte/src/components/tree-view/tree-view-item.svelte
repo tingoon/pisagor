@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { TreeViewItemRootContract } from "@pisagor/contracts";
   import {
     TreeView as TreeViewPrimitive,
     type TreeViewItemProps,
@@ -9,14 +10,14 @@
     withTreeViewItemProvider,
   } from "./tree-view.context";
 
-  type Props = TreeViewItemProps;
+  type Props = TreeViewItemProps & TreeViewItemRootContract;
 
   /** Item; shares the row (`control`) styles with `BranchControl`. */
   let { children, class: className, ...rest }: Props = $props();
   const styles = useTreeViewStyles();
   const item = withTreeViewItemProvider(
     () => ({ ...rest, class: cn(styles.slots.control(), className) }),
-    { name: "Item", slot: "item" },
+    { name: "Item", slot: "base" },
   );
 </script>
 

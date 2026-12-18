@@ -22,6 +22,9 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
+export type StatDescriptionProps = ComponentProps<"p">;
+export type StatLabelProps = ComponentProps<"div">;
+export type StatRootProps = ComponentProps<"div"> & StatRootContract;
 export type StatValueProps = ComponentProps<"div"> & {
   recipe?: typeof statTrendRecipe;
 };
@@ -29,7 +32,7 @@ export type StatTrendProps = ComponentProps<"div"> &
   StatTrendRootContract & {
     icon?: JSX.Element;
   };
-export const Root: Component<StatRootProps> = withProvider<
+const Root: Component<StatRootProps> = withProvider<
   ComponentProps<"div"> & StatRootContract
 >("div", { name: "Root" });
 
@@ -46,7 +49,7 @@ const Description = withContext<ComponentProps<"p">>("p", {
 });
 
 /** Leaf with its own recipe (`trend` variant stays on the part). */
-export function Trend(props: StatTrendProps): JSX.Element {
+function Trend(props: StatTrendProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "trend",
@@ -96,7 +99,7 @@ export interface StatProps
   valueProps?: Omit<StatValueProps, "children" | "class">;
 }
 
-export function StatShorthand(props: StatProps): JSX.Element {
+function StatShorthand(props: StatProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "value",
     "description",

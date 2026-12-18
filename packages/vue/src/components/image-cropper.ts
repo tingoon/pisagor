@@ -2,6 +2,7 @@ import {
   type ImageCropperHandleProps,
   ImageCropper as ImageCropperPrimitive,
 } from "@ark-ui/vue";
+import type { ImageCropperContract } from "@pisagor/contracts";
 import { imageCropperRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { defineComponent, h, type PropType } from "vue";
@@ -43,7 +44,7 @@ const Image = withContext(ImageCropperPrimitive.Image, {
   name: "Image",
 });
 
-export const Selection = withContext(ImageCropperPrimitive.Selection, {
+const Selection = withContext(ImageCropperPrimitive.Selection, {
   name: "Selection",
 });
 
@@ -79,13 +80,14 @@ const Handle = defineComponent({
   },
 });
 
-export const Grid = withContext(ImageCropperPrimitive.Grid, {
+const Grid = withContext(ImageCropperPrimitive.Grid, {
   name: "Grid",
 });
 // #endregion
 
 // #region Shorthand
-export interface ImageCropperProps extends ImageCropperRootProps {
+export interface ImageCropperProps
+  extends ImageCropperRootProps, ImageCropperContract {
   /** Image alt text. */
   alt?: string;
   /**

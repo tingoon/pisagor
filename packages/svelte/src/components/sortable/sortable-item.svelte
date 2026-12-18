@@ -1,14 +1,16 @@
 <script lang="ts">
+  import type { SortableItemRootContract } from "@pisagor/contracts";
   import { sortableItemRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { HTMLAttributes } from "svelte/elements";
   import { setSortableItemContext, useSortable } from "./sortable.context";
 
-  type Props = HTMLAttributes<HTMLLIElement> & {
-    value: string;
-  } & {
-    recipe?: typeof sortableItemRecipe;
-  };
+  type Props = HTMLAttributes<HTMLLIElement> &
+    SortableItemRootContract & {
+      value: string;
+    } & {
+      recipe?: typeof sortableItemRecipe;
+    };
 
   let {
     value,

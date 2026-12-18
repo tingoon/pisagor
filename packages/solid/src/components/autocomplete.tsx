@@ -15,7 +15,7 @@ import type {
   ComboboxTriggerProps,
 } from "./combobox";
 import { Combobox } from "./combobox";
-import { Separator, type SeparatorProps } from "./separator";
+import { Separator as SeparatorLine, type SeparatorProps } from "./separator";
 
 interface AutocompletePresetItem {
   label: string;
@@ -25,7 +25,7 @@ interface AutocompletePresetItem {
 export type AutocompleteRootProps<T extends CollectionItem = CollectionItem> =
   ComboboxRootProps<T>;
 
-export function Root<T extends CollectionItem = CollectionItem>(
+function Root<T extends CollectionItem = CollectionItem>(
   props: AutocompleteRootProps<T>,
 ): JSX.Element {
   return (
@@ -33,54 +33,52 @@ export function Root<T extends CollectionItem = CollectionItem>(
   );
 }
 
-export function Control(props: ComboboxControlProps): JSX.Element {
+function Control(props: ComboboxControlProps): JSX.Element {
   return <Combobox.Control {...props} />;
 }
 
-export function Input(props: ComboboxInputProps): JSX.Element {
+function Input(props: ComboboxInputProps): JSX.Element {
   return <Combobox.Input {...props} />;
 }
 
-export function ItemGroupLabel(
-  props: ComboboxItemGroupLabelProps,
-): JSX.Element {
+function ItemGroupLabel(props: ComboboxItemGroupLabelProps): JSX.Element {
   return <Combobox.ItemGroupLabel {...props} />;
 }
 
-export function Item(props: ComboboxItemProps): JSX.Element {
+function Item(props: ComboboxItemProps): JSX.Element {
   return <Combobox.Item {...props} />;
 }
 
-export function Content(props: ComboboxContentProps): JSX.Element {
+function Content(props: ComboboxContentProps): JSX.Element {
   return <Combobox.Content {...props} />;
 }
 
-export function Trigger(props: ComboboxTriggerProps): JSX.Element {
+function Trigger(props: ComboboxTriggerProps): JSX.Element {
   return <Combobox.Trigger {...props} />;
 }
 
-export function ClearTrigger(props: ComboboxClearTriggerProps): JSX.Element {
+function ClearTrigger(props: ComboboxClearTriggerProps): JSX.Element {
   return <Combobox.ClearTrigger {...props} />;
 }
 
-export function ItemGroup(props: ComboboxItemGroupProps): JSX.Element {
+function ItemGroup(props: ComboboxItemGroupProps): JSX.Element {
   return <Combobox.ItemGroup {...props} />;
 }
 
-export function Empty(props: ComboboxEmptyProps): JSX.Element {
+function Empty(props: ComboboxEmptyProps): JSX.Element {
   return <Combobox.Empty {...props} />;
 }
 
-export function List(props: ComboboxListProps): JSX.Element {
+function List(props: ComboboxListProps): JSX.Element {
   return <Combobox.List {...props} />;
 }
 
-export function Collection(props: ComboboxListProps): JSX.Element {
+function Collection(props: ComboboxListProps): JSX.Element {
   return <Combobox.List {...props} />;
 }
 
-export function Separator(props: SeparatorProps): JSX.Element {
-  return <Separator {...props} data-autocomplete-separator="" />;
+function Separator(props: SeparatorProps): JSX.Element {
+  return <SeparatorLine {...props} data-autocomplete-separator="" />;
 }
 
 export interface AutocompleteProps extends Omit<
@@ -103,7 +101,7 @@ export interface AutocompleteProps extends Omit<
   onValueChange?: (value: string[]) => void;
 }
 
-export function AutocompleteShorthand(props: AutocompleteProps): JSX.Element {
+function AutocompleteShorthand(props: AutocompleteProps): JSX.Element {
   const [local, rest] = splitProps(props, ["clearable", "items"]);
 
   return (

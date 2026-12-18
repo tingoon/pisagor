@@ -1,6 +1,9 @@
 import { PasswordInput as PasswordInputPrimitive } from "@ark-ui/vue";
 import { PhEye, PhEyeSlash, PhX } from "@phosphor-icons/vue";
-import type { PasswordInputRootContract } from "@pisagor/contracts";
+import type {
+  PasswordInputContract,
+  PasswordInputRootContract,
+} from "@pisagor/contracts";
 import { passwordInputRecipe } from "@pisagor/recipes";
 import { type Component, defineComponent, h, type PropType } from "vue";
 import {
@@ -36,7 +39,7 @@ const Control = withContext(PasswordInputPrimitive.Control, {
 });
 
 // Cast: Ark's Input props union is too complex for `withContext` (TS2590).
-export const Input = withContext(PasswordInputPrimitive.Input as Component, {
+const Input = withContext(PasswordInputPrimitive.Input as Component, {
   name: "Input",
 });
 
@@ -70,7 +73,8 @@ const Indicator = withContext(PasswordInputPrimitive.Indicator, {
 // #endregion
 
 // #region Shorthand
-export interface PasswordInputProps extends PasswordInputRootContract {
+export interface PasswordInputProps
+  extends PasswordInputRootContract, PasswordInputContract {
   class?: unknown;
   clearButtonProps?: InputGroupButtonProps;
   clearable?: boolean;

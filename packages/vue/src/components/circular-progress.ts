@@ -5,6 +5,10 @@ import {
   useProgressContext,
 } from "@ark-ui/vue";
 import type {
+  CircularProgressContract,
+  CircularProgressRootContract,
+} from "@pisagor/contracts";
+import type {
   ProgressRootProps,
   ProgressValueChangeDetails,
   UseProgressReturn,
@@ -113,18 +117,22 @@ const Track = defineComponent({
 
 // #region Types
 
-export interface CircularProgressProps extends Pick<
-  ProgressRootProps,
-  | "defaultValue"
-  | "formatOptions"
-  | "id"
-  | "ids"
-  | "locale"
-  | "max"
-  | "min"
-  | "orientation"
-  | "translations"
-> {
+export interface CircularProgressProps
+  extends
+    CircularProgressRootContract,
+    CircularProgressContract,
+    Pick<
+      ProgressRootProps,
+      | "defaultValue"
+      | "formatOptions"
+      | "id"
+      | "ids"
+      | "locale"
+      | "max"
+      | "min"
+      | "orientation"
+      | "translations"
+    > {
   class?: unknown;
   indeterminate?: boolean;
   isValueVisible?: boolean;

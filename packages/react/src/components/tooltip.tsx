@@ -2,7 +2,6 @@ import { Portal } from "@ark-ui/react/portal";
 import { Tooltip as ArkTooltip } from "@ark-ui/react/tooltip";
 import type { TooltipContract } from "@pisagor/contracts";
 import { tooltipRecipe } from "@pisagor/recipes";
-import { cn } from "@pisagor/utils";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { createSlotContext } from "../utils";
 
@@ -35,7 +34,9 @@ export type TriggerHandle = (props: TooltipTriggerHandleProps) => ReactElement;
 
 // #region Shorthand
 export interface TooltipProps
-  extends Omit<ComponentProps<typeof Root>, "children">, TooltipContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    TooltipContract {
   /**
    * Trigger element or render function that receives trigger props from the
    * handle API

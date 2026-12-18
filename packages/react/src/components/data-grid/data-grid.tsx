@@ -1,4 +1,7 @@
-import type { DataGridBodyContract } from "@pisagor/contracts";
+import type {
+  DataGridBodyContract,
+  DataGridRootContract,
+} from "@pisagor/contracts";
 import { dataGridRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { RowData, TableOptions } from "@tanstack/react-table";
@@ -45,7 +48,8 @@ export type DataGridProps<TData extends RowData> = {
    * @defaultValue dataGridFeatures
    */
   features?: DataGridFeatures;
-} & Omit<TableOptions<DataGridFeatures, TData>, "features">;
+} & Omit<TableOptions<DataGridFeatures, TData>, "features"> &
+  DataGridRootContract;
 
 interface DataGridHeaderProps {
   children: ReactNode;

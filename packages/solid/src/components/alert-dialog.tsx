@@ -157,7 +157,7 @@ export interface AlertDialogProps
   trigger?: DialogTriggerRender;
 }
 
-export function AlertDialogShorthand(props: AlertDialogProps): JSX.Element {
+function AlertDialogShorthand(props: AlertDialogProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -226,7 +226,7 @@ export function AlertDialogShorthand(props: AlertDialogProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.inline}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

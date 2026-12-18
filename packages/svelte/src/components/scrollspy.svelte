@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ScrollspyRootContract } from "@pisagor/contracts";
   import { scrollspyRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import { onMount } from "svelte";
@@ -6,16 +7,17 @@
 
   type ScrollTarget = HTMLElement | Document | null | undefined;
 
-  type Props = HTMLAttributes<HTMLElement> & {
-    history?: boolean;
-    offset?: number;
-    onUpdate?: (id: string) => void;
-    smooth?: boolean;
-    /** Bindable scroll target element (or document). */
-    target?: ScrollTarget;
-  } & {
-    recipe?: typeof scrollspyRecipe;
-  };
+  type Props = HTMLAttributes<HTMLElement> &
+    ScrollspyRootContract & {
+      history?: boolean;
+      offset?: number;
+      onUpdate?: (id: string) => void;
+      smooth?: boolean;
+      /** Bindable scroll target element (or document). */
+      target?: ScrollTarget;
+    } & {
+      recipe?: typeof scrollspyRecipe;
+    };
 
   let {
     history = true,

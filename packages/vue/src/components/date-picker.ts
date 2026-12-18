@@ -3,6 +3,7 @@ import {
   type DatePickerValueChangeDetails,
   useDatePickerContext as useDatePicker,
 } from "@ark-ui/vue";
+import type { DatePickerContract } from "@pisagor/contracts";
 import {
   PhCalendar,
   PhCaretLeft,
@@ -411,7 +412,8 @@ const ShorthandField = defineComponent({
   },
 });
 
-export interface DatePickerProps extends DatePickerRootProps {
+export interface DatePickerProps
+  extends DatePickerRootProps, DatePickerContract {
   /**
    * Whether to show a clear button when a date is selected.
    *

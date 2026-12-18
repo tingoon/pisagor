@@ -27,6 +27,7 @@ import {
 import { Button } from "./button";
 import { useLocale } from "./provider/context";
 import { Spinner } from "./spinner";
+import type { ToastItemContract } from "@pisagor/contracts";
 
 // #region Anatomy
 const { useStyles, withProvider } = createSlotContext({
@@ -48,7 +49,7 @@ export interface ToasterProps extends ToasterRootProps {
 
 export type ToastItemRootProps = ToastRootProps;
 
-export interface ToastItemProps extends ToastItemRootProps {
+export interface ToastItemProps extends ToastItemRootProps, ToastItemContract {
   actionsProps?: Omit<ComponentProps<"div">, "class">;
   actionTriggerProps?: Omit<
     ToastActionTriggerProps,
@@ -70,7 +71,7 @@ export const toast = createToaster({
   placement: "bottom-end",
 });
 
-export function ToasterRoot(props: ToasterProps): JSX.Element {
+function ToasterRoot(props: ToasterProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "toaster",
     "recipe",
@@ -210,7 +211,7 @@ function ItemContent(
   );
 }
 
-export function Item(props: ToastItemProps): JSX.Element {
+function Item(props: ToastItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "actionsProps",
     "actionTriggerProps",

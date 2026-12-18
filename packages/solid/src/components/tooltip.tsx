@@ -7,7 +7,7 @@ import type {
   TooltipRootProps as TooltipRootPrimitiveProps,
   TooltipTriggerProps,
 } from "@ark-ui/solid";
-import type { TooltipContract } from "@pisagor/contracts";
+import type { TooltipContract, TooltipRootContract } from "@pisagor/contracts";
 import { tooltipRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import type { JSX } from "solid-js";
@@ -22,7 +22,7 @@ const { withContext, withProvider } = createSlotContext({
 });
 // #endregion
 // #region Types
-export type TooltipRootProps = TooltipRootPrimitiveProps;
+export type TooltipRootProps = TooltipRootPrimitiveProps & TooltipRootContract;
 
 export type TooltipTriggerHandleProps =
   JSX.ButtonHTMLAttributes<HTMLButtonElement>;

@@ -6,6 +6,7 @@ import List from "./menu-list.svelte";
 import Root from "./menu-root.svelte";
 import Separator from "./menu-separator.svelte";
 import Shortcut from "./menu-shortcut.svelte";
+
 export const Menu = Object.assign(Root, {
   Group,
   GroupLabel,

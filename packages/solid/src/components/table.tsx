@@ -4,6 +4,8 @@ import type { Component, ComponentProps, JSX } from "solid-js";
 import { createMemo, splitProps } from "solid-js";
 import { createSlotContext } from "../internal";
 
+export type TableFooterProps = ComponentProps<"tfoot">;
+export type TableHeaderProps = ComponentProps<"thead">;
 // #region Anatomy
 const { Context: TableStylesContext, withContext } = createSlotContext({
   name: "Table",
@@ -29,7 +31,7 @@ export type TableHeadProps = ComponentProps<"th">;
 export type TableCellProps = ComponentProps<"td">;
 export type TableCaptionProps = ComponentProps<"caption">;
 
-export function Root(props: TableProps): JSX.Element {
+function Root(props: TableProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "variant",
     "isHoverable",
@@ -64,31 +66,31 @@ export function Root(props: TableProps): JSX.Element {
   );
 }
 
-export const Header: Component<TableHeaderProps> = withContext("thead", {
+const Header: Component<TableHeaderProps> = withContext("thead", {
   name: "Header",
 });
 
-export const Body: Component<TableBodyProps> = withContext("tbody", {
+const Body: Component<TableBodyProps> = withContext("tbody", {
   name: "Body",
 });
 
-export const Footer: Component<TableFooterProps> = withContext("tfoot", {
+const Footer: Component<TableFooterProps> = withContext("tfoot", {
   name: "Footer",
 });
 
-export const Row: Component<TableRowProps> = withContext("tr", {
+const Row: Component<TableRowProps> = withContext("tr", {
   name: "Row",
 });
 
-export const Head: Component<TableHeadProps> = withContext("th", {
+const Head: Component<TableHeadProps> = withContext("th", {
   name: "Head",
 });
 
-export const Cell: Component<TableCellProps> = withContext("td", {
+const Cell: Component<TableCellProps> = withContext("td", {
   name: "Cell",
 });
 
-export const Caption: Component<TableCaptionProps> = withContext("caption", {
+const Caption: Component<TableCaptionProps> = withContext("caption", {
   name: "Caption",
 });
 

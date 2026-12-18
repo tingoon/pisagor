@@ -9,11 +9,11 @@ const { withContext, withProvider } = createSlotContext({
   name: "AvatarGroup",
   recipe: avatarGroupRecipe,
 });
-const Root = withProvider("div", {
+export const Root = withProvider("div", {
   name: "Root",
 });
 
-const Count = withContext(ark.div, {
+export const Count = withContext(ark.div, {
   name: "Count",
 });
 // #endregion

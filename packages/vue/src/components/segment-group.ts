@@ -58,7 +58,7 @@ const RootBase = withProvider<SegmentGroupRootContract>(
   { name: "Root" },
 );
 
-export const ItemText = withContext(SegmentGroupPrimitive.ItemText, {
+const ItemText = withContext(SegmentGroupPrimitive.ItemText, {
   name: "ItemText",
 });
 
@@ -124,7 +124,7 @@ const Item = withContext(SegmentGroupPrimitive.Item, {
   name: "Item",
 });
 
-export const ItemControl = withContext(SegmentGroupPrimitive.ItemControl, {
+const ItemControl = withContext(SegmentGroupPrimitive.ItemControl, {
   name: "ItemControl",
 });
 

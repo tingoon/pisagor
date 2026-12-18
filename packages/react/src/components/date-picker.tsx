@@ -1,3 +1,4 @@
+import type { DatePickerRootContract } from "@pisagor/contracts";
 import {
   DatePicker as ArkDatePicker,
   useDatePickerContext,
@@ -25,12 +26,16 @@ export type DatePickerInputProps = ArkDatePicker.InputProps & {
   recipe?: typeof datePickerRecipe;
 };
 
-export type DatePickerTimeInputProps = Omit<InputProps, "clearable" | "recipe">;
+export type DatePickerTimeInputProps = Omit<
+  InputProps,
+  "clearable" | "recipe"
+> &
+  DatePickerRootContract;
 
-export interface DatePickerRootProps extends Omit<
-  ArkDatePicker.RootProps,
-  "onValueChange"
-> {
+export interface DatePickerRootProps
+  extends
+    Omit<ArkDatePicker.RootProps, "onValueChange">,
+    DatePickerRootContract {
   /** Visual shell variant. Defaults to `primary`. */
   variant?: FormControlVariant;
   onValueChange?: (value: DatePickerRootProps["value"]) => void;

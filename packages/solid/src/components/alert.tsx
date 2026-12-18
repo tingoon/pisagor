@@ -68,7 +68,7 @@ export interface AlertProps
   titleProps?: Omit<ComponentProps<typeof Title>, "children" | "class">;
 }
 
-export function AlertShorthand(props: AlertProps): JSX.Element {
+function AlertShorthand(props: AlertProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "action",
     "actionProps",

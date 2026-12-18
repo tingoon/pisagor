@@ -84,7 +84,7 @@ const Group = withContext("div", {
   name: "Group",
 });
 
-export const GroupLabel = withContext("div", { name: "GroupLabel" });
+const GroupLabel = withContext("div", { name: "GroupLabel" });
 
 const Item = defineComponent({
   inheritAttrs: false,
@@ -132,7 +132,7 @@ const Item = defineComponent({
   },
 });
 
-export const Link = defineComponent({
+const Link = defineComponent({
   inheritAttrs: false,
   name: "Menu.Link",
   props: {

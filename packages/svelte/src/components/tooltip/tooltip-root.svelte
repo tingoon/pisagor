@@ -1,11 +1,12 @@
 <script lang="ts">
+  import type { TooltipRootContract } from "@pisagor/contracts";
   import {
     Tooltip as TooltipPrimitive,
     type TooltipRootProps,
   } from "@ark-ui/svelte";
   import { withProvider } from "./tooltip.context";
 
-  type Props = TooltipRootProps;
+  type Props = TooltipRootProps & TooltipRootContract;
 
   let { children, ...rest }: Props = $props();
   // The root renders no element; `base` is an empty slot.

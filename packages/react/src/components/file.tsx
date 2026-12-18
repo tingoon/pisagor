@@ -60,7 +60,9 @@ const Actions = withContext("div", "actions");
 
 // #region Shorthand
 export interface FileProps
-  extends Omit<ComponentProps<typeof Root>, "children">, FileContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    FileContract {
   actions?: ReactNode;
   media?: ReactNode;
   meta?: ReactNode;

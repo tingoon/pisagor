@@ -1,6 +1,8 @@
 import type {
   DataListContract,
   DataListPresetItem as BaseDataListPresetItem,
+  DataListItemContract,
+  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
@@ -23,7 +25,8 @@ interface DataListPresetItem extends Omit<
   value: JSX.Element;
 }
 
-export interface DataListRootProps extends ComponentProps<"dl"> {
+export interface DataListRootProps
+  extends ComponentProps<"dl">, DataListRootContract {
   orientation?: "horizontal" | "vertical";
 
   /**
@@ -36,13 +39,11 @@ export interface DataListRootProps extends ComponentProps<"dl"> {
 
 type DataListItemRootProps = ComponentProps<"div">;
 
-export interface DataListItemProps extends Omit<
-  DataListItemRootProps,
-  "value"
-> {
+export interface DataListItemProps
+  extends Omit<DataListItemRootProps, "value">, DataListItemContract {
   value?: JSX.Element;
 }
-export function Root(props: DataListRootProps): JSX.Element {
+function Root(props: DataListRootProps): JSX.Element {
   const [local, rest] = splitProps(props, ["orientation", "recipe", "class"]);
 
   return (
@@ -72,16 +73,18 @@ const ItemValue = withContext<ComponentProps<"dd">>("dd", {
   slot: "itemValue",
 });
 
-export function Item(props: DataListItemProps): JSX.Element {
+function Item(props: DataListItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ["value", "children", "classNames"]);
 
   return (
     <ItemRoot {...rest}>
       <Show when={local.children != null}>
-        <ItemLabel class={local.classNames?.label}>{local.children}</ItemLabel>
+        <ItemLabel class={local.classNames?.itemLabel}>
+          {local.children}
+        </ItemLabel>
       </Show>
       <Show when={local.value != null}>
-        <ItemValue class={local.classNames?.value}>{local.value}</ItemValue>
+        <ItemValue class={local.classNames?.itemValue}>{local.value}</ItemValue>
       </Show>
     </ItemRoot>
   );
@@ -90,11 +93,14 @@ export function Item(props: DataListItemProps): JSX.Element {
 
 // #region Shorthand
 export interface DataListProps
-  extends Omit<DataListRootProps, "children" | "recipe">, DataListContract {
+  extends
+    Omit<DataListRootProps, "children" | "recipe">,
+    DataListRootContract,
+    DataListContract {
   items?: DataListPresetItem[];
 }
 
-export function DataListShorthand(props: DataListProps): JSX.Element {
+function DataListShorthand(props: DataListProps): JSX.Element {
   const [local, rest] = splitProps(props, ["items"]);
 
   return (

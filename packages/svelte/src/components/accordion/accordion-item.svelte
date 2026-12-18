@@ -3,10 +3,15 @@
     Accordion as AccordionPrimitive,
     type AccordionItemProps as ArkAccordionItemProps,
   } from "@ark-ui/svelte";
-  import type { AccordionItemRootContract } from "@pisagor/contracts";
+  import type {
+    AccordionItemContract,
+    AccordionItemRootContract,
+  } from "@pisagor/contracts";
   import { withItemProvider } from "./accordion.context";
 
-  type Props = ArkAccordionItemProps & AccordionItemRootContract;
+  type Props = ArkAccordionItemProps &
+    AccordionItemRootContract &
+    AccordionItemContract;
 
   let { children, ...rest }: Props = $props();
 

@@ -23,7 +23,7 @@ const data = [
       <DataList.Item
         v-for="item in data"
         :key="item.label"
-        :class-names="{ label: 'inline-flex items-center gap-1.5' }"
+        :class-names="{ itemLabel: 'inline-flex items-center gap-1.5' }"
         :value="item.value"
       >
         {{ item.label }}

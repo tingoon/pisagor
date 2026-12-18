@@ -8,7 +8,7 @@ import { fieldRecipe, formControlSeparatorRecipe } from "@pisagor/recipes";
 import { cn } from "@pisagor/utils";
 import { computed, defineComponent, h, type PropType } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
-import { Separator } from "./separator";
+import { Separator as SeparatorPrimitive } from "./separator";
 import { useFormControlSurface } from "./surface/use-form-control-surface";
 
 // #region Slot recipe context
@@ -97,7 +97,7 @@ export const Set = defineComponent({
   },
 });
 
-export const Legend = defineComponent({
+const Legend = defineComponent({
   inheritAttrs: false,
   name: "Legend",
   props: {
@@ -316,7 +316,7 @@ const Description = defineComponent({
   },
 });
 
-const Separator = defineComponent({
+const SeparatorPart = defineComponent({
   inheritAttrs: false,
   name: "Separator",
   props: {
@@ -352,7 +352,7 @@ const Separator = defineComponent({
           "data-scope": "field",
         },
         [
-          h(Separator as ArkPart, { class: variantSlots.inline() }),
+          h(SeparatorPrimitive as ArkPart, { class: variantSlots.inline() }),
           children
             ? h(
                 "span",
@@ -366,7 +366,7 @@ const Separator = defineComponent({
   },
 });
 
-export const Helper = defineComponent({
+const Helper = defineComponent({
   inheritAttrs: false,
   name: "Helper",
   props: {
@@ -393,7 +393,7 @@ export const Helper = defineComponent({
   },
 });
 
-export const Error = defineComponent({
+const Error = defineComponent({
   inheritAttrs: false,
   name: "Error",
   props: {
@@ -430,7 +430,7 @@ export const Field = Object.assign(Root, {
   Label,
   Legend,
   RequiredIndicator,
-  Separator,
+  Separator: SeparatorPart,
   Set,
   Title,
 });

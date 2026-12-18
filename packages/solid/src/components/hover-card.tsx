@@ -13,6 +13,10 @@ import { Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 import { createSlotContext } from "../internal";
 import { type DialogTriggerRender, renderTrigger } from "./dialog";
+import type {
+  HoverCardContract,
+  HoverCardRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
@@ -22,7 +26,8 @@ const { withContext, withProvider } = createSlotContext({
 // #endregion
 
 // #region Types
-export type HoverCardRootProps = HoverCardRootPrimitiveProps;
+export type HoverCardRootProps = HoverCardRootPrimitiveProps &
+  HoverCardRootContract;
 const Root = withProvider<HoverCardRootProps>(HoverCardPrimitive.Root, {
   defaultProps: {
     closeDelay: 300,
@@ -63,7 +68,7 @@ const ArrowTip = withContext<HoverCardArrowTipProps>(
 // #endregion
 
 // #region Shorthand
-export interface HoverCardProps extends HoverCardRootProps {
+export interface HoverCardProps extends HoverCardRootProps, HoverCardContract {
   /** Card content. */
   children?: JSX.Element;
   /**
@@ -79,7 +84,7 @@ export interface HoverCardProps extends HoverCardRootProps {
   trigger?: DialogTriggerRender;
 }
 
-export function HoverCardShorthand(props: HoverCardProps): JSX.Element {
+function HoverCardShorthand(props: HoverCardProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

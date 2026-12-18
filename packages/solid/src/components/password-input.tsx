@@ -7,7 +7,10 @@ import type {
   PasswordInputRootProps as PasswordInputRootPrimitiveProps,
   PasswordInputVisibilityTriggerProps as PasswordInputVisibilityTriggerPrimitiveProps,
 } from "@ark-ui/solid";
-import type { PasswordInputRootContract } from "@pisagor/contracts";
+import type {
+  PasswordInputRootContract,
+  PasswordInputContract,
+} from "@pisagor/contracts";
 import { passwordInputRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -94,7 +97,8 @@ export interface PasswordInputProps
   extends
     PasswordInputShorthandRootProps,
     Omit<PasswordInputInputProps, "class" | "size">,
-    PasswordInputRootContract {
+    PasswordInputRootContract,
+    PasswordInputContract {
   defaultValue?: string | number | readonly string[];
   /**
    * Whether to show a clear button when the input has a value.
@@ -112,7 +116,7 @@ export interface PasswordInputProps
   visibilityTriggerProps?: Omit<PasswordInputVisibilityTriggerProps, "asChild">;
 }
 
-export function PasswordInputShorthand(props: PasswordInputProps): JSX.Element {
+function PasswordInputShorthand(props: PasswordInputProps): JSX.Element {
   const { m } = useLocale();
   const [local, inputProps] = splitProps(props, [
     "size",

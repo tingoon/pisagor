@@ -2,6 +2,10 @@ import {
   Menu as MenuPrimitive,
   type MenuContextTriggerProps,
 } from "@ark-ui/solid";
+import type {
+  ContextMenuRootContract,
+  DropdownMenuContract,
+} from "@pisagor/contracts";
 import { contextMenuRecipe, dropdownMenuRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -13,11 +17,18 @@ import type {
 import { DropdownMenu } from "./dropdown-menu";
 
 // #region Types
-export type ContextMenuRootProps = DropdownMenuRootProps & {
-  recipe?: typeof contextMenuRecipe;
-};
+export type ContextMenuRootProps = DropdownMenuRootProps;
 
-export type ContextMenuContextTriggerProps = MenuContextTriggerProps;
+export type ContextMenuContextTriggerProps = MenuContextTriggerProps &
+  ContextMenuRootContract;
+
+export interface ContextMenuProps
+  extends ContextMenuRootProps, DropdownMenuContract {
+  /** Menu items. */
+  children?: JSX.Element;
+  /** Area that opens the menu on right-click or long press. */
+  trigger?: JSX.Element;
+}
 // #endregion
 
 // #region Parts
@@ -46,14 +57,15 @@ function Shortcut(props: DropdownMenuShortcutProps): JSX.Element {
 // #endregion
 
 // #region Shorthand
-export interface ContextMenuProps extends ContextMenuRootProps {
+export interface ContextMenuProps
+  extends ContextMenuRootProps, DropdownMenuContract {
   /** Menu items. */
   children?: JSX.Element;
   /** Area that opens the menu on right-click or long press. */
   trigger?: JSX.Element;
 }
 
-export function ContextMenuShorthand(props: ContextMenuProps): JSX.Element {
+function ContextMenuShorthand(props: ContextMenuProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "classNames",

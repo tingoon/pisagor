@@ -5,7 +5,7 @@ import type {
   DialogPositionerProps,
   DialogRootProps,
 } from "@ark-ui/solid";
-import type { SheetRootContract } from "@pisagor/contracts";
+import type { SheetRootContract, SheetContract } from "@pisagor/contracts";
 import { sheetRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -83,7 +83,8 @@ const InlineCloseTrigger = withContext<DialogCloseTriggerProps>(
 // #endregion
 
 // #region Shorthand
-export interface SheetProps extends Omit<SheetRootProps, "title"> {
+export interface SheetProps
+  extends Omit<SheetRootProps, "title">, SheetContract {
   /** Footer action area. */
   actions?: JSX.Element;
   /** Supporting copy in the header. */
@@ -106,7 +107,7 @@ export interface SheetProps extends Omit<SheetRootProps, "title"> {
   trigger?: DialogTriggerRender;
 }
 
-export function SheetShorthand(props: SheetProps): JSX.Element {
+function SheetShorthand(props: SheetProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, [
     "actions",
@@ -170,7 +171,7 @@ export function SheetShorthand(props: SheetProps): JSX.Element {
                     <XIcon />
                   </Button>
                 )}
-                class={local.classNames?.inline}
+                class={local.classNames?.inlineCloseTrigger}
               />
             </Show>
           </Content>

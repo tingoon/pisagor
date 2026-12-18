@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ColorPickerContract } from "@pisagor/contracts";
   import { Portal, useColorPickerContext } from "@ark-ui/svelte";
   import { EyedropperIcon, XIcon } from "phosphor-svelte";
   import type { ComponentProps, Snippet } from "svelte";
@@ -24,21 +25,22 @@
   import ColorPickerTrigger from "./color-picker-trigger.svelte";
   import ColorPickerView from "./color-picker-view.svelte";
 
-  type Props = Omit<ComponentProps<typeof ColorPickerRoot>, "children"> & {
-    /**
-     * Popover content; defaults to the area, eye dropper, hue and alpha
-     * sliders.
-     */
-    children?: Snippet;
-    /**
-     * Whether to show a clear button when a color is set.
-     *
-     * @defaultValue false
-     */
-    clearable?: boolean;
-    /** Visual shell variant of the input group. */
-    variant?: "primary" | "secondary";
-  };
+  type Props = Omit<ComponentProps<typeof ColorPickerRoot>, "children"> &
+    ColorPickerContract & {
+      /**
+       * Popover content; defaults to the area, eye dropper, hue and alpha
+       * sliders.
+       */
+      children?: Snippet;
+      /**
+       * Whether to show a clear button when a color is set.
+       *
+       * @defaultValue false
+       */
+      clearable?: boolean;
+      /** Visual shell variant of the input group. */
+      variant?: "primary" | "secondary";
+    };
 
   let {
     children,

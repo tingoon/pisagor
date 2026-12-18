@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { DataTableRootContract } from "@pisagor/contracts";
   import { dataTableRecipe } from "@pisagor/recipes";
   import { cn } from "@pisagor/utils";
   import type { RowData, TableOptions } from "@tanstack/svelte-table";
@@ -15,7 +16,8 @@
     class?: ClassValue;
     children?: import("svelte").Snippet;
     features?: DataTableFeatures;
-  } & Omit<TableOptions<DataTableFeatures, RowData>, "features"> & {
+  } & Omit<TableOptions<DataTableFeatures, RowData>, "features"> &
+    DataTableRootContract & {
       recipe?: typeof dataTableRecipe;
     };
 

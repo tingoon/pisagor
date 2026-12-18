@@ -1,5 +1,6 @@
 <script lang="ts">
   import type {
+    CarouselRootContract,
     CarouselPresetItem,
     CarouselContract,
   } from "@pisagor/contracts";
@@ -22,9 +23,10 @@
   type Props = Omit<
     ComponentProps<typeof CarouselRoot>,
     "children" | "slideCount"
-  > & {
-    slides?: PresetItem[];
-  } & CarouselContract;
+  > &
+    CarouselRootContract & {
+      slides?: PresetItem[];
+    } & CarouselContract;
 
   let { slides = [], ...rest }: Props = $props();
 </script>

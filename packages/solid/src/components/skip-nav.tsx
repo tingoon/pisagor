@@ -3,10 +3,12 @@ import { skipNavRecipe } from "@pisagor/recipes";
 import type { ComponentProps, JSX } from "solid-js";
 import { splitProps } from "solid-js";
 import { useLocale } from "./provider/context";
+import type { SkipNavRootContract } from "@pisagor/contracts";
 
 const SKIP_NAV_ID = "skip-nav-content";
 
-export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
+export interface SkipNavLinkProps
+  extends HTMLArkProps<"a">, SkipNavRootContract {
   id?: string;
 
   /**
@@ -17,7 +19,8 @@ export interface SkipNavLinkProps extends HTMLArkProps<"a"> {
   recipe?: typeof skipNavRecipe;
 }
 
-export interface SkipNavContentProps extends ComponentProps<"div"> {
+export interface SkipNavContentProps
+  extends ComponentProps<"div">, SkipNavRootContract {
   id?: string;
 }
 

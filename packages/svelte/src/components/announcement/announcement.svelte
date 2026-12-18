@@ -1,5 +1,8 @@
 <script lang="ts">
-  import type { AnnouncementContract } from "@pisagor/contracts";
+  import type {
+    AnnouncementRootContract,
+    AnnouncementContract,
+  } from "@pisagor/contracts";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import AnnouncementRoot from "./announcement-root.svelte";
@@ -8,11 +11,12 @@
   type Props = Omit<
     HTMLAttributes<HTMLDivElement>,
     "title" | "children" | "role"
-  > & {
-    badge?: Snippet;
-    role?: "status" | "alert";
-    title?: string | Snippet;
-  } & AnnouncementContract;
+  > &
+    AnnouncementRootContract & {
+      badge?: Snippet;
+      role?: "status" | "alert";
+      title?: string | Snippet;
+    } & AnnouncementContract;
 
   let {
     badge,

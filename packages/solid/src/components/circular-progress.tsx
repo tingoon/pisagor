@@ -13,6 +13,10 @@ import { circularProgressRecipe } from "@pisagor/recipes";
 import type { Component, ComponentProps, JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
 import { createSlotContext } from "../internal";
+import type {
+  CircularProgressContract,
+  CircularProgressRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { useStyles, withContext, withProvider } = createSlotContext({
@@ -26,10 +30,11 @@ type CircularProgressValueTextProps = ProgressValueTextProps;
 
 type CircularProgressRootProps = ProgressRootProviderProps;
 
-export interface CircularProgressProps extends Omit<
-  ProgressRootProps,
-  "children"
-> {
+export interface CircularProgressProps
+  extends
+    Omit<ProgressRootProps, "children">,
+    CircularProgressRootContract,
+    CircularProgressContract {
   size?: number;
   thickness?: number;
   indeterminate?: boolean;

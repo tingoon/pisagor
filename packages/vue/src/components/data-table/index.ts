@@ -5,16 +5,16 @@ import type {
   HeaderContext as TableHeaderContext,
 } from "@tanstack/vue-table";
 import {
-  DataTableBody,
-  DataTableCell,
-  DataTableEmpty,
-  DataTableFooter,
-  DataTableHead,
-  DataTableHeader,
-  DataTableHeaderRow,
-  DataTableRoot,
-  DataTableRow,
-  DataTableToolbar,
+  Body,
+  Cell,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Root,
+  Row,
+  Toolbar,
   renderDataTableCell,
   useDataTable,
   useDataTableHeaderGroup,
@@ -28,20 +28,25 @@ export type {
   RowSelectionState,
   SortingState,
 } from "@tanstack/vue-table";
-export type { DataTableProps, HeaderGroup, Row, TableType } from "./data-table";
+export type {
+  DataTableProps,
+  TableHeaderGroup as HeaderGroup,
+  TableRow as Row,
+  TableType,
+} from "./data-table";
 export type { DataTableFeatures } from "./data-table.features";
 export { dataTableFeatures } from "./data-table.features";
 
-export const DataTable = Object.assign(DataTableRoot, {
-  Body: DataTableBody,
-  Cell: DataTableCell,
-  Empty: DataTableEmpty,
-  Footer: DataTableFooter,
-  Head: DataTableHead,
-  Header: DataTableHeader,
-  HeaderRow: DataTableHeaderRow,
-  Row: DataTableRow,
-  Toolbar: DataTableToolbar,
+export const DataTable = Object.assign(Root, {
+  Body,
+  Cell,
+  Empty,
+  Footer,
+  Head,
+  Header,
+  HeaderRow,
+  Row,
+  Toolbar,
 });
 
 export {

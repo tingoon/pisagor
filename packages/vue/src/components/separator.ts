@@ -16,7 +16,7 @@ export interface SeparatorProps {
   decorative?: boolean;
 }
 
-const Separator = defineComponent({
+export const Separator = defineComponent({
   inheritAttrs: false,
   name: "PisagorSeparator",
   props: {

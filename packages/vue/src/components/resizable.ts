@@ -50,7 +50,7 @@ export type ResizableResizeTriggerHandleProps = HTMLArkProps<"div">;
 type ArkPart = Parameters<typeof h>[0];
 
 // #region Parts
-export const EdgeHandle = defineComponent({
+const EdgeHandle = defineComponent({
   inheritAttrs: false,
   name: "EdgeHandle",
   props: {
@@ -224,7 +224,7 @@ const Panel = defineComponent({
   },
 });
 
-export const ResizeTriggerIndicator = withContext(
+const ResizeTriggerIndicator = withContext(
   SplitterPrimitive.ResizeTriggerIndicator,
   { name: "ResizeTriggerIndicator" },
 );
@@ -237,7 +237,7 @@ const ResizeTriggerBase = withContext(SplitterPrimitive.ResizeTrigger, {
  * Resize trigger with a localized default `aria-label`; compose the indicator /
  * handle yourself.
  */
-export const ResizeTrigger = defineComponent({
+const ResizeTrigger = defineComponent({
   inheritAttrs: false,
   name: "Resizable.ResizeTrigger",
   setup(_, { attrs, slots }) {

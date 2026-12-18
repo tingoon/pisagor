@@ -17,10 +17,11 @@ const {
 // #endregion
 
 // #region Types
+export type FrameRootProps = ComponentProps<"div"> & FrameRootContract;
 export type FramePanelProps = ComponentProps<"div"> & {
   recipe?: typeof frameRecipe;
 };
-export function Root(props: FrameRootProps): JSX.Element {
+function Root(props: FrameRootProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "children",
     "recipe",
@@ -53,7 +54,7 @@ export function Root(props: FrameRootProps): JSX.Element {
   );
 }
 
-export function Panel(props: FramePanelProps): JSX.Element {
+function Panel(props: FramePanelProps): JSX.Element {
   const [local, rest] = splitProps(props, ["children", "class"]);
   const styles = useStyles();
 

@@ -1,6 +1,9 @@
 import type {
   DataListContract,
+  DataListItemContract,
+  DataListItemRootContract,
   DataListPresetItem as BaseDataListPresetItem,
+  DataListRootContract,
 } from "@pisagor/contracts";
 import { dataListItemRecipe, dataListRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType, type VNodeChild } from "vue";
@@ -32,7 +35,8 @@ interface DataListRootProps {
   class?: unknown;
 }
 
-export interface DataListItemProps {
+export interface DataListItemProps
+  extends DataListItemRootContract, DataListItemContract {
   class?: unknown;
   value?: VNodeChild;
 }
@@ -107,10 +111,14 @@ const Item = defineComponent({
 
       return h(ItemRoot, { ...attrs, class: props.class }, () => [
         label !== undefined
-          ? h(ItemLabel, { class: props.classNames?.label }, () => label)
+          ? h(ItemLabel, { class: props.classNames?.itemLabel }, () => label)
           : null,
         props.value !== undefined
-          ? h(ItemValue, { class: props.classNames?.value }, () => props.value)
+          ? h(
+              ItemValue,
+              { class: props.classNames?.itemValue },
+              () => props.value,
+            )
           : null,
       ]);
     };
@@ -118,7 +126,10 @@ const Item = defineComponent({
 });
 
 export interface DataListProps
-  extends Omit<DataListRootProps, "children">, DataListContract {
+  extends
+    Omit<DataListRootProps, "children">,
+    DataListRootContract,
+    DataListContract {
   items?: DataListPresetItem[];
 }
 

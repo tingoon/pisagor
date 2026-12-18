@@ -7,6 +7,10 @@ import type { Component, ComponentProps, JSX } from "solid-js";
 import { createContext, splitProps, useContext } from "solid-js";
 import { createSlotContext } from "../internal";
 import { useLocale } from "./provider/context";
+import type {
+  BottomNavigationItemRootContract,
+  BottomNavigationRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const {
@@ -29,7 +33,8 @@ const ValueContext = createContext<() => string | undefined>(() => undefined);
 // #endregion
 
 // #region Types
-export interface BottomNavigationRootProps extends ComponentProps<"nav"> {
+export interface BottomNavigationRootProps
+  extends ComponentProps<"nav">, BottomNavigationRootContract {
   /**
    * Value of the item for the current page; that item gets
    * `aria-current="page"`.
@@ -41,7 +46,8 @@ export type BottomNavigationProps = BottomNavigationRootProps;
 
 export type BottomNavigationListProps = ComponentProps<"div">;
 
-export interface BottomNavigationItemProps extends HTMLArkProps<"a"> {
+export interface BottomNavigationItemProps
+  extends HTMLArkProps<"a">, BottomNavigationItemRootContract {
   /** Marks the item as the current page. Defaults to `value === root value`. */
   current?: boolean;
   /** Whether the item is disabled. */
@@ -57,7 +63,7 @@ const Nav: Component<ComponentProps<"nav">> = withBottomNavigationProvider<
   ComponentProps<"nav">
 >("nav", { name: "Root" });
 
-export function Root(props: BottomNavigationRootProps): JSX.Element {
+function Root(props: BottomNavigationRootProps): JSX.Element {
   const { m } = useLocale();
   const [local, rest] = splitProps(props, ["value", "aria-label"]);
 
@@ -71,10 +77,11 @@ export function Root(props: BottomNavigationRootProps): JSX.Element {
   );
 }
 
-export const List: Component<BottomNavigationListProps> =
-  withBottomNavigationContext<ComponentProps<"div">>("div", {
-    name: "List",
-  });
+const List: Component<BottomNavigationListProps> = withBottomNavigationContext<
+  ComponentProps<"div">
+>("div", {
+  name: "List",
+});
 
 const ItemBase: Component<HTMLArkProps<"a">> = withBottomNavigationItemProvider<
   ComponentProps<typeof ark.a>
@@ -83,7 +90,7 @@ const ItemBase: Component<HTMLArkProps<"a">> = withBottomNavigationItemProvider<
   slot: "item",
 });
 
-export function Item(props: BottomNavigationItemProps): JSX.Element {
+function Item(props: BottomNavigationItemProps): JSX.Element {
   const [local, rest] = splitProps(props, [
     "current",
     "disabled",
@@ -109,14 +116,14 @@ export function Item(props: BottomNavigationItemProps): JSX.Element {
   );
 }
 
-export const ItemIcon: Component<BottomNavigationItemIconProps> =
+const ItemIcon: Component<BottomNavigationItemIconProps> =
   withBottomNavigationItemContext<ComponentProps<"span">>("span", {
     defaultProps: { "aria-hidden": true },
     name: "ItemIcon",
     slot: "itemIcon",
   });
 
-export const ItemLabel: Component<BottomNavigationItemLabelProps> =
+const ItemLabel: Component<BottomNavigationItemLabelProps> =
   withBottomNavigationItemContext<ComponentProps<"span">>("span", {
     name: "ItemLabel",
     slot: "itemLabel",

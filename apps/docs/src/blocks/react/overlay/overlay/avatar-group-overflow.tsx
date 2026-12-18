@@ -13,8 +13,8 @@ export function AvatarGroupOverflow() {
         />
       ))}
       <Popover.Root positioning={{ placement: "bottom-end" }}>
-        <AvatarGroup.Count asChild>
-          <Popover.Trigger asChild>
+        <Popover.Trigger
+          render={
             <Button
               aria-label="Show more members"
               pill
@@ -23,8 +23,8 @@ export function AvatarGroupOverflow() {
             >
               +5
             </Button>
-          </Popover.Trigger>
-        </AvatarGroup.Count>
+          }
+        />
         <Portal>
           <Popover.Positioner>
             <Popover.Content>

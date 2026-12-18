@@ -6,7 +6,10 @@ import type {
   SignaturePadRootProps as SignaturePadRootPrimitiveProps,
   SignaturePadSegmentProps,
 } from "@ark-ui/solid";
-import type { SignaturePadRootContract } from "@pisagor/contracts";
+import type {
+  SignaturePadRootContract,
+  SignaturePadContract,
+} from "@pisagor/contracts";
 import { signaturePadRecipe } from "@pisagor/recipes";
 import type { JSX } from "solid-js";
 import { Show, splitProps } from "solid-js";
@@ -53,10 +56,8 @@ const Guide = withContext<SignaturePadGuideProps>(SignaturePadPrimitive.Guide, {
 // #endregion
 
 // #region Closed
-export interface SignaturePadProps extends Omit<
-  SignaturePadRootProps,
-  "children"
-> {
+export interface SignaturePadProps
+  extends Omit<SignaturePadRootProps, "children">, SignaturePadContract {
   /**
    * Whether to show the clear button.
    *

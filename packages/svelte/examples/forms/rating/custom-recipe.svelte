@@ -5,7 +5,7 @@
 
   const brandRatingRecipe = tv({
     extend: ratingRecipe,
-    slots: { base: "text-emerald-500" },
+    slots: { root: "text-emerald-500" },
     variants: {},
   });
 </script>

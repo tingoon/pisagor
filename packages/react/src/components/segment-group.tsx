@@ -5,7 +5,6 @@ import type {
 } from "@pisagor/contracts";
 import { segmentGroupRecipe } from "@pisagor/recipes";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@pisagor/utils";
 import { createSlotContext } from "../utils";
 
 // #region Anatomy
@@ -64,7 +63,9 @@ export type SegmentGroupItemProps = ArkSegmentGroup.ItemProps;
 
 // #region Shorthand
 export interface SegmentGroupProps
-  extends Omit<ComponentProps<typeof Root>, "children">, SegmentGroupContract {
+  extends
+    Omit<ComponentProps<typeof Root>, "children" | "classNames">,
+    SegmentGroupContract {
   items?: PresetItem[];
 }
 

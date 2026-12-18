@@ -1,6 +1,10 @@
 <script lang="ts">
   import { createListCollection } from "@ark-ui/svelte";
-  import type { ListboxPresetItem, ListboxContract } from "@pisagor/contracts";
+  import type {
+    ListboxRootContract,
+    ListboxPresetItem,
+    ListboxContract,
+  } from "@pisagor/contracts";
   import type { ComponentProps } from "svelte";
   import ListboxContent from "./listbox-content.svelte";
   import ListboxEmpty from "./listbox-empty.svelte";
@@ -13,11 +17,12 @@
   type Props = Omit<
     ComponentProps<typeof ListboxRoot>,
     "children" | "collection"
-  > & {
-    collection?: ComponentProps<typeof ListboxRoot>["collection"];
-    emptyText?: string;
-    items?: PresetItem[];
-  } & ListboxContract;
+  > &
+    ListboxRootContract & {
+      collection?: ComponentProps<typeof ListboxRoot>["collection"];
+      emptyText?: string;
+      items?: PresetItem[];
+    } & ListboxContract;
 
   let {
     collection: collectionProp,

@@ -3,6 +3,10 @@ import { PhCaretRight } from "@phosphor-icons/vue";
 import { jsonTreeViewRecipe } from "@pisagor/recipes";
 import { defineComponent, h, type PropType } from "vue";
 import { type ClassValue, createSlotContext } from "../internal";
+import type {
+  JsonTreeViewContract,
+  JsonTreeViewRootContract,
+} from "@pisagor/contracts";
 
 // #region Anatomy
 const { withContext, withProvider } = createSlotContext({
@@ -21,7 +25,8 @@ const Tree = withContext(JsonTreeViewPrimitive.Tree, {
 // #endregion
 
 // #region Closed
-export interface JsonTreeViewProps {
+export interface JsonTreeViewProps
+  extends JsonTreeViewRootContract, JsonTreeViewContract {
   class?: unknown;
   data: object;
   defaultExpandedDepth?: number;

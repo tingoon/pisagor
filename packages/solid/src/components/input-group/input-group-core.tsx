@@ -1,4 +1,5 @@
 import type {
+  InputGroupTextRootContract,
   InputGroupAddonRootContract,
   InputGroupButtonRootContract,
 } from "@pisagor/contracts";
@@ -20,9 +21,7 @@ import { useFormControlSurface } from "../surface/use-form-control-surface";
 type FormControlVariant = "primary" | "secondary";
 
 export type InputGroupProps = ComponentProps<"div"> &
-  FormControlGroupShellVariantProps & {
-    recipe?: typeof inputGroupAddonRecipe;
-  };
+  FormControlGroupShellVariantProps;
 
 export type InputGroupAddonProps = ComponentProps<"div"> &
   InputGroupAddonRootContract;
@@ -31,7 +30,8 @@ export type InputGroupButtonProps = Omit<ButtonProps, "size" | "recipe"> &
   InputGroupButtonVariantProps &
   InputGroupButtonRootContract;
 
-export type InputGroupTextProps = ComponentProps<"span">;
+export type InputGroupTextProps = ComponentProps<"span"> &
+  InputGroupTextRootContract;
 
 export function InputGroupRoot(props: InputGroupProps): JSX.Element {
   const [local, rest] = splitProps(props, ["size", "variant", "class"]);

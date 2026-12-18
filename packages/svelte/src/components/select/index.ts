@@ -10,10 +10,11 @@ import Root from "./select-root.svelte";
 import Separator from "./select-separator.svelte";
 import Trigger from "./select-trigger.svelte";
 import ValueText from "./select-value-text.svelte";
+
 export const Select = Object.assign(SelectShorthand, {
   ClearTrigger,
   Content,
-  Context: SelectPrimitive,
+  Context: SelectPrimitive.Context,
   Empty,
   Item,
   ItemGroup,
